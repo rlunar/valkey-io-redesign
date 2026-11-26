@@ -1,0 +1,38 @@
+---
+import Page from '../../layouts/Page.astro';
+import { topicGroups } from '../../data/site';
+---
+<Page title="Topics | Valkey" current="/topics/">
+  <section class="hero compact">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Documentation</p>
+        <h1>Topics</h1>
+        <p class="lead">Guides and concepts, grouped by what you are trying to do. New here? Start with “Get started”.</p>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="grid g2">
+        {topicGroups.map((g) => (
+          <div class="card">
+            <div class="icon" aria-hidden="true">{g.icon}</div>
+            <h3>{g.title}</h3>
+            <p>{g.blurb}</p>
+            <ul style="margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px">
+              {g.topics.map((t, i) => (
+                <li>
+                  {g.slug && i === 0
+                    ? <a href={`/topics/${g.slug}/`}><strong>{t.t}</strong> <span style="color:var(--muted)">· {t.d}</span></a>
+                    : <span><strong>{t.t}</strong> <span style="color:var(--muted)">· {t.d}</span></span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mockflag">Mockup: only Persistence and Replication have sample pages.</p>
+    </div>
+  </section>
+</Page>

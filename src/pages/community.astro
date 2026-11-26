@@ -1,0 +1,95 @@
+---
+import Page from '../layouts/Page.astro';
+import { events } from '../data/site';
+const people = ['AB', 'CD', 'EF', 'GH', 'IJ', 'KL', 'MN', 'OP', 'QR', 'ST'];
+---
+<Page title="Community | Valkey" current="/community/">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Community</p>
+        <h1>Built in the open,<br /><em>by people like you.</em></h1>
+        <p class="lead">Valkey is community-governed. Ask a question, fix a typo, review a PR or give a talk. Every contribution counts.</p>
+        <div class="actions"><a class="btn btn-primary" href="#ways">Find your way in</a><a class="btn btn-ghost" href="https://github.com/valkey-io/valkey">GitHub</a></div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar"><i></i><i></i><i></i></div>
+<pre><span class="c"># your first contribution</span>
+<span class="p">$</span> git clone valkey-io/valkey
+<span class="p">$</span> git checkout -b my-first-pr
+<span class="p">$</span> git commit -s -m "docs: fix typo"
+<span class="o">Signed-off-by: you</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="stats" aria-label="Community numbers (placeholders)">
+        <div><strong>000+</strong><span>contributors</span></div>
+        <div><strong>00</strong><span>companies</span></div>
+        <div><strong>00k</strong><span>GitHub stars</span></div>
+        <div><strong>000+</strong><span>repositories and clients</span></div>
+      </div>
+      <span class="mockflag">Placeholder numbers. Wire to the GitHub API at build time.</span>
+    </div>
+  </section>
+
+  <section class="block alt" id="ways">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Get involved</p><h2>Pick what fits your time</h2></div>
+      <div class="grid g3">
+        <a class="card" href="https://github.com/valkey-io/valkey/issues"><div class="icon">☺</div><h3>Ask and answer</h3><p>Join GitHub Discussions and Slack. Help someone get unstuck.</p><span class="more">Join the conversation →</span></a>
+        <a class="card" href="https://github.com/valkey-io/valkey/labels/good%20first%20issue"><div class="icon">⌥</div><h3>Good first issues</h3><p>Small, well-scoped tasks across the core, clients and docs.</p><span class="more">Browse issues →</span></a>
+        <a class="card" href="/topics/"><div class="icon">✎</div><h3>Improve the docs</h3><p>Docs live next to the code. Edit any page from the “Edit” link.</p><span class="more">Contributing guide →</span></a>
+        <a class="card" href="/blog/"><div class="icon">✍</div><h3>Write a post</h3><p>Share how you run Valkey. Posts are reviewed in the open.</p><span class="more">Submit a post →</span></a>
+        <a class="card" href="#events"><div class="icon">☆</div><h3>Speak or host</h3><p>Give a talk, run a meetup, or join the monthly call.</p><span class="more">See events →</span></a>
+        <a class="card" href="#governance"><div class="icon">⚖</div><h3>Help govern</h3><p>Follow the Technical Steering Committee and the RFC process.</p><span class="more">How decisions are made →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="events">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Events</p><h2>Upcoming</h2></div>
+      <ul class="rows">
+        {events.map((e) => (
+          <li><div class="date">{e.m}<b>{e.d}</b></div><div><h3>{e.t}</h3><p>{e.p}</p></div><a class="end" href="#events">Details →</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Contributors</p><h2>Thank you</h2><p>Avatars would come from the GitHub contributors API.</p></div>
+      <div class="avatars">{people.map((p) => <span class="avatar">{p}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="block" id="governance">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Governance</p><h2>Open and vendor-neutral</h2></div>
+      <div class="grid g3">
+        <div class="card"><h3>Technical Steering Committee</h3><p>Maintainers from several organizations set technical direction.</p></div>
+        <div class="card"><h3>RFC process</h3><p>Large changes start as a public design document.</p></div>
+        <div class="card"><h3>Code of Conduct</h3><p>Be kind and constructive. Reports go to a private contact.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Planet Valkey</p><h2>From around the community</h2><p>Aggregated posts from <a href="https://planet.valkey.io">planet.valkey.io</a> (rendered from its Atom feed).</p></div>
+      <ul class="rows">
+        <li><div><h3>Example community post title</h3><p>Author · placeholder</p></div><a class="end" href="https://planet.valkey.io">Read →</a></li>
+        <li><div><h3>Another example community post</h3><p>Author · placeholder</p></div><a class="end" href="https://planet.valkey.io">Read →</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap"><h2>Say hello</h2><p>Introduce yourself on Slack or open a discussion. We reply.</p>
+      <div class="actions"><a class="btn btn-primary" href="https://github.com/valkey-io/valkey/discussions">Start a discussion</a></div></div>
+  </section>
+</Page>

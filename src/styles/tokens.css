@@ -1,0 +1,16 @@
+/* Design tokens shared by marketing pages and Starlight. Derived from valkey.tv. */
+:root {
+  --ink: #10131b;
+  --muted: #647782;
+  --paper: #f7f8fb;
+  --line: #dfe3eb;
+  --purple: #6983ff;
+  --purple-deep: #30186e;
+  --navy: #002a3a;
+  --footer: #1a2026;
+  --card: #ffffff;
+  --radius: 14px;
+  --page: min(1180px, calc(100vw - 48px));
+  --font: 'Open Sans', Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}

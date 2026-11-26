@@ -1,0 +1,39 @@
+---
+interface Props {
+  size?: number;
+  label?: boolean;
+  light?: boolean;
+}
+
+const { size = 34, label = true, light = false } = Astro.props;
+const color = light ? '#ffffff' : '#6983ff';
+---
+
+<span class="brand-lockup" style={`--mark-size:${size}px; --brand-color:${color}`}>
+  <svg class="brand-mark" viewBox="0 0 57 64" role="img" aria-label="Valkey">
+    <path fill="currentColor" fill-rule="evenodd" d="M15.2 50 5.8 44.1v-25L28.8 6l22.3 13.1v26.3L28.4 58.2l-7.9-4.9v-12l-4.3-2.7V25l12.4-7.1L40.7 25v14.2l-9.6 5.4v-5.7c2.9-1.1 4.9-3.9 4.9-7.3s-3.4-7.8-7.6-7.8-7.6 3.5-7.6 7.8 2.1 6.2 4.9 7.3v10.9l2.7 1.7L45.2 42V22.3l-16.6-9.8-17.1 9.8v18.5l3.6 2.3v6.8ZM28.5 28.1c1.9 0 3.4 1.6 3.4 3.6s-1.5 3.6-3.4 3.6-3.4-1.6-3.4-3.6 1.5-3.6 3.4-3.6Z" clip-rule="evenodd" />
+  </svg>
+  {label && <span class="brand-name">Valkey</span>}
+</span>
+
+<style>
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.62rem;
+    color: var(--brand-color);
+  }
+
+  .brand-mark {
+    width: var(--mark-size);
+    height: auto;
+    flex: none;
+  }
+
+  .brand-name {
+    color: #172033;
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+</style>

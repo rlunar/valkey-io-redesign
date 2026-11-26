@@ -1,0 +1,19 @@
+/* Map the Valkey tokens onto Starlight. */
+:root {
+  --sl-font: var(--font);
+  --sl-font-mono: var(--mono);
+  --sl-color-accent-low: #e3e8ff;
+  --sl-color-accent: #4258c7;
+  --sl-color-accent-high: #30186e;
+  --sl-content-width: 46rem;
+}
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #1d1550;
+  --sl-color-accent: #6983ff;
+  --sl-color-accent-high: #c9d2ff;
+}
+.sl-markdown-content :is(h1, h2, h3) { letter-spacing: -0.02em; }
+.meta-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.meta-strip li { padding: 4px 10px; font-size: 0.78rem; font-weight: 600; border: 1px solid var(--sl-color-hairline); border-radius: 999px; color: var(--sl-color-gray-2); }
+.syntax { padding: 14px 18px; font-family: var(--mono); font-size: 1rem; color: #fff; background: #1a2026; border-radius: 10px; }
+.syntax b { color: #9fb0ff; }

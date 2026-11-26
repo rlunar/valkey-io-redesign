@@ -1,0 +1,41 @@
+---
+title: SET
+description: Sets the string value of a key, optionally with expiry and conditions.
+---
+<ul class="meta-strip"><li>Since 1.0.0</li><li>String</li><li>Complexity O(1)</li><li>ACL @write @string @slow</li></ul>
+
+<div class="syntax"><b>SET</b> key value [NX | XX] [GET] [EX seconds | PX ms | EXAT ts | PXAT ms-ts | KEEPTTL]</div>
+
+Sets `key` to hold the string `value`. If the key already holds a value, it is overwritten regardless of type.
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `NX` | Only set the key if it does not exist. |
+| `XX` | Only set the key if it already exists. |
+| `GET` | Return the old string stored at the key. |
+| `EX` / `PX` | Expire after N seconds or milliseconds. |
+| `KEEPTTL` | Keep the existing time to live. |
+
+## Reply
+
+- **RESP2 / RESP3:** Simple string `OK` when set; Null if not set because of `NX`/`XX`. With `GET`, the old value or Null.
+
+## Examples
+
+```
+127.0.0.1:6379> SET greeting "hello"
+OK
+127.0.0.1:6379> SET greeting "hi" NX
+(nil)
+127.0.0.1:6379> SET session:42 "data" EX 60
+OK
+```
+
+## History
+
+- 2.6.12: Added `EX`, `PX`, `NX`, `XX`.
+- 6.2.0: Added `GET`, `EXAT`, `PXAT`, `KEEPTTL`.
+
+*Mockup page. Content shape is real, values to be generated from valkey-doc.*

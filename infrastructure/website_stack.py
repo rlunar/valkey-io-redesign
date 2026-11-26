@@ -1,0 +1,141 @@
+"""Private S3 origin behind CloudFront for the valkey.io mockup.
+
+The content is public marketing material, so viewers are anonymous. The bucket
+itself is never public: only CloudFront can read it (origin access control).
+"""
+
+from aws_cdk import (
+    CfnOutput,
+    CfnParameter,
+    Duration,
+    RemovalPolicy,
+    Stack,
+    aws_cloudfront as cloudfront,
+    aws_cloudfront_origins as origins,
+    aws_iam as iam,
+    aws_s3 as s3,
+    aws_s3_deployment as s3_deployment,
+)
+from constructs import Construct
+
+# Astro builds /commands/set/ as /commands/set/index.html. S3 has no directory
+# index, so rewrite viewer requests before they reach the origin.
+INDEX_REWRITE = """\
+function handler(event) {
+  var request = event.request;
+  var uri = request.uri;
+  if (uri.endsWith('/')) {
+    request.uri = uri + 'index.html';
+  } else if (uri.indexOf('.', uri.lastIndexOf('/')) === -1) {
+    return {
+      statusCode: 301,
+      statusDescription: 'Moved Permanently',
+      headers: { location: { value: uri + '/' } }
+    };
+  }
+  return request;
+}
+"""
+
+
+class WebsiteStack(Stack):
+    def __init__(self, scope: Construct, construct_id: str, *, site_asset_path: str, **kwargs: object) -> None:
+        super().__init__(scope, construct_id, **kwargs)
+
+        publisher_principal_arn = CfnParameter(
+            self,
+            "PublisherPrincipalArn",
+            type="String",
+            allowed_pattern=r"^arn:aws:iam::[0-9]{12}:(role|user)/.+$",
+            constraint_description="IAM role or user ARN. Not an STS assumed-role session ARN.",
+            description="IAM role or user allowed to assume the website publisher role.",
+        )
+
+        site_bucket = s3.Bucket(
+            self,
+            "SiteBucket",
+            block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
+            encryption=s3.BucketEncryption.S3_MANAGED,
+            enforce_ssl=True,
+            object_ownership=s3.ObjectOwnership.BUCKET_OWNER_ENFORCED,
+            versioned=True,
+            lifecycle_rules=[s3.LifecycleRule(noncurrent_version_expiration=Duration.days(30))],
+            removal_policy=RemovalPolicy.RETAIN,
+        )
+
+        rewrite = cloudfront.Function(
+            self,
+            "IndexRewrite",
+            code=cloudfront.FunctionCode.from_inline(INDEX_REWRITE),
+            runtime=cloudfront.FunctionRuntime.JS_2_0,
+            comment="Maps directory URLs to index.html.",
+        )
+
+        distribution = cloudfront.Distribution(
+            self,
+            "Distribution",
+            default_root_object="index.html",
+            default_behavior=cloudfront.BehaviorOptions(
+                origin=origins.S3BucketOrigin.with_origin_access_control(site_bucket),
+                allowed_methods=cloudfront.AllowedMethods.ALLOW_GET_HEAD,
+                cached_methods=cloudfront.CachedMethods.CACHE_GET_HEAD,
+                cache_policy=cloudfront.CachePolicy.CACHING_OPTIMIZED,
+                compress=True,
+                response_headers_policy=cloudfront.ResponseHeadersPolicy.SECURITY_HEADERS,
+                viewer_protocol_policy=cloudfront.ViewerProtocolPolicy.HTTPS_ONLY,
+                function_associations=[
+                    cloudfront.FunctionAssociation(
+                        function=rewrite, event_type=cloudfront.FunctionEventType.VIEWER_REQUEST
+                    )
+                ],
+            ),
+            # S3 with OAC returns 403 for missing keys when the caller lacks ListBucket.
+            error_responses=[
+                cloudfront.ErrorResponse(http_status=403, response_http_status=404, response_page_path="/404.html", ttl=Duration.minutes(1)),
+                cloudfront.ErrorResponse(http_status=404, response_http_status=404, response_page_path="/404.html", ttl=Duration.minutes(1)),
+            ],
+            # Note: the default *.cloudfront.net certificate is fixed at TLSv1.
+            # Add a custom domain + ACM cert and set minimum_protocol_version=TLS_V1_2_2021.
+            enable_ipv6=True,
+            http_version=cloudfront.HttpVersion.HTTP2_AND_3,
+        )
+
+        s3_deployment.BucketDeployment(
+            self,
+            "InitialWebsiteDeployment",
+            sources=[s3_deployment.Source.asset(site_asset_path)],
+            destination_bucket=site_bucket,
+            distribution=distribution,
+            distribution_paths=["/*"],
+            cache_control=[s3_deployment.CacheControl.from_string("public, max-age=300")],
+            prune=True,
+            retain_on_delete=True,
+        )
+
+        publisher_role = iam.Role(
+            self,
+            "WebsitePublisherRole",
+            assumed_by=iam.ArnPrincipal(publisher_principal_arn.value_as_string),
+            description="Publishes built files and invalidates this stack's distribution.",
+            max_session_duration=Duration.hours(1),
+        )
+        publisher_role.add_to_policy(iam.PolicyStatement(
+            sid="ListWebsiteBucket",
+            actions=["s3:GetBucketLocation", "s3:ListBucket"],
+            resources=[site_bucket.bucket_arn],
+        ))
+        publisher_role.add_to_policy(iam.PolicyStatement(
+            sid="PublishWebsiteObjects",
+            actions=["s3:AbortMultipartUpload", "s3:DeleteObject", "s3:PutObject"],
+            resources=[site_bucket.arn_for_objects("*")],
+        ))
+        publisher_role.add_to_policy(iam.PolicyStatement(
+            sid="InvalidateWebsiteCache",
+            actions=["cloudfront:CreateInvalidation", "cloudfront:GetInvalidation"],
+            resources=[distribution.distribution_arn],
+        ))
+
+        CfnOutput(self, "WebsiteUrl", value=f"https://{distribution.distribution_domain_name}", description="HTTPS URL.")
+        CfnOutput(self, "SiteBucketName", value=site_bucket.bucket_name, description="Private content bucket.")
+        CfnOutput(self, "DistributionId", value=distribution.distribution_id, description="CloudFront distribution ID.")
+        CfnOutput(self, "PublisherRoleArn", value=publisher_role.role_arn, description="Role used by scripts/publish_website.sh.")

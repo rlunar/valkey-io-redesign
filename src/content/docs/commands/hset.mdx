@@ -1,0 +1,25 @@
+---
+title: HSET
+description: Sets field values in a hash.
+---
+<ul class="meta-strip"><li>Since 2.0.0</li><li>Hash</li><li>Complexity O(N)</li><li>ACL @write @hash @fast</li></ul>
+
+<div class="syntax"><b>HSET</b> key field value [field value ...]</div>
+
+Sets the specified fields to their values in the hash at `key`. Creates the hash if it does not exist.
+
+## Reply
+
+- Integer: the number of fields that were added.
+
+## Examples
+
+```
+127.0.0.1:6379> HSET user:1 name "Ada" role "admin"
+(integer) 2
+127.0.0.1:6379> HGETALL user:1
+1) "name"
+2) "Ada"
+3) "role"
+4) "admin"
+```

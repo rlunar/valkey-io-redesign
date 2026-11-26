@@ -1,0 +1,11 @@
+{
+  "name": "valkey-io-mockup-infrastructure",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "aws-cdk": "2.1140.0"
+  },
+  "scripts": {
+    "cdk": "cdk"
+  }
+}

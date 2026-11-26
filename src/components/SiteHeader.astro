@@ -1,0 +1,14 @@
+---
+import BrandMark from './BrandMark.astro';
+import { nav } from '../data/site';
+const { current = '' } = Astro.props;
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo-link" href="/" aria-label="Valkey home"><BrandMark size={30} /></a>
+    <nav aria-label="Primary">
+      {nav.map((n) => <a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}
+      <a class="btn btn-solid" href="https://github.com/valkey-io/valkey">GitHub</a>
+    </nav>
+  </div>
+</header>

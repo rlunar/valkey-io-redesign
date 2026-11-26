@@ -1,0 +1,135 @@
+---
+import Page from '../layouts/Page.astro';
+import { clients, posts } from '../data/site';
+---
+<Page title="Valkey: open source, high-performance key/value datastore">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Open source. Linux Foundation.</p>
+        <h1>The datastore<br /><em>built to move.</em></h1>
+        <p class="lead">Valkey is a high-performance key/value datastore for caching, sessions, queues and real-time features. Start in minutes, scale to millions of operations per second.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#get-started">Get started</a>
+          <a class="btn btn-ghost" href="/topics/">Read the docs</a>
+        </div>
+      </div>
+      <div class="terminal" aria-label="Example valkey-cli session">
+        <div class="terminal-bar"><i></i><i></i><i></i></div>
+<pre><span class="c"># connect and try a few commands</span>
+<span class="p">$</span> valkey-cli
+<span class="p">127.0.0.1:6379&gt;</span> SET greeting "hello"
+<span class="o">OK</span>
+<span class="p">127.0.0.1:6379&gt;</span> GET greeting
+<span class="o">"hello"</span>
+<span class="p">127.0.0.1:6379&gt;</span> INCR visits
+<span class="o">(integer) 1</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Find anything</p>
+        <h2>Search commands, topics and posts as you type</h2>
+        <p>One search across the site. Planned: Valkey Search behind a Rust API for search-ahead.</p>
+      </div>
+      <div class="searchbox"><input type="search" placeholder="Try “expire a key”, “SET”, “cluster failover”" aria-label="Search (mockup)" /></div>
+      <ul class="suggest" aria-label="Example suggestions" style="max-width:640px">
+        <li><code>SET</code><span>Set a string value, with optional expiry</span><small>Command</small></li>
+        <li><code>EXPIRE</code><span>Set a timeout on a key</span><small>Command</small></li>
+        <li><span><strong>Keys and expiry</strong> · how TTLs and eviction work</span><small>Topic</small></li>
+      </ul>
+      <span class="mockflag">Static mockup: typing does nothing yet.</span>
+    </div>
+  </section>
+
+  <section class="block alt" id="get-started">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Get started</p>
+        <h2>Running in three steps</h2>
+      </div>
+      <div class="tabs">
+        <input type="radio" name="t" id="t1" checked /><label for="t1">Docker</label>
+        <input type="radio" name="t" id="t2" /><label for="t2">Package manager</label>
+        <input type="radio" name="t" id="t3" /><label for="t3">From source</label>
+        <div class="panels">
+          <div class="panel p1"><pre class="codeblock">docker run -d --name valkey -p 6379:6379 valkey/valkey
+docker exec -it valkey valkey-cli ping</pre></div>
+          <div class="panel p2"><pre class="codeblock">brew install valkey
+valkey-server &amp;
+valkey-cli ping</pre></div>
+          <div class="panel p3"><pre class="codeblock">git clone https://github.com/valkey-io/valkey.git
+cd valkey &amp;&amp; make
+src/valkey-server</pre></div>
+        </div>
+      </div>
+      <div class="actions"><a class="btn btn-solid" href="/topics/">Full install guide</a><a class="btn btn-line" href="/commands/">Browse commands</a></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Why Valkey</p>
+        <h2>Fast, compatible, community-run</h2>
+      </div>
+      <div class="grid g3">
+        <div class="card"><div class="icon">⚡</div><h3>Performance</h3><p>Multi-threaded I/O and an optimized core for high throughput and low latency.</p></div>
+        <div class="card"><div class="icon">⇄</div><h3>Compatible</h3><p>Works with existing clients and tools. Migrate with minimal changes.</p></div>
+        <div class="card"><div class="icon">✦</div><h3>Extensible</h3><p>Add Search, JSON and Bloom as modules. Manage with Valkey Admin and the Operator.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="clients">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Clients</p>
+        <h2>Use the language you already know</h2>
+        <p>Official and community clients, with one guide per language.</p>
+      </div>
+      <div class="grid g4">
+        {clients.map((c) => <a class="card" href="/topics/"><h3>{c}</h3><span class="more">Guide →</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap agents">
+      <div class="section-head" style="margin:0">
+        <p class="kicker">For AI agents</p>
+        <h2>Docs that machines can read</h2>
+        <p>Every page has a Markdown version. <code>llms.txt</code> lists them all, and <code>index.json</code> carries titles, versions and source repos.</p>
+        <div class="actions"><a class="btn btn-solid" href="/llms.txt">llms.txt</a><a class="btn btn-line" href="/api/index.json">index.json</a></div>
+      </div>
+      <pre class="codeblock">GET /commands/set.md
+GET /llms.txt
+GET /api/index.json
+
+&#123; "title": "SET",
+  "kind": "command",
+  "since": "1.0.0",
+  "source": "valkey-io/valkey-doc" &#125;</pre>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Latest</p><h2>From the blog</h2></div>
+      <div class="grid g3">
+        {posts.map((p) => <a class="card" href="/blog/"><span class="tag">{p.d}</span><h3>{p.t}</h3><p>{p.p}</p></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Build it with us</h2>
+      <p>Valkey is developed in the open. Contribute code, docs, talks or bug reports.</p>
+      <div class="actions"><a class="btn btn-primary" href="/community/">Join the community</a></div>
+    </div>
+  </section>
+</Page>
