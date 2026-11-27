@@ -1,0 +1,100 @@
+---
+// One use case: pattern, tested snippet, and links to everything on the site
+// for that job. Data: src/data/use-cases.ts (links checked in src/lib/use-cases.ts).
+import { Code } from '@astrojs/starlight/components';
+import Page from '../../layouts/Page.astro';
+import PostCard from '../../components/PostCard.astro';
+import Tested from '../../components/tutorials/Tested.astro';
+import Feedback from '../../components/learn/Feedback.astro';
+import { resolveUseCase, useCases, type UseCase } from '../../lib/use-cases';
+
+export function getStaticPaths() {
+  return useCases.map((u) => ({ params: { slug: u.slug }, props: { useCase: u } }));
+}
+const u = await resolveUseCase((Astro.props as { useCase: UseCase }).useCase);
+const others = useCases.filter((x) => x.slug !== u.slug);
+---
+<Page title={`${u.title} | Use cases | Valkey`} current="/use-cases/" description={u.pitch}>
+  <section class="hero compact">
+    <div class="wrap"><div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/use-cases/">Use cases</a> / {u.title}</nav>
+      <h1>{u.title}</h1>
+      <p class="lead">{u.pitch}</p>
+    </div></div>
+  </section>
+
+  <section class="block">
+    <div class="wrap uc">
+      <p class="uc-intro">{u.intro}</p>
+      <div class="grid g3 uc-why">
+        {u.why.map((w) => <div class="card"><h3>{w.title}</h3><p>{w.text}</p></div>)}
+      </div>
+
+      {u.snippetText && (
+        <section class="uc-section" aria-labelledby="pattern">
+          <h2 id="pattern">The pattern in valkey-cli</h2>
+          <p>{u.snippet!.caption}</p>
+          <Code lang="text" code={u.snippetText.trimEnd()} />
+          {u.snippet!.note && <p class="uc-note">{u.snippet!.note}</p>}
+          <Tested path={`examples/use-cases/${u.snippet!.file}.cli`} text="This transcript runs in CI against Valkey {version}." />
+        </section>
+      )}
+      {u.tryIt && (
+        <section class="uc-section" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>{u.tryIt.caption}</p>
+          <Code lang={u.tryIt.lang} code={u.tryIt.code} />
+        </section>
+      )}
+
+      {u.tutorials.length > 0 && (
+        <section class="uc-section" aria-labelledby="tutorials">
+          <h2 id="tutorials">Build it step by step</h2>
+          <div class="grid g2">{u.tutorials.map((t) => <a class="card uc-link" href={t.href}><span class="tag">Hands-on · tested</span><h3>{t.title}</h3><p>{t.text}</p><p class="uc-card-meta"><span class="lvl-cap">{t.level}</span> · {t.meta}</p></a>)}</div>
+        </section>
+      )}
+
+      <section class="uc-section" aria-labelledby="guides">
+        <h2 id="guides">Guides</h2>
+        <div class="grid g2">{u.guides.map((g) => <a class="card uc-link" href={g.href}><h3>{g.title}</h3>{g.text && <p>{g.text}</p>}</a>)}</div>
+      </section>
+
+      <section class="uc-section" aria-labelledby="commands">
+        <h2 id="commands">Commands you will use</h2>
+        <ul class="uc-commands">{u.commands.map((c) => <li><a href={c.href}><code>{c.name}</code></a><span>{c.summary}</span></li>)}</ul>
+      </section>
+
+      {u.integrations.length > 0 && (
+        <section class="uc-section" aria-labelledby="libraries">
+          <h2 id="libraries">Libraries and integrations</h2>
+          <div class="grid g3">{u.integrations.map((l) => <a class="card uc-link" href={l.href}><h3>{l.name}</h3><p>{l.text}</p></a>)}</div>
+          <p class="uc-note">Any <a href="/clients/">Valkey client</a> works for this pattern; these add framework-level support.</p>
+        </section>
+      )}
+
+      {u.glossary.length > 0 && (
+        <section class="uc-section" aria-labelledby="terms">
+          <h2 id="terms">Terms</h2>
+          <dl class="uc-terms">{u.glossary.map((g) => <div><dt><a href={`/glossary/#${g.id}`}>{g.term}</a></dt><dd>{g.short}</dd></div>)}</dl>
+        </section>
+      )}
+    </div>
+  </section>
+
+  {u.blog.length > 0 && (
+    <section class="block alt">
+      <div class="wrap">
+        <div class="section-head"><p class="kicker">From the blog</p><h2>Read more about {u.title.toLowerCase()}</h2></div>
+        <div class="grid g3">{u.blog.slice(0, 3).map((p) => <PostCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="block">
+    <div class="wrap uc">
+      <h2 class="uc-more-h">Other use cases</h2>
+      <nav class="chips" aria-label="Other use cases">{others.map((o) => <a class="chip" href={`/use-cases/${o.slug}/`}>{o.title}</a>)}</nav>
+      <Feedback />
+    </div>
+  </section>
+</Page>

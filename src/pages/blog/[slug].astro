@@ -2,7 +2,8 @@
 import { render } from 'astro:content';
 import Page from '../../layouts/Page.astro';
 import PostCard from '../../components/PostCard.astro';
-import { authorOf, categorySlug, formatDate, getPosts, readingMinutes } from '../../lib/blog';
+import AuthorPanel from '../../components/AuthorPanel.astro';
+import { authorHref, authorOf, categorySlug, formatDate, getPosts, readingMinutes } from '../../lib/blog';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -15,7 +16,7 @@ const toc = headings.filter((h) => h.depth === 2);
 const related = posts.filter((p) => p.id !== post.id && p.data.category === category).slice(0, 3);
 const url = new URL(`/blog/${post.id}/`, Astro.site).href;
 ---
-<Page title={`${title} | Valkey blog`} current="/blog/" description={description}>
+<Page title={`${title} | Valkey blog`} current="/blog/" description={description} image={image} type="article">
   <section class="post-hero" style={`--post-image: url('${image ?? '/assets/media/featured/default.webp'}')`}>
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/">Blog</a> / <a href={`/blog/category/${categorySlug(category)}/`}>{category}</a></nav>
@@ -29,7 +30,7 @@ const url = new URL(`/blog/${post.id}/`, Astro.site).href;
           })}
         </span>
         <span>
-          {authors.map((a) => authorOf(a).name).join(', ')} · <time datetime={date.toISOString()}>{formatDate(date)}</time> · {readingMinutes(post.body)} min read
+          {authors.map((a, i) => <>{i > 0 && ', '}{authorHref(a) ? <a href={authorHref(a)}>{authorOf(a).name}</a> : authorOf(a).name}</>)} · <time datetime={date.toISOString()}>{formatDate(date)}</time> · {readingMinutes(post.body)} min read
           {languages && <> · Samples in {languages.join(', ')}</>}
         </span>
       </p>
@@ -39,6 +40,12 @@ const url = new URL(`/blog/${post.id}/`, Astro.site).href;
   <div class="wrap post-layout">
     <article class="prose">
       <Content />
+      {authors.some((a) => authorHref(a)) && (
+        <section class="post-authors" aria-labelledby="about-authors">
+          <h2 id="about-authors">About the author{authors.length > 1 ? 's' : ''}</h2>
+          {authors.filter((a) => authorHref(a)).map((a) => <AuthorPanel id={a} />)}
+        </section>
+      )}
     </article>
     <aside class="post-aside">
       {toc.length > 0 && (
@@ -53,6 +60,8 @@ const url = new URL(`/blog/${post.id}/`, Astro.site).href;
           <li><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} rel="noopener" target="_blank">LinkedIn</a></li>
           <li><a href={`https://bsky.app/intent/compose?text=${encodeURIComponent(`${title} ${url}`)}`} rel="noopener" target="_blank">Bluesky</a></li>
           <li><a href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`} rel="noopener" target="_blank">X</a></li>
+          <li><a href={`https://www.facebook.com/share.php?u=${encodeURIComponent(url)}`} rel="noopener" target="_blank">Facebook</a></li>
+          <li><a href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`}>Email</a></li>
         </ul>
       </div>
       {post.data.source && <p class="mockflag">Imported from <a href={`https://github.com/valkey-io/valkey-io.github.io/blob/main/${post.data.source.split('/').slice(2).join('/')}`}>valkey-io.github.io</a></p>}

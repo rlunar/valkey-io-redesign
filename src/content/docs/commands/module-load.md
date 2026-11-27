@@ -4,6 +4,7 @@ slug: commands/module-load
 description: Loads a module.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/module-load.md
 ---
 <ul class="meta-strip"><li>Since 4.0.0</li><li>Server</li><li>Complexity: O(1)</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -26,4 +27,4 @@ configuration directive in `valkey.conf`.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/module-load.md">valkey-doc/commands/module-load.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/module-load.md">valkey-doc/commands/module-load.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/module-load.json">valkey/src/commands/module-load.json</a>.</p>

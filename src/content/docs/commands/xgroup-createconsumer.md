@@ -4,6 +4,7 @@ slug: commands/xgroup-createconsumer
 description: Creates a consumer in a consumer group.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/xgroup-createconsumer.md
 ---
 <ul class="meta-strip"><li>Since 6.2.0</li><li>Stream</li><li>Complexity: O(1)</li><li>ACL: @slow @stream @write</li></ul>
 
@@ -21,4 +22,4 @@ Integer: the number of created consumers, either 0 or 1.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xgroup-createconsumer.md">valkey-doc/commands/xgroup-createconsumer.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xgroup-createconsumer.md">valkey-doc/commands/xgroup-createconsumer.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/xgroup-createconsumer.json">valkey/src/commands/xgroup-createconsumer.json</a>.</p>

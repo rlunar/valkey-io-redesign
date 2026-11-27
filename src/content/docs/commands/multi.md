@@ -4,6 +4,7 @@ slug: commands/multi
 description: Starts a transaction.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/multi.md
 ---
 <ul class="meta-strip"><li>Since 1.2.0</li><li>Transactions</li><li>Complexity: O(1)</li><li>ACL: @fast @transaction</li></ul>
 
@@ -21,4 +22,4 @@ Subsequent commands will be queued for atomic execution using `EXEC`.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/multi.md">valkey-doc/commands/multi.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/multi.md">valkey-doc/commands/multi.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/multi.json">valkey/src/commands/multi.json</a>.</p>

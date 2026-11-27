@@ -2,18 +2,18 @@
  "groups": [
   {
    "name": "Server",
-   "count": 90,
+   "count": 91,
    "description": "Server management commands"
   },
   {
    "name": "Cluster",
-   "count": 38,
+   "count": 39,
    "description": "Valkey Cluster management"
   },
   {
-   "name": "Sorted set",
+   "name": "Sorted Set",
    "count": 35,
-   "description": ""
+   "description": "Operations on the Sorted Set data type"
   },
   {
    "name": "Generic",
@@ -36,19 +36,24 @@
    "description": "Operations on the Stream data type"
   },
   {
-   "name": "String",
-   "count": 25,
-   "description": "Operations on the String data type"
+   "name": "Sentinel",
+   "count": 26,
+   "description": "Valkey Sentinel commands"
   },
   {
-   "name": "Scripting and Functions",
-   "count": 24,
-   "description": "Valkey server-side scripting and functions"
+   "name": "String",
+   "count": 26,
+   "description": "Operations on the String data type"
   },
   {
    "name": "JSON",
    "count": 24,
    "description": "Operations on the JSON data type"
+  },
+  {
+   "name": "Scripting and Functions",
+   "count": 24,
+   "description": "Valkey server-side scripting and functions"
   },
   {
    "name": "List",
@@ -64,6 +69,11 @@
    "name": "Pub/Sub",
    "count": 15,
    "description": "Pub/Sub commands"
+  },
+  {
+   "name": "Path hash",
+   "count": 12,
+   "description": "Operations on the Path Hash data type"
   },
   {
    "name": "Geospatial indices",
@@ -91,14 +101,14 @@
    "description": "Operations on the large object data type"
   },
   {
-   "name": "Transactions",
-   "count": 5,
-   "description": "Valkey Transaction management"
-  },
-  {
    "name": "HyperLogLog",
    "count": 5,
    "description": "Operations on the HyperLogLog data type"
+  },
+  {
+   "name": "Transactions",
+   "count": 5,
+   "description": "Valkey Transaction management"
   }
  ],
  "commands": [
@@ -561,7 +571,7 @@
   {
    "name": "BZMPOP",
    "slug": "bzmpop",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "7.0.0",
    "summary": "Removes and returns a member by score from one or more sorted sets. Blocks until a member is available otherwise. Deletes the sorted set if the last element was popped.",
@@ -570,7 +580,7 @@
   {
    "name": "BZPOPMAX",
    "slug": "bzpopmax",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "5.0.0",
    "summary": "Removes and returns the member with the highest score from one or more sorted sets. Blocks until a member is available otherwise. Deletes the sorted set if the last element was popped.",
@@ -579,7 +589,7 @@
   {
    "name": "BZPOPMIN",
    "slug": "bzpopmin",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "5.0.0",
    "summary": "Removes and returns the member with the lowest score from one or more sorted sets. Blocks until a member is available otherwise. Deletes the sorted set if the last element was popped.",
@@ -863,6 +873,16 @@
    "since": "3.0.0",
    "summary": "Forces a replica to perform a manual failover of its primary.",
    "complexity": "O(1)"
+  },
+  {
+   "name": "CLUSTER FLUSHSLOT",
+   "slug": "cluster-flushslot",
+   "group": "Cluster",
+   "groupKey": "cluster",
+   "since": "9.0.0",
+   "summary": "Removes all keys from the target slot.",
+   "complexity": "O(N) where N is the number of keys in the target slot",
+   "undocumented": true
   },
   {
    "name": "CLUSTER FLUSHSLOTS",
@@ -1233,6 +1253,16 @@
    "since": "5.0.0",
    "summary": "Returns helpful text about the different subcommands.",
    "complexity": "O(1)"
+  },
+  {
+   "name": "CONFIG INFO",
+   "slug": "config-info",
+   "group": "Server",
+   "groupKey": "server",
+   "since": "9.2.0",
+   "summary": "Returns information about configuration parameters matching the given patterns.",
+   "complexity": "O(N) when N is the number of configuration parameters provided",
+   "undocumented": true
   },
   {
    "name": "CONFIG RESETSTAT",
@@ -2125,6 +2155,16 @@
    "complexity": "O(1)"
   },
   {
+   "name": "INCREX",
+   "slug": "increx",
+   "group": "String",
+   "groupKey": "string",
+   "since": "9.2.0",
+   "summary": "Increments the numeric value of a key with an option to expire. Uses 0 as initial value if the key doesn't exist.",
+   "complexity": "O(1)",
+   "undocumented": true
+  },
+  {
    "name": "INFO",
    "slug": "info",
    "group": "Server",
@@ -2923,6 +2963,126 @@
    "complexity": "N/A"
   },
   {
+   "name": "PHDEL",
+   "slug": "phdel",
+   "group": "Path hash",
+   "groupKey": "pathhash",
+   "since": "9.2.0",
+   "summary": "Deletes fields or the complete payload at a path in a path hash. Deletes the key if the last path was removed.",
+   "complexity": "O(L + F*U) when deleting specified fields, where L is the path length, F is the number of requested fields, and U is the payload field lookup cost. O(L + S) when deleting the complete payload, where S is the number of stored fields in the payload.",
+   "undocumented": true
+  },
+  {
+   "name": "PHGET",
+   "slug": "phget",
+   "group": "Path hash",
+   "groupKey": "pathhash",
+   "since": "9.2.0",
+   "summary": "Returns one or more fields from an exact path in a path hash.",
+   "complexity": "O(L + F*U).",
+   "undocumented": true
+  },
+  {
+   "name": "PHGETALL",
+   "slug": "phgetall",
+   "group": "Path hash",
+   "groupKey": "pathhash",
+   "since": "9.2.0",
+   "summary": "Returns all field-value pairs at an exact path in a path hash.",
+   "complexity": "O(L + O).",
+   "undocumented": true
+  },
+  {
+   "name": "PHMGET",
+   "slug": "phmget",
+   "group": "Path hash",
+   "groupKey": "pathhash",
+   "since": "9.2.0",
+   "summary": "Returns fields from multiple exact paths in a path hash.",
+   "complexity": "O(sum(L) + M*U), where M is the total number of fields across all path groups.",
+   "undocumented": true
+  },
+  {
+   "name": "PHMSET",
+   "slug": "phmset",
+   "group": "Path hash",
+   "groupKey": "pathhash",
+   "since": "9.2.0",
+   "summary": "Atomically sets fields across multiple paths in a path hash.",
+   "complexity": "O(sum(L) + M*U), where M is the total number of fields across all path groups.",
+   "undocumented": true
+  },
+  {
+   "name": "PHPATHCOUNT",
+   "slug": "phpathcount",
+   "group": "Path hash",
+   "groupKey": "pathhash",
+   "since": "9.2.0",
+   "summary": "Returns the number of paths in a path hash, optionally limited to a prefix.",
+   "complexity": "O(1) without PREFIX or with an empty prefix; otherwise O(L + N), where L is the prefix length and N is the total size of matching paths.",
+   "undocumented": true
+  },
+  {
+   "name": "PHPATHDEL",
+   "slug": "phpathdel",
+   "group": "Path hash",
+   "groupKey": "pathhash",
+   "since": "9.2.0",
+   "summary": "Deletes a path in a path hash, optionally including all paths with that byte prefix. Deletes the key if the last path was removed.",
+   "complexity": "O(L + S) when deleting an exact path, where L is the path length and S is the number of fields in its payload. O(L + sum(P_i + F_i)) with WITHSUBPATHS, where P_i is the length of each matched path and F_i is the number of fields in its payload.",
+   "undocumented": true
+  },
+  {
+   "name": "PHPATHEXISTS",
+   "slug": "phpathexists",
+   "group": "Path hash",
+   "groupKey": "pathhash",
+   "since": "9.2.0",
+   "summary": "Tests whether an exact logical path exists in a path hash.",
+   "complexity": "O(L), where L is the path length.",
+   "undocumented": true
+  },
+  {
+   "name": "PHPATHSCAN",
+   "slug": "phpathscan",
+   "group": "Path hash",
+   "groupKey": "pathhash",
+   "since": "9.2.0",
+   "summary": "Incrementally traverses paths in a path hash in lexicographic order.",
+   "complexity": "O(L + C + O) per call.",
+   "undocumented": true
+  },
+  {
+   "name": "PHPREFIXES",
+   "slug": "phprefixes",
+   "group": "Path hash",
+   "groupKey": "pathhash",
+   "since": "9.2.0",
+   "summary": "Returns stored ancestor prefixes of a query in a path hash, from longest to shortest.",
+   "complexity": "O(L + O).",
+   "undocumented": true
+  },
+  {
+   "name": "PHSCAN",
+   "slug": "phscan",
+   "group": "Path hash",
+   "groupKey": "pathhash",
+   "since": "9.2.0",
+   "summary": "Iterates over fields and values at an exact path in a path hash.",
+   "complexity": "O(L) for the path lookup plus the cost of HSCAN on its field map; COUNT is a work hint, not a hard result limit.",
+   "undocumented": true
+  },
+  {
+   "name": "PHSET",
+   "slug": "phset",
+   "group": "Path hash",
+   "groupKey": "pathhash",
+   "since": "9.2.0",
+   "summary": "Atomically sets one or more fields at a path in a path hash.",
+   "complexity": "O(L + F*U), where L is the path length, F is the number of fields, and U is the payload field lookup cost.",
+   "undocumented": true
+  },
+  {
    "name": "PING",
    "slug": "ping",
    "group": "Connection",
@@ -3326,6 +3486,271 @@
    "since": "1.0.0",
    "summary": "Changes the selected database.",
    "complexity": "O(1)"
+  },
+  {
+   "name": "SENTINEL",
+   "slug": "sentinel",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "A container for Sentinel commands.",
+   "complexity": "Depends on subcommand.",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL CKQUORUM",
+   "slug": "sentinel-ckquorum",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Checks for a Sentinel quorum.",
+   "complexity": "",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL CONFIG",
+   "slug": "sentinel-config",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "6.2.0",
+   "summary": "Configures Sentinel.",
+   "complexity": "O(N) when N is the number of configuration parameters provided",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL DEBUG",
+   "slug": "sentinel-debug",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "7.0.0",
+   "summary": "Lists or updates the current configurable parameters of Sentinel.",
+   "complexity": "O(N) where N is the number of configurable parameters",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL FAILOVER",
+   "slug": "sentinel-failover",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Forces a Sentinel failover.",
+   "complexity": "",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL FLUSHCONFIG",
+   "slug": "sentinel-flushconfig",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Rewrites the Sentinel configuration file.",
+   "complexity": "O(1)",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL GET-MASTER-ADDR-BY-NAME",
+   "slug": "sentinel-get-master-addr-by-name",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Returns the port and address of a primary instance.",
+   "complexity": "O(1)",
+   "deprecated": true,
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL GET-PRIMARY-ADDR-BY-NAME",
+   "slug": "sentinel-get-primary-addr-by-name",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "8.0.0",
+   "summary": "Returns the port and address of a primary instance.",
+   "complexity": "O(1)",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL HELP",
+   "slug": "sentinel-help",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "6.2.0",
+   "summary": "Returns helpful text about the different subcommands.",
+   "complexity": "O(1)",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL INFO-CACHE",
+   "slug": "sentinel-info-cache",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "3.2.0",
+   "summary": "Returns the cached `INFO` replies from the deployment's instances.",
+   "complexity": "O(N) where N is the number of instances",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL IS-MASTER-DOWN-BY-ADDR",
+   "slug": "sentinel-is-master-down-by-addr",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Determines whether a primary instance is down.",
+   "complexity": "O(1)",
+   "deprecated": true,
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL IS-PRIMARY-DOWN-BY-ADDR",
+   "slug": "sentinel-is-primary-down-by-addr",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "8.0.0",
+   "summary": "Determines whether a primary instance is down.",
+   "complexity": "O(1)",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL MASTER",
+   "slug": "sentinel-master",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Returns the state of a primary instance.",
+   "complexity": "O(1)",
+   "deprecated": true,
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL MASTERS",
+   "slug": "sentinel-masters",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Returns a list of monitored primaries.",
+   "complexity": "O(N) where N is the number of primaries",
+   "deprecated": true,
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL MONITOR",
+   "slug": "sentinel-monitor",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Starts monitoring.",
+   "complexity": "O(1)",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL MYID",
+   "slug": "sentinel-myid",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "6.2.0",
+   "summary": "Returns the Sentinel instance ID.",
+   "complexity": "O(1)",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL PENDING-SCRIPTS",
+   "slug": "sentinel-pending-scripts",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Returns information about pending scripts for Sentinel.",
+   "complexity": "",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL PRIMARIES",
+   "slug": "sentinel-primaries",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "8.0.0",
+   "summary": "Returns a list of monitored primaries.",
+   "complexity": "O(N) where N is the number of primaries",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL PRIMARY",
+   "slug": "sentinel-primary",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "8.0.0",
+   "summary": "Returns the state of a primary instance.",
+   "complexity": "O(1)",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL REMOVE",
+   "slug": "sentinel-remove",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Stops monitoring.",
+   "complexity": "O(1)",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL REPLICAS",
+   "slug": "sentinel-replicas",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "5.0.0",
+   "summary": "Returns a list of the monitored replicas.",
+   "complexity": "O(N) where N is the number of replicas",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL RESET",
+   "slug": "sentinel-reset",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Resets primaries by name matching a pattern.",
+   "complexity": "O(N) where N is the number of monitored primaries",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL SENTINELS",
+   "slug": "sentinel-sentinels",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Returns a list of Sentinel instances.",
+   "complexity": "O(N) where N is the number of Sentinels",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL SET",
+   "slug": "sentinel-set",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.4",
+   "summary": "Changes the configuration of a monitored primary.",
+   "complexity": "O(1)",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL SIMULATE-FAILURE",
+   "slug": "sentinel-simulate-failure",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "3.2.0",
+   "summary": "Simulates failover scenarios.",
+   "complexity": "",
+   "undocumented": true
+  },
+  {
+   "name": "SENTINEL SLAVES",
+   "slug": "sentinel-slaves",
+   "group": "Sentinel",
+   "groupKey": "sentinel",
+   "since": "2.8.0",
+   "summary": "Returns a list of the monitored replicas.",
+   "complexity": "O(N) where N is the number of replicas.",
+   "deprecated": true,
+   "undocumented": true
   },
   {
    "name": "SET",
@@ -3979,7 +4404,7 @@
   {
    "name": "ZADD",
    "slug": "zadd",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "1.2.0",
    "summary": "Adds one or more members to a sorted set, or updates their scores. Creates the key if it doesn't exist.",
@@ -3988,7 +4413,7 @@
   {
    "name": "ZCARD",
    "slug": "zcard",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "1.2.0",
    "summary": "Returns the number of members in a sorted set.",
@@ -3997,7 +4422,7 @@
   {
    "name": "ZCOUNT",
    "slug": "zcount",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "2.0.0",
    "summary": "Returns the count of members in a sorted set that have scores within a range.",
@@ -4006,7 +4431,7 @@
   {
    "name": "ZDIFF",
    "slug": "zdiff",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "6.2.0",
    "summary": "Returns the difference between multiple sorted sets.",
@@ -4015,7 +4440,7 @@
   {
    "name": "ZDIFFSTORE",
    "slug": "zdiffstore",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "6.2.0",
    "summary": "Stores the difference of multiple sorted sets in a key.",
@@ -4024,7 +4449,7 @@
   {
    "name": "ZINCRBY",
    "slug": "zincrby",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "1.2.0",
    "summary": "Increments the score of a member in a sorted set.",
@@ -4033,7 +4458,7 @@
   {
    "name": "ZINTER",
    "slug": "zinter",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "6.2.0",
    "summary": "Returns the intersect of multiple sorted sets.",
@@ -4042,7 +4467,7 @@
   {
    "name": "ZINTERCARD",
    "slug": "zintercard",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "7.0.0",
    "summary": "Returns the number of members of the intersect of multiple sorted sets.",
@@ -4051,7 +4476,7 @@
   {
    "name": "ZINTERSTORE",
    "slug": "zinterstore",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "2.0.0",
    "summary": "Stores the intersect of multiple sorted sets in a key.",
@@ -4060,7 +4485,7 @@
   {
    "name": "ZLEXCOUNT",
    "slug": "zlexcount",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "2.8.9",
    "summary": "Returns the number of members in a sorted set within a lexicographical range.",
@@ -4069,7 +4494,7 @@
   {
    "name": "ZMPOP",
    "slug": "zmpop",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "7.0.0",
    "summary": "Returns the highest- or lowest-scoring members from one or more sorted sets after removing them. Deletes the sorted set if the last member was popped.",
@@ -4078,7 +4503,7 @@
   {
    "name": "ZMSCORE",
    "slug": "zmscore",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "6.2.0",
    "summary": "Returns the score of one or more members in a sorted set.",
@@ -4087,7 +4512,7 @@
   {
    "name": "ZPOPMAX",
    "slug": "zpopmax",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "5.0.0",
    "summary": "Returns the highest-scoring members from a sorted set after removing them. Deletes the sorted set if the last member was popped.",
@@ -4096,7 +4521,7 @@
   {
    "name": "ZPOPMIN",
    "slug": "zpopmin",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "5.0.0",
    "summary": "Returns the lowest-scoring members from a sorted set after removing them. Deletes the sorted set if the last member was popped.",
@@ -4105,7 +4530,7 @@
   {
    "name": "ZRANDMEMBER",
    "slug": "zrandmember",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "6.2.0",
    "summary": "Returns one or more random members from a sorted set.",
@@ -4114,7 +4539,7 @@
   {
    "name": "ZRANGE",
    "slug": "zrange",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "1.2.0",
    "summary": "Returns members in a sorted set within a range of indexes.",
@@ -4123,7 +4548,7 @@
   {
    "name": "ZRANGEBYLEX",
    "slug": "zrangebylex",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "2.8.9",
    "summary": "Returns members in a sorted set within a lexicographical range.",
@@ -4132,7 +4557,7 @@
   {
    "name": "ZRANGEBYSCORE",
    "slug": "zrangebyscore",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "1.0.5",
    "summary": "Returns members in a sorted set within a range of scores.",
@@ -4141,7 +4566,7 @@
   {
    "name": "ZRANGESTORE",
    "slug": "zrangestore",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "6.2.0",
    "summary": "Stores a range of members from sorted set in a key.",
@@ -4150,7 +4575,7 @@
   {
    "name": "ZRANK",
    "slug": "zrank",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "2.0.0",
    "summary": "Returns the index of a member in a sorted set ordered by ascending scores.",
@@ -4159,7 +4584,7 @@
   {
    "name": "ZREM",
    "slug": "zrem",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "1.2.0",
    "summary": "Removes one or more members from a sorted set. Deletes the sorted set if all members were removed.",
@@ -4168,7 +4593,7 @@
   {
    "name": "ZREMRANGEBYLEX",
    "slug": "zremrangebylex",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "2.8.9",
    "summary": "Removes members in a sorted set within a lexicographical range. Deletes the sorted set if all members were removed.",
@@ -4177,7 +4602,7 @@
   {
    "name": "ZREMRANGEBYRANK",
    "slug": "zremrangebyrank",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "2.0.0",
    "summary": "Removes members in a sorted set within a range of indexes. Deletes the sorted set if all members were removed.",
@@ -4186,7 +4611,7 @@
   {
    "name": "ZREMRANGEBYSCORE",
    "slug": "zremrangebyscore",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "1.2.0",
    "summary": "Removes members in a sorted set within a range of scores. Deletes the sorted set if all members were removed.",
@@ -4195,7 +4620,7 @@
   {
    "name": "ZREVRANGE",
    "slug": "zrevrange",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "1.2.0",
    "summary": "Returns members in a sorted set within a range of indexes in reverse order.",
@@ -4204,7 +4629,7 @@
   {
    "name": "ZREVRANGEBYLEX",
    "slug": "zrevrangebylex",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "2.8.9",
    "summary": "Returns members in a sorted set within a lexicographical range in reverse order.",
@@ -4213,7 +4638,7 @@
   {
    "name": "ZREVRANGEBYSCORE",
    "slug": "zrevrangebyscore",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "2.2.0",
    "summary": "Returns members in a sorted set within a range of scores in reverse order.",
@@ -4222,7 +4647,7 @@
   {
    "name": "ZREVRANK",
    "slug": "zrevrank",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "2.0.0",
    "summary": "Returns the index of a member in a sorted set ordered by descending scores.",
@@ -4231,7 +4656,7 @@
   {
    "name": "ZSCAN",
    "slug": "zscan",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "2.8.0",
    "summary": "Iterates over members and scores of a sorted set.",
@@ -4240,7 +4665,7 @@
   {
    "name": "ZSCORE",
    "slug": "zscore",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "1.2.0",
    "summary": "Returns the score of a member in a sorted set.",
@@ -4249,7 +4674,7 @@
   {
    "name": "ZUNION",
    "slug": "zunion",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "6.2.0",
    "summary": "Returns the union of multiple sorted sets.",
@@ -4258,7 +4683,7 @@
   {
    "name": "ZUNIONSTORE",
    "slug": "zunionstore",
-   "group": "Sorted set",
+   "group": "Sorted Set",
    "groupKey": "sorted_set",
    "since": "2.0.0",
    "summary": "Stores the union of multiple sorted sets in a key.",

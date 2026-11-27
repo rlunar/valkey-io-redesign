@@ -4,6 +4,7 @@ slug: commands/hdel
 description: Deletes one or more fields and their values from a hash. Deletes the hash if no fields remain.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hdel.md
 ---
 <ul class="meta-strip"><li>Since 2.0.0</li><li>Hash</li><li>Complexity: O(N) where N is the number of fields to be removed.</li><li>ACL: @fast @hash @write</li></ul>
 
@@ -39,4 +40,4 @@ Integer: the number of fields that were removed from the hash, excluding any spe
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hdel.md">valkey-doc/commands/hdel.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hdel.md">valkey-doc/commands/hdel.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hdel.json">valkey/src/commands/hdel.json</a>.</p>

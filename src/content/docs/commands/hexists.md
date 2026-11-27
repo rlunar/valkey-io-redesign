@@ -4,6 +4,7 @@ slug: commands/hexists
 description: Determines whether a field exists in a hash.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hexists.md
 ---
 <ul class="meta-strip"><li>Since 2.0.0</li><li>Hash</li><li>Complexity: O(1)</li><li>ACL: @fast @hash @read</li></ul>
 
@@ -32,4 +33,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hexists.md">valkey-doc/commands/hexists.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hexists.md">valkey-doc/commands/hexists.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hexists.json">valkey/src/commands/hexists.json</a>.</p>

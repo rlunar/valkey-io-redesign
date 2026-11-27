@@ -2,6 +2,7 @@
 title: Valkey Large Object - RDMA Transfers
 slug: topics/large-object-rdma
 description: How RDMA transfers work in the Valkey Large Object module
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/large-object-rdma.md
 ---
 > **Note:** [valkey-large-object](https://github.com/valkey-io/valkey-large-object) is at version 0.x.
 > Commands, arguments, replies, and configuration can change before version 1.0.

@@ -4,8 +4,9 @@ slug: commands/json.resp
 description: Return the JSON value at the given path in Redis Serialization Protocol (RESP).
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/json.resp.md
 ---
-<ul class="meta-strip"><li>Valkey JSON 1.0.0</li><li>JSON</li><li>Complexity: O(N) where N is the number of json values matched by the path.</li><li>ACL: @read @fast @json</li></ul>
+<ul class="meta-strip"><li>Valkey JSON 1.0.0</li><li>JSON</li><li>Complexity: O(N) where N is the number of json values matched by the path.</li><li>ACL: @read @fast @json</li><li><a href="https://github.com/valkey-io/valkey-json">Module repo</a></li></ul>
 
 <div class="syntax"><b>JSON.RESP</b> key [path]</div>
 
@@ -141,4 +142,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.resp.md">valkey-doc/commands/json.resp.md</a> and <code>valkey-json</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.resp.md">valkey-doc/commands/json.resp.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-json/blob/main/src/commands/json.resp.json">valkey-json/src/commands/json.resp.json</a>.</p>

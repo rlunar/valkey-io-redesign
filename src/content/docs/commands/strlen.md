@@ -4,6 +4,7 @@ slug: commands/strlen
 description: Returns the length of a string value.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/strlen.md
 ---
 <ul class="meta-strip"><li>Since 2.2.0</li><li>String</li><li>Complexity: O(1)</li><li>ACL: @fast @read @string</li></ul>
 
@@ -30,4 +31,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/strlen.md">valkey-doc/commands/strlen.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/strlen.md">valkey-doc/commands/strlen.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/strlen.json">valkey/src/commands/strlen.json</a>.</p>

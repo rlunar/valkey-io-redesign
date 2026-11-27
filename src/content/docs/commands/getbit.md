@@ -4,6 +4,7 @@ slug: commands/getbit
 description: Returns a bit value by offset.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/getbit.md
 ---
 <ul class="meta-strip"><li>Since 2.2.0</li><li>Bitmap</li><li>Complexity: O(1)</li><li>ACL: @bitmap @fast @read</li></ul>
 
@@ -40,4 +41,4 @@ The bit value stored at _offset_, one of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/getbit.md">valkey-doc/commands/getbit.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/getbit.md">valkey-doc/commands/getbit.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/getbit.json">valkey/src/commands/getbit.json</a>.</p>

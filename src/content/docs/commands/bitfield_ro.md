@@ -4,10 +4,11 @@ slug: commands/bitfield_ro
 description: Performs arbitrary read-only bitfield integer operations on strings.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bitfield_ro.md
 ---
 <ul class="meta-strip"><li>Since 6.0.0</li><li>Bitmap</li><li>Complexity: O(1) for each subcommand specified</li><li>ACL: @bitmap @fast @read</li></ul>
 
-<div class="syntax"><b>BITFIELD_RO</b> key [GET encoding offset [GET ...]]</div>
+<div class="syntax"><b>BITFIELD_RO</b> key [GET encoding offset [GET encoding offset ...]]</div>
 
 
 Read-only variant of the [`BITFIELD`](/commands/bitfield/) command.
@@ -28,4 +29,4 @@ Array: each entry being the corresponding result of the sub-command given at the
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bitfield_ro.md">valkey-doc/commands/bitfield_ro.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bitfield_ro.md">valkey-doc/commands/bitfield_ro.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/bitfield_ro.json">valkey/src/commands/bitfield_ro.json</a>.</p>

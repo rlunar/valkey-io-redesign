@@ -2,6 +2,7 @@
 title: Valkey JSON
 slug: topics/valkey-json
 description: Introduction to Valkey JSON
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/valkey-json.md
 ---
 In Valkey, the JSON data type and commands are implemented in the [valkey-json](https://github.com/valkey-io/valkey-json) module which is an official valkey module compatible with versions 8.0 and above. Users will need to load this module onto their valkey server in order to use this feature.
 

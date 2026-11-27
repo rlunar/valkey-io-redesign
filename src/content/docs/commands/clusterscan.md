@@ -4,6 +4,7 @@ slug: commands/clusterscan
 description: Iterates over the keys in the cluster.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/clusterscan.md
 ---
 <ul class="meta-strip"><li>Since 9.1.0</li><li>Cluster</li><li>Complexity: O(N) where N is the number of elements returned.</li><li>ACL: @keyspace @read @slow</li></ul>
 
@@ -96,4 +97,4 @@ Array with two elements.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/clusterscan.md">valkey-doc/commands/clusterscan.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/clusterscan.md">valkey-doc/commands/clusterscan.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/clusterscan.json">valkey/src/commands/clusterscan.json</a>.</p>

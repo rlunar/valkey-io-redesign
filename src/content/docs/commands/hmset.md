@@ -4,10 +4,11 @@ slug: commands/hmset
 description: Sets the values of multiple fields.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hmset.md
 ---
 <ul class="meta-strip"><li>Since 2.0.0</li><li>Hash</li><li>Complexity: O(N) where N is the number of fields being set.</li><li>ACL: @fast @hash @write</li></ul>
 
-<div class="syntax"><b>HMSET</b> key field value [...]</div>
+<div class="syntax"><b>HMSET</b> key field value [field value ...]</div>
 
 
 Sets the specified fields to their respective values in the hash stored at
@@ -36,4 +37,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hmset.md">valkey-doc/commands/hmset.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hmset.md">valkey-doc/commands/hmset.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hmset.json">valkey/src/commands/hmset.json</a>.</p>

@@ -4,8 +4,9 @@ slug: commands/blob.tcp_get
 description: Returns the payload of a large object, sent inline over the connection
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/blob.tcp_get.md
 ---
-<ul class="meta-strip"><li>Valkey Large Object 0.1.0</li><li>Large object</li><li>Complexity: O(N), where N is the size of the object in bytes.</li><li>ACL: @read @fast @largeobj</li></ul>
+<ul class="meta-strip"><li>Valkey Large Object 0.1.0</li><li>Large object</li><li>Complexity: O(N), where N is the size of the object in bytes.</li><li>ACL: @read @fast @largeobj</li><li><a href="https://github.com/valkey-io/valkey-large-object">Module repo</a></li></ul>
 
 <div class="syntax"><b>BLOB.TCP_GET</b> key</div>
 
@@ -54,4 +55,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/blob.tcp_get.md">valkey-doc/commands/blob.tcp_get.md</a> and <code>valkey-large-object</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/blob.tcp_get.md">valkey-doc/commands/blob.tcp_get.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-large-object/blob/main/src/commands/blob.tcp_get.json">valkey-large-object/src/commands/blob.tcp_get.json</a>.</p>

@@ -4,6 +4,7 @@ slug: commands/spublish
 description: Posts a message to a shard channel.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/spublish.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Pub/Sub</li><li>Complexity: O(N) where N is the number of clients subscribed to the receiving shard channel.</li><li>ACL: @fast @pubsub</li></ul>
 
@@ -33,4 +34,4 @@ For example the following command publish to channel `orders` with a subscriber 
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/spublish.md">valkey-doc/commands/spublish.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/spublish.md">valkey-doc/commands/spublish.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/spublish.json">valkey/src/commands/spublish.json</a>.</p>

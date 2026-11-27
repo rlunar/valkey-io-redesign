@@ -2,6 +2,7 @@
 title: Benchmarking tool
 slug: topics/benchmark
 description: Using the valkey-benchmark utility on a Valkey server
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/benchmark.md
 ---
 ## Usage
 

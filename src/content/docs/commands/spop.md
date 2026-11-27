@@ -4,6 +4,7 @@ slug: commands/spop
 description: Returns one or more random members from a set after removing them. Deletes the set if the last member was popped.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/spop.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Set</li><li>Complexity: Without the count argument O(1), otherwise O(N) where N is the value of the passed count.</li><li>ACL: @fast @set @write</li></ul>
 
@@ -64,4 +65,4 @@ Note that this command is not suitable when you need a guaranteed uniform distri
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/spop.md">valkey-doc/commands/spop.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/spop.md">valkey-doc/commands/spop.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/spop.json">valkey/src/commands/spop.json</a>.</p>

@@ -2,6 +2,7 @@
 title: Keyspace notifications
 slug: topics/notifications
 description: Monitor changes to Valkey keys and values in real time
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/notifications.md
 ---
 Keyspace notifications allow clients to subscribe to Pub/Sub channels in order
 to receive events affecting the Valkey data set in some way.

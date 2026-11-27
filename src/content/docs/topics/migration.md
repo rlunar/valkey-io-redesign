@@ -2,6 +2,7 @@
 title: Migration from Redis to Valkey
 slug: topics/migration
 description: How to migrate from Redis to Valkey and check Redis compatibility
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/migration.md
 ---
 This is a migration guide from Redis open source versions to Valkey.
 You will learn how to migrate a standalone Redis server instance and a Redis Cluster. 

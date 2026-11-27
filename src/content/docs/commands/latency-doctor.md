@@ -4,6 +4,7 @@ slug: commands/latency-doctor
 description: Returns a human-readable latency analysis report.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/latency-doctor.md
 ---
 <ul class="meta-strip"><li>Since 2.8.13</li><li>Server</li><li>Complexity: O(1)</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -57,4 +58,4 @@ For more information refer to the [Latency Monitoring Framework page][lm].
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/latency-doctor.md">valkey-doc/commands/latency-doctor.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/latency-doctor.md">valkey-doc/commands/latency-doctor.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/latency-doctor.json">valkey/src/commands/latency-doctor.json</a>.</p>

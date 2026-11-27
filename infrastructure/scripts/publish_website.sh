@@ -18,6 +18,28 @@ WEBSITE_URL=""
 STACK_LOOKUP_ERROR=""
 PUBLISHER_PRINCIPAL_PATTERN='^arn:aws:iam::[0-9]{12}:(role|user)/.+$'
 
+usage() {
+  cat <<'USAGE'
+Usage: publish_website.sh [-y|--yes] [-h|--help]
+
+Builds the site and publishes it to the ValkeyIoMockupStack bucket, then
+invalidates CloudFront. Creates the stack on the first run.
+
+  -y, --yes   Publish without the confirmation prompt (same as AUTO_APPROVE=true).
+              Does not authorize creating the stack; that still needs AUTO_DEPLOY=true.
+  -h, --help  Show this help.
+USAGE
+}
+
+while (( $# )); do
+  case "$1" in
+    -y|--yes) AUTO_APPROVE=true ;;
+    -h|--help) usage; exit 0 ;;
+    *) printf 'Unknown option: %s\n\n' "$1" >&2; usage >&2; exit 2 ;;
+  esac
+  shift
+done
+
 cd "${INFRASTRUCTURE_DIR}"
 NODE_VERSION_FILE="${PROJECT_ROOT}/.nvmrc"
 

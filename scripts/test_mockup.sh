@@ -92,22 +92,27 @@ else
   bad "node $(node -v) is too old. Try: nvm use 24"; exit 1
 fi
 
-step "2. Unit tests"
-if node --test scripts/search.test.ts >/tmp/valkey-io-unit.log 2>&1; then ok "search ranking tests ($(grep -c "^✔" /tmp/valkey-io-unit.log) passed)"; else bad "search tests failed (see /tmp/valkey-io-unit.log)"; fi
-
-step "2b. Install and build"
+step "2. Install"
 gum spin --spinner dot --title "pnpm install" --show-output -- pnpm install --frozen-lockfile
+step "3. Unit tests"
+if node --test scripts/search.test.ts scripts/import-content.test.mjs >/tmp/valkey-io-unit.log 2>&1; then
+  ok "unit tests: search ranking + command page generator ($(sed -n 's/^ℹ pass //p' /tmp/valkey-io-unit.log) passed)"
+else
+  bad "unit tests failed (see /tmp/valkey-io-unit.log)"
+fi
+
+step "4. Build"
 gum spin --spinner dot --title "pnpm build" --show-output -- pnpm build
 [[ -f dist/index.html ]] && ok "dist/index.html exists" || { bad "build produced no index.html"; exit 1; }
 
-step "3. Built files"
+step "5. Built files"
 for f in index.html commands/index.html commands/set/index.html topics/index.html \
          topics/persistence/index.html community/index.html 404.html sitemap-index.xml; do
   [[ -f "dist/${f}" ]] && ok "${f}" || bad "missing dist/${f}"
 done
 [[ -s dist/search-index.json ]] && ok "search-index.json ($(node -p "require('./dist/search-index.json').length") docs)" || bad "search-index.json missing"
 
-step "4. Internal links in built pages"
+step "6. Internal links in built pages"
 missing=0
 while IFS= read -r href; do
   path="${href%%[#?]*}"
@@ -118,7 +123,7 @@ while IFS= read -r href; do
 done < <(grep -rhoE 'href="/[^"]*"' dist --include=*.html | sed -E 's/href="//;s/"$//' | grep -vE '^/(_astro|pagefind)' | sort -u)
 (( missing == 0 )) && ok "no dangling internal links" || warn "${missing} dangling link target(s) (first 15 shown). Not failures yet."
 
-step "5. Serve locally (${BASE})"
+step "7. Serve locally (${BASE})"
 if (echo > "/dev/tcp/${HOST}/${PORT}") 2>/dev/null; then
   bad "port ${PORT} already in use. Set PORT=... and retry"; exit 1
 fi
@@ -132,7 +137,7 @@ else
   ok "listening on loopback only"
 fi
 
-step "6. Routes and content"
+step "8. Routes and content"
 check() { # path, expected substring
   local code body
   code="$(curl -s -o /tmp/valkey-io-body -w '%{http_code}' "${BASE}$1")"
@@ -145,6 +150,15 @@ check /commands/set/         "IFEQ"
 check /commands/get/         "History"
 check /commands/hset/        "HSET"
 check /topics/               "Persistence"
+check /topics/               "What do you want to do?"
+check /topics/               "linked from"
+check /topics/               "New in recent releases"
+check /topics/replication/     "since-badge"
+check /                        "lfprojects-banner.svg"
+check /commands/set/           "lfprojects-banner.svg"
+check /topics/acl/             "Since Valkey 9.2"
+check /download/releases/v9-2-1/ "Documented features new in 9.2"
+check /topics/               "data-topic-filter"
 check /topics/persistence/   "Append Only"
 check /topics/replication/   "replica"
 check /community/            "Ways to contribute"
@@ -162,11 +176,70 @@ check /topics/cluster-tutorial/ "Cluster"
 check /blog/new-hash-table/   "hashtable-structure.png"
 check /projects/              "Projects"
 check /landing/               "page-table"
+check /commands/phset/         "No valkey-doc page yet"
+check /commands/set/           "edit/main/commands/set.md"
+check /topics/faq/             "under review"
+check /authors/kyledvs/        "Posts by Kyle Davis"
+check /atom.xml                "<entry>"
+check /blog/new-hash-table/    "About the author"
+check /blog/                   "/assets/media/authors/kyledvs.jpg"
+check /blog/valkey-9.2-release/ "About the authors"
+check /blog/9.1-memory-efficiency/ "embstr_memory_after_9.1.svg"
+check /blog/ValkeyConf2026/    "ValkeyConf"
+check /blog/falkordb-6-2-graph-queries/ "/assets/media/authors/gkorland.png"
+check /download/               "Binary artifacts"
+check /download/releases/      "9.0.x"
+check /download/releases/v9-0-1/ "valkey/valkey:9.0.1"
+check /download/releases/      "Which versions get fixes"
+check /download/releases/      "support-badge supported"
+check /download/releases/v9-0-1/ "Newer patch available"
+check /download/releases/v9-2-0-rc1/ "release candidate for testing"
+check /download/releases/v9-2-1/ "Bug and security fixes until"
+check /events/                 "events-data"
+check /events/contributor-summit-2025/ "Contributor Summit"
+check /clients/                "Feature definitions"
+check /clients/                "data-catalog-root"
+check /clients/                "pip install valkey-glide"
+check /integrations/           "Queues &amp; background jobs"
+check /assets/js/libraries.js  "LibrariesCatalog"
+check /participants/           "About the organization"
+check /leadership/             "Technical Steering Committee"
+check /performance/            "perf-dashboard.valkey.io"
+check /try-valkey/             "Load emulator"
+check /connect/                "GitHub discussions"
+check /code_of_conduct/        "Code of Conduct"
+check /community/meetup-groups/ "Meetup"
+check /community/scale-2026/   "SCaLE"
+check /get-started/            "From zero to your first app"
+check /es/                     "hecho para moverse"
+check /zh-cn/                  "lang=\"zh-CN\""
+check /pt-br/get-started/      "Do zero ao seu primeiro app"
+check /de/get-started/         "Von null zur ersten App"
+check /                        "hreflang=\"x-default\""
+check /topics/acl/             "data-lang-picker"
+check /get-started/run-valkey/ "PONG"
+check /get-started/first-commands/ "EXISTS greeting user:1 jobs"
+check /get-started/connect/    "Hello from Swift"
+check /get-started/next-steps/ "Production checklist"
+check /use-cases/              "What you can build with Valkey"
+check /use-cases/queues/       "XREADGROUP GROUP workers w1"
+check /use-cases/vector-search/ "valkey/valkey-bundle"
+check /                        "What people build with Valkey"
+check /glossary/               "Hash slot"
+check /topics/replication/     "/glossary/#aof"
+check /topics/cluster-tutorial/ "/glossary/#hash-slot"
+check /cli/                    "valkey-cli quick reference"
+check /cli/                    "cluster-use-empty-primaries"
+check /cli/                    "/commands/acl-setuser/"
+check /tutorials/              "Hands-on"
+check /tutorials/rate-limiting/ "EXPIRE"
+check /tutorials/sessions/     "HSET"
+check /tutorials/job-queue/    "XREADGROUP"
 check /search-index.json      "\"kind\":\"command\""
 code="$(curl -s -o /dev/null -w '%{http_code}' "${BASE}/does-not-exist/")"
 [[ "${code}" == "404" ]] && ok "unknown URL returns 404" || bad "unknown URL returned ${code}"
 
-step "7. Accessibility basics"
+step "9. Accessibility basics"
 for p in / /commands/ /topics/ /community/ /blog/ /blog/connect-to-valkey-with-glide/ /glide/ /valkey-admin/ /spring/ /planet/ /projects/; do
   curl -s "${BASE}${p}" >/tmp/valkey-io-body
   grep -q '<html lang=' /tmp/valkey-io-body && grep -q 'name="description"' /tmp/valkey-io-body \
@@ -174,12 +247,19 @@ for p in / /commands/ /topics/ /community/ /blog/ /blog/connect-to-valkey-with-g
   [[ "$(grep -o '<h1' /tmp/valkey-io-body | wc -l)" -eq 1 ]] && ok "${p} has one h1" || bad "${p} should have exactly one h1"
 done
 
+step "10. Mobile layout (360/390/768 px)"
+if mobile_out="$(node scripts/check-mobile.mjs "${BASE}" 2>&1)"; then
+  case "${mobile_out}" in SKIP*) warn "${mobile_out}" ;; *) ok "${mobile_out}" ;; esac
+else
+  bad "mobile layout problems:"; echo "${mobile_out}" | sed 's/^/      /'
+fi
+
 if ${SHOTS}; then
-  step "8. Screenshots"
+  step "11. Screenshots"
   chrome="$(command -v google-chrome || command -v chromium || true)"
   if [[ -z "${chrome}" ]]; then warn "no Chrome/Chromium found; skipped"; else
     mkdir -p shots
-    for p in "" commands/ commands/set/ topics/ community/ blog/ blog/connect-to-valkey-with-glide/ glide/ valkey-admin/ spring/ planet/ projects/; do
+    for p in "" tutorials/ tutorials/rate-limiting/ commands/ commands/set/ topics/ community/ blog/ blog/connect-to-valkey-with-glide/ glide/ valkey-admin/ spring/ planet/ projects/; do
       name="$(echo "home/${p}" | tr '/' '_')"
       "${chrome}" --headless --no-sandbox --disable-gpu --screenshot="shots/${name}.png" \
         --virtual-time-budget=4000 --window-size=1280,2200 "${BASE}/${p}" >/dev/null 2>&1 && ok "shots/${name}.png"

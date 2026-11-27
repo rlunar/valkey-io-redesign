@@ -2,6 +2,7 @@
 title: Valkey Search - INFO SEARCH Metrics
 slug: topics/search-observables
 description: Valkey Search Module INFO SEARCH Metrics
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/search-observables.md
 ---
 Only Application metrics are listed here. These are kept compatible across releases. Developer metrics are hidden unless
 `search.info-developer-visible` is set to `yes`, and may change or be removed in any release without notice.

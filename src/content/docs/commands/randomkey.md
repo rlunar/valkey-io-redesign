@@ -4,6 +4,7 @@ slug: commands/randomkey
 description: Returns a random key name from the database.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/randomkey.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Generic</li><li>Complexity: O(1)</li><li>ACL: @keyspace @read @slow</li></ul>
 
@@ -21,4 +22,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/randomkey.md">valkey-doc/commands/randomkey.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/randomkey.md">valkey-doc/commands/randomkey.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/randomkey.json">valkey/src/commands/randomkey.json</a>.</p>

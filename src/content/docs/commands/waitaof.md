@@ -4,6 +4,7 @@ slug: commands/waitaof
 description: Blocks until all of the preceding write commands sent by the connection are written to the append-only file of the primary and/or replicas.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/waitaof.md
 ---
 <ul class="meta-strip"><li>Since 7.2.0</li><li>Generic</li><li>Complexity: O(1)</li><li>ACL: @blocking @connection @slow</li></ul>
 
@@ -79,4 +80,4 @@ Since there are no connected replicas, the `WAITAOF` command unblocks after one 
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/waitaof.md">valkey-doc/commands/waitaof.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/waitaof.md">valkey-doc/commands/waitaof.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/waitaof.json">valkey/src/commands/waitaof.json</a>.</p>

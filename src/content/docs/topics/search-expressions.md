@@ -2,6 +2,7 @@
 title: Valkey Search - Aggregation Expressions
 slug: topics/search-expressions
 description: Valkey Search Module Aggregation Expression Language
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/search-expressions.md
 ---
 The `FILTER`, `APPLY`, `SORTBY` and `GROUPBY` stages of `FT.AGGREGATE` use expressions to compute values.
 

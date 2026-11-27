@@ -4,6 +4,7 @@ slug: commands/georadiusbymember
 description: Queries a geospatial index for members within a distance from a member, optionally stores the result.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/georadiusbymember.md
 ---
 <ul class="meta-strip"><li>Since 3.2.0</li><li>Geospatial indices</li><li>Complexity: O(N+log(M)) where N is the number of elements inside the bounding box of the circular area delimited by center and radius and M is the number of items inside the index.</li><li>ACL: @geo @slow @write</li></ul>
 
@@ -55,4 +56,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/georadiusbymember.md">valkey-doc/commands/georadiusbymember.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/georadiusbymember.md">valkey-doc/commands/georadiusbymember.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/georadiusbymember.json">valkey/src/commands/georadiusbymember.json</a>.</p>

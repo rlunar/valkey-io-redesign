@@ -4,6 +4,7 @@ slug: commands/bitop
 description: Performs bitwise operations on multiple strings, and stores the result.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bitop.md
 ---
 <ul class="meta-strip"><li>Since 2.6.0</li><li>Bitmap</li><li>Complexity: O(N)</li><li>ACL: @bitmap @slow @write</li></ul>
 
@@ -75,4 +76,4 @@ operations are performed to avoid blocking the primary instance.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bitop.md">valkey-doc/commands/bitop.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bitop.md">valkey-doc/commands/bitop.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/bitop.json">valkey/src/commands/bitop.json</a>.</p>

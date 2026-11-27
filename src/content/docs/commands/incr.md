@@ -4,6 +4,7 @@ slug: commands/incr
 description: Increments the integer value of a key by one. Uses 0 as initial value if the key doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/incr.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>String</li><li>Complexity: O(1)</li><li>ACL: @fast @string @write</li></ul>
 
@@ -179,4 +180,4 @@ limiting will still work correctly.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/incr.md">valkey-doc/commands/incr.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/incr.md">valkey-doc/commands/incr.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/incr.json">valkey/src/commands/incr.json</a>.</p>

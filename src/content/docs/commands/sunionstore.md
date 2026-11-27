@@ -4,6 +4,7 @@ slug: commands/sunionstore
 description: Stores the union of multiple sets in a key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/sunionstore.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Set</li><li>Complexity: O(N) where N is the total number of elements in all given sets.</li><li>ACL: @set @slow @write</li></ul>
 
@@ -46,4 +47,4 @@ Integer: the number of elements in the resulting set.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sunionstore.md">valkey-doc/commands/sunionstore.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sunionstore.md">valkey-doc/commands/sunionstore.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/sunionstore.json">valkey/src/commands/sunionstore.json</a>.</p>

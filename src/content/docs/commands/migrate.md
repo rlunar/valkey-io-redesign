@@ -4,6 +4,7 @@ slug: commands/migrate
 description: Atomically transfers a key from one instance to another.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/migrate.md
 ---
 <ul class="meta-strip"><li>Since 2.6.0</li><li>Generic</li><li>Complexity: This command actually executes a DUMP+DEL in the source instance, and a RESTORE in the target instance. See the pages of these commands for time complexity. Also an O(N) data transfer between the two instances is performed.</li><li>ACL: @dangerous @keyspace @slow @write</li></ul>
 
@@ -101,4 +102,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/migrate.md">valkey-doc/commands/migrate.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/migrate.md">valkey-doc/commands/migrate.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/migrate.json">valkey/src/commands/migrate.json</a>.</p>

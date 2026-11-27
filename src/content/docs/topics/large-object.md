@@ -2,6 +2,7 @@
 title: Valkey Large Object - Overview
 slug: topics/large-object
 description: Valkey Large Object Module Overview
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/large-object.md
 ---
 > **Note:** [valkey-large-object](https://github.com/valkey-io/valkey-large-object) is at version 0.x.
 > Commands, arguments, replies, and configuration can change before version 1.0.

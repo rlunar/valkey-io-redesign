@@ -4,8 +4,9 @@ slug: commands/bf.add
 description: Add a single item to a bloom filter. The bloom filter is created if it doesn't exist
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bf.add.md
 ---
-<ul class="meta-strip"><li>Valkey Bloom 1.0.0</li><li>Bloom filter</li><li>Complexity: O(N), where N is the number of hash functions used by the bloom filter.</li><li>ACL: @fast @write @bloom</li></ul>
+<ul class="meta-strip"><li>Valkey Bloom 1.0.0</li><li>Bloom filter</li><li>Complexity: O(N), where N is the number of hash functions used by the bloom filter.</li><li>ACL: @fast @write @bloom</li><li><a href="https://github.com/valkey-io/valkey-bloom">Module repo</a></li></ul>
 
 <div class="syntax"><b>BF.ADD</b> key value</div>
 
@@ -36,4 +37,4 @@ An error will occur if input is invalid, if a non bloom filter key with the same
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bf.add.md">valkey-doc/commands/bf.add.md</a> and <code>valkey-bloom</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bf.add.md">valkey-doc/commands/bf.add.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-bloom/blob/main/src/commands/bf.add.json">valkey-bloom/src/commands/bf.add.json</a>.</p>

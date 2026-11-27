@@ -2,6 +2,7 @@
 title: Replication
 slug: topics/replication
 description: How Valkey supports high availability and failover with replication
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/replication.md
 ---
 At the base of Valkey replication (excluding the high availability features provided as an additional layer by [Valkey Cluster](/topics/cluster-tutorial/) or [Valkey Sentinel](/topics/sentinel/)) there is a *leader follower* (primary-replica) replication that is simple to use and configure. It allows replica Valkey instances to be exact copies of primary instances. The replica will automatically reconnect to the primary every time the link breaks, and will attempt to be an exact copy of it *regardless* of what happens to the primary.
 

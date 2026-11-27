@@ -4,8 +4,9 @@ slug: commands/zrank
 description: Returns the index of a member in a sorted set ordered by ascending scores.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zrank.md
 ---
-<ul class="meta-strip"><li>Since 2.0.0</li><li>Sorted set</li><li>Complexity: O(log(N))</li><li>ACL: @fast @read @sortedset</li></ul>
+<ul class="meta-strip"><li>Since 2.0.0</li><li>Sorted Set</li><li>Complexity: O(log(N))</li><li>ACL: @fast @read @sortedset</li></ul>
 
 <div class="syntax"><b>ZRANK</b> key member [WITHSCORE]</div>
 
@@ -57,4 +58,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrank.md">valkey-doc/commands/zrank.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrank.md">valkey-doc/commands/zrank.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zrank.json">valkey/src/commands/zrank.json</a>.</p>

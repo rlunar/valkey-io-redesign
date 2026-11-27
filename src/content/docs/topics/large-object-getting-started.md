@@ -2,6 +2,7 @@
 title: Valkey Large Object - Getting Started
 slug: topics/large-object-getting-started
 description: How to build, load, and try the Valkey Large Object module
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/large-object-getting-started.md
 ---
 > **Note:** [valkey-large-object](https://github.com/valkey-io/valkey-large-object) is at version 0.x.
 > Commands, arguments, replies, and configuration can change before version 1.0.

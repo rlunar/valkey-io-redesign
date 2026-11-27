@@ -1,0 +1,34 @@
+---
+// Support status of every release line, newest first.
+import SupportBadge from './SupportBadge.astro';
+import { formatDay, latestInLine, line, releases, statusOfLine, support, today } from '../../lib/releases';
+const latestOf = (l: string) => { const r = releases.find((x) => line(x) === l); return r && latestInLine(r); };
+const hasPolicy = support.some((s) => s.source === 'policy' && s.securityEnd);
+---
+<div class="table-wrap">
+  <table class="page-table support-table">
+    <caption class="sr-only">Support status of Valkey release lines</caption>
+    <thead><tr><th scope="col">Line</th><th scope="col">Status</th><th scope="col">Latest patch</th><th scope="col">First released</th><th scope="col">Bug and security fixes until</th><th scope="col">Security fixes until</th></tr></thead>
+    <tbody>
+      {support.map((s) => {
+        const latest = latestOf(s.line);
+        const st = statusOfLine(s);
+        return (
+          <tr class:list={[st]} id={`line-${s.line}`}>
+            <th scope="row">{s.line}</th>
+            <td><SupportBadge row={s} status={st} /></td>
+            <td>{latest ? <a href={`/download/releases/${latest.slug}/`}>{latest.tag}</a> : '—'}</td>
+            <td>{formatDay(s.initial)}</td>
+            <td>{s.maintenanceEnd ? formatDay(s.maintenanceEnd) : '—'}{s.source === 'policy' && s.maintenanceEnd && <sup><a href="#support-policy-note" aria-label="Dates from the support policy">*</a></sup>}</td>
+            <td>{s.securityEnd ? formatDay(s.securityEnd) : '—'}{s.source === 'policy' && s.securityEnd && <sup><a href="#support-policy-note" aria-label="Dates from the support policy">*</a></sup>}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+<p class="support-note">
+  Status as of {formatDay(today)}. Each minor line gets bug and security fixes for 3 years; the latest minor of each major gets security fixes for 5 years.
+  Dates from the <a href="/topics/releases/#support">release support policy</a>.
+  {hasPolicy && <span id="support-policy-note"> * Not in the published table yet; dates follow the written policy.</span>}
+</p>

@@ -4,10 +4,11 @@ slug: commands/xadd
 description: Appends a new message to a stream. Creates the key if it doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/xadd.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Stream</li><li>Complexity: O(1) when adding a new entry, O(N) when trimming where N being the number of entries evicted.</li><li>ACL: @fast @stream @write</li></ul>
 
-<div class="syntax"><b>XADD</b> key [NOMKSTREAM] [&lt;MAXLEN | MINID&gt; [= | ~] threshold [LIMIT count]] &lt;* | id&gt; field value [...]</div>
+<div class="syntax"><b>XADD</b> key [NOMKSTREAM] [&lt;MAXLEN | MINID&gt; [= | ~] threshold [LIMIT count]] &lt;* | id&gt; field value [field value ...]</div>
 
 
 Appends the specified stream entry to the stream at the specified key.
@@ -125,4 +126,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xadd.md">valkey-doc/commands/xadd.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xadd.md">valkey-doc/commands/xadd.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/xadd.json">valkey/src/commands/xadd.json</a>.</p>

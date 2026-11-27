@@ -4,6 +4,7 @@ slug: commands/command-count
 description: Returns a count of commands.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/command-count.md
 ---
 <ul class="meta-strip"><li>Since 2.8.13</li><li>Server</li><li>Complexity: O(1)</li><li>ACL: @connection @slow</li></ul>
 
@@ -25,4 +26,4 @@ Integer: the number of commands returned by `COMMAND`.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/command-count.md">valkey-doc/commands/command-count.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/command-count.md">valkey-doc/commands/command-count.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/command-count.json">valkey/src/commands/command-count.json</a>.</p>

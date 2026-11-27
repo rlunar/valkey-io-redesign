@@ -3,13 +3,16 @@ import SiteSearch from './SiteSearch.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { nav } from '../data/site';
 import BrandMark from './BrandMark.astro';
+import LfBanner from './LfBanner.astro';
+import LanguagePicker from './LanguagePicker.astro';
 ---
+<LfBanner fixed />
 <div class="vk-head">
   <a href="/" aria-label="Valkey home" class="vk-logo"><BrandMark size={26} /></a>
   <nav aria-label="Primary" class="vk-nav">
-    {nav.filter((n) => ['Commands', 'Topics', 'Projects', 'Blog', 'Community'].includes(n.label)).map((n) => <a href={n.href}>{n.label}</a>)}
+    {nav.filter((n) => ['Get started', 'Tutorials', 'Commands', 'Topics', 'Clients', 'Blog', 'Community'].includes(n.label)).map((n) => <a href={n.href}>{n.label}</a>)}
   </nav>
-  <div class="vk-tools"><SiteSearch /><ThemeToggle /></div>
+  <div class="vk-tools"><SiteSearch /><LanguagePicker locale="en" /><ThemeToggle /></div>
 </div>
 <style>
   .vk-head { display: flex; align-items: center; gap: 1.5rem; width: 100%; }

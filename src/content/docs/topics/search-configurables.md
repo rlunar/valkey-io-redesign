@@ -2,6 +2,7 @@
 title: Valkey Search - Configuration
 slug: topics/search-configurables
 description: Valkey Search Module Configurable Settings
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/search-configurables.md
 ---
 The search module uses the Valkey configuration mechanism. Thus each of the named configuration below can be set on the module load command OR via the `CONFIG SET` command.
 

@@ -4,6 +4,7 @@ slug: commands/fcall_ro
 description: Invokes a read-only function.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/fcall_ro.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Scripting and Functions</li><li>Complexity: Depends on the function that is executed.</li><li>ACL: @scripting @slow</li></ul>
 
@@ -22,4 +23,4 @@ The return value depends on the function that was executed.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/fcall_ro.md">valkey-doc/commands/fcall_ro.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/fcall_ro.md">valkey-doc/commands/fcall_ro.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/fcall_ro.json">valkey/src/commands/fcall_ro.json</a>.</p>

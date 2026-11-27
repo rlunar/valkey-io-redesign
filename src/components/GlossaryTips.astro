@@ -1,0 +1,50 @@
+---
+// Tooltip for glossary marks (a.gloss, added by src/lib/rehype-glossary.mjs).
+// Shows the definition on hover and keyboard focus, wired with
+// aria-describedby; Escape closes it. Without JavaScript the mark is a plain
+// link to /glossary/#term.
+---
+<script>
+  const tip = document.createElement('div');
+  tip.id = 'gloss-tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  const show = (a: HTMLAnchorElement) => {
+    if (!tip.isConnected) document.body.append(tip);
+    tip.innerHTML = '';
+    const b = document.createElement('strong');
+    b.textContent = a.dataset.term ?? '';
+    const p = document.createElement('span');
+    p.textContent = a.dataset.gloss ?? '';
+    const more = document.createElement('span');
+    more.className = 'gloss-more';
+    more.textContent = 'Glossary →';
+    tip.append(b, p, more);
+    tip.hidden = false;
+    a.setAttribute('aria-describedby', 'gloss-tip');
+    const r = a.getBoundingClientRect();
+    const w = Math.min(320, document.documentElement.clientWidth - 16);
+    tip.style.width = `${w}px`;
+    const left = Math.max(8, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - w - 8));
+    const below = r.bottom + 8 + tip.offsetHeight < window.innerHeight;
+    tip.style.left = `${left}px`;
+    tip.style.top = `${(below ? r.bottom + 8 : r.top - tip.offsetHeight - 8) + window.scrollY}px`;
+  };
+  const hide = () => { tip.hidden = true; document.querySelectorAll('a.gloss[aria-describedby]').forEach((a) => a.removeAttribute('aria-describedby')); };
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a.gloss')) {
+    a.addEventListener('mouseenter', () => show(a));
+    a.addEventListener('focus', () => show(a));
+    a.addEventListener('mouseleave', hide);
+    a.addEventListener('blur', hide);
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  window.addEventListener('scroll', hide, { passive: true });
+</script>
+<style is:global>
+  a.gloss { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
+  a.gloss:hover, a.gloss:focus-visible { color: var(--sl-color-accent, var(--purple)); text-decoration-style: solid; }
+  #gloss-tip { position: absolute; z-index: 1000; display: grid; gap: 4px; padding: 10px 12px; font-size: .84rem; line-height: 1.45; color: var(--sl-color-text, var(--ink)); background: var(--sl-color-bg-nav, var(--card)); border: 1px solid var(--sl-color-gray-5, var(--line)); border-radius: 8px; box-shadow: 0 8px 24px rgba(15, 23, 42, .18); pointer-events: none; }
+  #gloss-tip[hidden] { display: none; }
+  #gloss-tip strong { font-size: .9rem; }
+  #gloss-tip .gloss-more { font-size: .74rem; font-weight: 700; color: var(--sl-color-accent, var(--purple)); }
+</style>

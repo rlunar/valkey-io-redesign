@@ -2,6 +2,7 @@
 title: CLI
 slug: topics/cli
 description: Valkey command line interface
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/cli.md
 ---
 ## Usage
 

@@ -2,6 +2,7 @@
 title: Hot key tracking
 slug: topics/hotkeys
 description: Finding the most frequently accessed keys on a Valkey server
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/hotkeys.md
 ---
 A small number of keys often receives a disproportionate share of the traffic. On
 a cluster those keys limit how evenly load can be spread, since a single hot key

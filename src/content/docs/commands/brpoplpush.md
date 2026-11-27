@@ -4,6 +4,7 @@ slug: commands/brpoplpush
 description: Pops an element from a list, pushes it to another list and returns it. Blocks until an element is available otherwise. Deletes the list if the last element was popped.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/brpoplpush.md
 ---
 <ul class="meta-strip"><li>Since 2.2.0</li><li>List</li><li>Complexity: O(1)</li><li>ACL: @blocking @list @slow @write</li></ul>
 
@@ -47,4 +48,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/brpoplpush.md">valkey-doc/commands/brpoplpush.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/brpoplpush.md">valkey-doc/commands/brpoplpush.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/brpoplpush.json">valkey/src/commands/brpoplpush.json</a>.</p>

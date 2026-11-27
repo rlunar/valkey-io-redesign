@@ -4,10 +4,11 @@ slug: commands/zadd
 description: Adds one or more members to a sorted set, or updates their scores. Creates the key if it doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zadd.md
 ---
-<ul class="meta-strip"><li>Since 1.2.0</li><li>Sorted set</li><li>Complexity: O(log(N)) for each item added, where N is the number of elements in the sorted set.</li><li>ACL: @fast @sortedset @write</li></ul>
+<ul class="meta-strip"><li>Since 1.2.0</li><li>Sorted Set</li><li>Complexity: O(log(N)) for each item added, where N is the number of elements in the sorted set.</li><li>ACL: @fast @sortedset @write</li></ul>
 
-<div class="syntax"><b>ZADD</b> key [NX | [XX] [GT | LT]] [CH] [INCR] score member [...]</div>
+<div class="syntax"><b>ZADD</b> key [NX | [XX] [GT | LT]] [CH] [INCR] score member [score member ...]</div>
 
 
 Adds all the specified members with the specified scores to the sorted set
@@ -110,4 +111,4 @@ Any of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zadd.md">valkey-doc/commands/zadd.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zadd.md">valkey-doc/commands/zadd.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zadd.json">valkey/src/commands/zadd.json</a>.</p>

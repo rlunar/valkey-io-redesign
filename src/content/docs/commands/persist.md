@@ -4,6 +4,7 @@ slug: commands/persist
 description: Removes the expiration time of a key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/persist.md
 ---
 <ul class="meta-strip"><li>Since 2.2.0</li><li>Generic</li><li>Complexity: O(1)</li><li>ACL: @fast @keyspace @write</li></ul>
 
@@ -38,4 +39,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/persist.md">valkey-doc/commands/persist.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/persist.md">valkey-doc/commands/persist.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/persist.json">valkey/src/commands/persist.json</a>.</p>

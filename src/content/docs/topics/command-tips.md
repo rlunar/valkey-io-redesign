@@ -2,6 +2,7 @@
 title: Command tips
 slug: topics/command-tips
 description: Get additional information about a command
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/command-tips.md
 ---
 This page documents a small part of the reply of the [`COMMAND`](/commands/command/).
 In the reply of the COMMAND command, each command is represented by an array.

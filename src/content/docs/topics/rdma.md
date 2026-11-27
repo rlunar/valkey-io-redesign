@@ -2,6 +2,7 @@
 title: RDMA experimental support
 slug: topics/rdma
 description: Valkey Over RDMA experimental support
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/RDMA.md
 ---
 Valkey supports the Remote Direct Memory Access (RDMA) connection type via a
 Valkey module that can be dynamically loaded on demand.

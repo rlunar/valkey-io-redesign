@@ -4,6 +4,7 @@ slug: commands/shutdown
 description: Synchronously saves the database(s) to disk and shuts down the server.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/shutdown.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Server</li><li>Complexity: O(N) when saving, where N is the total number of keys in all databases when saving data, otherwise O(1)</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -97,4 +98,4 @@ To minimize the risk of data loss in such setups, it's advised to trigger a manu
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/shutdown.md">valkey-doc/commands/shutdown.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/shutdown.md">valkey-doc/commands/shutdown.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/shutdown.json">valkey/src/commands/shutdown.json</a>.</p>

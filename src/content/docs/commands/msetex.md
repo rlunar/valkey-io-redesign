@@ -4,10 +4,11 @@ slug: commands/msetex
 description: Atomically creates or modifies the string values of one or more keys, and optionally set their expiration.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/msetex.md
 ---
 <ul class="meta-strip"><li>Since 9.1.0</li><li>String</li><li>Complexity: O(N) where N is the number of keys to set.</li><li>ACL: @string @write @slow</li></ul>
 
-<div class="syntax"><b>MSETEX</b> numkeys key value [...] [NX | XX] [EX seconds | PX milliseconds | EXAT unix-time-seconds | PXAT unix-time-milliseconds | KEEPTTL]</div>
+<div class="syntax"><b>MSETEX</b> numkeys key value [key value ...] [NX | XX] [EX seconds | PX milliseconds | EXAT unix-time-seconds | PXAT unix-time-milliseconds | KEEPTTL]</div>
 
 
 `MSETEX` is a combination of `MSET` and `EXPIRE`.
@@ -83,4 +84,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/msetex.md">valkey-doc/commands/msetex.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/msetex.md">valkey-doc/commands/msetex.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/msetex.json">valkey/src/commands/msetex.json</a>.</p>

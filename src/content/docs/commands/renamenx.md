@@ -4,6 +4,7 @@ slug: commands/renamenx
 description: Renames a key only when the target key name doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/renamenx.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Generic</li><li>Complexity: O(1)</li><li>ACL: @fast @keyspace @write</li></ul>
 
@@ -44,4 +45,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/renamenx.md">valkey-doc/commands/renamenx.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/renamenx.md">valkey-doc/commands/renamenx.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/renamenx.json">valkey/src/commands/renamenx.json</a>.</p>

@@ -2,6 +2,7 @@
 title: High availability with Valkey Sentinel
 slug: topics/sentinel
 description: High availability for non-clustered Valkey
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/sentinel.md
 ---
 ## Usage
 

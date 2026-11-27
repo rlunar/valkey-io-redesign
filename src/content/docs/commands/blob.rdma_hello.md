@@ -4,8 +4,9 @@ slug: commands/blob.rdma_hello
 description: Establishes an RDMA session between the connection and the server fabric services
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/blob.rdma_hello.md
 ---
-<ul class="meta-strip"><li>Valkey Large Object 0.1.0</li><li>Large object</li><li>Complexity: O(N), where N is the number of server fabric services.</li><li>ACL: @connection @fast @largeobj</li></ul>
+<ul class="meta-strip"><li>Valkey Large Object 0.1.0</li><li>Large object</li><li>Complexity: O(N), where N is the number of server fabric services.</li><li>ACL: @connection @fast @largeobj</li><li><a href="https://github.com/valkey-io/valkey-large-object">Module repo</a></li></ul>
 
 <div class="syntax"><b>BLOB.RDMA_HELLO</b> client-rdma-address</div>
 
@@ -80,4 +81,4 @@ The reply has one address for each server fabric service, here one:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/blob.rdma_hello.md">valkey-doc/commands/blob.rdma_hello.md</a> and <code>valkey-large-object</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/blob.rdma_hello.md">valkey-doc/commands/blob.rdma_hello.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-large-object/blob/main/src/commands/blob.rdma_hello.json">valkey-large-object/src/commands/blob.rdma_hello.json</a>.</p>

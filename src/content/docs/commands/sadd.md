@@ -4,6 +4,7 @@ slug: commands/sadd
 description: Adds one or more members to a set. Creates the key if it doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/sadd.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Set</li><li>Complexity: O(1) for each element added, so O(N) to add N elements when the command is called with multiple arguments.</li><li>ACL: @fast @set @write</li></ul>
 
@@ -44,4 +45,4 @@ Integer: the number of elements that were added to the set, not including all th
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sadd.md">valkey-doc/commands/sadd.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sadd.md">valkey-doc/commands/sadd.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/sadd.json">valkey/src/commands/sadd.json</a>.</p>

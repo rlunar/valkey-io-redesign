@@ -2,6 +2,7 @@
 title: Streams
 slug: topics/streams-intro
 description: Introduction to Streams
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/streams-intro.md
 ---
 A Stream is a data structure that acts like an append-only log but also implements several operations to overcome some of the limits of a typical append-only log. These include random access in O(1) time and complex consumption strategies, such as consumer groups.
 You can use streams to record and simultaneously syndicate events in real time.

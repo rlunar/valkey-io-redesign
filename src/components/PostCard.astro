@@ -11,6 +11,19 @@ const { title, description, date, category, image, authors } = post.data;
     <a class="tag" href={`/blog/category/${categorySlug(category)}/`}>{category}</a>
     <h3><a href={`/blog/${post.id}/`}>{title}</a></h3>
     {description && <p>{description}</p>}
-    <p class="post-meta">{formatDate(date)} · {authors.map((a) => authorOf(a).name).join(', ')}</p>
+    <div class="post-byline">
+      {authors.length > 0 && (
+        <span class="avatars-inline" aria-hidden="true">
+          {authors.map((a) => {
+            const au = authorOf(a);
+            return au.photo ? <img src={au.photo} alt="" width="32" height="32" loading="lazy" decoding="async" /> : <span class="avatar sm">{au.name.slice(0, 1)}</span>;
+          })}
+        </span>
+      )}
+      <span class="post-byline-text">
+        {authors.length > 0 && <span class="post-byline-names">{authors.map((a) => authorOf(a).name).join(', ')}</span>}
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+      </span>
+    </div>
   </div>
 </article>

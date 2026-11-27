@@ -4,8 +4,9 @@ slug: commands/zinter
 description: Returns the intersect of multiple sorted sets.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zinter.md
 ---
-<ul class="meta-strip"><li>Since 6.2.0</li><li>Sorted set</li><li>Complexity: O(N*K)+O(M*log(M)) worst case with N being the smallest input sorted set, K being the number of input sorted sets and M being the number of elements in the resulting sorted set.</li><li>ACL: @read @slow @sortedset</li></ul>
+<ul class="meta-strip"><li>Since 6.2.0</li><li>Sorted Set</li><li>Complexity: O(N*K)+O(M*log(M)) worst case with N being the smallest input sorted set, K being the number of input sorted sets and M being the number of elements in the resulting sorted set.</li><li>ACL: @read @slow @sortedset</li></ul>
 
 <div class="syntax"><b>ZINTER</b> numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM | MIN | MAX] [WITHSCORES]</div>
 
@@ -44,4 +45,4 @@ For a description of the `WEIGHTS` and `AGGREGATE` options, see `ZUNIONSTORE`.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zinter.md">valkey-doc/commands/zinter.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zinter.md">valkey-doc/commands/zinter.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zinter.json">valkey/src/commands/zinter.json</a>.</p>

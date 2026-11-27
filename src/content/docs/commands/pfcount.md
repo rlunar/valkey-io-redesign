@@ -4,6 +4,7 @@ slug: commands/pfcount
 description: Returns the approximated cardinality of the set(s) observed by the HyperLogLog key(s).
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/pfcount.md
 ---
 <ul class="meta-strip"><li>Since 2.8.9</li><li>HyperLogLog</li><li>Complexity: O(1) with a very small average constant time when called with a single key. O(N) with N being the number of keys, and much bigger constant times, when called with multiple keys.</li><li>ACL: @hyperloglog @read @slow</li></ul>
 
@@ -78,4 +79,4 @@ More details about the HyperLogLog implementation can be found in [this blog pos
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pfcount.md">valkey-doc/commands/pfcount.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pfcount.md">valkey-doc/commands/pfcount.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/pfcount.json">valkey/src/commands/pfcount.json</a>.</p>

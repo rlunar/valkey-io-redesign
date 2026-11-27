@@ -4,6 +4,7 @@ slug: commands/sismember
 description: Determines whether a member belongs to a set.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/sismember.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Set</li><li>Complexity: O(1)</li><li>ACL: @fast @read @set</li></ul>
 
@@ -39,4 +40,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sismember.md">valkey-doc/commands/sismember.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sismember.md">valkey-doc/commands/sismember.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/sismember.json">valkey/src/commands/sismember.json</a>.</p>

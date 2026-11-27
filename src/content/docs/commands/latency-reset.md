@@ -4,6 +4,7 @@ slug: commands/latency-reset
 description: Resets the latency data for one or more events.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/latency-reset.md
 ---
 <ul class="meta-strip"><li>Since 2.8.13</li><li>Server</li><li>Complexity: O(1)</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -47,4 +48,4 @@ Integer: the number of event time series that were reset.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/latency-reset.md">valkey-doc/commands/latency-reset.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/latency-reset.md">valkey-doc/commands/latency-reset.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/latency-reset.json">valkey/src/commands/latency-reset.json</a>.</p>

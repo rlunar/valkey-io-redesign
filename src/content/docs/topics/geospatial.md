@@ -2,6 +2,7 @@
 title: Geospatial
 slug: topics/geospatial
 description: Introduction to the Valkey Geospatial data type
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/geospatial.md
 ---
 Geospatial indexes let you store coordinates and search for them.
 This data structure is useful for finding nearby points within a given radius, bounding box, or polygon shaped area.

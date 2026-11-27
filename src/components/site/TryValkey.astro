@@ -1,0 +1,106 @@
+---
+// Port of templates/valkey-try-me.html: Valkey running in the browser in a V86
+// emulator. Assets load from download.valkey.io only after "Load emulator".
+import { getEntry } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import SimpleHero from './SimpleHero.astro';
+import PageBody from './PageBody.astro';
+const { id } = Astro.props as { id: string };
+const entry = (await getEntry('pages', id))!;
+const { stateFile, fsBaseUrl, fsBaseFs } = entry.data;
+const VOS = 'https://download.valkey.io/try-me-valkey/vos';
+---
+<Page title={`${entry.data.title} | Valkey`} current="/" description="Run a Valkey server and valkey-cli in your browser, with no install.">
+  <SimpleHero eyebrow="Try it" title={entry.data.title} lead="An in-browser Valkey server and CLI, running in a V86 emulator. Nothing to install." />
+  <section class="block">
+    <div class="wrap">
+      <PageBody id={id} />
+      <div class="try-box card">
+        <div id="tv-start">
+          <button class="btn btn-solid" id="tv-load" type="button">Load emulator</button>
+          <p class="mockflag">Downloads about 50 MB from download.valkey.io and caches it in your browser.</p>
+        </div>
+        <div id="tv-loading" hidden><p id="tv-progress-text" aria-live="polite">Preparing to load…</p><progress id="tv-progress" value="0" max="100"></progress></div>
+        <div id="tv-terminal" hidden></div>
+      </div>
+    </div>
+  </section>
+  <link rel="stylesheet" href={`${VOS}/xterm/xterm.css`} />
+  <script is:inline define:vars={{ stateFile, fsBaseUrl, fsBaseFs, VOS }}>
+    const loadScript = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => fail(new Error(src)); document.head.append(s); });
+    const CACHE_KEY = 'valkey_binary_cache';
+    const LAST_MODIFIED_KEY = 'valkey_last_modified';
+    const text = (t) => { document.getElementById('tv-progress-text').textContent = t; };
+    let emulator;
+    const openDb = () => new Promise((ok, fail) => {
+      const r = indexedDB.open('binaryCacheDB', 1);
+      r.onerror = () => fail(r.error); r.onsuccess = () => ok(r.result);
+      r.onupgradeneeded = (e) => e.target.result.createObjectStore('cache', { keyPath: 'key' });
+    });
+    const getCached = (db) => new Promise((ok, fail) => { const r = db.transaction(['cache']).objectStore('cache').get(CACHE_KEY); r.onerror = () => fail(r.error); r.onsuccess = () => ok(r.result ? r.result.data : null); });
+    const saveCached = (db, data) => new Promise((ok, fail) => { const r = db.transaction(['cache'], 'readwrite').objectStore('cache').put({ key: CACHE_KEY, data }); r.onerror = () => fail(r.error); r.onsuccess = ok; });
+    async function isUpdated() {
+      const res = await fetch(stateFile, { method: 'HEAD' });
+      const lm = res.headers.get('Last-Modified');
+      if (!lm || lm !== localStorage.getItem(LAST_MODIFIED_KEY)) { if (lm) localStorage.setItem(LAST_MODIFIED_KEY, lm); return true; }
+      return false;
+    }
+    function download() {
+      return new Promise((ok, fail) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', stateFile); xhr.responseType = 'arraybuffer';
+        xhr.onprogress = (e) => { if (e.lengthComputable) document.getElementById('tv-progress').value = (e.loaded / e.total) * 100; };
+        xhr.onload = () => { if (xhr.status !== 200) return fail(new Error(`HTTP ${xhr.status}`)); text('Decompressing image…'); ok(pako.ungzip(new Uint8Array(xhr.response))); };
+        xhr.onerror = () => fail(new Error('Download failed'));
+        xhr.send();
+      });
+    }
+    let idle;
+    const LIMIT = 10 * 60 * 1000; // pause the VM after 10 minutes without input
+    function touch() {
+      if (!emulator) return;
+      clearTimeout(idle);
+      idle = setTimeout(() => { if (emulator.is_running()) emulator.stop(); }, LIMIT);
+      if (!emulator.is_running()) emulator.run();
+    }
+    async function start(data) {
+      text('Starting emulator…');
+      const imgUrl = URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' }));
+      emulator = new V86({
+        wasm_path: `${VOS}/v86/v86.wasm`,
+        memory_size: 512 * 1024 * 1024,
+        bios: { url: `${VOS}/v86/bios/seabios.bin` },
+        filesystem: { baseurl: fsBaseUrl, basefs: fsBaseFs },
+        autostart: true,
+        bzimage_initrd_from_filesystem: true,
+        cmdline: 'rw root=host9p rootfstype=9p rootflags=trans=virtio,cache=loose modules=virtio_pci tsc=reliable',
+        initial_state: { url: imgUrl },
+        disable_mouse: true, disable_keyboard: true, disable_speaker: true,
+      });
+      await new Promise((r) => emulator.add_listener('emulator-ready', r));
+      const term = document.getElementById('tv-terminal');
+      const serial = new SerialAdapterXtermJS(term, emulator.bus);
+      serial.show();
+      document.getElementById('tv-loading').hidden = true;
+      term.hidden = false;
+      touch();
+      ['mousemove', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, touch));
+      serial.term.onKey(touch); serial.term.onData(touch);
+    }
+    document.getElementById('tv-load').addEventListener('click', async () => {
+      document.getElementById('tv-start').hidden = true;
+      document.getElementById('tv-loading').hidden = false;
+      try {
+        text('Loading emulator…');
+        for (const s of ['v86/libv86.js', 'xterm/xterm.min.js', 'pako/pako.min.js', 'v86/serial_xterm.js']) await loadScript(`${VOS}/${s}`);
+        const db = await openDb();
+        let data = (await isUpdated()) ? null : await getCached(db);
+        if (!data) { data = await download(); await saveCached(db, data); }
+        await start(data);
+      } catch (err) {
+        console.error(err);
+        text(`Failed to load the emulator: ${err.message}`);
+      }
+    });
+  </script>
+</Page>

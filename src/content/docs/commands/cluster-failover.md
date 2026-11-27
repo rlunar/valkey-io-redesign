@@ -4,6 +4,7 @@ slug: commands/cluster-failover
 description: Forces a replica to perform a manual failover of its primary.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-failover.md
 ---
 <ul class="meta-strip"><li>Since 3.0.0</li><li>Cluster</li><li>Complexity: O(1)</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -87,4 +88,4 @@ Because of this the **TAKEOVER** option should be used with care.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-failover.md">valkey-doc/commands/cluster-failover.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-failover.md">valkey-doc/commands/cluster-failover.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-failover.json">valkey/src/commands/cluster-failover.json</a>.</p>

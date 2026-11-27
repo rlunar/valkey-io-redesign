@@ -4,6 +4,7 @@ slug: commands/reset
 description: Resets the connection.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/reset.md
 ---
 <ul class="meta-strip"><li>Since 6.2.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @connection @fast</li></ul>
 
@@ -38,4 +39,4 @@ following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/reset.md">valkey-doc/commands/reset.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/reset.md">valkey-doc/commands/reset.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/reset.json">valkey/src/commands/reset.json</a>.</p>

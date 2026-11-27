@@ -4,6 +4,7 @@ slug: commands/asking
 description: Signals that a cluster client is following an -ASK redirect.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/asking.md
 ---
 <ul class="meta-strip"><li>Since 3.0.0</li><li>Cluster</li><li>Complexity: O(1)</li><li>ACL: @connection @fast</li></ul>
 
@@ -23,4 +24,4 @@ See [ASK redirection in the Valkey Cluster Specification](/topics/cluster-spec/#
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/asking.md">valkey-doc/commands/asking.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/asking.md">valkey-doc/commands/asking.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/asking.json">valkey/src/commands/asking.json</a>.</p>

@@ -4,10 +4,11 @@ slug: commands/cluster-migrateslots
 description: Migrate the given slots from this node to the specified nodes.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-migrateslots.md
 ---
 <ul class="meta-strip"><li>Since 9.0.0</li><li>Cluster</li><li>Complexity: O(N) where N is the total number of the slots between all start slot and end slot arguments.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
-<div class="syntax"><b>CLUSTER MIGRATESLOTS</b> SLOTSRANGE start-slot end-slot [...] NODE node-id [AUTH username password] [...]</div>
+<div class="syntax"><b>CLUSTER MIGRATESLOTS</b> SLOTSRANGE start-slot end-slot [start-slot end-slot ...] NODE node-id [AUTH username password] [SLOTSRANGE start-slot end-slot [start-slot end-slot ...] NODE node-id [AUTH username password] ...]</div>
 
 
 `CLUSTER MIGRATESLOTS` initiates an asynchronous migration of the designated
@@ -49,4 +50,4 @@ must have ACL access to all databases (the `alldbs` rule). See
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-migrateslots.md">valkey-doc/commands/cluster-migrateslots.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-migrateslots.md">valkey-doc/commands/cluster-migrateslots.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-migrateslots.json">valkey/src/commands/cluster-migrateslots.json</a>.</p>

@@ -4,6 +4,7 @@ slug: commands/rpop
 description: Returns and removes one or more elements from the end of a list. Deletes the list if the last element was popped.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/rpop.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>List</li><li>Complexity: O(N) where N is the number of elements returned</li><li>ACL: @fast @list @write</li></ul>
 
@@ -47,4 +48,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/rpop.md">valkey-doc/commands/rpop.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/rpop.md">valkey-doc/commands/rpop.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/rpop.json">valkey/src/commands/rpop.json</a>.</p>

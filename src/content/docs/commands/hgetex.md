@@ -4,6 +4,7 @@ slug: commands/hgetex
 description: Gets the value of one or more fields of a given hash key, and optionally sets their expiration time or time-to-live (TTL).
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hgetex.md
 ---
 <ul class="meta-strip"><li>Since 9.0.0</li><li>Hash</li><li>Complexity: O(N) where N is the number of specified fields.</li><li>ACL: @fast @hash @write</li></ul>
 
@@ -58,4 +59,4 @@ Array of values associated with the given fields, in the same order as they are 
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hgetex.md">valkey-doc/commands/hgetex.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hgetex.md">valkey-doc/commands/hgetex.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hgetex.json">valkey/src/commands/hgetex.json</a>.</p>

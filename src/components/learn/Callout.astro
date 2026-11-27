@@ -1,0 +1,11 @@
+---
+// Verify / troubleshoot / note boxes for guided pages.
+interface Props { kind?: 'verify' | 'trouble' | 'note'; title?: string }
+const { kind = 'note', title } = Astro.props;
+const label = title ?? { verify: 'Verify', trouble: 'Troubleshooting', note: 'Note' }[kind];
+const icon = { verify: '✓', trouble: '!', note: 'i' }[kind];
+---
+<aside class:list={['callout', kind]} aria-label={label}>
+  <p class="callout-title"><span class="callout-icon" aria-hidden="true">{icon}</span>{label}</p>
+  <div class="callout-body"><slot /></div>
+</aside>

@@ -4,6 +4,7 @@ slug: commands/httl
 description: Returns the remaining time to live (in seconds) of a hash key's field(s) that have an associated expiration.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/httl.md
 ---
 <ul class="meta-strip"><li>Since 9.0.0</li><li>Hash</li><li>Complexity: O(N) where N is the number of specified fields.</li><li>ACL: @fast @hash @read</li></ul>
 
@@ -41,4 +42,4 @@ Array of values associated with the result of getting the remaining time-to-live
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/httl.md">valkey-doc/commands/httl.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/httl.md">valkey-doc/commands/httl.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/httl.json">valkey/src/commands/httl.json</a>.</p>

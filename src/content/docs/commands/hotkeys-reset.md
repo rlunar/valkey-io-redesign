@@ -4,6 +4,7 @@ slug: commands/hotkeys-reset
 description: Reset all hot key statistics and history
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hotkeys-reset.md
 ---
 <ul class="meta-strip"><li>Since 9.2.0</li><li>Server</li><li>Complexity: O(N) where N is the number of keys to remove from history and statistics</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -34,4 +35,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hotkeys-reset.md">valkey-doc/commands/hotkeys-reset.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hotkeys-reset.md">valkey-doc/commands/hotkeys-reset.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hotkeys-reset.json">valkey/src/commands/hotkeys-reset.json</a>.</p>

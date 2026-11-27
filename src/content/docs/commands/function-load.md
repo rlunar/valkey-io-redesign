@@ -4,6 +4,7 @@ slug: commands/function-load
 description: Creates a library.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/function-load.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Scripting and Functions</li><li>Complexity: O(1) (considering compilation time is redundant)</li><li>ACL: @scripting @slow @write</li></ul>
 
@@ -49,4 +50,4 @@ mylib
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/function-load.md">valkey-doc/commands/function-load.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/function-load.md">valkey-doc/commands/function-load.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/function-load.json">valkey/src/commands/function-load.json</a>.</p>

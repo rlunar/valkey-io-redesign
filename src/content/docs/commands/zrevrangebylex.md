@@ -4,8 +4,9 @@ slug: commands/zrevrangebylex
 description: Returns members in a sorted set within a lexicographical range in reverse order.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zrevrangebylex.md
 ---
-<ul class="meta-strip"><li>Since 2.8.9</li><li>Sorted set</li><li>Complexity: O(log(N)+M) with N being the number of elements in the sorted set and M the number of elements being returned. If M is constant (e.g. always asking for the first 10 elements with LIMIT), you can consider it O(log(N)).</li><li>ACL: @read @slow @sortedset</li></ul>
+<ul class="meta-strip"><li>Since 2.8.9</li><li>Sorted Set</li><li>Complexity: O(log(N)+M) with N being the number of elements in the sorted set and M the number of elements being returned. If M is constant (e.g. always asking for the first 10 elements with LIMIT), you can consider it O(log(N)).</li><li>ACL: @read @slow @sortedset</li></ul>
 
 <div class="syntax"><b>ZREVRANGEBYLEX</b> key max min [LIMIT offset count] [XX]</div>
 
@@ -51,4 +52,4 @@ Array of the members in the specified score range.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrevrangebylex.md">valkey-doc/commands/zrevrangebylex.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrevrangebylex.md">valkey-doc/commands/zrevrangebylex.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zrevrangebylex.json">valkey/src/commands/zrevrangebylex.json</a>.</p>

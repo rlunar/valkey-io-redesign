@@ -27,3 +27,19 @@
 .doc-source { font-size: .8rem; color: var(--sl-color-gray-3); }
 .syntax { white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
 .sl-markdown-content img { max-width: 100%; height: auto; }
+
+/* "Available since" badges on topic pages (src/lib/since-badges.mjs) */
+.since-badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: .25rem 0 .75rem !important; padding: 4px 6px 4px 10px; font-size: .78rem; line-height: 1.4; border: 1px solid var(--sl-color-gray-5); border-radius: 999px; background: var(--sl-color-gray-7); }
+.since-badge .since-label { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; color: var(--sl-color-gray-3); }
+.since-badge .since-version { font-weight: 700; color: var(--sl-color-white); }
+.since-badge .since-new { padding: 1px 8px; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--sl-color-accent); border-radius: 999px; }
+
+/* Linux Foundation Projects bar (src/components/LfBanner.astro) inside the
+   fixed Starlight header: grow the nav height by the bar so the sidebar,
+   table of contents and content offsets still line up. */
+:root { --sl-nav-height: calc(3.5rem + var(--lf-banner-h, 28px)); }
+@media (min-width: 50em) { :root { --sl-nav-height: calc(4rem + var(--lf-banner-h, 28px)); } }
+.page > header.header { padding-top: calc(var(--sl-nav-pad-y) + var(--lf-banner-h, 28px)); }
+/* Starlight's mobile menu button centres itself on --sl-nav-height; centre it
+   on the header row below the banner instead. */
+.sl-menu-button { top: calc(var(--lf-banner-h, 28px) + (var(--sl-nav-height) - var(--lf-banner-h, 28px) - var(--sl-menu-button-size)) / 2) !important; }

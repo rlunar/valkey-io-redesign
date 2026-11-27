@@ -4,6 +4,7 @@ slug: commands/client-setname
 description: Sets the connection name.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/client-setname.md
 ---
 <ul class="meta-strip"><li>Since 2.6.9</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @connection @slow</li></ul>
 
@@ -32,4 +33,4 @@ Tip: setting names to connections is a good way to debug connection leaks due to
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-setname.md">valkey-doc/commands/client-setname.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-setname.md">valkey-doc/commands/client-setname.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/client-setname.json">valkey/src/commands/client-setname.json</a>.</p>

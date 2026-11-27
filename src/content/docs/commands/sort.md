@@ -4,6 +4,7 @@ slug: commands/sort
 description: Sorts the elements in a list, a set, or a sorted set, optionally storing the result.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/sort.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Generic</li><li>Complexity: O(N+M*log(M)) where N is the number of elements in the list or set to sort, and M the number of returned elements. When the elements are not sorted, complexity is O(N).</li><li>ACL: @dangerous @list @set @slow @sortedset @write</li></ul>
 
@@ -171,4 +172,4 @@ Integer: when the _STORE_ option is specified, the command returns the number of
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sort.md">valkey-doc/commands/sort.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sort.md">valkey-doc/commands/sort.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/sort.json">valkey/src/commands/sort.json</a>.</p>

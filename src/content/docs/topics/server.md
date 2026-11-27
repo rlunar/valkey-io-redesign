@@ -2,6 +2,7 @@
 title: The Valkey server
 slug: topics/server
 description: Manual for valkey-server, the Valkey server program
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/server.md
 ---
 ## Usage
 

@@ -31,3 +31,12 @@ const rest = posts.filter((p) => p !== featured);
     {posts.length === 0 && <p class="mockflag">No posts in this category yet.</p>}
   </div>
 </section>
+
+<script>
+  // Old valkey.io links filter the blog with a hash, e.g. /blog/#How-to.
+  if (location.pathname === '/blog/' && location.hash) {
+    const want = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    const chip = [...document.querySelectorAll<HTMLAnchorElement>('nav.chips a.chip')].find((a) => a.firstChild?.textContent?.trim().toLowerCase() === want);
+    if (chip) location.replace(chip.href);
+  }
+</script>

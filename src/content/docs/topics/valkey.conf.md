@@ -2,6 +2,7 @@
 title: Configuration
 slug: topics/valkey.conf
 description: Overview of valkey.conf, the Valkey configuration file
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/valkey.conf.md
 ---
 Valkey is able to start without a configuration file using a built-in default
 configuration, however this setup is only recommended for testing and

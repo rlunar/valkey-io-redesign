@@ -4,6 +4,7 @@ slug: commands/hexpiretime
 description: Returns Unix timestamps in seconds since the epoch at which the given key's field(s) will expire.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hexpiretime.md
 ---
 <ul class="meta-strip"><li>Since 9.0.0</li><li>Hash</li><li>Complexity: O(N) where N is the number of specified fields.</li><li>ACL: @fast @hash @read</li></ul>
 
@@ -39,4 +40,4 @@ Array of values associated with the result of getting the absolute expiry timest
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hexpiretime.md">valkey-doc/commands/hexpiretime.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hexpiretime.md">valkey-doc/commands/hexpiretime.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hexpiretime.json">valkey/src/commands/hexpiretime.json</a>.</p>

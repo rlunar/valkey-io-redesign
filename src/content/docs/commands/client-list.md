@@ -4,6 +4,7 @@ slug: commands/client-list
 description: Lists open connections.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/client-list.md
 ---
 <ul class="meta-strip"><li>Since 2.4.0</li><li>Connection</li><li>Complexity: O(N) where N is the number of client connections</li><li>ACL: @admin @connection @dangerous @slow</li></ul>
 
@@ -187,4 +188,4 @@ unknown fields).
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-list.md">valkey-doc/commands/client-list.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-list.md">valkey-doc/commands/client-list.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/client-list.json">valkey/src/commands/client-list.json</a>.</p>

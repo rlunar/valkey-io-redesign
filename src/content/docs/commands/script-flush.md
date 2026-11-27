@@ -4,6 +4,7 @@ slug: commands/script-flush
 description: Removes all server-side Lua scripts from the script cache.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/script-flush.md
 ---
 <ul class="meta-strip"><li>Since 2.6.0</li><li>Scripting and Functions</li><li>Complexity: O(N) with N being the number of scripts in cache</li><li>ACL: @scripting @slow</li></ul>
 
@@ -35,4 +36,4 @@ For more information about `EVAL` scripts please refer to [Introduction to Eval 
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/script-flush.md">valkey-doc/commands/script-flush.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/script-flush.md">valkey-doc/commands/script-flush.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/script-flush.json">valkey/src/commands/script-flush.json</a>.</p>

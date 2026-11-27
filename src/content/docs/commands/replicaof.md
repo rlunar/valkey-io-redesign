@@ -4,6 +4,7 @@ slug: commands/replicaof
 description: Configures a server as replica of another, or promotes it to a primary.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/replicaof.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Server</li><li>Complexity: O(1)</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -35,4 +36,4 @@ The form `REPLICAOF` NO ONE will stop replication, turning the server into a MAS
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/replicaof.md">valkey-doc/commands/replicaof.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/replicaof.md">valkey-doc/commands/replicaof.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/replicaof.json">valkey/src/commands/replicaof.json</a>.</p>

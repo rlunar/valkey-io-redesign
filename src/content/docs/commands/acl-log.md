@@ -4,6 +4,7 @@ slug: commands/acl-log
 description: Lists recent security events generated due to ACL rules.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/acl-log.md
 ---
 <ul class="meta-strip"><li>Since 6.0.0</li><li>Server</li><li>Complexity: O(N) with N being the number of entries shown.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -95,4 +96,4 @@ Each log entry is composed of the following fields:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-log.md">valkey-doc/commands/acl-log.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-log.md">valkey-doc/commands/acl-log.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/acl-log.json">valkey/src/commands/acl-log.json</a>.</p>

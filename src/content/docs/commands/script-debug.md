@@ -4,6 +4,7 @@ slug: commands/script-debug
 description: Sets the debug mode of server-side Lua scripts.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/script-debug.md
 ---
 <ul class="meta-strip"><li>Since 3.2.0</li><li>Scripting and Functions</li><li>Complexity: O(1)</li><li>ACL: @scripting @slow</li></ul>
 
@@ -39,4 +40,4 @@ For more information about `EVAL` scripts please refer to [Introduction to Eval 
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/script-debug.md">valkey-doc/commands/script-debug.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/script-debug.md">valkey-doc/commands/script-debug.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/script-debug.json">valkey/src/commands/script-debug.json</a>.</p>

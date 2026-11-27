@@ -4,6 +4,7 @@ slug: commands/hrandfield
 description: Returns one or more random fields from a hash.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hrandfield.md
 ---
 <ul class="meta-strip"><li>Since 6.2.0</li><li>Hash</li><li>Complexity: O(N) where N is the number of fields returned</li><li>ACL: @hash @read @slow</li></ul>
 
@@ -67,4 +68,4 @@ When the `count` is a negative value, the behavior changes as follows:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hrandfield.md">valkey-doc/commands/hrandfield.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hrandfield.md">valkey-doc/commands/hrandfield.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hrandfield.json">valkey/src/commands/hrandfield.json</a>.</p>

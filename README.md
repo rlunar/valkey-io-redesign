@@ -5,10 +5,18 @@ Design mockup for the new valkey.io. The visual language comes from `../valkey.t
 ## Pages
 
 - `/` landing.
+- Languages (mock): English (default, no prefix), `/es/`, `/zh-cn/`, `/pt-br/`, `/de/`. The home page and the get-started overview are translated (`src/i18n/<code>.ts`, draft translations to be reviewed by native speakers), as are the header, footer and search labels. Every other page is English-only; the language picker on it goes to that language's home page with a notice. `hreflang` alternates and `<html lang>` are set. Add a page to every language by listing it in `TRANSLATED` (`src/i18n/locales.ts`) and adding its strings.
+- `/get-started/`: four guided steps (run, first commands, connect, next steps).
+- `/use-cases/`: caching, sessions, queues, rate limiting, leaderboards, messaging, vector search (`src/data/use-cases.ts`). Each page links existing tutorials, guides, commands, integrations, posts and glossary terms (missing ids fail the build) and shows a transcript from `examples/use-cases/` that `pnpm test:tutorials` replays.
+- Topic sections that valkey-doc opens with "*Available since Valkey X.Y.*" or "Starting with Valkey X.Y, …" get a kubernetes.io-style "Feature state" badge (`src/lib/since-badges.mjs`); the same list feeds "New in recent releases" on `/topics/` and each release page.
+- `/glossary/`: Valkey terms from `src/data/glossary.mjs`; `src/lib/rehype-glossary.mjs` links the first mention of each term on topic and tutorial pages, with a hover/focus definition (`GlossaryTips.astro`).
+- `/cli/`: valkey-cli quick reference by task (kubectl Quick Reference style), rendered from `examples/cli-reference/*.sh`; `pnpm test:tutorials` runs every line and checks options against `valkey-cli --help`.
+- `/tutorials/`: hands-on tutorials (`src/content/tutorials/*.mdx`) filterable by goal, level and hands-on, plus existing valkey-doc topics listed as guides (`src/data/tutorial-guides.ts`). Code shown on each page is imported from `examples/tutorials/<slug>/`, the same files CI runs.
 - `/commands/`: all 457 commands (core + Search, JSON, Bloom, Large Object), one Starlight page each. Filter with `?group=` and `?q=`.
 - `/topics/`: 85 valkey-doc topics, grouped like `topics/index.md`.
 - `/community/`: port of the live valkey.io community page (data in `src/data/legacy/`).
 - `/blog/`, `/blog/category/<slug>/`, `/blog/<slug>/`: 68 posts imported from valkey-io.github.io, plus a mock MDX post with multi-language `<CodeTabs>`.
+- Site pages from valkey-io.github.io: `/download/` (+ `/download/releases/<slug>/`, 47 releases), `/events/` (calendar + 36 event pages), `/clients/` and `/integrations/` (catalog from `_data/libraries/`, filtered by upstream `libraries.js`), `/participants/`, `/leadership/` (TSC), `/performance/`, `/try-valkey/` (V86 emulator), `/connect/`, `/code_of_conduct/`, `/community/meetup-groups/`, `/community/<conference>/`, `/authors/`, `/atom.xml`, `/slack/` (redirect).
 - `/projects/` hub and sub-project mockups: `/glide/`, `/valkey-admin/`, `/spring/`, `/planet/` (latest 100 entries from the Planet Valkey Atom feed).
 
 ## Run
@@ -23,10 +31,18 @@ pnpm dev            # or: pnpm build && pnpm preview
 
 ## Scripts
 
+- `pnpm test`: unit tests for search ranking (`scripts/search.test.ts`) and the command page generator (`scripts/import-content.test.mjs`, fixtures in `scripts/fixtures/`).
+- `pnpm test:tutorials`: starts `valkey/valkey` in Docker, replays each tutorial's `session.cli` and runs its Python and Node.js programs, diffing output with `expected.txt`. First run `npm install --prefix examples/tutorials` and `pip install -r examples/tutorials/requirements.txt` (or set `PYTHON=` to a venv's python).
+- `node scripts/check-mobile.mjs http://127.0.0.1:4399`: loads 34 pages at 360/390/768 px in headless Chrome; fails on horizontal overflow or a missing menu button (also run by `test_mockup.sh`).
 - `scripts/test_mockup.sh [--shots]`: build, serve on 127.0.0.1, check routes and basics, optional screenshots in `shots/`.
 - `node scripts/import-content.mjs [--repos ../..] [--only commands,topics,blog,planet] [--offline]`: re-import content from the sibling checkouts and the Planet feed. Output (`src/content/`, `src/data/generated/`, `public/`) is committed so deploys don't need the checkouts. `src/data/generated/manifest.json` records the source commits.
-- `infrastructure/scripts/publish_website.sh`: deploy or update the S3 + CloudFront stack. See `infrastructure/README.md`.
+- `infrastructure/scripts/publish_website.sh`: deploy or update the S3 + CloudFront stack from your machine.
+- `infrastructure/scripts/enable_github_deploy.sh`: one-time setup so GitHub Actions can deploy.
+
+## CI/CD
+
+`.github/workflows/valkey-io-mockup.yml`: pull requests build, test and synth, and re-generate the command pages from the source commits in `manifest.json` to check the committed pages still match (`commands-drift`), and run the tutorial code against a Valkey container (`tutorials`); pushes to `main` also deploy. Details in `infrastructure/README.md`.
 
 ## Not built yet
 
-Rust/Valkey Search API, `llms.txt`, `index.json`, `.md` twins, Atom feed, clients pages, downloads, events, GLIDE/Admin docs ingestion.
+Rust/Valkey Search API, `llms.txt`, `index.json`, `.md` twins, GLIDE/Admin docs ingestion.

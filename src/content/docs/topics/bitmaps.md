@@ -2,6 +2,7 @@
 title: Bitmaps
 slug: topics/bitmaps
 description: Introduction to Bitmaps
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/bitmaps.md
 ---
 Bitmaps are not an actual data type, but a set of bit-oriented operations
 defined on the String type which is treated like a bit vector.

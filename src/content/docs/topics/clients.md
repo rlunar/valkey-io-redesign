@@ -2,6 +2,7 @@
 title: Client handling
 slug: topics/clients
 description: How the Valkey server manages client connections
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/clients.md
 ---
 This document provides information about how Valkey handles clients at the network layer level: connections, timeouts, buffers, and other similar topics are covered here.
 

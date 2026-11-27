@@ -1,0 +1,8 @@
+---
+name: Zhao Zhao
+github: soloestoy
+photo: /img/valkey-logo-og.png
+tsc:
+  affiliation: Alibaba
+---
+

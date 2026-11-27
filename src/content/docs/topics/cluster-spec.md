@@ -2,6 +2,7 @@
 title: Cluster specification
 slug: topics/cluster-spec
 description: Detailed specification for Valkey cluster
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/cluster-spec.md
 ---
 Welcome to the **Valkey Cluster Specification**. Here you'll find information
 about the algorithms and design rationales of Valkey Cluster.

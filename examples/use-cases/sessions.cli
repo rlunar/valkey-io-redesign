@@ -1,0 +1,10 @@
+127.0.0.1:6379> HSET session:9f2c user 42 csrf t0k3n
+(integer) 2
+127.0.0.1:6379> EXPIRE session:9f2c 1800
+(integer) 1
+127.0.0.1:6379> HEXPIRE session:9f2c 600 FIELDS 1 csrf
+1) (integer) 1
+127.0.0.1:6379> HGET session:9f2c user
+"42"
+127.0.0.1:6379> DEL session:9f2c
+(integer) 1

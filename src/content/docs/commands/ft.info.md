@@ -4,8 +4,9 @@ slug: commands/ft.info
 description: Detailed information about the specified index is returned
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/ft.info.md
 ---
-<ul class="meta-strip"><li>Valkey Search 1.0.0</li><li>Search</li><li>Complexity: O(1)</li><li>ACL: @read @fast @search</li></ul>
+<ul class="meta-strip"><li>Valkey Search 1.0.0</li><li>Search</li><li>Complexity: O(1)</li><li>ACL: @read @fast @search</li><li><a href="https://github.com/valkey-io/valkey-search">Module repo</a></li></ul>
 
 <div class="syntax"><b>FT.INFO</b> index-name [LOCAL | PRIMARY | CLUSTER] [ALLSHARDS | SOMESHARDS] [CONSISTENT | INCONSISTENT]</div>
 
@@ -172,4 +173,4 @@ Array:: a map of index fields in the form of key followed by value
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/ft.info.md">valkey-doc/commands/ft.info.md</a> and <code>valkey-search</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/ft.info.md">valkey-doc/commands/ft.info.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-search/blob/main/src/commands/ft.info.json">valkey-search/src/commands/ft.info.json</a>.</p>

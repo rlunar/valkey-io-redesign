@@ -4,6 +4,7 @@ slug: commands/setbit
 description: Sets or clears the bit at offset of the string value. Creates the key if it doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/setbit.md
 ---
 <ul class="meta-strip"><li>Since 2.2.0</li><li>Bitmap</li><li>Complexity: O(1)</li><li>ACL: @bitmap @slow @write</li></ul>
 
@@ -177,4 +178,4 @@ left as an exercise to the reader.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/setbit.md">valkey-doc/commands/setbit.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/setbit.md">valkey-doc/commands/setbit.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/setbit.json">valkey/src/commands/setbit.json</a>.</p>

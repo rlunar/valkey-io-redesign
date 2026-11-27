@@ -4,8 +4,9 @@ slug: commands/zscore
 description: Returns the score of a member in a sorted set.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zscore.md
 ---
-<ul class="meta-strip"><li>Since 1.2.0</li><li>Sorted set</li><li>Complexity: O(1)</li><li>ACL: @fast @read @sortedset</li></ul>
+<ul class="meta-strip"><li>Since 1.2.0</li><li>Sorted Set</li><li>Complexity: O(1)</li><li>ACL: @fast @read @sortedset</li></ul>
 
 <div class="syntax"><b>ZSCORE</b> key member</div>
 
@@ -33,4 +34,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zscore.md">valkey-doc/commands/zscore.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zscore.md">valkey-doc/commands/zscore.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zscore.json">valkey/src/commands/zscore.json</a>.</p>

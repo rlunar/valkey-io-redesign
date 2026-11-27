@@ -4,10 +4,11 @@ slug: commands/geosearchstore
 description: Queries a geospatial index for members inside an area of a box, a circle, or a polygon, optionally stores the result.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/geosearchstore.md
 ---
 <ul class="meta-strip"><li>Since 6.2.0</li><li>Geospatial indices</li><li>Complexity: O(N+log(M)) where N is the number of elements in the grid-aligned bounding box area around the shape provided as the filter and M is the number of items inside the shape</li><li>ACL: @geo @slow @write</li></ul>
 
-<div class="syntax"><b>GEOSEARCHSTORE</b> destination source [FROMMEMBER member | FROMLONLAT longitude latitude] &lt;BYRADIUS radius &lt;m | km | ft | mi&gt; | BYBOX width height &lt;m | km | ft | mi&gt; | BYPOLYGON num-vertices longitude latitude [...]&gt; [ASC | DESC] [COUNT count [ANY]] [STOREDIST]</div>
+<div class="syntax"><b>GEOSEARCHSTORE</b> destination source [FROMMEMBER member | FROMLONLAT longitude latitude] &lt;BYRADIUS radius &lt;m | km | ft | mi&gt; | BYBOX width height &lt;m | km | ft | mi&gt; | BYPOLYGON num-vertices longitude latitude [longitude latitude ...]&gt; [ASC | DESC] [COUNT count [ANY]] [STOREDIST]</div>
 
 
 This command is like [`GEOSEARCH`](/commands/geosearch/), but stores the result in destination key.
@@ -68,4 +69,4 @@ Integer: the number of elements in the resulting set
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/geosearchstore.md">valkey-doc/commands/geosearchstore.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/geosearchstore.md">valkey-doc/commands/geosearchstore.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/geosearchstore.json">valkey/src/commands/geosearchstore.json</a>.</p>

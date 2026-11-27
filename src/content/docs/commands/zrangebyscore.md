@@ -4,8 +4,9 @@ slug: commands/zrangebyscore
 description: Returns members in a sorted set within a range of scores.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zrangebyscore.md
 ---
-<ul class="meta-strip"><li>Since 1.0.5</li><li>Sorted set</li><li>Complexity: O(log(N)+M) with N being the number of elements in the sorted set and M the number of elements being returned. If M is constant (e.g. always asking for the first 10 elements with LIMIT), you can consider it O(log(N)).</li><li>ACL: @read @slow @sortedset</li></ul>
+<ul class="meta-strip"><li>Since 1.0.5</li><li>Sorted Set</li><li>Complexity: O(log(N)+M) with N being the number of elements in the sorted set and M the number of elements being returned. If M is constant (e.g. always asking for the first 10 elements with LIMIT), you can consider it O(log(N)).</li><li>ACL: @read @slow @sortedset</li></ul>
 
 <div class="syntax"><b>ZRANGEBYSCORE</b> key min max [WITHSCORES] [XX] [LIMIT offset count]</div>
 
@@ -135,4 +136,4 @@ just compute a random number between 0 and 1 (which is like calling
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrangebyscore.md">valkey-doc/commands/zrangebyscore.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrangebyscore.md">valkey-doc/commands/zrangebyscore.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zrangebyscore.json">valkey/src/commands/zrangebyscore.json</a>.</p>

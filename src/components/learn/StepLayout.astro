@@ -1,0 +1,50 @@
+---
+// Layout for one step of /get-started/: step bar, time, outcome, prev/next, feedback.
+import Page from '../../layouts/Page.astro';
+import Feedback from './Feedback.astro';
+import { steps, type StepSlug } from '../../data/get-started';
+interface Props { slug: StepSlug; lead: string }
+const { slug, lead } = Astro.props;
+const i = steps.findIndex((s) => s.slug === slug);
+const step = steps[i];
+const prev = steps[i - 1];
+const next = steps[i + 1];
+const md = (s: string) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
+---
+<Page title={`${step.title} | Get started | Valkey`} current="/get-started/" description={step.blurb}>
+  <section class="hero compact">
+    <div class="wrap"><div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/get-started/">Get started</a> / Step {i + 1} of {steps.length}</nav>
+      <h1>{step.title}</h1>
+      <p class="lead">{lead}</p>
+      <p class="step-meta"><span>About {step.minutes} min</span><span>Done when: <span set:html={md(step.done)} /></span></p>
+    </div></div>
+  </section>
+  <nav class="wrap stepbar" aria-label="Get started steps">
+    <ol>
+      {steps.map((s, j) => (
+        <li class:list={{ current: j === i, done: j < i }}>
+          <a href={`/get-started/${s.slug}/`} aria-current={j === i ? 'step' : undefined}><span class="stepnum">{j + 1}</span>{s.title}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+  <div class="wrap post-layout">
+    <article class="prose learn">
+      <slot />
+      <nav class="post-pager learn-pager" aria-label="Previous and next step">
+        {prev ? <a href={`/get-started/${prev.slug}/`}><small>Previous</small>{prev.title}</a> : <a href="/get-started/"><small>Back</small>Overview</a>}
+        {next ? <a class="next" href={`/get-started/${next.slug}/`}><small>Next step</small>{next.title}</a> : <a class="next" href="/topics/"><small>Keep going</small>Documentation</a>}
+      </nav>
+      <Feedback />
+    </article>
+    <aside class="post-aside">
+      <slot name="aside" />
+      <div><h2>Need help?</h2><ul>
+        <li><a href="https://github.com/orgs/valkey-io/discussions">GitHub Discussions</a></li>
+        <li><a href="/slack/">Slack</a></li>
+        <li><a href="https://stackoverflow.com/questions/tagged/valkey">Stack Overflow [valkey]</a></li>
+      </ul></div>
+    </aside>
+  </div>
+</Page>

@@ -2,6 +2,7 @@
 title: Debugging
 slug: topics/debugging
 description: A guide to debugging Valkey server processes
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/debugging.md
 ---
 Valkey is developed with an emphasis on stability. We do our best with
 every release to make sure you'll experience a stable product with no

@@ -2,6 +2,7 @@
 title: Bulk loading
 slug: topics/mass-insertion
 description: Writing data in bulk using the RESP protocol
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/mass-insertion.md
 ---
 Bulk loading is the process of loading Valkey with a large amount of pre-existing data. Ideally, you want to perform this operation quickly and efficiently. This document describes some strategies for bulk loading data in Valkey.
 

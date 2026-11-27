@@ -4,6 +4,7 @@ slug: commands/xrange
 description: Returns the messages from a stream within a range of IDs.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/xrange.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Stream</li><li>Complexity: O(N) with N being the number of elements being returned. If N is constant (e.g. always asking for the first 10 elements with COUNT), you can consider it O(1).</li><li>ACL: @read @slow @stream</li></ul>
 
@@ -222,4 +223,4 @@ Array of stream entries with IDs matching the specified range.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xrange.md">valkey-doc/commands/xrange.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xrange.md">valkey-doc/commands/xrange.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/xrange.json">valkey/src/commands/xrange.json</a>.</p>

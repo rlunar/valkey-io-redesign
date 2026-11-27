@@ -2,6 +2,7 @@
 title: Valkey Search - Queries
 slug: topics/search-query
 description: Valkey Search Module Query Language Syntax, Semantics and Examples
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/search-query.md
 ---
 The query of the `FT.SEARCH` and `FT.AGGREGATE` commands identifies a subset of the keys in the index to be processed by those commands.
 The syntax and semantics of the query string is identical for both commands.

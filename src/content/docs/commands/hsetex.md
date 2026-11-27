@@ -4,10 +4,11 @@ slug: commands/hsetex
 description: Sets the value of one or more fields of a given hash key, and optionally sets their expiration time.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hsetex.md
 ---
 <ul class="meta-strip"><li>Since 9.0.0</li><li>Hash</li><li>Complexity: O(N) where N is the number of specified fields.</li><li>ACL: @fast @hash @write</li></ul>
 
-<div class="syntax"><b>HSETEX</b> key [NX | XX] [FNX | FXX] [EX seconds | PX milliseconds | EXAT unix-time-seconds | PXAT unix-time-milliseconds | KEEPTTL] FIELDS numfields field value [...]</div>
+<div class="syntax"><b>HSETEX</b> key [NX | XX] [FNX | FXX] [EX seconds | PX milliseconds | EXAT unix-time-seconds | PXAT unix-time-milliseconds | KEEPTTL] FIELDS numfields field value [field value ...]</div>
 
 
 The `HSETEX` command allows setting the value of one or more fields of a given hash key, and optionally manipulating their expiration time.
@@ -94,4 +95,4 @@ Setting expiration time in the past will remove all the elements in the hash:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hsetex.md">valkey-doc/commands/hsetex.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hsetex.md">valkey-doc/commands/hsetex.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hsetex.json">valkey/src/commands/hsetex.json</a>.</p>

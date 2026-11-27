@@ -2,6 +2,7 @@
 title: Programmability
 slug: topics/programmability
 description: Extending Valkey with Lua and Valkey Functions
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/programmability.md
 ---
 Valkey provides a programming interface that lets you execute custom scripts on the server itself.
 You can use [Functions](/topics/functions-intro/) to create, manage and run scripts.

@@ -4,6 +4,7 @@ slug: commands/acl-setrole
 description: Creates and modifies an ACL role and its rules.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/acl-setrole.md
 ---
 <ul class="meta-strip"><li>Since 9.2.0</li><li>Server</li><li>Complexity: O(N+M*C). Where N is the number of rules provided, M the number of users in the role and C the number of connected clients.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -48,4 +49,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-setrole.md">valkey-doc/commands/acl-setrole.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-setrole.md">valkey-doc/commands/acl-setrole.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/acl-setrole.json">valkey/src/commands/acl-setrole.json</a>.</p>

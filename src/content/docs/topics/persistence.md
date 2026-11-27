@@ -2,6 +2,7 @@
 title: Persistence
 slug: topics/persistence
 description: How Valkey writes data to disk
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/persistence.md
 ---
 Persistence refers to the writing of data to durable storage, such as a solid-state disk (SSD). Valkey provides a range of persistence options. These include:
 

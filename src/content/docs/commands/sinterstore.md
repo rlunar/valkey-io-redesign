@@ -4,6 +4,7 @@ slug: commands/sinterstore
 description: Stores the intersect of multiple sets in a key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/sinterstore.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Set</li><li>Complexity: O(N*M) worst case where N is the cardinality of the smallest set and M is the number of sets.</li><li>ACL: @set @slow @write</li></ul>
 
@@ -42,4 +43,4 @@ Integer: the number of elements in the resulting set.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sinterstore.md">valkey-doc/commands/sinterstore.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sinterstore.md">valkey-doc/commands/sinterstore.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/sinterstore.json">valkey/src/commands/sinterstore.json</a>.</p>

@@ -1,0 +1,71 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import StepLayout from '../../components/learn/StepLayout.astro';
+import Callout from '../../components/learn/Callout.astro';
+---
+<StepLayout slug="first-commands" lead="Keys are strings; values can be strings, numbers, hashes, lists, sets and more. Type these into valkey-cli.">
+  <h2 id="strings">Store and read a value</h2>
+  <Code lang="text" code={`127.0.0.1:6379> SET greeting "Hello, Valkey"
+OK
+127.0.0.1:6379> GET greeting
+"Hello, Valkey"`} />
+  <p><a href="/commands/set/">SET</a> overwrites any existing value. <a href="/commands/get/">GET</a> returns <code>(nil)</code> for a key that does not exist.</p>
+
+  <h2 id="expiry">Make it expire</h2>
+  <p>Caches and sessions should clean themselves up. <code>EX</code> sets a time to live in seconds:</p>
+  <Code lang="text" code={`127.0.0.1:6379> SET session:42 "alice" EX 60
+OK
+127.0.0.1:6379> TTL session:42
+(integer) 57`} />
+  <p><a href="/commands/ttl/">TTL</a> counts down; after 60 seconds the key is gone. See <a href="/commands/expire/">EXPIRE</a> to add expiry to an existing key.</p>
+
+  <h2 id="counters">Count things</h2>
+  <Code lang="text" code={`127.0.0.1:6379> INCR page:views
+(integer) 1
+127.0.0.1:6379> INCRBY page:views 10
+(integer) 11`} />
+  <p><a href="/commands/incr/">INCR</a> is atomic, so many clients can count at once without losing updates.</p>
+
+  <h2 id="hashes">Group fields in a hash</h2>
+  <Code lang="text" code={`127.0.0.1:6379> HSET user:1 name "Ada" lang "en"
+(integer) 2
+127.0.0.1:6379> HGET user:1 name
+"Ada"
+127.0.0.1:6379> HGETALL user:1
+1) "name"
+2) "Ada"
+3) "lang"
+4) "en"`} />
+
+  <h2 id="lists">Queue work in a list</h2>
+  <Code lang="text" code={`127.0.0.1:6379> LPUSH jobs "resize:1" "resize:2"
+(integer) 2
+127.0.0.1:6379> RPOP jobs
+"resize:1"`} />
+  <p>Push on one end and pop from the other for a simple queue. For acknowledged, replayable queues, use <a href="/topics/streams-intro/">streams</a>.</p>
+
+  <h2 id="verify">Check your work</h2>
+  <Code lang="text" code={`127.0.0.1:6379> EXISTS greeting user:1 jobs
+(integer) 3`} />
+  <Callout kind="verify"><p><code>(integer) 3</code>: the string, the hash and the list all exist. Clean up with <code>DEL greeting user:1 jobs page:views</code> when you are done.</p></Callout>
+
+  <Callout kind="trouble">
+    <dl>
+      <dt><code>WRONGTYPE Operation against a key holding the wrong kind of value</code></dt>
+      <dd>The key already holds another type (for example a string, and you ran HSET). Use a new key name, or <code>TYPE key</code> to check.</dd>
+      <dt><code>(error) NOAUTH Authentication required</code></dt>
+      <dd>The server has a password. Reconnect with <code>valkey-cli --user &lt;name&gt; --askpass</code> or run <a href="/commands/auth/">AUTH</a>.</dd>
+    </dl>
+  </Callout>
+
+  <Fragment slot="aside">
+    <div><h2>Learn the data types</h2><ul>
+      <li><a href="/cli/">valkey-cli quick reference</a>: the commands and options you will use every day</li>
+      <li><a href="/topics/data-types/">Data types overview</a></li>
+      <li><a href="/topics/strings/">Strings</a> · <a href="/topics/hashes/">Hashes</a></li>
+      <li><a href="/topics/lists/">Lists</a> · <a href="/topics/sets/">Sets</a></li>
+      <li><a href="/topics/sorted-sets/">Sorted sets</a></li>
+      <li><a href="/commands/">All commands</a></li>
+    </ul></div>
+  </Fragment>
+</StepLayout>

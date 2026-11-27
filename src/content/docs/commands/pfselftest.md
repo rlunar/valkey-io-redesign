@@ -4,6 +4,7 @@ slug: commands/pfselftest
 description: An internal command for testing HyperLogLog values.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/pfselftest.md
 ---
 <ul class="meta-strip"><li>Since 2.8.9</li><li>HyperLogLog</li><li>Complexity: N/A</li><li>ACL: @admin @dangerous @hyperloglog @slow</li></ul>
 
@@ -19,4 +20,4 @@ It is meant to be used for developing and testing Valkey.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pfselftest.md">valkey-doc/commands/pfselftest.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pfselftest.md">valkey-doc/commands/pfselftest.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/pfselftest.json">valkey/src/commands/pfselftest.json</a>.</p>

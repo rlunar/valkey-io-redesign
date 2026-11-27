@@ -1,0 +1,7 @@
+---
+// Support status pill for a release line (kubernetes.io/releases style).
+import { STATUS_LABEL, endingSoon, today, type SupportRow, type SupportStatus } from '../../lib/releases';
+const { row, status } = Astro.props as { row: SupportRow; status: SupportStatus };
+const soon = status !== 'eol' && endingSoon(row, today);
+---
+<span class:list={['support-badge', status, { soon }]}>{STATUS_LABEL[status]}{soon && <span class="support-soon"> · ending soon</span>}</span>

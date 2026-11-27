@@ -4,6 +4,7 @@ slug: commands/sunion
 description: Returns the union of multiple sets.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/sunion.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Set</li><li>Complexity: O(N) where N is the total number of elements in all given sets.</li><li>ACL: @read @set @slow</li></ul>
 
@@ -52,4 +53,4 @@ Set: the resulting set.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sunion.md">valkey-doc/commands/sunion.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sunion.md">valkey-doc/commands/sunion.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/sunion.json">valkey/src/commands/sunion.json</a>.</p>

@@ -4,8 +4,9 @@ slug: commands/zpopmin
 description: Returns the lowest-scoring members from a sorted set after removing them. Deletes the sorted set if the last member was popped.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zpopmin.md
 ---
-<ul class="meta-strip"><li>Since 5.0.0</li><li>Sorted set</li><li>Complexity: O(log(N)*M) with N being the number of elements in the sorted set, and M being the number of elements popped.</li><li>ACL: @fast @sortedset @write</li></ul>
+<ul class="meta-strip"><li>Since 5.0.0</li><li>Sorted Set</li><li>Complexity: O(log(N)*M) with N being the number of elements in the sorted set, and M being the number of elements popped.</li><li>ACL: @fast @sortedset @write</li></ul>
 
 <div class="syntax"><b>ZPOPMIN</b> key [count]</div>
 
@@ -38,4 +39,4 @@ be the first, followed by the elements with greater scores.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zpopmin.md">valkey-doc/commands/zpopmin.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zpopmin.md">valkey-doc/commands/zpopmin.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zpopmin.json">valkey/src/commands/zpopmin.json</a>.</p>

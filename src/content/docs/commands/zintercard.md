@@ -4,8 +4,9 @@ slug: commands/zintercard
 description: Returns the number of members of the intersect of multiple sorted sets.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zintercard.md
 ---
-<ul class="meta-strip"><li>Since 7.0.0</li><li>Sorted set</li><li>Complexity: O(N*K) worst case with N being the smallest input sorted set, K being the number of input sorted sets.</li><li>ACL: @read @slow @sortedset</li></ul>
+<ul class="meta-strip"><li>Since 7.0.0</li><li>Sorted Set</li><li>Complexity: O(N*K) worst case with N being the smallest input sorted set, K being the number of input sorted sets.</li><li>ACL: @read @slow @sortedset</li></ul>
 
 <div class="syntax"><b>ZINTERCARD</b> numkeys key [key ...] [LIMIT limit]</div>
 
@@ -47,4 +48,4 @@ Integer: the number of members in the resulting intersection.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zintercard.md">valkey-doc/commands/zintercard.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zintercard.md">valkey-doc/commands/zintercard.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zintercard.json">valkey/src/commands/zintercard.json</a>.</p>

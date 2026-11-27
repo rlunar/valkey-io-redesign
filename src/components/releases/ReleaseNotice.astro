@@ -1,0 +1,54 @@
+---
+// Shown on a release page: support status plus "upgrade" guidance when a
+// newer patch exists, the release is a pre-release, or support is ending.
+import Callout from '../learn/Callout.astro';
+import SupportBadge from './SupportBadge.astro';
+import { sinceEntries } from '../../lib/since-index';
+import { endingSoon, formatDay, isPrerelease, latestInLine, latestStable, line, phaseEnd, statusFor, supportFor, today, type Release } from '../../lib/releases';
+const { release } = Astro.props as { release: Release };
+const row = supportFor(release);
+const status = statusFor(release);
+const newest = latestInLine(release);
+const stable = latestStable();
+const pre = isPrerelease(release);
+const newerPatch = !pre && newest && newest.tag !== release.tag ? newest : undefined;
+const end = row && phaseEnd(row, today);
+const soon = row && status && status !== 'eol' && endingSoon(row, today);
+const docs = sinceEntries.filter((e) => e.product === 'Valkey' && e.version === line(release));
+const href = (r: Release) => `/download/releases/${r.slug}/`;
+---
+<div class="release-support">
+  <p class="release-support-line">
+    <strong>Valkey {line(release)}</strong>
+    {row && status ? <SupportBadge row={row} status={status} /> : <span class="support-badge eol">Pre-release</span>}
+    {status === 'supported' && end && <span>Bug and security fixes until {formatDay(end)}.</span>}
+    {status === 'security' && end && <span>Security fixes only, until {formatDay(end)}.</span>}
+    <a href="/download/releases/#support">Support status of all lines</a>
+  </p>
+  {pre && (
+    <Callout kind="trouble" title="Pre-release">
+      <p>This is a release candidate for testing, not for production. {newest ? <>The stable {line(release)} release is <a href={href(newest)}>Valkey {newest.tag}</a>.</> : <>The latest stable release is <a href={href(stable)}>Valkey {stable.tag}</a>.</>}</p>
+    </Callout>
+  )}
+  {status === 'eol' && (
+    <Callout kind="trouble" title="End of life">
+      <p>Valkey {line(release)} no longer receives bug or security fixes. Upgrade to <a href={href(stable)}>Valkey {stable.tag}</a>, the latest stable release.</p>
+    </Callout>
+  )}
+  {status !== 'eol' && newerPatch && (
+    <Callout kind="note" title="Newer patch available">
+      <p><a href={href(newerPatch)}>Valkey {newerPatch.tag}</a> is the latest {line(release)} release and includes every fix since {release.tag}. Patch releases in a line are drop-in upgrades.</p>
+    </Callout>
+  )}
+  {soon && (
+    <Callout kind="note" title={status === 'security' ? 'Security support ending soon' : 'Bug-fix support ending soon'}>
+      <p>{status === 'security' ? 'Security fixes' : 'Bug fixes'} for Valkey {line(release)} end on {formatDay(end!)}. Plan an upgrade to <a href={href(stable)}>Valkey {stable.tag}</a>.</p>
+    </Callout>
+  )}
+  {docs.length > 0 && (
+    <div class="release-docs">
+      <p><strong>Documented features new in {line(release)}:</strong></p>
+      <ul>{docs.map((e) => <li><a href={e.href}>{e.heading}</a> <span>({e.topicTitle})</span></li>)}</ul>
+    </div>
+  )}
+</div>

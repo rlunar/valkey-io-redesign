@@ -4,8 +4,9 @@ slug: commands/json.arrappend
 description: Append one or more values to the array values at the path.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/json.arrappend.md
 ---
-<ul class="meta-strip"><li>Valkey JSON 1.0.0</li><li>JSON</li><li>Complexity: O(N) where N is the number of values</li><li>ACL: @json @write @fast</li></ul>
+<ul class="meta-strip"><li>Valkey JSON 1.0.0</li><li>JSON</li><li>Complexity: O(N) where N is the number of values</li><li>ACL: @json @write @fast</li><li><a href="https://github.com/valkey-io/valkey-json">Module repo</a></li></ul>
 
 <div class="syntax"><b>JSON.ARRAPPEND</b> key path json [json ...]</div>
 
@@ -52,4 +53,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.arrappend.md">valkey-doc/commands/json.arrappend.md</a> and <code>valkey-json</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.arrappend.md">valkey-doc/commands/json.arrappend.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-json/blob/main/src/commands/json.arrappend.json">valkey-json/src/commands/json.arrappend.json</a>.</p>

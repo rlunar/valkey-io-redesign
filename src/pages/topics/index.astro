@@ -2,11 +2,20 @@
 import Page from '../../layouts/Page.astro';
 import data from '../../data/generated/topics.json';
 import manifest from '../../data/generated/manifest.json';
+import { topicTasks } from '../../data/topic-tasks';
+import { inboundLinks } from '../../lib/topic-popularity';
+import { byValkeyLine } from '../../lib/since-index';
 
 type Topic = { slug: string; title: string; description: string };
 const topics = data.topics as Record<string, Topic>;
 const icons = ['▶', '◆', '✦', '⚙', '⚡', '▦', '☰'];
 const total = Object.keys(topics).length;
+
+// Task cards: fail the build if a /topics/ link points at a topic that is gone.
+const missing = topicTasks.flatMap((t) => t.links.map(([, h]) => h)).filter((h) => h.startsWith('/topics/') && !topics[h.split('/')[2]]);
+if (missing.length) throw new Error(`src/data/topic-tasks.ts links to missing topics: ${missing.join(', ')}`);
+const popular = inboundLinks(new Set(Object.keys(topics))).slice(0, 8);
+const recent = byValkeyLine(3);
 ---
 <Page title="Topics | Valkey" current="/topics/" description="Valkey documentation topics: concepts, tutorials, administration, performance and internals.">
   <section class="hero compact">
@@ -20,6 +29,50 @@ const total = Object.keys(topics).length;
   </section>
   <section class="block">
     <div class="wrap">
+      <section class="topics-start" aria-labelledby="start-here">
+        <div class="section-head"><p class="kicker">Start here</p><h2 id="start-here">What do you want to do?</h2><p><a href="#all-topics">Jump to all {total} topics ↓</a></p></div>
+        <div class="grid g4 task-grid">
+          {topicTasks.map((t) => (
+            <div class="card task-card">
+              <h3>{t.title}</h3>
+              <p>{t.text}</p>
+              <ul>{t.links.map(([label, href]) => <li><a href={href}>{label} →</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="topics-popular" aria-labelledby="popular">
+        <div class="section-head"><p class="kicker">Popular documentation</p><h2 id="popular">The topics other pages point to most</h2></div>
+        <ol class="popular-list">
+          {popular.map(([slug, n]) => (
+            <li><a href={`/topics/${slug}/`}><strong>{topics[slug].title}</strong>{topics[slug].description && <span>{topics[slug].description}</span>}</a><small>linked from {n} pages</small></li>
+          ))}
+        </ol>
+        <p class="popular-note">Ranked by how many topics, blog posts and tutorials link to each page, worked out when the site is built. The live site could rank by page views instead.</p>
+      </section>
+
+      {recent.length > 0 && (
+        <section class="topics-new" aria-labelledby="new-in">
+          <div class="section-head" style="margin-top:56px"><p class="kicker">New in recent releases</p><h2 id="new-in">Sections marked “Available since”</h2></div>
+          <div class="grid g3">
+            {recent.map(([v, list]) => (
+              <div class="card new-card">
+                <h3>Valkey {v}</h3>
+                <ul>{list.map((e) => <li><a href={e.href}>{e.heading}</a> <span>in {e.topicTitle}</span></li>)}</ul>
+              </div>
+            ))}
+          </div>
+          <p class="popular-note">Collected from the “Available since” and “Starting with Valkey …” lines that open a section in valkey-doc.</p>
+        </section>
+      )}
+
+      <div class="section-head" id="all-topics" style="margin-top:56px"><p class="kicker">All topics</p><h2>Browse all {total}</h2></div>
+      <div class="topic-filter">
+        <label for="topic-q" class="sr-only">Filter topics</label>
+        <input id="topic-q" type="search" placeholder="Filter topics, e.g. replication" autocomplete="off" data-topic-filter />
+        <p class="topic-filter-count" role="status" aria-live="polite" data-topic-count></p>
+      </div>
       <nav class="chips" aria-label="Topic groups">
         {data.groups.map((g, i) => <a class="chip" href={`#g${i}`}>{g.title}</a>)}
       </nav>
@@ -41,7 +94,36 @@ const total = Object.keys(topics).length;
           </section>
         ))}
       </div>
+      <p class="topic-none" data-topic-none hidden>No topics match. Try the <a href="/glossary/">glossary</a> or press <kbd>/</kbd> to search the whole site.</p>
       <p class="mockflag">Imported from valkey-doc {manifest.sources['valkey-doc']}. Content licensed CC BY-SA 4.0.</p>
     </div>
   </section>
 </Page>
+
+<script>
+  // Filter the topic list as you type (title and description).
+  const q = document.querySelector<HTMLInputElement>('[data-topic-filter]');
+  const count = document.querySelector<HTMLElement>('[data-topic-count]');
+  const none = document.querySelector<HTMLElement>('[data-topic-none]');
+  q?.addEventListener('input', () => {
+    const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('.topic-group').forEach((g) => {
+      let inGroup = 0;
+      g.querySelectorAll<HTMLElement>('.topic-section').forEach((sec) => {
+        let inSec = 0;
+        sec.querySelectorAll<HTMLElement>('li').forEach((li) => {
+          const hit = words.every((w) => li.textContent!.toLowerCase().includes(w));
+          li.hidden = !hit;
+          if (hit) inSec++;
+        });
+        sec.hidden = inSec === 0;
+        inGroup += inSec;
+      });
+      g.hidden = inGroup === 0;
+      shown += inGroup;
+    });
+    count!.textContent = words.length ? `${shown} matching topic${shown === 1 ? '' : 's'}` : '';
+    none!.hidden = shown > 0;
+  });
+</script>

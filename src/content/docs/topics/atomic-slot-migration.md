@@ -2,6 +2,7 @@
 title: Atomic slot migration
 slug: topics/atomic-slot-migration
 description: Overview of atomic slot migration
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/atomic-slot-migration.md
 ---
 In [Valkey Cluster](/topics/cluster-spec/), you can use a process known as slot
 migration to scale your cluster in or out. During slot migration, one or more of

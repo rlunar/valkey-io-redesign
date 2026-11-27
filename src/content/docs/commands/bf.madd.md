@@ -4,8 +4,9 @@ slug: commands/bf.madd
 description: Adds one or more items to a bloom filter. The bloom filter is created if it doesn't exist
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bf.madd.md
 ---
-<ul class="meta-strip"><li>Valkey Bloom 1.0.0</li><li>Bloom filter</li><li>Complexity: O(N * K), where N is the number of hash functions used by the bloom filter and K is the number of items being added</li><li>ACL: @fast @write @bloom</li></ul>
+<ul class="meta-strip"><li>Valkey Bloom 1.0.0</li><li>Bloom filter</li><li>Complexity: O(N * K), where N is the number of hash functions used by the bloom filter and K is the number of items being added</li><li>ACL: @fast @write @bloom</li><li><a href="https://github.com/valkey-io/valkey-bloom">Module repo</a></li></ul>
 
 <div class="syntax"><b>BF.MADD</b> key value [value ...]</div>
 
@@ -35,4 +36,4 @@ An error will occur if input is invalid, if a non bloom filter key with the same
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bf.madd.md">valkey-doc/commands/bf.madd.md</a> and <code>valkey-bloom</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bf.madd.md">valkey-doc/commands/bf.madd.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-bloom/blob/main/src/commands/bf.madd.json">valkey-bloom/src/commands/bf.madd.json</a>.</p>

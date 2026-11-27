@@ -1,0 +1,69 @@
+---
+title: Rate limiting an API
+description: Allow N requests per user per minute with one counter per user, INCR and EXPIRE NX.
+goal: Application patterns
+level: beginner
+minutes: 15
+valkey: "7.0+"
+languages: [Python, Node.js]
+prerequisites:
+  - { label: "A running server (Get started, step 1)", href: "/get-started/run-valkey/" }
+  - { label: "A client installed (Get started, step 3)", href: "/get-started/connect/" }
+related:
+  - { label: INCR, href: /commands/incr/ }
+  - { label: EXPIRE, href: /commands/expire/ }
+  - { label: Sorted sets, href: /topics/sorted-sets/ }
+---
+import { Code } from '@astrojs/starlight/components';
+import CodeTabs from '../../components/CodeTabs.astro';
+import Callout from '../../components/learn/Callout.astro';
+import cli from '../../../examples/tutorials/rate-limiting/session.cli?raw';
+import py from '../../../examples/tutorials/rate-limiting/rate_limit.py?raw';
+import js from '../../../examples/tutorials/rate-limiting/rate_limit.mjs?raw';
+import out from '../../../examples/tutorials/rate-limiting/expected.txt?raw';
+
+A rate limiter protects an API from bursts and abuse: each user may make at most 5 requests per 60 seconds, and the rest are rejected until the window ends. Valkey is a good fit because counters are atomic and keys can expire on their own.
+
+## How it works
+
+Each user gets one key, `rate:user:<id>`, holding a counter:
+
+1. [INCR](/commands/incr/) adds 1 and returns the new count. It creates the key at 0 if it does not exist, and it is atomic, so concurrent requests are counted correctly.
+2. [EXPIRE](/commands/expire/) with `NX` sets a 60 second time to live, but only if the key has none. The first request of a window starts the clock; later requests do not move it.
+3. If the count is above the limit, reject the request. When the key expires, the next request starts a new window at 1.
+
+## Try it in valkey-cli
+
+<Code lang="text" code={cli} />
+
+The second `EXPIRE … NX` returns `0`: the window was already set, so it is left alone. [TTL](/commands/ttl/) shows how long until the counter resets.
+
+## In your application
+
+<CodeTabs labels={['Python', 'Node.js']} title="rate_limit">
+  <Code lang="python" code={py} />
+  <Code lang="javascript" code={js} />
+</CodeTabs>
+
+Running it prints:
+
+<Code lang="text" code={out} />
+
+<Callout kind="verify"><p>Requests 1–5 are allowed and 6–7 are blocked. Run it again within a minute and every request is blocked; wait 60 seconds and the window resets.</p></Callout>
+
+## Why EXPIRE NX on every request
+
+Calling `EXPIRE … NX` every time, instead of only when the count is 1, keeps the limiter correct if the process dies between the two commands: the next request sets the missing expiry. Without it, a counter could live forever and block a user for good. `NX` for EXPIRE needs Valkey 7.0 or later.
+
+## Going further
+
+- **Smoother limits:** a fixed window lets a user send 5 requests at 0:59 and 5 more at 1:00. For a sliding window, store request timestamps in a [sorted set](/topics/sorted-sets/), remove old ones with `ZREMRANGEBYSCORE` and count with `ZCARD`.
+- **One round trip:** send INCR and EXPIRE together in a [pipeline or transaction](/topics/transactions/), or as a [Lua script](/topics/eval-intro/).
+- **Cluster:** one key per user means each check touches a single slot, so this works unchanged on a [cluster](/topics/cluster-tutorial/).
+
+<Callout kind="trouble">
+  <dl>
+    <dt><code>ERR wrong number of arguments for 'expire' command</code></dt>
+    <dd>Your server is older than 7.0 and does not support <code>NX</code>. Upgrade, or call EXPIRE only when INCR returns 1.</dd>
+  </dl>
+</Callout>

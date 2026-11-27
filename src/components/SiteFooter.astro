@@ -1,15 +1,19 @@
 ---
 import BrandMark from './BrandMark.astro';
+import { localizePath, useT, type Locale } from '../i18n';
+const { locale = 'en' } = Astro.props as { locale?: Locale };
+const t = useT(locale);
+const L = (p: string) => localizePath(p, locale);
 ---
 <footer class="site-footer">
   <div class="wrap">
     <div class="cols">
-      <div><BrandMark size={26} light={true} /><p>Open source, high-performance key/value datastore. A Linux Foundation project.</p></div>
-      <div><h4>Learn</h4><ul><li><a href="/topics/">Topics</a></li><li><a href="/commands/">Commands</a></li><li><a href="/#clients">Clients</a></li><li><a href="/blog/">Blog</a></li></ul></div>
-      <div><h4>Build</h4><ul><li><a href="/#get-started">Download</a></li><li><a href="/glide/">Valkey GLIDE</a></li><li><a href="/valkey-admin/">Valkey Admin</a></li><li><a href="/spring/">Spring Data Valkey</a></li><li><a href="/projects/">All projects</a></li></ul></div>
-      <div><h4>Community</h4><ul><li><a href="/community/">Get involved</a></li><li><a href="/community/#events">Events</a></li><li><a href="/community/#governance">Governance</a></li><li><a href="/planet/">Planet</a></li></ul></div>
-      <div><h4>For agents</h4><ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/api/index.json">index.json</a></li><li><a href="https://github.com/valkey-io">GitHub</a></li><li><a href="/landing/">All pages</a></li></ul></div>
+      <div><BrandMark size={26} light={true} /><p>{t('footer.tagline')}</p></div>
+      <div><h4>{t('footer.learn')}</h4><ul><li><a href={L('/get-started/')}>{t('nav.getStarted')}</a></li><li><a href="/use-cases/">{t('footer.useCases')}</a></li><li><a href="/tutorials/">{t('nav.tutorials')}</a></li><li><a href="/topics/">{t('nav.topics')}</a></li><li><a href="/commands/">{t('nav.commands')}</a></li><li><a href="/cli/">{t('footer.cliReference')}</a></li><li><a href="/glossary/">{t('footer.glossary')}</a></li><li><a href="/clients/">{t('nav.clients')}</a></li><li><a href="/integrations/">{t('footer.integrations')}</a></li><li><a href="/try-valkey/">{t('footer.tryValkey')}</a></li><li><a href="/performance/">{t('footer.performance')}</a></li></ul></div>
+      <div><h4>{t('footer.build')}</h4><ul><li><a href="/download/">{t('nav.download')}</a></li><li><a href="/download/releases/">{t('footer.releases')}</a></li><li><a href="/glide/">Valkey GLIDE</a></li><li><a href="/valkey-admin/">Valkey Admin</a></li><li><a href="/projects/">{t('footer.allProjects')}</a></li></ul></div>
+      <div><h4>{t('footer.community')}</h4><ul><li><a href="/community/">{t('footer.getInvolved')}</a></li><li><a href="/events/">{t('footer.events')}</a></li><li><a href="/blog/">{t('nav.blog')}</a></li><li><a href="/participants/">{t('footer.participants')}</a></li><li><a href="/leadership/">{t('footer.leadership')}</a></li><li><a href="/connect/">{t('footer.connect')}</a></li><li><a href="/code_of_conduct/">{t('footer.coc')}</a></li><li><a href="/planet/">Planet</a></li></ul></div>
+      <div><h4>{t('footer.agents')}</h4><ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/api/index.json">index.json</a></li><li><a href="https://github.com/valkey-io">GitHub</a></li><li><a href="/landing/">{t('footer.allPages')}</a></li></ul></div>
     </div>
-    <p class="legal">Design mockup. Content and numbers are placeholders. Copyright Valkey contributors.</p>
+    <p class="legal">{t('footer.legal')}</p>
   </div>
 </footer>

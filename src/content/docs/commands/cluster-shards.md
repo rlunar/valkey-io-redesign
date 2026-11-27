@@ -4,6 +4,7 @@ slug: commands/cluster-shards
 description: Returns the mapping of cluster slots to shards.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-shards.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Cluster</li><li>Complexity: O(N) where N is the total number of cluster nodes</li><li>ACL: @slow</li></ul>
 
@@ -196,4 +197,4 @@ Nested array of maps of hash ranges and shard nodes describing individual shards
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-shards.md">valkey-doc/commands/cluster-shards.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-shards.md">valkey-doc/commands/cluster-shards.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-shards.json">valkey/src/commands/cluster-shards.json</a>.</p>

@@ -4,12 +4,82 @@ import { z } from 'astro/zod';
 import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
 
+export const tutorialGoals = ['Caching', 'Application patterns', 'Messaging', 'Search and AI', 'Operations', 'Migrate'] as const;
+
 export const categories = ['Announcements', 'Technical Deep Dive', 'How-to', 'Community Highlight', 'Events'] as const;
 
 export const collections = {
+  authors: defineCollection({
+    // Keep the file name as the id so URLs match valkey.io (/authors/Shirkulk007/).
+    loader: glob({ base: './src/content/authors', pattern: '*.md', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
+    schema: z.object({
+      name: z.string(),
+      github: z.string().optional(),
+      photo: z.string().optional(),
+      tsc: z.object({ affiliation: z.string().optional(), position: z.string().optional() }).optional(),
+    }),
+  }),
   docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+  // Hands-on tutorials (proposal 04, phase B). Code lives in examples/tutorials/<slug>/
+  // and is run against a real server by scripts/test-tutorials.mjs.
+  tutorials: defineCollection({
+    loader: glob({ base: './src/content/tutorials', pattern: '*.mdx' }),
+    schema: z.object({
+      title: z.string(),
+      description: z.string(),
+      goal: z.enum(tutorialGoals),
+      level: z.enum(['beginner', 'intermediate', 'advanced']),
+      minutes: z.number().int().positive(),
+      valkey: z.string(),
+      languages: z.array(z.string()).default([]),
+      prerequisites: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+      related: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    }),
+  }),
+  // Site pages imported from valkey-io.github.io (scripts/import-content.mjs --only site).
+  pages: defineCollection({
+    loader: glob({ base: './src/content/pages', pattern: '*.md' }),
+    schema: z.object({
+      title: z.string(),
+      description: z.string().optional(),
+      stateFile: z.string().optional(),
+      fsBaseUrl: z.string().optional(),
+      fsBaseFs: z.string().optional(),
+    }),
+  }),
+  events: defineCollection({
+    loader: glob({ base: './src/content/events', pattern: '*.md' }),
+    schema: z.object({
+      title: z.string(),
+      date: z.coerce.date(),
+      type: z.enum(['first-party', 'third-party', 'meetup-hackathon']).catch('third-party'),
+      location: z.string().optional(),
+      locationUrl: z.string().url().optional(),
+      externalUrl: z.string().url().optional(),
+      logo: z.string().optional(),
+    }),
+  }),
+  community: defineCollection({
+    loader: glob({ base: './src/content/community', pattern: '*.md' }),
+    schema: z.object({
+      title: z.string(),
+      description: z.string().optional(),
+      cards: z.array(z.object({
+        icon: z.string().optional(),
+        title: z.string(),
+        description: z.string().optional(),
+        links: z.array(z.object({ url: z.string(), text: z.string() })).default([]),
+      })).default([]),
+    }),
+  }),
+  participants: defineCollection({
+    loader: glob({ base: './src/content/participants', pattern: '*.md' }),
+    schema: z.object({ name: z.string(), link: z.string().url(), image: z.string().optional(), alt: z.string().optional() }),
+  }),
   blog: defineCollection({
-    loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+    // Keep the file name as the id: valkey.io (Zola slugify paths = "safe") keeps
+    // case, dots and underscores, e.g. /blog/valkey-9.2-release/, /blog/ValkeyConf2026/.
+    loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}', generateId: ({ entry }) => entry.replace(/(\/index)?\.mdx?$/, '') }),
     schema: z.object({
       title: z.string(),
       description: z.string().default(''),

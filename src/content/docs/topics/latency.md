@@ -2,6 +2,9 @@
 title: Diagnosing latency issues
 slug: topics/latency
 description: Finding the causes of slow responses
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/latency.md
+banner:
+  content: <strong>This page is under review.</strong> It may be incorrect, contain invalid links, or need technical review, and may change substantially or be removed.
 ---
 This document will help you understand what the problem could be if you
 are experiencing latency problems with Valkey.

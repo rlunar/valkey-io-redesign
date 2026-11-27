@@ -2,6 +2,7 @@
 title: Valkey Search - Data Formats
 slug: topics/search-data-formats
 description: Valkey Search Module Formats for Input Field Data
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/search-data-formats.md
 ---
 This document describes the data formats accepted by the search module for each field type during ingestion (when keys are created or modified) and how those values are processed before being stored in the index.
 

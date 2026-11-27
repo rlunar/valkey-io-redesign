@@ -4,6 +4,7 @@ slug: commands/brpop
 description: Removes and returns the last element in a list. Blocks until an element is available otherwise. Deletes the list if the last element was popped.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/brpop.md
 ---
 <ul class="meta-strip"><li>Since 2.0.0</li><li>List</li><li>Complexity: O(N) where N is the number of provided keys.</li><li>ACL: @blocking @list @slow @write</li></ul>
 
@@ -50,4 +51,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/brpop.md">valkey-doc/commands/brpop.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/brpop.md">valkey-doc/commands/brpop.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/brpop.json">valkey/src/commands/brpop.json</a>.</p>

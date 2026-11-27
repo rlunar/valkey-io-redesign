@@ -4,6 +4,7 @@ slug: commands/hvals
 description: Returns all values in a hash.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hvals.md
 ---
 <ul class="meta-strip"><li>Since 2.0.0</li><li>Hash</li><li>Complexity: O(N) where N is the size of the hash.</li><li>ACL: @hash @read @slow</li></ul>
 
@@ -30,4 +31,4 @@ Array of values in the hash, or an empty array when the key does not exist.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hvals.md">valkey-doc/commands/hvals.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hvals.md">valkey-doc/commands/hvals.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hvals.json">valkey/src/commands/hvals.json</a>.</p>

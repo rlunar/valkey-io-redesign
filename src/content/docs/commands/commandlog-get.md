@@ -4,6 +4,7 @@ slug: commands/commandlog-get
 description: Returns the specified command log's entries.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/commandlog-get.md
 ---
 <ul class="meta-strip"><li>Since 8.1.0</li><li>Server</li><li>Complexity: O(N) where N is the number of entries returned</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -46,4 +47,4 @@ The ID is never reset in the course of the Valkey server execution, even after [
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/commandlog-get.md">valkey-doc/commands/commandlog-get.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/commandlog-get.md">valkey-doc/commands/commandlog-get.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/commandlog-get.json">valkey/src/commands/commandlog-get.json</a>.</p>

@@ -4,6 +4,7 @@ slug: commands/commandlog-help
 description: Shows helpful text about the different subcommands.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/commandlog-help.md
 ---
 <ul class="meta-strip"><li>Since 8.1.0</li><li>Server</li><li>Complexity: O(1)</li><li>ACL: @slow</li></ul>
 
@@ -14,4 +15,4 @@ The `COMMANDLOG HELP` command returns a helpful text describing the different su
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/commandlog-help.md">valkey-doc/commands/commandlog-help.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/commandlog-help.md">valkey-doc/commands/commandlog-help.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/commandlog-help.json">valkey/src/commands/commandlog-help.json</a>.</p>

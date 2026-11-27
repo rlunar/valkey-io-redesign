@@ -4,6 +4,7 @@ slug: commands/bitcount
 description: Counts the number of set bits (population counting) in a string.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bitcount.md
 ---
 <ul class="meta-strip"><li>Since 2.6.0</li><li>Bitmap</li><li>Complexity: O(N)</li><li>ACL: @bitmap @read @slow</li></ul>
 
@@ -99,4 +100,4 @@ When the bitmap is big, there are two alternatives:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bitcount.md">valkey-doc/commands/bitcount.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bitcount.md">valkey-doc/commands/bitcount.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/bitcount.json">valkey/src/commands/bitcount.json</a>.</p>

@@ -4,6 +4,7 @@ slug: commands/llen
 description: Returns the length of a list.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/llen.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>List</li><li>Complexity: O(1)</li><li>ACL: @fast @list @read</li></ul>
 
@@ -31,4 +32,4 @@ Integer: the length of the list.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/llen.md">valkey-doc/commands/llen.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/llen.md">valkey-doc/commands/llen.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/llen.json">valkey/src/commands/llen.json</a>.</p>

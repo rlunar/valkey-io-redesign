@@ -4,6 +4,7 @@ slug: commands/function-delete
 description: Deletes a library and its functions.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/function-delete.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Scripting and Functions</li><li>Complexity: O(1)</li><li>ACL: @scripting @slow @write</li></ul>
 
@@ -36,4 +37,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/function-delete.md">valkey-doc/commands/function-delete.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/function-delete.md">valkey-doc/commands/function-delete.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/function-delete.json">valkey/src/commands/function-delete.json</a>.</p>

@@ -4,6 +4,7 @@ slug: commands/acl-genpass
 description: Generates a pseudorandom, secure password that can be used to identify ACL users.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/acl-genpass.md
 ---
 <ul class="meta-strip"><li>Since 6.0.0</li><li>Server</li><li>Complexity: O(1)</li><li>ACL: @slow</li></ul>
 
@@ -54,4 +55,4 @@ String: pseudorandom data. By default it contains 64 bytes, representing 256 bit
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-genpass.md">valkey-doc/commands/acl-genpass.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-genpass.md">valkey-doc/commands/acl-genpass.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/acl-genpass.json">valkey/src/commands/acl-genpass.json</a>.</p>

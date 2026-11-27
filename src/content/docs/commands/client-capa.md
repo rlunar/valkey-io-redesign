@@ -4,6 +4,7 @@ slug: commands/client-capa
 description: A client claims its capability.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/client-capa.md
 ---
 <ul class="meta-strip"><li>Since 8.0.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @connection @slow</li></ul>
 
@@ -31,4 +32,4 @@ The capabilities currently supported are:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-capa.md">valkey-doc/commands/client-capa.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-capa.md">valkey-doc/commands/client-capa.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/client-capa.json">valkey/src/commands/client-capa.json</a>.</p>

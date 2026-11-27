@@ -4,8 +4,9 @@ slug: commands/zincrby
 description: Increments the score of a member in a sorted set.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zincrby.md
 ---
-<ul class="meta-strip"><li>Since 1.2.0</li><li>Sorted set</li><li>Complexity: O(log(N)) where N is the number of elements in the sorted set.</li><li>ACL: @fast @sortedset @write</li></ul>
+<ul class="meta-strip"><li>Since 1.2.0</li><li>Sorted Set</li><li>Complexity: O(log(N)) where N is the number of elements in the sorted set.</li><li>ACL: @fast @sortedset @write</li></ul>
 
 <div class="syntax"><b>ZINCRBY</b> key increment member</div>
 
@@ -45,4 +46,4 @@ Double: the new score of _member_.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zincrby.md">valkey-doc/commands/zincrby.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zincrby.md">valkey-doc/commands/zincrby.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zincrby.json">valkey/src/commands/zincrby.json</a>.</p>

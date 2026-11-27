@@ -2,6 +2,7 @@
 title: Bitfields
 slug: topics/bitfields
 description: Introduction to Bitfields
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/bitfields.md
 ---
 Bitfields let you set, increment, and get integer values of arbitrary bit length.
 For example, you can operate on anything from unsigned 1-bit integers to signed 63-bit integers.

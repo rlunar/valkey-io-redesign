@@ -4,6 +4,7 @@ slug: commands/lrem
 description: Removes elements from a list. Deletes the list if the last element was removed.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/lrem.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>List</li><li>Complexity: O(N+M) where N is the length of the list and M is the number of elements removed.</li><li>ACL: @list @slow @write</li></ul>
 
@@ -48,4 +49,4 @@ Integer: the number of removed elements.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lrem.md">valkey-doc/commands/lrem.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lrem.md">valkey-doc/commands/lrem.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/lrem.json">valkey/src/commands/lrem.json</a>.</p>

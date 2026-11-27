@@ -4,10 +4,11 @@ slug: commands/bitfield
 description: Performs arbitrary bitfield integer operations on strings.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bitfield.md
 ---
 <ul class="meta-strip"><li>Since 3.2.0</li><li>Bitmap</li><li>Complexity: O(1) for each subcommand specified</li><li>ACL: @bitmap @slow @write</li></ul>
 
-<div class="syntax"><b>BITFIELD</b> key [GET encoding offset | [OVERFLOW WRAP | SAT | FAIL] &lt;SET encoding offset value | INCRBY encoding offset increment&gt; [...]]</div>
+<div class="syntax"><b>BITFIELD</b> key [GET encoding offset | [OVERFLOW WRAP | SAT | FAIL] &lt;SET encoding offset value | INCRBY encoding offset increment&gt; [GET encoding offset | [OVERFLOW WRAP | SAT | FAIL] &lt;SET encoding offset value | INCRBY encoding offset increment&gt; ...]]</div>
 
 
 The command treats a string as an array of bits, and is capable of addressing specific integer fields of varying bit widths and arbitrary non (necessary) aligned offset. In practical terms using this command you can set, for example, a signed 5 bits integer at bit offset 1234 to a specific value, retrieve a 31 bit unsigned integer from offset 4567. Similarly the command handles increments and decrements of the specified integers, providing guaranteed and well specified overflow and underflow behavior that the user can configure.
@@ -130,4 +131,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bitfield.md">valkey-doc/commands/bitfield.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bitfield.md">valkey-doc/commands/bitfield.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/bitfield.json">valkey/src/commands/bitfield.json</a>.</p>

@@ -4,8 +4,9 @@ slug: commands/json.debug
 description: "Reports information. Supported subcommands are: MEMORY, DEPTH, FIELDS, HELP. KEYTABLE-CORRUPT, KEYTABLE-CLEAR, and KEYTABLE-DISTRIBUTION subcommands require 'json.debug-mode' to be enabled at module load time."
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/json.debug.md
 ---
-<ul class="meta-strip"><li>Valkey JSON 1.0.0</li><li>JSON</li><li>Complexity: O(1)</li><li>ACL: @read @slow @json</li></ul>
+<ul class="meta-strip"><li>Valkey JSON 1.0.0</li><li>JSON</li><li>Complexity: O(1)</li><li>ACL: @read @slow @json</li><li><a href="https://github.com/valkey-io/valkey-json">Module repo</a></li></ul>
 
 <div class="syntax"><b>JSON.DEBUG</b> subcommand &amp; arguments</div>
 
@@ -99,4 +100,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.debug.md">valkey-doc/commands/json.debug.md</a> and <code>valkey-json</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.debug.md">valkey-doc/commands/json.debug.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-json/blob/main/src/commands/json.debug.json">valkey-json/src/commands/json.debug.json</a>.</p>

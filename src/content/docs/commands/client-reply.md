@@ -4,6 +4,7 @@ slug: commands/client-reply
 description: Instructs the server whether to reply to commands.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/client-reply.md
 ---
 <ul class="meta-strip"><li>Since 3.2.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @connection @slow</li></ul>
 
@@ -27,4 +28,4 @@ Starting with Valkey 9.0, the `CLIENT REPLY` command is disallowed inside a tran
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-reply.md">valkey-doc/commands/client-reply.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-reply.md">valkey-doc/commands/client-reply.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/client-reply.json">valkey/src/commands/client-reply.json</a>.</p>

@@ -1,0 +1,168 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import StepLayout from '../../components/learn/StepLayout.astro';
+import CodeTabs from '../../components/CodeTabs.astro';
+import Callout from '../../components/learn/Callout.astro';
+
+// Same labels as the blog post samples, so the reader's language choice carries over.
+const langs = ['Python', 'Java', 'Node.js', 'Go', 'PHP', 'C#', 'Ruby', 'Swift'];
+const install: [string, string][] = [
+  ['bash', 'pip install valkey-glide'],
+  ['groovy', "// build.gradle\ndependencies {\n    implementation group: 'io.valkey', name: 'valkey-glide', version: '2.+'\n}"],
+  ['bash', 'npm install @valkey/valkey-glide'],
+  ['bash', 'go get github.com/valkey-io/valkey-glide/go/v2'],
+  ['bash', 'composer require valkey-io/valkey-glide-php'],
+  ['bash', 'dotnet add package Valkey.Glide'],
+  ['bash', 'gem install valkey-glide-rb'],
+  ['bash', 'swift package add-dependency https://github.com/valkey-io/valkey-swift'],
+];
+const program: [string, string][] = [
+  ['python', `import asyncio
+from glide import GlideClient, GlideClientConfiguration, NodeAddress
+
+async def main():
+    config = GlideClientConfiguration(addresses=[NodeAddress("localhost", 6379)])
+    client = await GlideClient.create(config)
+    try:
+        await client.set("greeting", "Hello from Python")
+        print((await client.get("greeting")).decode())
+    finally:
+        await client.close()
+
+asyncio.run(main())`],
+  ['java', `import glide.api.GlideClient;
+import glide.api.models.configuration.GlideClientConfiguration;
+import glide.api.models.configuration.NodeAddress;
+
+public class Hello {
+    public static void main(String[] args) throws Exception {
+        GlideClientConfiguration config = GlideClientConfiguration.builder()
+            .address(NodeAddress.builder().host("localhost").port(6379).build())
+            .build();
+        try (GlideClient client = GlideClient.createClient(config).get()) {
+            client.set("greeting", "Hello from Java").get();
+            System.out.println(client.get("greeting").get());
+        }
+    }
+}`],
+  ['javascript', `import { GlideClient } from '@valkey/valkey-glide';
+
+const client = await GlideClient.createClient({
+  addresses: [{ host: 'localhost', port: 6379 }],
+});
+try {
+  await client.set('greeting', 'Hello from Node.js');
+  console.log(await client.get('greeting'));
+} finally {
+  client.close();
+}`],
+  ['go', `package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
+)
+
+func main() {
+    cfg := config.NewClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "localhost", Port: 6379})
+    client, err := glide.NewClient(cfg)
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer client.Close()
+
+    ctx := context.Background()
+    if _, err := client.Set(ctx, "greeting", "Hello from Go"); err != nil {
+        log.Fatal(err)
+    }
+    value, err := client.Get(ctx, "greeting")
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Println(value.Value())
+}`],
+  ['php', `<?php
+$client = new ValkeyGlide();
+$client->connect(addresses: [['host' => 'localhost', 'port' => 6379]]);
+try {
+    $client->set('greeting', 'Hello from PHP');
+    echo $client->get('greeting'), "\\n";
+} finally {
+    $client->close();
+}`],
+  ['csharp', `using Valkey.Glide;
+using static Valkey.Glide.ConnectionConfiguration;
+
+var config = new StandaloneClientConfigurationBuilder()
+    .WithAddress("localhost", 6379)
+    .Build();
+await using var client = await GlideClient.CreateClient(config);
+
+await client.SetAsync("greeting", "Hello from C#");
+ValkeyValue value = await client.GetAsync("greeting");
+Console.WriteLine(value);`],
+  ['ruby', `require "valkey"
+
+client = Valkey.new(host: "localhost", port: 6379)
+begin
+  client.set("greeting", "Hello from Ruby")
+  puts client.get("greeting")
+ensure
+  client.close
+end`],
+  ['swift', `import Valkey
+
+let client = ValkeyClient(.hostname("127.0.0.1"))
+async let _ = client.run()   // connection pool runs in the background
+
+try await client.set("greeting", value: "Hello from Swift")
+if let value = try await client.get("greeting") {
+    print(String(value))
+}`],
+];
+const run = ['python hello.py', 'gradle run   # or: java Hello.java', 'node hello.mjs', 'go run .', 'php hello.php', 'dotnet run', 'ruby hello.rb', 'swift run'];
+---
+<StepLayout slug="connect" lead="Valkey GLIDE is the official client for most languages; Swift uses valkey-swift. Pick your language once and every sample on the site follows it.">
+  <h2 id="install">Install a client</h2>
+  <CodeTabs labels={langs} title="Install">{install.map(([lang, code]) => <Code lang={lang} code={code} />)}</CodeTabs>
+  <p>Prefer another library? Every recommended client, with a feature comparison, is on the <a href="/clients/">clients page</a>. Most Redis OSS clients also work with Valkey.</p>
+
+  <h2 id="program">Write your first program</h2>
+  <p>Connect to the server from step 1, write a key and read it back.</p>
+  <CodeTabs labels={langs} title="hello">{program.map(([lang, code]) => <Code lang={lang} code={code} />)}</CodeTabs>
+
+  <h2 id="run">Run it</h2>
+  <CodeTabs labels={langs} title="Run">{run.map((c) => <Code lang="bash" code={c} />)}</CodeTabs>
+  <Callout kind="verify">
+    <p>Your program prints <code>Hello from …</code>. In <code>valkey-cli</code>, <code>GET greeting</code> shows the same value.</p>
+  </Callout>
+
+  <Callout kind="trouble">
+    <dl>
+      <dt>Connection refused or timeout</dt>
+      <dd>The server from step 1 is not running, or your app runs in a container where <code>localhost</code> is the container itself. Use the service or host name instead (for example <code>host.docker.internal</code>).</dd>
+      <dt><code>NOAUTH</code> or <code>WRONGPASS</code></dt>
+      <dd>The server needs credentials. GLIDE takes them in the client configuration; see <a href="https://glide.valkey.io/reference/connection-options/">connection options</a>.</dd>
+      <dt>Platform not supported</dt>
+      <dd>GLIDE ships native binaries for Linux (glibc) and macOS, and Windows for Java and C#. Check the <a href="https://glide.valkey.io/getting-started/quickstart/">GLIDE system requirements</a>, or use a language-native client from the <a href="/clients/">clients page</a>.</dd>
+    </dl>
+  </Callout>
+  <Callout kind="note" title="Running a cluster?">
+    <p>Use <code>GlideClusterClient</code> (or <code>ValkeyClusterClient</code> in Swift) with one or more seed addresses. Multi-key commands and SCAN work across slots. See the <a href="/glide/">GLIDE page</a>.</p>
+  </Callout>
+
+  <Fragment slot="aside">
+    <div><h2>Client docs</h2><ul>
+      <li><a href="https://glide.valkey.io/getting-started/quickstart/">GLIDE quick start</a></li>
+      <li><a href="https://glide.valkey.io/getting-started/basic-operations/">GLIDE basic operations</a></li>
+      <li><a href="https://github.com/valkey-io/valkey-swift">valkey-swift</a></li>
+      <li><a href="/spring/">Spring Data Valkey</a></li>
+      <li><a href="/blog/connect-to-valkey-with-glide/">Blog: GLIDE in four languages</a></li>
+    </ul></div>
+  </Fragment>
+</StepLayout>

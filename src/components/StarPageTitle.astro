@@ -1,0 +1,23 @@
+---
+// Breadcrumb above the title, like the Zola docs and command pages.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import GlossaryTips from './GlossaryTips.astro';
+const id = Astro.locals.starlightRoute.entry.id;
+const section = id.startsWith('commands/') ? { label: 'Commands', href: '/commands/' } : id.startsWith('topics/') ? { label: 'Topics', href: '/topics/' } : null;
+---
+{section && (
+  <nav class="vk-crumbs" aria-label="Breadcrumb">
+    <a href={section.href}>{section.label}</a> <span aria-hidden="true">›</span> <span aria-current="page">{Astro.locals.starlightRoute.entry.data.title}</span>
+  </nav>
+)}
+<Default />
+{id.startsWith('topics/') && <GlossaryTips />}
+{id === 'topics/cli' && (
+  <aside class="vk-cli-tip"><strong>Want the short version?</strong> The <a href="/cli/">valkey-cli quick reference</a> has the everyday commands and options on one page, each tested against a real server.</aside>
+)}
+<style>
+  .vk-crumbs { margin-top: 1rem; font-size: .84rem; color: var(--sl-color-gray-3); }
+  .vk-cli-tip { margin-top: 1rem; padding: .75rem 1rem; font-size: .9rem; border: 1px solid var(--sl-color-gray-5); border-left: 4px solid var(--sl-color-accent); border-radius: .5rem; }
+  .vk-cli-tip a { color: var(--sl-color-accent); font-weight: 600; }
+  .vk-crumbs a { color: var(--sl-color-accent); text-decoration: none; font-weight: 600; }
+</style>

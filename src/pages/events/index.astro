@@ -1,0 +1,125 @@
+---
+// Port of templates/events.html: month calendar plus a list (this month, upcoming, past).
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import SimpleHero from '../../components/site/SimpleHero.astro';
+const events = (await getCollection('events')).map((e) => ({
+  title: e.data.title,
+  date: e.data.date.toISOString().slice(0, 10),
+  type: e.data.type,
+  location: e.data.location ?? '',
+  locationUrl: e.data.locationUrl ?? '',
+  url: e.data.externalUrl ?? `/events/${e.id}/`,
+}));
+---
+<Page title="Events | Valkey" current="/community/" description="Upcoming and past Valkey events, meetups and conferences.">
+  <SimpleHero eyebrow="Community" title="Events" lead="Come meet us at an upcoming Valkey event.">
+    <div class="actions">
+      <a class="btn btn-primary" href="/community/meetup-groups/">Host a meetup</a>
+      <a class="btn btn-ghost" href="https://form.asana.com/?k=FA6ZlbUBbiaE4b7LJ9EXqQ&d=9283783873717">Share an event</a>
+    </div>
+  </SimpleHero>
+  <section class="block">
+    <div class="wrap events-layout">
+      <div class="card calendar">
+        <div class="events-legend">
+          <span><i class="dot first-party"></i> Valkey events</span>
+          <span><i class="dot third-party"></i> Third party</span>
+          <span><i class="dot meetup-hackathon"></i> Meetup / hackathon</span>
+        </div>
+        <div class="calendar-nav">
+          <button class="chip" id="cal-prev" aria-label="Previous month">◀</button>
+          <strong id="cal-title" aria-live="polite"></strong>
+          <button class="chip" id="cal-next" aria-label="Next month">▶</button>
+        </div>
+        <div class="calendar-grid">
+          {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span class="calendar-head">{d}</span>)}
+          <div class="calendar-days" id="cal-days"></div>
+        </div>
+      </div>
+      <div class="events-list" id="events-list">
+        <noscript>
+          <ul class="rows">{events.sort((a, b) => b.date.localeCompare(a.date)).map((e) => <li><div><h3><a href={e.url}>{e.title}</a></h3><p>{e.date} · {e.location}</p></div></li>)}</ul>
+        </noscript>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="events-data" set:html={JSON.stringify(events).replace(/</g, '\\u003c')} />
+</Page>
+
+<script>
+  type Ev = { title: string; date: string; type: string; location: string; locationUrl: string; url: string };
+  const events: Ev[] = JSON.parse(document.getElementById('events-data')!.textContent!);
+  const LABEL: Record<string, string> = { 'first-party': 'Valkey event', 'third-party': 'Third party', 'meetup-hackathon': 'Meetup / hackathon' };
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const safeUrl = (u: string) => { try { const x = new URL(u, location.origin); return /^https?:$/.test(x.protocol) ? x.href : '#'; } catch { return '#'; } };
+  const el = (tag: string, attrs: Record<string, string> = {}, text?: string) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const keys = [...new Set(events.map((e) => e.date.slice(0, 7)))].sort();
+  const months: string[] = [];
+  if (keys.length) {
+    let [y, m] = keys[0].split('-').map(Number);
+    const [ey, em] = keys[keys.length - 1].split('-').map(Number);
+    while (y < ey || (y === ey && m <= em)) { months.push(`${y}-${pad(m)}`); if (++m > 12) { m = 1; y++; } }
+  }
+  let idx = Math.max(0, months.indexOf(today.slice(0, 7)));
+
+  // List: this month's upcoming, later upcoming, then past (newest first)
+  const list = document.getElementById('events-list')!;
+  const cur = today.slice(0, 7);
+  const ordered = [
+    ...events.filter((e) => e.date.slice(0, 7) === cur && e.date >= today).sort((a, b) => a.date.localeCompare(b.date)),
+    ...events.filter((e) => e.date > today && e.date.slice(0, 7) !== cur).sort((a, b) => a.date.localeCompare(b.date)),
+    ...events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date)),
+  ];
+  for (const e of ordered) {
+    const card = el('article', { class: `event-card${e.date < today ? ' past' : ''}`, 'data-month': e.date.slice(0, 7) });
+    card.append(el('span', { class: `event-badge ${e.type}` }, LABEL[e.type] ?? 'Third party'));
+    const h = el('h3'); h.append(el('a', { href: safeUrl(e.url) }, e.title)); card.append(h);
+    const d = new Date(`${e.date}T00:00:00`);
+    card.append(el('p', { class: 'event-date' }, `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`));
+    if (e.location) {
+      const p = el('p', { class: 'event-location' });
+      p.append(e.locationUrl ? el('a', { href: safeUrl(e.locationUrl), target: '_blank', rel: 'noopener' }, e.location) : document.createTextNode(e.location));
+      card.append(p);
+    }
+    list.append(card);
+  }
+
+  function render() {
+    if (!months.length) return;
+    const [year, month] = months[idx].split('-').map(Number);
+    document.getElementById('cal-title')!.textContent = `${MONTHS[month - 1]} ${year}`;
+    const days = document.getElementById('cal-days')!;
+    days.replaceChildren();
+    const start = (new Date(year, month - 1, 1).getDay() + 6) % 7;
+    const total = new Date(year, month, 0).getDate();
+    for (let i = 0; i < start; i++) days.append(el('div', { class: 'calendar-day empty' }));
+    for (let d = 1; d <= total; d++) {
+      const date = `${months[idx]}-${pad(d)}`;
+      const cell = el('div', { class: `calendar-day${date === today ? ' today' : ''}` });
+      cell.append(el('span', { class: 'day-num' }, String(d)));
+      for (const e of events.filter((x) => x.date === date)) cell.append(el('a', { class: `event-label ${e.type}`, href: safeUrl(e.url), title: e.title }, e.title));
+      days.append(cell);
+    }
+    let first: Element | null = null;
+    list.querySelectorAll('.event-card').forEach((c) => {
+      const on = c.getAttribute('data-month') === months[idx];
+      c.classList.toggle('active', on);
+      if (on && !first) first = c;
+    });
+    (document.getElementById('cal-prev') as HTMLButtonElement).disabled = idx === 0;
+    (document.getElementById('cal-next') as HTMLButtonElement).disabled = idx === months.length - 1;
+  }
+  document.getElementById('cal-prev')!.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+  document.getElementById('cal-next')!.addEventListener('click', () => { if (idx < months.length - 1) { idx++; render(); } });
+  render();
+</script>

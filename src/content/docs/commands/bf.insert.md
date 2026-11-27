@@ -4,8 +4,9 @@ slug: commands/bf.insert
 description: Creates a bloom filter with 0 or more items or adds items to an existing bloom filter
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bf.insert.md
 ---
-<ul class="meta-strip"><li>Valkey Bloom 1.0.0</li><li>Bloom filter</li><li>Complexity: O(N * K), where N is the number of hash functions used by the bloom filter and K is the number of items being added</li><li>ACL: @write @fast @bloom</li></ul>
+<ul class="meta-strip"><li>Valkey Bloom 1.0.0</li><li>Bloom filter</li><li>Complexity: O(N * K), where N is the number of hash functions used by the bloom filter and K is the number of items being added</li><li>ACL: @write @fast @bloom</li><li><a href="https://github.com/valkey-io/valkey-bloom">Module repo</a></li></ul>
 
 <div class="syntax"><b>BF.INSERT</b> key [CAPACITY capacity] [ERROR error] [EXPANSION expansion] [SEED seed] [TIGHTENING tightening] [VALIDATESCALETO validatescaleto] [NONSCALING] [NOCREATE] [ITEMS value [value ...]]</div>
 
@@ -63,4 +64,4 @@ An error will occur if input is invalid, if a non bloom filter key with the same
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bf.insert.md">valkey-doc/commands/bf.insert.md</a> and <code>valkey-bloom</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bf.insert.md">valkey-doc/commands/bf.insert.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-bloom/blob/main/src/commands/bf.insert.json">valkey-bloom/src/commands/bf.insert.json</a>.</p>

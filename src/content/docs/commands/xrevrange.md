@@ -4,6 +4,7 @@ slug: commands/xrevrange
 description: Returns the messages from a stream within a range of IDs in reverse order.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/xrevrange.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Stream</li><li>Complexity: O(N) with N being the number of elements returned. If N is constant (e.g. always asking for the first 10 elements with COUNT), you can consider it O(1).</li><li>ACL: @read @slow @stream</li></ul>
 
@@ -62,4 +63,4 @@ Array: The command returns the entries with IDs matching the specified range. Th
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xrevrange.md">valkey-doc/commands/xrevrange.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xrevrange.md">valkey-doc/commands/xrevrange.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/xrevrange.json">valkey/src/commands/xrevrange.json</a>.</p>

@@ -2,6 +2,7 @@
 title: Latency monitoring
 slug: topics/latency-monitor
 description: Discovering slow server events in Valkey
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/latency-monitor.md
 ---
 Valkey is often used for demanding use cases, where it
 serves a large number of queries per second per instance, but also has strict latency requirements for the average response

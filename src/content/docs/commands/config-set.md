@@ -4,10 +4,11 @@ slug: commands/config-set
 description: Sets configuration parameters in-flight.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/config-set.md
 ---
 <ul class="meta-strip"><li>Since 2.0.0</li><li>Server</li><li>Complexity: O(N) when N is the number of configuration parameters provided</li><li>ACL: @admin @dangerous @slow</li></ul>
 
-<div class="syntax"><b>CONFIG SET</b> parameter value [...]</div>
+<div class="syntax"><b>CONFIG SET</b> parameter value [parameter value ...]</div>
 
 
 The `CONFIG SET` command is used in order to reconfigure the server at run time
@@ -60,4 +61,4 @@ options are not mutually exclusive.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/config-set.md">valkey-doc/commands/config-set.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/config-set.md">valkey-doc/commands/config-set.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/config-set.json">valkey/src/commands/config-set.json</a>.</p>

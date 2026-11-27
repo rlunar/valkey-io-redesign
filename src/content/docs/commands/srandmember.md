@@ -4,6 +4,7 @@ slug: commands/srandmember
 description: Gets one or multiple random members from a set.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/srandmember.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Set</li><li>Complexity: Without the count argument O(1), otherwise O(N) where N is the absolute value of the passed count.</li><li>ACL: @read @set @slow</li></ul>
 
@@ -66,4 +67,4 @@ When the `count` is a negative value, the behavior changes as follows:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/srandmember.md">valkey-doc/commands/srandmember.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/srandmember.md">valkey-doc/commands/srandmember.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/srandmember.json">valkey/src/commands/srandmember.json</a>.</p>

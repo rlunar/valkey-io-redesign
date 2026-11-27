@@ -2,6 +2,7 @@
 title: Serialization protocol specification
 slug: topics/protocol
 description: Valkey's serialization protocol (RESP) is the wire protocol that clients implement
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/protocol.md
 ---
 To communicate with the Valkey server, Valkey clients use a protocol called REdis Serialization Protocol (RESP).
 The protocol was designed for Redis and is used by many other client-server software projects.

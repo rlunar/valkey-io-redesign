@@ -2,6 +2,7 @@
 title: CPU profiling
 slug: topics/performance-on-cpu
 description: Performance engineering guide for on-CPU profiling and tracing
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/performance-on-cpu.md
 ---
 ## Filling the performance checklist
 

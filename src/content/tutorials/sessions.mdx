@@ -1,0 +1,69 @@
+---
+title: Storing user sessions
+description: Keep login sessions in hashes with a sliding 30 minute expiry, and log users out instantly.
+goal: Application patterns
+level: beginner
+minutes: 15
+valkey: "7.2+"
+languages: [Python, Node.js]
+prerequisites:
+  - { label: "A running server (Get started, step 1)", href: "/get-started/run-valkey/" }
+  - { label: "A client installed (Get started, step 3)", href: "/get-started/connect/" }
+related:
+  - { label: Hashes, href: /topics/hashes/ }
+  - { label: HSET, href: /commands/hset/ }
+  - { label: EXPIRE, href: /commands/expire/ }
+  - { label: Security, href: /topics/security/ }
+---
+import { Code } from '@astrojs/starlight/components';
+import CodeTabs from '../../components/CodeTabs.astro';
+import Callout from '../../components/learn/Callout.astro';
+import cli from '../../../examples/tutorials/sessions/session.cli?raw';
+import py from '../../../examples/tutorials/sessions/sessions.py?raw';
+import js from '../../../examples/tutorials/sessions/sessions.mjs?raw';
+import out from '../../../examples/tutorials/sessions/expected.txt?raw';
+
+Web apps need somewhere fast to keep who is logged in. Storing sessions in Valkey lets every app server read them, survives app restarts, and lets the session expire on its own when the user goes away.
+
+## Design
+
+- **One hash per session**, `session:<token>`, with fields such as `user_id`, `name` and `cart_items`. A [hash](/topics/hashes/) lets you read or update one field without rewriting the rest.
+- **A random token** as the key, sent to the browser in a cookie. Generate it with a cryptographically secure generator so it cannot be guessed.
+- **Sliding expiry:** set a 30 minute TTL when the session is created and reset it on every request. Idle sessions disappear; active ones stay.
+- **Logout** deletes the key, so the session is gone everywhere at once.
+
+## Try it in valkey-cli
+
+<Code lang="text" code={cli} />
+
+[HINCRBY](/commands/hincrby/) updates one field atomically, and calling [EXPIRE](/commands/expire/) again restarts the 30 minute countdown.
+
+## In your application
+
+<CodeTabs labels={['Python', 'Node.js']} title="sessions">
+  <Code lang="python" code={py} />
+  <Code lang="javascript" code={js} />
+</CodeTabs>
+
+Running it prints:
+
+<Code lang="text" code={out} />
+
+<Callout kind="verify"><p>The session is read back with the updated cart, has 1800 seconds to live, and is gone after logout.</p></Callout>
+
+## Production notes
+
+- **Keep secrets out of the session.** Store an ID and what you need to render the page; never passwords or tokens for other systems.
+- **Protect the server.** Sessions are credentials: require authentication with [ACL users](/topics/acl/), use [TLS](/topics/tls/) between app and server, and keep the port off the internet.
+- **Memory:** with a TTL on every key, Valkey frees idle sessions for you. Set a `maxmemory` limit and a policy such as `volatile-lru` so sessions are evicted before other data. See [key eviction](/topics/lru-cache/).
+- **Durability:** if losing sessions on a restart would log everyone out, enable [persistence](/topics/persistence/) or run a [replica](/topics/replication/).
+- **Per-field expiry:** to expire one field (for example a short-lived CSRF token) without touching the session, use [HSETEX](/commands/hsetex/) or [HEXPIRE](/commands/hexpire/) on Valkey 9.0+.
+
+<Callout kind="trouble">
+  <dl>
+    <dt>Sessions disappear before 30 minutes</dt>
+    <dd>Memory is full and an eviction policy removed them. Check <code>INFO memory</code> and <code>INFO stats</code> (<code>evicted_keys</code>), and raise <code>maxmemory</code>.</dd>
+    <dt>Sessions never expire</dt>
+    <dd>A code path writes the hash without setting a TTL. <code>TTL session:&lt;token&gt;</code> returns <code>-1</code> for keys with no expiry.</dd>
+  </dl>
+</Callout>

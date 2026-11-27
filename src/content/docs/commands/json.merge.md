@@ -4,8 +4,9 @@ slug: commands/json.merge
 description: Merge JSON values at the specified path. Creates a new key if it does not exist, or merges new values with existing values if the key already exists.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/json.merge.md
 ---
-<ul class="meta-strip"><li>Valkey JSON 1.1.0</li><li>JSON</li><li>Complexity: O(M+N) when path evaluates to a single value, where M is the size of the original value and N is the size of the new value. O(P*(M_avg+N)) when path evaluates to multiple values, where P is the number of matched paths, M_avg is the average size of original values, and N is the size of the new value.</li><li>ACL: @write @slow @json</li></ul>
+<ul class="meta-strip"><li>Valkey JSON 1.1.0</li><li>JSON</li><li>Complexity: O(M+N) when path evaluates to a single value, where M is the size of the original value and N is the size of the new value. O(P*(M_avg+N)) when path evaluates to multiple values, where P is the number of matched paths, M_avg is the average size of original values, and N is the size of the new value.</li><li>ACL: @write @slow @json</li><li><a href="https://github.com/valkey-io/valkey-json">Module repo</a></li></ul>
 
 <div class="syntax"><b>JSON.MERGE</b> key path json</div>
 
@@ -84,4 +85,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.merge.md">valkey-doc/commands/json.merge.md</a> and <code>valkey-json</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.merge.md">valkey-doc/commands/json.merge.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-json/blob/main/src/commands/json.merge.json">valkey-json/src/commands/json.merge.json</a>.</p>

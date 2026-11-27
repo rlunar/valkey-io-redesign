@@ -4,8 +4,9 @@ slug: commands/zcount
 description: Returns the count of members in a sorted set that have scores within a range.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zcount.md
 ---
-<ul class="meta-strip"><li>Since 2.0.0</li><li>Sorted set</li><li>Complexity: O(log(N)) with N being the number of elements in the sorted set.</li><li>ACL: @fast @read @sortedset</li></ul>
+<ul class="meta-strip"><li>Since 2.0.0</li><li>Sorted Set</li><li>Complexity: O(log(N)) with N being the number of elements in the sorted set.</li><li>ACL: @fast @read @sortedset</li></ul>
 
 <div class="syntax"><b>ZCOUNT</b> key min max</div>
 
@@ -39,4 +40,4 @@ Integer: the number of members in the specified score range.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zcount.md">valkey-doc/commands/zcount.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zcount.md">valkey-doc/commands/zcount.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zcount.json">valkey/src/commands/zcount.json</a>.</p>

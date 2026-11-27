@@ -2,6 +2,7 @@
 title: Memory optimization
 slug: topics/memory-optimization
 description: Strategies for optimizing memory usage in Valkey
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/memory-optimization.md
 ---
 ## Special encoding of small aggregate data types
 

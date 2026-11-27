@@ -4,6 +4,7 @@ slug: commands/pubsub-numsub
 description: Returns a count of subscribers to channels.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/pubsub-numsub.md
 ---
 <ul class="meta-strip"><li>Since 2.8.0</li><li>Pub/Sub</li><li>Complexity: O(N) for the NUMSUB subcommand, where N is the number of requested channels</li><li>ACL: @pubsub @slow</li></ul>
 
@@ -22,4 +23,4 @@ Array: the number of subscribers per channel, each even element (including the 0
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pubsub-numsub.md">valkey-doc/commands/pubsub-numsub.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pubsub-numsub.md">valkey-doc/commands/pubsub-numsub.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/pubsub-numsub.json">valkey/src/commands/pubsub-numsub.json</a>.</p>

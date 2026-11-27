@@ -4,6 +4,7 @@ slug: commands/setrange
 description: Overwrites a part of a string value with another by an offset. Creates the key if it doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/setrange.md
 ---
 <ul class="meta-strip"><li>Since 2.2.0</li><li>String</li><li>Complexity: O(1), not counting the time taken to copy the new string in place. Usually, this string is very small so the amortized complexity is O(1). Otherwise, complexity is O(M) with M being the length of the value argument.</li><li>ACL: @slow @string @write</li></ul>
 
@@ -66,4 +67,4 @@ Example of zero padding:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/setrange.md">valkey-doc/commands/setrange.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/setrange.md">valkey-doc/commands/setrange.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/setrange.json">valkey/src/commands/setrange.json</a>.</p>

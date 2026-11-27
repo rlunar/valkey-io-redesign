@@ -1,12 +1,14 @@
 // Site navigation and small hand-written lists. Commands, topics, blog and
 // Planet come from src/data/generated (scripts/import-content.mjs).
 export const nav = [
-  { label: 'Get started', href: '/#get-started' },
+  { label: 'Get started', href: '/get-started/' },
+  { label: 'Tutorials', href: '/tutorials/' },
   { label: 'Commands', href: '/commands/' },
   { label: 'Topics', href: '/topics/' },
-  { label: 'Projects', href: '/projects/' },
+  { label: 'Clients', href: '/clients/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'Community', href: '/community/' },
+  { label: 'Download', href: '/download/' },
 ];
 
 export const clients = ['Valkey GLIDE', 'valkey-py', 'valkey-go', 'valkey-java', 'iovalkey (Node.js)', 'valkey-swift', 'libvalkey (C)', 'Spring Data Valkey'];

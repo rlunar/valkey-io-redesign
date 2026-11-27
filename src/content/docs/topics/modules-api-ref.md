@@ -2,6 +2,7 @@
 title: Modules API reference
 slug: topics/modules-api-ref
 description: Reference for the Valkey Modules API
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/modules-api-ref.md
 ---
 <!-- This file is generated from module.c using
      utils/generate-module-api-doc.rb -->

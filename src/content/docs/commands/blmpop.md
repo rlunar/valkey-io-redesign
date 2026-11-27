@@ -4,6 +4,7 @@ slug: commands/blmpop
 description: Pops the first element from one of multiple lists. Blocks until an element is available otherwise. Deletes the list if the last element was popped.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/blmpop.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>List</li><li>Complexity: O(N+M) where N is the number of provided keys and M is the number of elements returned.</li><li>ACL: @blocking @list @slow @write</li></ul>
 
@@ -28,4 +29,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/blmpop.md">valkey-doc/commands/blmpop.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/blmpop.md">valkey-doc/commands/blmpop.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/blmpop.json">valkey/src/commands/blmpop.json</a>.</p>

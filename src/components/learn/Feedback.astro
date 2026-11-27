@@ -1,0 +1,22 @@
+---
+// "Was this page helpful?" No tracking: "No" opens a prefilled GitHub issue.
+const { repo = 'valkey-io/valkey-io.github.io' } = Astro.props as { repo?: string };
+const page = new URL(Astro.url.pathname, Astro.site).href;
+const issue = `https://github.com/${repo}/issues/new?title=${encodeURIComponent(`Docs feedback: ${Astro.url.pathname}`)}&body=${encodeURIComponent(`Page: ${page}\n\nWhat was missing or wrong?\n`)}`;
+---
+<div class="feedback" data-feedback>
+  <p>Was this page helpful?</p>
+  <div class="feedback-buttons">
+    <button type="button" class="chip" data-answer="yes">Yes</button>
+    <a class="chip" href={issue} target="_blank" rel="noopener" data-answer="no">No, tell us why</a>
+  </div>
+  <p class="feedback-thanks" hidden>Thanks for the feedback.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-feedback]').forEach((box) => {
+    box.querySelector('[data-answer="yes"]')?.addEventListener('click', () => {
+      box.querySelector<HTMLElement>('.feedback-buttons')!.hidden = true;
+      box.querySelector<HTMLElement>('.feedback-thanks')!.hidden = false;
+    });
+  });
+</script>

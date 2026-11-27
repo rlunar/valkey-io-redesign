@@ -4,6 +4,7 @@ slug: commands/xreadgroup
 description: Returns new or historical messages from a stream for a consumer in a group. Blocks until a message is available otherwise.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/xreadgroup.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Stream</li><li>Complexity: For each stream mentioned: O(M) with M being the number of elements returned. If M is constant (e.g. always asking for the first 10 elements with COUNT), you can consider it O(1). On the other side when XREADGROUP blocks, XADD will pay the O(N) time in order to serve the N clients blocked on the stream getting new data.</li><li>ACL: @blocking @slow @stream @write</li></ul>
 
@@ -154,4 +155,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xreadgroup.md">valkey-doc/commands/xreadgroup.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xreadgroup.md">valkey-doc/commands/xreadgroup.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/xreadgroup.json">valkey/src/commands/xreadgroup.json</a>.</p>

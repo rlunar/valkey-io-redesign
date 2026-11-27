@@ -4,6 +4,7 @@ slug: commands/rename
 description: Renames a key and overwrites the destination.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/rename.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Generic</li><li>Complexity: O(1)</li><li>ACL: @keyspace @slow @write</li></ul>
 
@@ -34,4 +35,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/rename.md">valkey-doc/commands/rename.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/rename.md">valkey-doc/commands/rename.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/rename.json">valkey/src/commands/rename.json</a>.</p>

@@ -2,6 +2,7 @@
 title: Introduction
 slug: topics/introduction
 description: Learn about the Valkey open source project
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/introduction.md
 ---
 Valkey is an open source (BSD licensed), in-memory __data structure store__ used as a database, cache, message broker, and streaming engine. Valkey provides [data structures](/topics/data-types/) such as
 [strings](/topics/strings/), [hashes](/topics/hashes/), [lists](/topics/lists/), [sets](/topics/sets/), [sorted sets](/topics/sorted-sets/) with range queries, [bitmaps](/topics/bitmaps/), [hyperloglogs](/topics/hyperloglogs/), [geospatial indexes](/topics/geospatial/), and [streams](/topics/streams-intro/). Valkey has built-in [replication](/topics/replication/), [Lua scripting](/topics/eval-intro/), [LRU eviction](/topics/lru-cache/), [transactions](/topics/transactions/), and different levels of [on-disk persistence](/topics/persistence/), and provides high availability via [Valkey Sentinel](/topics/sentinel/) and automatic partitioning with [Valkey Cluster](/topics/cluster-tutorial/).

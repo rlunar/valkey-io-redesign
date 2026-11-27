@@ -2,6 +2,7 @@
 title: Bloom Filters
 slug: topics/bloomfilters
 description: Introduction to Bloom Filters
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/bloomfilters.md
 ---
 In Valkey, the bloom filter data type / commands are implemented in the [valkey-bloom module](https://github.com/valkey-io/valkey-bloom) which is an official valkey module compatible with versions 8.0 and above. Users will need to load this module onto their valkey server in order to use this feature.
 

@@ -4,6 +4,7 @@ slug: commands/echo
 description: Returns the given string.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/echo.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @connection @fast</li></ul>
 
@@ -25,4 +26,4 @@ String: the given string.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/echo.md">valkey-doc/commands/echo.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/echo.md">valkey-doc/commands/echo.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/echo.json">valkey/src/commands/echo.json</a>.</p>

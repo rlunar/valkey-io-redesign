@@ -2,6 +2,7 @@
 title: ARM support
 slug: topics/arm
 description: Exploring Valkey on the ARM CPU Architecture
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/ARM.md
 ---
 Valkey supports the ARM processor, for example
 the Raspberry Pi, as a main platform.

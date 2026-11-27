@@ -4,8 +4,9 @@ slug: commands/json.mget
 description: Get serialized JSONs at the path from multiple document keys. Return null for nonexistent key or JSON path.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/json.mget.md
 ---
-<ul class="meta-strip"><li>Valkey JSON 1.0.0</li><li>JSON</li><li>Complexity: O(N) where N is the number of keys</li><li>ACL: @read @fast @json</li></ul>
+<ul class="meta-strip"><li>Valkey JSON 1.0.0</li><li>JSON</li><li>Complexity: O(N) where N is the number of keys</li><li>ACL: @read @fast @json</li><li><a href="https://github.com/valkey-io/valkey-json">Module repo</a></li></ul>
 
 <div class="syntax"><b>JSON.MGET</b> key [key ...] path</div>
 
@@ -55,4 +56,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.mget.md">valkey-doc/commands/json.mget.md</a> and <code>valkey-json</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.mget.md">valkey-doc/commands/json.mget.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-json/blob/main/src/commands/json.mget.json">valkey-json/src/commands/json.mget.json</a>.</p>

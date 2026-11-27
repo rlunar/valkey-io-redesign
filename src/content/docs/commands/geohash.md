@@ -4,6 +4,7 @@ slug: commands/geohash
 description: Returns members from a geospatial index as geohash strings.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/geohash.md
 ---
 <ul class="meta-strip"><li>Since 3.2.0</li><li>Geospatial indices</li><li>Complexity: O(1) for each member requested.</li><li>ACL: @geo @read @slow</li></ul>
 
@@ -46,4 +47,4 @@ Array where each element is the Geohash corresponding to each member name passed
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/geohash.md">valkey-doc/commands/geohash.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/geohash.md">valkey-doc/commands/geohash.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/geohash.json">valkey/src/commands/geohash.json</a>.</p>

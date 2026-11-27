@@ -4,8 +4,9 @@ slug: commands/json.arrlen
 description: Get length of the array at the path.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/json.arrlen.md
 ---
-<ul class="meta-strip"><li>Valkey JSON 1.0.0</li><li>JSON</li><li>Complexity: O(N) where N is the number of json arrays matched at the path.</li><li>ACL: @read @fast @json</li></ul>
+<ul class="meta-strip"><li>Valkey JSON 1.0.0</li><li>JSON</li><li>Complexity: O(N) where N is the number of json arrays matched at the path.</li><li>ACL: @read @fast @json</li><li><a href="https://github.com/valkey-io/valkey-json">Module repo</a></li></ul>
 
 <div class="syntax"><b>JSON.ARRLEN</b> key [path]</div>
 
@@ -71,4 +72,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.arrlen.md">valkey-doc/commands/json.arrlen.md</a> and <code>valkey-json</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.arrlen.md">valkey-doc/commands/json.arrlen.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-json/blob/main/src/commands/json.arrlen.json">valkey-json/src/commands/json.arrlen.json</a>.</p>

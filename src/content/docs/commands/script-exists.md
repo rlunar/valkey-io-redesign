@@ -4,6 +4,7 @@ slug: commands/script-exists
 description: Determines whether server-side Lua scripts exist in the script cache.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/script-exists.md
 ---
 <ul class="meta-strip"><li>Since 2.6.0</li><li>Scripting and Functions</li><li>Complexity: O(N) with N being the number of scripts to check (so checking a single script is an O(1) operation).</li><li>ACL: @scripting @slow</li></ul>
 
@@ -28,4 +29,4 @@ Array of integers that correspond to the specified SHA1 digest arguments.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/script-exists.md">valkey-doc/commands/script-exists.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/script-exists.md">valkey-doc/commands/script-exists.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/script-exists.json">valkey/src/commands/script-exists.json</a>.</p>

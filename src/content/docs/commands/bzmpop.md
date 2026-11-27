@@ -4,8 +4,9 @@ slug: commands/bzmpop
 description: Removes and returns a member by score from one or more sorted sets. Blocks until a member is available otherwise. Deletes the sorted set if the last element was popped.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bzmpop.md
 ---
-<ul class="meta-strip"><li>Since 7.0.0</li><li>Sorted set</li><li>Complexity: O(K) + O(M*log(N)) where K is the number of provided keys, N being the number of elements in the sorted set, and M being the number of elements popped.</li><li>ACL: @blocking @slow @sortedset @write</li></ul>
+<ul class="meta-strip"><li>Since 7.0.0</li><li>Sorted Set</li><li>Complexity: O(K) + O(M*log(N)) where K is the number of provided keys, N being the number of elements in the sorted set, and M being the number of elements popped.</li><li>ACL: @blocking @slow @sortedset @write</li></ul>
 
 <div class="syntax"><b>BZMPOP</b> timeout numkeys key [key ...] &lt;MIN | MAX&gt; [COUNT count]</div>
 
@@ -28,4 +29,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bzmpop.md">valkey-doc/commands/bzmpop.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bzmpop.md">valkey-doc/commands/bzmpop.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/bzmpop.json">valkey/src/commands/bzmpop.json</a>.</p>

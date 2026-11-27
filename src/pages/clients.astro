@@ -1,0 +1,12 @@
+---
+// Port of valkey-io.github.io content/clients/_index.md (template libraries.html, kind = "clients").
+import Page from '../layouts/Page.astro';
+import SimpleHero from '../components/site/SimpleHero.astro';
+import LibraryCatalog from '../components/LibraryCatalog.astro';
+import data from '../data/generated/libraries.json';
+const languages = new Set(data.clients.map((c) => c.language)).size;
+---
+<Page title="Clients | Valkey" current="/clients/" description="Client libraries for connecting to Valkey, by language, with install commands and advanced features.">
+  <SimpleHero eyebrow="Clients" title="Clients" lead={`Client libraries and tools used for connecting to Valkey. Anything that speaks the Redis 7.2 wire protocol works with Valkey 7.2 and later, so most existing clients need no changes to migrate. ${data.clients.length} clients across ${languages} languages.`} />
+  <section class="block"><div class="wrap"><LibraryCatalog kind="clients" /></div></section>
+</Page>

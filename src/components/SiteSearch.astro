@@ -3,14 +3,14 @@
 //   variant="button": header button that opens a dialog (also "/" and Ctrl/Cmd+K)
 //   variant="inline": a search box with a dropdown, for the landing page
 // Accessible combobox pattern: input[role=combobox] + listbox + aria-activedescendant.
-interface Props { variant?: 'button' | 'inline'; placeholder?: string }
-const { variant = 'button', placeholder = 'Search commands, topics, posts' } = Astro.props;
+interface Props { variant?: 'button' | 'inline'; placeholder?: string; label?: string }
+const { variant = 'button', placeholder = 'Search commands, topics, posts', label = 'Search' } = Astro.props;
 ---
 {variant === 'button' ? (
   <>
     <button type="button" class="ss-trigger" data-ss-open aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-      <span class="ss-trigger-label">Search</span>
+      <span class="ss-trigger-label">{label}</span>
       <kbd class="ss-kbd" data-ss-kbd>Ctrl K</kbd>
     </button>
     <dialog class="ss-dialog" aria-label="Search the site">

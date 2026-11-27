@@ -1,0 +1,27 @@
+---
+// Port of templates/participants.html.
+import { getCollection, render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import SimpleHero from '../components/site/SimpleHero.astro';
+import PageBody from '../components/site/PageBody.astro';
+const parts = (await getCollection('participants')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const rendered = await Promise.all(parts.map(async (p) => ({ p, Content: (await render(p)).Content })));
+---
+<Page title="Participants | Valkey" current="/community/" description="Organizations that maintain, contribute to and offer services for Valkey.">
+  <SimpleHero eyebrow="Community" title="Participate with Valkey">
+    <div class="actions"><a class="btn btn-primary" href="https://github.com/valkey-io/valkey-io.github.io/issues/new?assignees=&labels=participant%2C+untriaged&projects=&template=add_participant_form_template.md&title=%5BPARTICIPANT%5D">Become a participant</a></div>
+  </SimpleHero>
+  <section class="block">
+    <div class="wrap">
+      <PageBody id="participants" />
+      <div class="participant-list">
+        {rendered.map(({ p, Content }) => (
+          <article class="card participant" id={p.id}>
+            <a class="participant-logo" href={p.data.link} rel="noopener">{p.data.image ? <img src={p.data.image} alt={p.data.alt} loading="lazy" /> : p.data.name}</a>
+            <div class="prose participant-info"><h2>{p.data.name}</h2><Content /></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Page>

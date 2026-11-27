@@ -4,10 +4,11 @@ slug: commands/msetnx
 description: Atomically modifies the string values of one or more keys only when all keys don't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/msetnx.md
 ---
 <ul class="meta-strip"><li>Since 1.0.1</li><li>String</li><li>Complexity: O(N) where N is the number of keys to set.</li><li>ACL: @slow @string @write</li></ul>
 
-<div class="syntax"><b>MSETNX</b> key value [...]</div>
+<div class="syntax"><b>MSETNX</b> key value [key value ...]</div>
 
 
 Sets the given keys to their respective values.
@@ -44,4 +45,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/msetnx.md">valkey-doc/commands/msetnx.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/msetnx.md">valkey-doc/commands/msetnx.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/msetnx.json">valkey/src/commands/msetnx.json</a>.</p>

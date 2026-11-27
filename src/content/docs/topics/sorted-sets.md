@@ -2,6 +2,7 @@
 title: Sorted Sets
 slug: topics/sorted-sets
 description: Introduction to Sorted Sets
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/sorted-sets.md
 ---
 A Sorted Set is a collection of unique strings (members) ordered by an associated score.
 When more than one string has the same score, the strings are ordered lexicographically.

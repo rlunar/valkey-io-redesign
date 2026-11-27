@@ -4,6 +4,7 @@ slug: commands/acl-setuser
 description: Creates and modifies an ACL user and its rules.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/acl-setuser.md
 ---
 <ul class="meta-strip"><li>Since 6.0.0</li><li>Server</li><li>Complexity: O(N). Where N is the number of rules provided.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -175,4 +176,4 @@ See [selectors](/topics/acl/#selectors) for more information.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-setuser.md">valkey-doc/commands/acl-setuser.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-setuser.md">valkey-doc/commands/acl-setuser.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/acl-setuser.json">valkey/src/commands/acl-setuser.json</a>.</p>

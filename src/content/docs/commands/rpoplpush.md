@@ -4,6 +4,7 @@ slug: commands/rpoplpush
 description: Returns the last element of a list after removing and pushing it to another list. Deletes the list if the last element was popped.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/rpoplpush.md
 ---
 <ul class="meta-strip"><li>Since 1.2.0</li><li>List</li><li>Complexity: O(1)</li><li>ACL: @list @slow @write</li></ul>
 
@@ -102,4 +103,4 @@ processed at the next iteration.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/rpoplpush.md">valkey-doc/commands/rpoplpush.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/rpoplpush.md">valkey-doc/commands/rpoplpush.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/rpoplpush.json">valkey/src/commands/rpoplpush.json</a>.</p>

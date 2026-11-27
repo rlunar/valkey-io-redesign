@@ -4,8 +4,9 @@ slug: commands/zrandmember
 description: Returns one or more random members from a sorted set.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zrandmember.md
 ---
-<ul class="meta-strip"><li>Since 6.2.0</li><li>Sorted set</li><li>Complexity: O(N) where N is the number of members returned</li><li>ACL: @read @slow @sortedset</li></ul>
+<ul class="meta-strip"><li>Since 6.2.0</li><li>Sorted Set</li><li>Complexity: O(N) where N is the number of members returned</li><li>ACL: @read @slow @sortedset</li></ul>
 
 <div class="syntax"><b>ZRANDMEMBER</b> key [count [WITHSCORES]]</div>
 
@@ -64,4 +65,4 @@ When the `count` is a negative value, the behavior changes as follows:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrandmember.md">valkey-doc/commands/zrandmember.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrandmember.md">valkey-doc/commands/zrandmember.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zrandmember.json">valkey/src/commands/zrandmember.json</a>.</p>

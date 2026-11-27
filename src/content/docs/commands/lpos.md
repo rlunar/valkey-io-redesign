@@ -4,6 +4,7 @@ slug: commands/lpos
 description: Returns the index of matching elements in a list.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/lpos.md
 ---
 <ul class="meta-strip"><li>Since 6.0.6</li><li>List</li><li>Complexity: O(N) where N is the number of elements in the list, for the average case. When searching for elements near the head or the tail of the list, or when the MAXLEN option is provided, the command may run in constant time.</li><li>ACL: @list @read @slow</li></ul>
 
@@ -92,4 +93,4 @@ Any of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lpos.md">valkey-doc/commands/lpos.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lpos.md">valkey-doc/commands/lpos.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/lpos.json">valkey/src/commands/lpos.json</a>.</p>

@@ -4,6 +4,7 @@ slug: commands/sort_ro
 description: Returns the sorted elements of a list, a set, or a sorted set.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/sort_ro.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Generic</li><li>Complexity: O(N+M*log(M)) where N is the number of elements in the list or set to sort, and M the number of returned elements. When the elements are not sorted, complexity is O(N).</li><li>ACL: @dangerous @list @read @set @slow @sortedset</li></ul>
 
@@ -30,4 +31,4 @@ SORT_RO mylist BY weight_*->fieldname GET object_*->fieldname
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sort_ro.md">valkey-doc/commands/sort_ro.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sort_ro.md">valkey-doc/commands/sort_ro.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/sort_ro.json">valkey/src/commands/sort_ro.json</a>.</p>

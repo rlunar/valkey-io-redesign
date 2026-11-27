@@ -4,6 +4,7 @@ slug: commands/acl-cat
 description: Lists the ACL categories, or the commands inside a category.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/acl-cat.md
 ---
 <ul class="meta-strip"><li>Since 6.0.0</li><li>Server</li><li>Complexity: O(1) since the categories and commands are a fixed set.</li><li>ACL: @slow</li></ul>
 
@@ -98,4 +99,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-cat.md">valkey-doc/commands/acl-cat.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-cat.md">valkey-doc/commands/acl-cat.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/acl-cat.json">valkey/src/commands/acl-cat.json</a>.</p>

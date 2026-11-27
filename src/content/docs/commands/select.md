@@ -4,6 +4,7 @@ slug: commands/select
 description: Changes the selected database.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/select.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @connection @fast</li></ul>
 
@@ -35,4 +36,4 @@ Access to a database can be restricted with ACL [database permissions](/topics/a
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/select.md">valkey-doc/commands/select.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/select.md">valkey-doc/commands/select.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/select.json">valkey/src/commands/select.json</a>.</p>

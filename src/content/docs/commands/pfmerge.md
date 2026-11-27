@@ -4,6 +4,7 @@ slug: commands/pfmerge
 description: Merges one or more HyperLogLog values into a single key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/pfmerge.md
 ---
 <ul class="meta-strip"><li>Since 2.8.9</li><li>HyperLogLog</li><li>Complexity: O(N) to merge N HyperLogLogs, but with high constant times.</li><li>ACL: @hyperloglog @slow @write</li></ul>
 
@@ -40,4 +41,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pfmerge.md">valkey-doc/commands/pfmerge.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pfmerge.md">valkey-doc/commands/pfmerge.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/pfmerge.json">valkey/src/commands/pfmerge.json</a>.</p>

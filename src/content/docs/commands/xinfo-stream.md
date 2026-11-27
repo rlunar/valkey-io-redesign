@@ -4,6 +4,7 @@ slug: commands/xinfo-stream
 description: Returns information about a stream.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/xinfo-stream.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Stream</li><li>Complexity: O(1)</li><li>ACL: @read @slow @stream</li></ul>
 
@@ -174,4 +175,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xinfo-stream.md">valkey-doc/commands/xinfo-stream.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xinfo-stream.md">valkey-doc/commands/xinfo-stream.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/xinfo-stream.json">valkey/src/commands/xinfo-stream.json</a>.</p>

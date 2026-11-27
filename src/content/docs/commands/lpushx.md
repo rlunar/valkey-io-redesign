@@ -4,6 +4,7 @@ slug: commands/lpushx
 description: Prepends one or more elements to a list only when the list exists.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/lpushx.md
 ---
 <ul class="meta-strip"><li>Since 2.2.0</li><li>List</li><li>Complexity: O(1) for each element added, so O(N) to add N elements when the command is called with multiple arguments.</li><li>ACL: @fast @list @write</li></ul>
 
@@ -44,4 +45,4 @@ Integer: the length of the list after the push operation.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lpushx.md">valkey-doc/commands/lpushx.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lpushx.md">valkey-doc/commands/lpushx.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/lpushx.json">valkey/src/commands/lpushx.json</a>.</p>

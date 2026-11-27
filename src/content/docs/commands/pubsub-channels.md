@@ -4,6 +4,7 @@ slug: commands/pubsub-channels
 description: Returns the active channels.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/pubsub-channels.md
 ---
 <ul class="meta-strip"><li>Since 2.8.0</li><li>Pub/Sub</li><li>Complexity: O(N) where N is the number of active channels, and assuming constant time pattern matching (relatively short channels and patterns)</li><li>ACL: @pubsub @slow</li></ul>
 
@@ -24,4 +25,4 @@ Array of active channels, optionally matching the specified pattern.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pubsub-channels.md">valkey-doc/commands/pubsub-channels.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pubsub-channels.md">valkey-doc/commands/pubsub-channels.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/pubsub-channels.json">valkey/src/commands/pubsub-channels.json</a>.</p>

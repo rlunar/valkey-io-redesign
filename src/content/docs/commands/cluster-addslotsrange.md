@@ -4,10 +4,11 @@ slug: commands/cluster-addslotsrange
 description: Assigns new hash slot ranges to a node.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-addslotsrange.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Cluster</li><li>Complexity: O(N) where N is the total number of the slots between the start slot and end slot arguments.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
-<div class="syntax"><b>CLUSTER ADDSLOTSRANGE</b> start-slot end-slot [...]</div>
+<div class="syntax"><b>CLUSTER ADDSLOTSRANGE</b> start-slot end-slot [start-slot end-slot ...]</div>
 
 
 The `CLUSTER ADDSLOTSRANGE` is similar to the [`CLUSTER ADDSLOTS`](/commands/cluster-addslots/) command in that they both assign hash slots to nodes.
@@ -40,4 +41,4 @@ This command only works in cluster mode and is useful in the following Valkey Cl
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-addslotsrange.md">valkey-doc/commands/cluster-addslotsrange.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-addslotsrange.md">valkey-doc/commands/cluster-addslotsrange.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-addslotsrange.json">valkey/src/commands/cluster-addslotsrange.json</a>.</p>

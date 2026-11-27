@@ -4,6 +4,7 @@ slug: commands/rpushx
 description: Appends one or more elements to a list only when the list exists.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/rpushx.md
 ---
 <ul class="meta-strip"><li>Since 2.2.0</li><li>List</li><li>Complexity: O(1) for each element added, so O(N) to add N elements when the command is called with multiple arguments.</li><li>ACL: @fast @list @write</li></ul>
 
@@ -44,4 +45,4 @@ Integer: the length of the list after the push operation.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/rpushx.md">valkey-doc/commands/rpushx.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/rpushx.md">valkey-doc/commands/rpushx.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/rpushx.json">valkey/src/commands/rpushx.json</a>.</p>

@@ -4,8 +4,9 @@ slug: commands/zunionstore
 description: Stores the union of multiple sorted sets in a key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zunionstore.md
 ---
-<ul class="meta-strip"><li>Since 2.0.0</li><li>Sorted set</li><li>Complexity: O(N)+O(M log(M)) with N being the sum of the sizes of the input sorted sets, and M being the number of elements in the resulting sorted set.</li><li>ACL: @slow @sortedset @write</li></ul>
+<ul class="meta-strip"><li>Since 2.0.0</li><li>Sorted Set</li><li>Complexity: O(N)+O(M log(M)) with N being the sum of the sizes of the input sorted sets, and M being the number of elements in the resulting sorted set.</li><li>ACL: @slow @sortedset @write</li></ul>
 
 <div class="syntax"><b>ZUNIONSTORE</b> destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM | MIN | MAX]</div>
 
@@ -68,4 +69,4 @@ which option takes precedence.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zunionstore.md">valkey-doc/commands/zunionstore.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zunionstore.md">valkey-doc/commands/zunionstore.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zunionstore.json">valkey/src/commands/zunionstore.json</a>.</p>

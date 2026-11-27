@@ -4,8 +4,9 @@ slug: commands/zdiffstore
 description: Stores the difference of multiple sorted sets in a key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zdiffstore.md
 ---
-<ul class="meta-strip"><li>Since 6.2.0</li><li>Sorted set</li><li>Complexity: O(L + (N-K)log(N)) worst case where L is the total number of elements in all the sets, N is the size of the first set, and K is the size of the result set.</li><li>ACL: @slow @sortedset @write</li></ul>
+<ul class="meta-strip"><li>Since 6.2.0</li><li>Sorted Set</li><li>Complexity: O(L + (N-K)log(N)) worst case where L is the total number of elements in all the sets, N is the size of the first set, and K is the size of the result set.</li><li>ACL: @slow @sortedset @write</li></ul>
 
 <div class="syntax"><b>ZDIFFSTORE</b> destination numkeys key [key ...]</div>
 
@@ -44,4 +45,4 @@ Integer: the number of members in the resulting sorted set at _destination_.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zdiffstore.md">valkey-doc/commands/zdiffstore.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zdiffstore.md">valkey-doc/commands/zdiffstore.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zdiffstore.json">valkey/src/commands/zdiffstore.json</a>.</p>

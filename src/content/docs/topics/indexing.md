@@ -2,6 +2,7 @@
 title: Secondary indexing
 slug: topics/indexing
 description: Building secondary indexes in Valkey
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/indexing.md
 ---
 Valkey is not exactly a key-value store, since values can be complex data structures. However it has an external key-value shell: at API level data is addressed by the key name. It is fair to say that, natively, Valkey only offers *primary key access*. However since Valkey is a data structures server, its capabilities can be used for indexing, in order to create secondary indexes of different kinds, including composite (multi-column) indexes.
 

@@ -4,6 +4,7 @@ slug: commands/xack
 description: Returns the number of messages that were successfully acknowledged by the consumer group member of a stream.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/xack.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Stream</li><li>Complexity: O(1) for each message ID processed.</li><li>ACL: @fast @stream @write</li></ul>
 
@@ -41,4 +42,4 @@ Integer: The command returns the number of messages successfully acknowledged. C
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xack.md">valkey-doc/commands/xack.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xack.md">valkey-doc/commands/xack.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/xack.json">valkey/src/commands/xack.json</a>.</p>

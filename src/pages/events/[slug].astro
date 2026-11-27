@@ -1,0 +1,24 @@
+---
+// Port of templates/event-page.html: external events redirect, others show their page.
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import SimpleHero from '../../components/site/SimpleHero.astro';
+export async function getStaticPaths() {
+  return (await getCollection('events')).map((e) => ({ params: { slug: e.id }, props: { event: e } }));
+}
+const { event } = Astro.props;
+const { Content } = await render(event);
+const date = event.data.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const ext = event.data.externalUrl;
+---
+{ext ? (
+  <html lang="en"><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0; url=${ext}`} /><link rel="canonical" href={ext} /><title>{event.data.title}</title></head>
+  <body><p>Redirecting to <a href={ext}>{event.data.title}</a>.</p></body></html>
+) : (
+  <Page title={`${event.data.title} | Valkey events`} current="/community/" description={`${event.data.title}, ${date}${event.data.location ? `, ${event.data.location}` : ''}.`}>
+    <SimpleHero eyebrow="Event" title={event.data.title} lead={`${date}${event.data.location ? ` · ${event.data.location}` : ''}`}>
+      <nav class="crumbs" aria-label="Breadcrumb" style="margin-top:16px"><a href="/events/">Events</a></nav>
+    </SimpleHero>
+    <section class="block"><div class="wrap">{event.data.logo && <img src={event.data.logo} alt="" class="event-logo" />}<div class="prose event-single"><Content /></div></div></section>
+  </Page>
+)}

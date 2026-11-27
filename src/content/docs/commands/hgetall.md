@@ -4,6 +4,7 @@ slug: commands/hgetall
 description: Returns all fields and values in a hash.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hgetall.md
 ---
 <ul class="meta-strip"><li>Since 2.0.0</li><li>Hash</li><li>Complexity: O(N) where N is the size of the hash.</li><li>ACL: @hash @read @slow</li></ul>
 
@@ -34,4 +35,4 @@ Map of fields and their values stored in the hash, or an empty map when key does
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hgetall.md">valkey-doc/commands/hgetall.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hgetall.md">valkey-doc/commands/hgetall.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hgetall.json">valkey/src/commands/hgetall.json</a>.</p>

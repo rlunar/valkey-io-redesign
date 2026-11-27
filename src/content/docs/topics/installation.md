@@ -2,6 +2,7 @@
 title: Installation
 slug: topics/installation
 description: Install Valkey on Linux, macOS, and Windows
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/installation.md
 ---
 This is a an installation guide. You'll learn how to install, run, and experiment with the Valkey server process.
 

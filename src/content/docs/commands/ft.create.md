@@ -4,10 +4,11 @@ slug: commands/ft.create
 description: Creates an empty search index and initiates the backfill process
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/ft.create.md
 ---
-<ul class="meta-strip"><li>Valkey Search 1.0.0</li><li>Search</li><li>Complexity: Construction time O(N log N), where N is the number of indexed items</li><li>ACL: @fast @write @search</li></ul>
+<ul class="meta-strip"><li>Valkey Search 1.0.0</li><li>Search</li><li>Complexity: Construction time O(N log N), where N is the number of indexed items</li><li>ACL: @fast @write @search</li><li><a href="https://github.com/valkey-io/valkey-search">Module repo</a></li></ul>
 
-<div class="syntax"><b>FT.CREATE</b> index-name [ON HASH | JSON] [PREFIX count prefix [prefix ...]] [FILTER FILTER] [SCORE SCORE] [SCORE_FIELD field_name] [LANGUAGE LANGUAGE] [SKIPINITIALSCAN] [MINSTEMSIZE MINSTEMSIZE] [NOHL] [WITHOFFSETS | NOOFFSETS] [NOSTOPWORDS | STOPWORDS count word [word ...]] [PUNCTUATION PUNCTUATION] SCHEMA field-identifier [AS alias] &lt;NUMERIC | TAG [SEPARATOR separator] [CASESENSITIVE] | TEXT [NOSTEM] [WITHSUFFIXTRIE | NOSUFFIXTRIE] [WEIGHT weight] | VECTOR &lt;HNSW | FLAT&gt; attr_count &lt;TYPE FLOAT32 | FLOAT16 | BFLOAT16&gt; DIM dim &lt;DISTANCE_METRIC L2 | IP | COSINE&gt; [INITIAL_CAP initial_cap] [M m] [EF_CONSTRUCTION ef_construction] [EF_RUNTIME ef_runtime]&gt; [SORTABLE [UNF]] [...]</div>
+<div class="syntax"><b>FT.CREATE</b> index-name [ON HASH | JSON] [PREFIX count prefix [prefix ...]] [FILTER FILTER] [SCORE SCORE] [SCORE_FIELD field_name] [LANGUAGE LANGUAGE] [SKIPINITIALSCAN] [MINSTEMSIZE MINSTEMSIZE] [NOHL] [WITHOFFSETS | NOOFFSETS] [NOSTOPWORDS | STOPWORDS count word [word ...]] [PUNCTUATION PUNCTUATION] SCHEMA field-identifier [AS alias] &lt;NUMERIC | TAG [SEPARATOR separator] [CASESENSITIVE] | TEXT [NOSTEM] [WITHSUFFIXTRIE | NOSUFFIXTRIE] [WEIGHT weight] | VECTOR &lt;HNSW | FLAT&gt; attr_count &lt;TYPE FLOAT32 | FLOAT16 | BFLOAT16&gt; DIM dim &lt;DISTANCE_METRIC L2 | IP | COSINE&gt; [INITIAL_CAP initial_cap] [M m] [EF_CONSTRUCTION ef_construction] [EF_RUNTIME ef_runtime]&gt; [SORTABLE [UNF]] [field-identifier [AS alias] &lt;NUMERIC | TAG [SEPARATOR separator] [CASESENSITIVE] | TEXT [NOSTEM] [WITHSUFFIXTRIE | NOSUFFIXTRIE] [WEIGHT weight] | VECTOR &lt;HNSW | FLAT&gt; attr_count &lt;TYPE FLOAT32 | FLOAT16 | BFLOAT16&gt; DIM dim &lt;DISTANCE_METRIC L2 | IP | COSINE&gt; [INITIAL_CAP initial_cap] [M m] [EF_CONSTRUCTION ef_construction] [EF_RUNTIME ef_runtime]&gt; [SORTABLE [UNF]] ...]</div>
 
 
 The `FT.CREATE` command creates an empty index and may initiate the backfill process. Each index consists of a number of
@@ -200,4 +201,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/ft.create.md">valkey-doc/commands/ft.create.md</a> and <code>valkey-search</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/ft.create.md">valkey-doc/commands/ft.create.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-search/blob/main/src/commands/ft.create.json">valkey-search/src/commands/ft.create.json</a>.</p>

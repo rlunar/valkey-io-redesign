@@ -4,6 +4,7 @@ slug: commands/xackdel
 description: Acknowledge and (if possible) delete stream message(s).
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/xackdel.md
 ---
 <ul class="meta-strip"><li>Since 9.2.0</li><li>Stream</li><li>Complexity: O(1) for each single item to delete in the stream, regardless of the stream size</li><li>ACL: @fast @write @stream</li></ul>
 
@@ -59,4 +60,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xackdel.md">valkey-doc/commands/xackdel.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xackdel.md">valkey-doc/commands/xackdel.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/xackdel.json">valkey/src/commands/xackdel.json</a>.</p>

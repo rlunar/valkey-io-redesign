@@ -2,6 +2,7 @@
 title: Key eviction
 slug: topics/lru-cache
 description: Overview of Valkey key eviction policies (LRU, LFU, etc.)
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/lru-cache.md
 ---
 When Valkey is used as a cache, it is often convenient to let it automatically
 evict old data as you add new data. This behavior is well known in the

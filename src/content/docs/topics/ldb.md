@@ -2,6 +2,7 @@
 title: Debugging Lua scripts
 slug: topics/ldb
 description: How to use the built-in Lua debugger
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/ldb.md
 ---
 Valkey includes a complete Lua debugger, that can be
 used to make the task of writing complex Lua scripts much simpler.

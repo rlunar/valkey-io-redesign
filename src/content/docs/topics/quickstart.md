@@ -2,6 +2,7 @@
 title: Quick start guide
 slug: topics/quickstart
 description: Understand how to use basic Valkey data types
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/quickstart.md
 ---
 ## Getting Started with Valkey
 

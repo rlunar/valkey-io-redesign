@@ -4,6 +4,7 @@ slug: commands/del
 description: Deletes one or more keys.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/del.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Generic</li><li>Complexity: O(N) where N is the number of keys that will be removed. When a key to remove holds a value other than a string, the individual complexity for this key is O(M) where M is the number of elements in the list, set, sorted set or hash. Removing a single key that holds a string value is O(1).</li><li>ACL: @keyspace @slow @write</li></ul>
 
@@ -30,4 +31,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/del.md">valkey-doc/commands/del.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/del.md">valkey-doc/commands/del.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/del.json">valkey/src/commands/del.json</a>.</p>

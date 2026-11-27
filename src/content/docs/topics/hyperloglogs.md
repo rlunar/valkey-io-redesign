@@ -2,6 +2,7 @@
 title: HyperLogLog
 slug: topics/hyperloglogs
 description: HyperLogLog is a probabilistic data structure that estimates the cardinality of a set.
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/hyperloglogs.md
 ---
 HyperLogLog is a probabilistic data structure that estimates the cardinality of a set. As a probabilistic data structure, HyperLogLog trades perfect accuracy for efficient space utilization.
 

@@ -4,8 +4,9 @@ slug: commands/zremrangebylex
 description: Removes members in a sorted set within a lexicographical range. Deletes the sorted set if all members were removed.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zremrangebylex.md
 ---
-<ul class="meta-strip"><li>Since 2.8.9</li><li>Sorted set</li><li>Complexity: O(log(N)+M) with N being the number of elements in the sorted set and M the number of elements removed by the operation.</li><li>ACL: @slow @sortedset @write</li></ul>
+<ul class="meta-strip"><li>Since 2.8.9</li><li>Sorted Set</li><li>Complexity: O(log(N)+M) with N being the number of elements in the sorted set and M the number of elements removed by the operation.</li><li>ACL: @slow @sortedset @write</li></ul>
 
 <div class="syntax"><b>ZREMRANGEBYLEX</b> key min max</div>
 
@@ -47,4 +48,4 @@ Integer: the number of members removed.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zremrangebylex.md">valkey-doc/commands/zremrangebylex.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zremrangebylex.md">valkey-doc/commands/zremrangebylex.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zremrangebylex.json">valkey/src/commands/zremrangebylex.json</a>.</p>

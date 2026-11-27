@@ -1,0 +1,12 @@
+127.0.0.1:6379> GET product:42
+(nil)
+127.0.0.1:6379> SET product:42 "{\"name\":\"Lamp\",\"price\":30}" EX 300
+OK
+127.0.0.1:6379> GET product:42
+"{\"name\":\"Lamp\",\"price\":30}"
+127.0.0.1:6379> TTL product:42
+(integer) 300
+127.0.0.1:6379> DEL product:42
+(integer) 1
+127.0.0.1:6379> CONFIG SET maxmemory-policy allkeys-lru
+OK

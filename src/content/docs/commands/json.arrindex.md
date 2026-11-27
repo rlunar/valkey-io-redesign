@@ -4,8 +4,9 @@ slug: commands/json.arrindex
 description: Search for the first occurrence of a scalar JSON value in arrays located at the specified path. Indices out of range are adjusted.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/json.arrindex.md
 ---
-<ul class="meta-strip"><li>Valkey JSON 1.0.0</li><li>JSON</li><li>Complexity: O(N), where N is the length of the array.</li><li>ACL: @read @fast @json</li></ul>
+<ul class="meta-strip"><li>Valkey JSON 1.0.0</li><li>JSON</li><li>Complexity: O(N), where N is the length of the array.</li><li>ACL: @read @fast @json</li><li><a href="https://github.com/valkey-io/valkey-json">Module repo</a></li></ul>
 
 <div class="syntax"><b>JSON.ARRINDEX</b> key path json-scalar [start] [end]</div>
 
@@ -52,4 +53,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.arrindex.md">valkey-doc/commands/json.arrindex.md</a> and <code>valkey-json</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/json.arrindex.md">valkey-doc/commands/json.arrindex.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-json/blob/main/src/commands/json.arrindex.json">valkey-json/src/commands/json.arrindex.json</a>.</p>

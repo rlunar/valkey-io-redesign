@@ -4,6 +4,7 @@ slug: commands/smembers
 description: Returns all members of a set.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/smembers.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Set</li><li>Complexity: O(N) where N is the set cardinality.</li><li>ACL: @read @set @slow</li></ul>
 
@@ -32,4 +33,4 @@ Set: all members of the set.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/smembers.md">valkey-doc/commands/smembers.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/smembers.md">valkey-doc/commands/smembers.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/smembers.json">valkey/src/commands/smembers.json</a>.</p>

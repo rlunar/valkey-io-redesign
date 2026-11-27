@@ -1,0 +1,3 @@
+hello Ada, cart has 1 item(s)
+expires in 1800 s
+after logout: no session

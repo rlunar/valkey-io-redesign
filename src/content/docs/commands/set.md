@@ -4,6 +4,7 @@ slug: commands/set
 description: Sets the string value of a key, ignoring its type. The key is created if it doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/set.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>String</li><li>Complexity: O(1)</li><li>ACL: @slow @string @write</li></ul>
 
@@ -123,4 +124,4 @@ The script should be called with `EVAL ...script... 1 resource-name token-value`
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/set.md">valkey-doc/commands/set.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/set.md">valkey-doc/commands/set.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/set.json">valkey/src/commands/set.json</a>.</p>

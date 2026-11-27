@@ -1,0 +1,13 @@
+127.0.0.1:6379> XGROUP CREATE jobs workers $ MKSTREAM
+OK
+127.0.0.1:6379> XADD jobs * type email to ann@example.com
+"1700000000000-0"
+127.0.0.1:6379> XREADGROUP GROUP workers w1 COUNT 1 STREAMS jobs >
+1) 1) "jobs"
+   2) 1) 1) "1700000000000-0"
+         2) 1) "type"
+            2) "email"
+            3) "to"
+            4) "ann@example.com"
+127.0.0.1:6379> XACK jobs workers 1700000000000-0
+(integer) 1

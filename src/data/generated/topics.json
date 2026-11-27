@@ -200,7 +200,8 @@
   "admin": {
    "slug": "admin",
    "title": "Administration",
-   "description": "Advice for configuring and managing Valkey in production"
+   "description": "Advice for configuring and managing Valkey in production",
+   "review": true
   },
   "atomic-slot-migration": {
    "slug": "atomic-slot-migration",
@@ -275,17 +276,20 @@
   "distlock": {
    "slug": "distlock",
    "title": "Distributed Locks",
-   "description": "A distributed lock pattern with Valkey"
+   "description": "A distributed lock pattern with Valkey",
+   "review": true
   },
   "eval-intro": {
    "slug": "eval-intro",
    "title": "Scripting with Lua",
-   "description": "Executing Lua in Valkey"
+   "description": "Executing Lua in Valkey",
+   "review": true
   },
   "faq": {
    "slug": "faq",
    "title": "FAQ",
-   "description": "Commonly asked questions when getting started with Valkey"
+   "description": "Commonly asked questions when getting started with Valkey",
+   "review": true
   },
   "forkless": {
    "slug": "forkless",
@@ -295,7 +299,8 @@
   "functions-intro": {
    "slug": "functions-intro",
    "title": "Functions",
-   "description": "Scripting with functions stored on the server"
+   "description": "Scripting with functions stored on the server",
+   "review": true
   },
   "geospatial": {
    "slug": "geospatial",
@@ -305,12 +310,14 @@
   "hashes": {
    "slug": "hashes",
    "title": "Hashes",
-   "description": "Introduction to Hashes"
+   "description": "Introduction to Hashes",
+   "review": true
   },
   "history": {
    "slug": "history",
    "title": "History",
-   "description": "How the Valkey project started"
+   "description": "How the Valkey project started",
+   "review": true
   },
   "hotkeys": {
    "slug": "hotkeys",
@@ -380,7 +387,8 @@
   "latency": {
    "slug": "latency",
    "title": "Diagnosing latency issues",
-   "description": "Finding the causes of slow responses"
+   "description": "Finding the causes of slow responses",
+   "review": true
   },
   "ldap": {
    "slug": "ldap",
@@ -405,7 +413,8 @@
   "lua-api": {
    "slug": "lua-api",
    "title": "Lua API reference",
-   "description": "Executing Lua in Valkey"
+   "description": "Executing Lua in Valkey",
+   "review": true
   },
   "mass-insertion": {
    "slug": "mass-insertion",

@@ -4,6 +4,7 @@ slug: commands/lmove
 description: Returns an element after popping it from one list and pushing it to another. Deletes the list if the last element was moved.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/lmove.md
 ---
 <ul class="meta-strip"><li>Since 6.2.0</li><li>List</li><li>Complexity: O(1)</li><li>ACL: @list @slow @write</li></ul>
 
@@ -102,4 +103,4 @@ processed at the next iteration.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lmove.md">valkey-doc/commands/lmove.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lmove.md">valkey-doc/commands/lmove.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/lmove.json">valkey/src/commands/lmove.json</a>.</p>

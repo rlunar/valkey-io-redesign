@@ -1,6 +1,9 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import fs from 'node:fs';
+import { satteri } from '@astrojs/markdown-satteri';
+import { satteriGlossary } from './src/lib/rehype-glossary.mjs';
+import { satteriSinceBadges } from './src/lib/since-badges.mjs';
 
 // Sidebar built from the imported content (scripts/import-content.mjs).
 const readJson = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), 'utf8'));
@@ -8,7 +11,7 @@ const commandData = readJson('./src/data/generated/commands.json');
 const topicData = readJson('./src/data/generated/topics.json');
 const commandSidebar = {
   label: 'Commands',
-  collapsed: false,
+  collapsed: true,
   items: [
     { label: 'All commands', link: '/commands/' },
     ...commandData.groups.map((g) => ({ label: g.name, link: `/commands/?group=${encodeURIComponent(g.name)}`, badge: { text: String(g.count), variant: 'default' } })),
@@ -36,9 +39,18 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Aliases and redirects from the Zola site (valkey-io.github.io content front matter).
+  redirects: {
+    '/slack': 'https://join.slack.com/t/valkey-oss-developer/shared_invite/zt-2nxs51chx-EB9hu9Qdch3GMfRcztTSkQ',
+    '/docs/topics': '/topics/',
+  },
+  // Topic pages: "Available since" badges (src/lib/since-badges.mjs) and glossary
+  // hover definitions on topic and tutorial pages (src/data/glossary.mjs).
+  markdown: { processor: satteri({ hastPlugins: [satteriSinceBadges(), satteriGlossary()] }) },
   integrations: [
     starlight({
       title: 'Valkey',
+      favicon: '/img/favicon/favicon-32x32.png',
       description: 'Valkey documentation: commands and topics.',
       disable404Route: false,
       // Site-wide search-ahead (src/components/SiteSearch.astro) replaces Pagefind.
@@ -47,9 +59,13 @@ export default defineConfig({
       customCss: ['./src/styles/tokens.css', './src/styles/starlight.css'],
       components: {
         Header: './src/components/StarHeader.astro',
-        Footer: './src/components/StarFooter.astro',
+        PageTitle: './src/components/StarPageTitle.astro',
+        Sidebar: './src/components/StarSidebar.astro',
       },
       sidebar: [topicSidebar, commandSidebar],
+      routeMiddleware: './src/routeData.ts',
+      // Per-page editUrl comes from the imported frontmatter (valkey-doc edit links).
+      editLink: { baseUrl: 'https://github.com/valkey-io/valkey-doc/edit/main/' },
     }),
   ],
 });

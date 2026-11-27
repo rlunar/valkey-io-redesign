@@ -4,8 +4,9 @@ slug: commands/bf.reserve
 description: Creates an empty bloom filter with the specified properties
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bf.reserve.md
 ---
-<ul class="meta-strip"><li>Valkey Bloom 1.0.0</li><li>Bloom filter</li><li>Complexity: O(1)</li><li>ACL: @fast @write @bloom</li></ul>
+<ul class="meta-strip"><li>Valkey Bloom 1.0.0</li><li>Bloom filter</li><li>Complexity: O(1)</li><li>ACL: @fast @write @bloom</li><li><a href="https://github.com/valkey-io/valkey-bloom">Module repo</a></li></ul>
 
 <div class="syntax"><b>BF.RESERVE</b> key error_rate capacity [EXPANSION expansion] [NONSCALING]</div>
 
@@ -46,4 +47,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bf.reserve.md">valkey-doc/commands/bf.reserve.md</a> and <code>valkey-bloom</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bf.reserve.md">valkey-doc/commands/bf.reserve.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-bloom/blob/main/src/commands/bf.reserve.json">valkey-bloom/src/commands/bf.reserve.json</a>.</p>

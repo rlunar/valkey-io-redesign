@@ -2,6 +2,7 @@
 title: Keyspace
 slug: topics/keyspace
 description: "Managing keys in Valkey: Key expiration, scanning, altering and querying the key space"
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/keyspace.md
 ---
 Valkey keys are binary safe; this means that you can use any binary sequence as a
 key, from a string like "foo" to the content of a JPEG file.

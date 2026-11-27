@@ -4,6 +4,7 @@ slug: commands/unsubscribe
 description: Stops listening to messages posted to channels.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/unsubscribe.md
 ---
 <ul class="meta-strip"><li>Since 2.0.0</li><li>Pub/Sub</li><li>Complexity: O(N) where N is the number of channels to unsubscribe.</li><li>ACL: @pubsub @slow</li></ul>
 
@@ -24,4 +25,4 @@ When successful, this command doesn't return anything. Instead, for each channel
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/unsubscribe.md">valkey-doc/commands/unsubscribe.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/unsubscribe.md">valkey-doc/commands/unsubscribe.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/unsubscribe.json">valkey/src/commands/unsubscribe.json</a>.</p>

@@ -2,6 +2,7 @@
 title: Cluster tutorial
 slug: topics/cluster-tutorial
 description: Horizontal scaling with Valkey Cluster
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/cluster-tutorial.md
 ---
 Valkey scales horizontally with a deployment topology called Valkey Cluster. 
 This topic will teach you how to set up, test, and operate Valkey Cluster in production.

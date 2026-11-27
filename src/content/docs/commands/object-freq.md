@@ -4,6 +4,7 @@ slug: commands/object-freq
 description: Returns the logarithmic access frequency counter of an object.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/object-freq.md
 ---
 <ul class="meta-strip"><li>Since 4.0.0</li><li>Generic</li><li>Complexity: O(1)</li><li>ACL: @keyspace @read @slow</li></ul>
 
@@ -24,4 +25,4 @@ Null: if _key_ doesn't exist.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/object-freq.md">valkey-doc/commands/object-freq.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/object-freq.md">valkey-doc/commands/object-freq.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/object-freq.json">valkey/src/commands/object-freq.json</a>.</p>

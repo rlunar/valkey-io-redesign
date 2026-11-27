@@ -4,6 +4,7 @@ slug: commands/slowlog-get
 description: Returns the slow log's entries.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/slowlog-get.md
 ---
 <ul class="meta-strip"><li>Since 2.2.12</li><li>Server</li><li>Complexity: O(N) where N is the number of entries returned</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -50,4 +51,4 @@ Array of slow log entries per the above format.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/slowlog-get.md">valkey-doc/commands/slowlog-get.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/slowlog-get.md">valkey-doc/commands/slowlog-get.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/slowlog-get.json">valkey/src/commands/slowlog-get.json</a>.</p>

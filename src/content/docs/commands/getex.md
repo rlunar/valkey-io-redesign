@@ -4,6 +4,7 @@ slug: commands/getex
 description: Returns the string value of a key after setting its expiration time.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/getex.md
 ---
 <ul class="meta-strip"><li>Since 6.2.0</li><li>String</li><li>Complexity: O(1)</li><li>ACL: @fast @string @write</li></ul>
 
@@ -46,4 +47,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/getex.md">valkey-doc/commands/getex.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/getex.md">valkey-doc/commands/getex.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/getex.json">valkey/src/commands/getex.json</a>.</p>

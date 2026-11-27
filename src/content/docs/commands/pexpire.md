@@ -4,6 +4,7 @@ slug: commands/pexpire
 description: Sets the expiration time of a key in milliseconds.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/pexpire.md
 ---
 <ul class="meta-strip"><li>Since 2.6.0</li><li>Generic</li><li>Complexity: O(1)</li><li>ACL: @fast @keyspace @write</li></ul>
 
@@ -62,4 +63,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pexpire.md">valkey-doc/commands/pexpire.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pexpire.md">valkey-doc/commands/pexpire.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/pexpire.json">valkey/src/commands/pexpire.json</a>.</p>

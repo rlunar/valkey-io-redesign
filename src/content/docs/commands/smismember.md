@@ -4,6 +4,7 @@ slug: commands/smismember
 description: Determines whether multiple members belong to a set.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/smismember.md
 ---
 <ul class="meta-strip"><li>Since 6.2.0</li><li>Set</li><li>Complexity: O(N) where N is the number of elements being checked for membership</li><li>ACL: @fast @read @set</li></ul>
 
@@ -32,4 +33,4 @@ Array representing the membership of the given elements, in the same order as th
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/smismember.md">valkey-doc/commands/smismember.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/smismember.md">valkey-doc/commands/smismember.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/smismember.json">valkey/src/commands/smismember.json</a>.</p>

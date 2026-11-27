@@ -4,6 +4,7 @@ slug: commands/cluster-count-failure-reports
 description: Returns the number of active failure reports for a node. No new reports are created once the node is marked as failed.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-count-failure-reports.md
 ---
 <ul class="meta-strip"><li>Since 3.0.0</li><li>Cluster</li><li>Complexity: O(N) where N is the number of failure reports</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -42,4 +43,4 @@ Integer: the number of active failure reports for the node.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-count-failure-reports.md">valkey-doc/commands/cluster-count-failure-reports.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-count-failure-reports.md">valkey-doc/commands/cluster-count-failure-reports.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-count-failure-reports.json">valkey/src/commands/cluster-count-failure-reports.json</a>.</p>

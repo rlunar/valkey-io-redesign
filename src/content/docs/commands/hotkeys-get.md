@@ -4,6 +4,7 @@ slug: commands/hotkeys-get
 description: Get the hottest keys from the last completed window, ordered by estimated QPS descending
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hotkeys-get.md
 ---
 <ul class="meta-strip"><li>Since 9.2.0</li><li>Server</li><li>Complexity: O(N) where N is the number of hot keys in the history</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -69,4 +70,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hotkeys-get.md">valkey-doc/commands/hotkeys-get.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hotkeys-get.md">valkey-doc/commands/hotkeys-get.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hotkeys-get.json">valkey/src/commands/hotkeys-get.json</a>.</p>

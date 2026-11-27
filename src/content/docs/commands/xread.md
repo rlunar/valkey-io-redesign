@@ -4,6 +4,7 @@ slug: commands/xread
 description: Returns messages from multiple streams with IDs greater than the ones requested. Blocks until a message is available otherwise.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/xread.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Stream</li><li>ACL: @blocking @read @slow @stream</li></ul>
 
@@ -222,4 +223,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xread.md">valkey-doc/commands/xread.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xread.md">valkey-doc/commands/xread.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/xread.json">valkey/src/commands/xread.json</a>.</p>

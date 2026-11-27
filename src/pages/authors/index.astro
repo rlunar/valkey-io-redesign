@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { getPosts } from '../../lib/blog';
+const authors = (await getCollection('authors')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const posts = await getPosts();
+const count = (id: string) => posts.filter((p) => p.data.authors.includes(id)).length;
+---
+<Page title="Authors | Valkey" current="/blog/" description="People who write for the Valkey blog.">
+  <section class="hero compact"><div class="wrap"><div>
+    <p class="eyebrow">Blog</p><h1>Authors</h1>
+    <p class="lead">{authors.length} people have written for the Valkey blog.</p>
+  </div></div></section>
+  <section class="block"><div class="wrap">
+    <div class="grid g4">
+      {authors.map((a) => (
+        <a class="card author-card" href={`/authors/${a.id}/`}>
+          {a.data.photo ? <img src={a.data.photo} alt="" loading="lazy" /> : <span class="avatar">{a.data.name.slice(0, 1)}</span>}
+          <h3>{a.data.name}</h3>
+          <p>{count(a.id)} post{count(a.id) === 1 ? '' : 's'}</p>
+        </a>
+      ))}
+    </div>
+  </div></section>
+</Page>

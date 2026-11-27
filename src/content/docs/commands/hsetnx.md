@@ -4,6 +4,7 @@ slug: commands/hsetnx
 description: Sets the value of a field in a hash only when the field doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hsetnx.md
 ---
 <ul class="meta-strip"><li>Since 2.0.0</li><li>Hash</li><li>Complexity: O(1)</li><li>ACL: @fast @hash @write</li></ul>
 
@@ -35,4 +36,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hsetnx.md">valkey-doc/commands/hsetnx.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hsetnx.md">valkey-doc/commands/hsetnx.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hsetnx.json">valkey/src/commands/hsetnx.json</a>.</p>

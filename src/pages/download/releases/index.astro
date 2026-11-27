@@ -1,0 +1,29 @@
+---
+import Page from '../../../layouts/Page.astro';
+import SimpleHero from '../../../components/site/SimpleHero.astro';
+import SupportTable from '../../../components/releases/SupportTable.astro';
+import SupportBadge from '../../../components/releases/SupportBadge.astro';
+import { isPrerelease, line, releases, statusOfLine, support } from '../../../lib/releases';
+const rowOf = (l: string) => support.find((s) => s.line === l);
+const lines = Object.entries(Object.groupBy(releases, line));
+---
+<Page title="Releases | Valkey" current="/download/" description="All Valkey releases, including security fixes for previous versions.">
+  <SimpleHero eyebrow="Download" title="Valkey releases" lead={`${releases.length} releases across ${lines.length} release lines, newest first.`} />
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head" id="support"><p class="kicker">Support</p><h2>Which versions get fixes</h2></div>
+      <SupportTable />
+      <div class="section-head" style="margin-top:56px"><p class="kicker">History</p><h2>Every release</h2></div>
+      <div class="grid g3">
+        {lines.map(([l, list]) => (
+          <div class="card">
+            <h3 class="line-head">{l}.x {rowOf(l!) ? <SupportBadge row={rowOf(l!)!} status={statusOfLine(rowOf(l!)!)} /> : <span class="support-badge eol">Pre-release</span>}</h3>
+            <ul class="release-list">
+              {list!.map((r) => <li><a href={`/download/releases/${r.slug}/`}>{r.tag}</a>{isPrerelease(r) && <span class="tag">pre-release</span>} <small>{r.date}</small></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Page>

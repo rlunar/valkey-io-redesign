@@ -2,6 +2,7 @@
 title: Command arguments
 slug: topics/command-arguments
 description: How Valkey commands expose their documentation programmatically
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/command-arguments.md
 ---
 The `COMMAND DOCS` command returns documentation-focused information about available Valkey commands.
 The map reply that the command returns includes the _arguments_ key.

@@ -4,6 +4,7 @@ slug: commands/getrange
 description: Returns a substring of the string stored at a key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/getrange.md
 ---
 <ul class="meta-strip"><li>Since 2.4.0</li><li>String</li><li>Complexity: O(N) where N is the length of the returned string. The complexity is ultimately determined by the returned length, but because creating a substring from an existing string is very cheap, it can be considered O(1) for small strings.</li><li>ACL: @read @slow @string</li></ul>
 
@@ -40,4 +41,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/getrange.md">valkey-doc/commands/getrange.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/getrange.md">valkey-doc/commands/getrange.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/getrange.json">valkey/src/commands/getrange.json</a>.</p>

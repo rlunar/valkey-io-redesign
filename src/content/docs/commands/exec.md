@@ -4,10 +4,11 @@ slug: commands/exec
 description: Executes all commands in a transaction if conditions match.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/exec.md
 ---
 <ul class="meta-strip"><li>Since 1.2.0</li><li>Transactions</li><li>Complexity: O(N) for N conditions, plus the complexity of commands in the transaction</li><li>ACL: @slow @transaction</li></ul>
 
-<div class="syntax"><b>EXEC</b> [IFEQ key value | IFNE key value | NX nonexisting-key | XX existing-key [...]]</div>
+<div class="syntax"><b>EXEC</b> [IFEQ key value | IFNE key value | NX nonexisting-key | XX existing-key [IFEQ key value | IFNE key value | NX nonexisting-key | XX existing-key ...]]</div>
 
 
 Executes all previously queued commands in a [transaction][tt] and restores the
@@ -75,4 +76,4 @@ QUEUED
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/exec.md">valkey-doc/commands/exec.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/exec.md">valkey-doc/commands/exec.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/exec.json">valkey/src/commands/exec.json</a>.</p>

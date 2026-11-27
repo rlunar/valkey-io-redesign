@@ -4,13 +4,14 @@ slug: commands/cluster-slaves
 description: Lists the replica nodes of a primary node.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-slaves.md
 ---
 <ul class="meta-strip"><li>Since 3.0.0</li><li>Cluster</li><li>Complexity: O(N) where N is the number of replicas.</li><li>ACL: @admin @dangerous @slow</li><li>Deprecated since 5.0.0</li></ul>
 
 <div class="syntax"><b>CLUSTER SLAVES</b> node-id</div>
 
 :::caution[Deprecated]
-This command is deprecated. Use `CLUSTER REPLICAS` instead.
+Instead of `CLUSTER SLAVES`, use `CLUSTER REPLICAS`.
 :::
 
 **A note about the word slave used in this man page and command name**: the Valkey project no longer uses the words "master" and "slave". Please use the new command `CLUSTER REPLICAS`. The command `CLUSTER SLAVES` will continue to work for backward compatibility.
@@ -33,4 +34,4 @@ Array of replica nodes replicating from the specified primary node provided in t
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-slaves.md">valkey-doc/commands/cluster-slaves.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-slaves.md">valkey-doc/commands/cluster-slaves.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-slaves.json">valkey/src/commands/cluster-slaves.json</a>.</p>

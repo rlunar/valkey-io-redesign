@@ -4,6 +4,7 @@ slug: commands/xdelex
 description: Delete stream message(s) with extended options
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/xdelex.md
 ---
 <ul class="meta-strip"><li>Since 9.2.0</li><li>Stream</li><li>Complexity: O(1) for each single item to delete in the stream, regardless of the stream size</li><li>ACL: @fast @write @stream</li></ul>
 
@@ -52,4 +53,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xdelex.md">valkey-doc/commands/xdelex.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xdelex.md">valkey-doc/commands/xdelex.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/xdelex.json">valkey/src/commands/xdelex.json</a>.</p>

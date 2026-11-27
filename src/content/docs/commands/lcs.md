@@ -4,6 +4,7 @@ slug: commands/lcs
 description: Finds the longest common substring.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/lcs.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>String</li><li>Complexity: O(N*M) where N and M are the lengths of s1 and s2, respectively</li><li>ACL: @read @slow @string</li></ul>
 
@@ -92,4 +93,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lcs.md">valkey-doc/commands/lcs.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lcs.md">valkey-doc/commands/lcs.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/lcs.json">valkey/src/commands/lcs.json</a>.</p>

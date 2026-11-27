@@ -1,0 +1,11 @@
+---
+// Port of valkey-io.github.io content/integrations/_index.md (template libraries.html, kind = "integrations").
+import Page from '../layouts/Page.astro';
+import SimpleHero from '../components/site/SimpleHero.astro';
+import LibraryCatalog from '../components/LibraryCatalog.astro';
+import data from '../data/generated/libraries.json';
+---
+<Page title="Integrations | Valkey" current="/integrations/" description="Frameworks, job queues, AI libraries and operations tools that work with Valkey.">
+  <SimpleHero eyebrow="Integrations" title="Integrations" lead={`Frameworks, job queues, AI libraries, and operations tools that work with Valkey. ${data.integrations.length} integrations.`} />
+  <section class="block"><div class="wrap"><LibraryCatalog kind="integrations" /></div></section>
+</Page>

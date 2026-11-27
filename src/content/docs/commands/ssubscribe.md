@@ -4,6 +4,7 @@ slug: commands/ssubscribe
 description: Listens for messages published to shard channels.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/ssubscribe.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Pub/Sub</li><li>Complexity: O(N) where N is the number of shard channels to subscribe to.</li><li>ACL: @pubsub @slow</li></ul>
 
@@ -38,4 +39,4 @@ Reading messages... (press Ctrl-C to quit)
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/ssubscribe.md">valkey-doc/commands/ssubscribe.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/ssubscribe.md">valkey-doc/commands/ssubscribe.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/ssubscribe.json">valkey/src/commands/ssubscribe.json</a>.</p>

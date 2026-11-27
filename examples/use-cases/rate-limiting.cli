@@ -1,0 +1,8 @@
+127.0.0.1:6379> INCR rate:user:42
+(integer) 1
+127.0.0.1:6379> EXPIRE rate:user:42 60 NX
+(integer) 1
+127.0.0.1:6379> INCR rate:user:42
+(integer) 2
+127.0.0.1:6379> TTL rate:user:42
+(integer) 60

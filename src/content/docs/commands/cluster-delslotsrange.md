@@ -4,10 +4,11 @@ slug: commands/cluster-delslotsrange
 description: Sets hash slot ranges as unbound for a node.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-delslotsrange.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Cluster</li><li>Complexity: O(N) where N is the total number of the slots between the start slot and end slot arguments.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
-<div class="syntax"><b>CLUSTER DELSLOTSRANGE</b> start-slot end-slot [...]</div>
+<div class="syntax"><b>CLUSTER DELSLOTSRANGE</b> start-slot end-slot [start-slot end-slot ...]</div>
 
 
 The `CLUSTER DELSLOTSRANGE` command is similar to the [`CLUSTER DELSLOTS`](/commands/cluster-delslots/) command in that they both remove hash slots from the node.
@@ -44,4 +45,4 @@ and mainly exists for API completeness.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-delslotsrange.md">valkey-doc/commands/cluster-delslotsrange.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-delslotsrange.md">valkey-doc/commands/cluster-delslotsrange.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-delslotsrange.json">valkey/src/commands/cluster-delslotsrange.json</a>.</p>

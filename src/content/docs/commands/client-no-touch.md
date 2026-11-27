@@ -4,6 +4,7 @@ slug: commands/client-no-touch
 description: Controls whether commands sent by the client affect the LRU/LFU of accessed keys.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/client-no-touch.md
 ---
 <ul class="meta-strip"><li>Since 7.2.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @connection @slow</li></ul>
 
@@ -22,4 +23,4 @@ When turned off, the client touches LFU/LRU stats just as a normal client.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-no-touch.md">valkey-doc/commands/client-no-touch.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-no-touch.md">valkey-doc/commands/client-no-touch.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/client-no-touch.json">valkey/src/commands/client-no-touch.json</a>.</p>

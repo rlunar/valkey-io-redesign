@@ -4,6 +4,7 @@ slug: commands/script-load
 description: Loads a server-side Lua script to the script cache.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/script-load.md
 ---
 <ul class="meta-strip"><li>Since 2.6.0</li><li>Scripting and Functions</li><li>Complexity: O(N) with N being the length in bytes of the script body.</li><li>ACL: @scripting @slow</li></ul>
 
@@ -34,4 +35,4 @@ String: the SHA1 digest of the script added into the script cache.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/script-load.md">valkey-doc/commands/script-load.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/script-load.md">valkey-doc/commands/script-load.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/script-load.json">valkey/src/commands/script-load.json</a>.</p>

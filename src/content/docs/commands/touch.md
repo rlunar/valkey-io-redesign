@@ -4,6 +4,7 @@ slug: commands/touch
 description: Returns the number of existing keys out of those specified after updating the time they were last accessed.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/touch.md
 ---
 <ul class="meta-strip"><li>Since 3.2.1</li><li>Generic</li><li>Complexity: O(N) where N is the number of keys that will be touched.</li><li>ACL: @fast @keyspace @read</li></ul>
 
@@ -30,4 +31,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/touch.md">valkey-doc/commands/touch.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/touch.md">valkey-doc/commands/touch.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/touch.json">valkey/src/commands/touch.json</a>.</p>

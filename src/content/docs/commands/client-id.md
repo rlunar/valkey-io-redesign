@@ -4,6 +4,7 @@ slug: commands/client-id
 description: Returns the unique client ID of the connection.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/client-id.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @connection @slow</li></ul>
 
@@ -32,4 +33,4 @@ Integer: the ID of the client.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-id.md">valkey-doc/commands/client-id.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-id.md">valkey-doc/commands/client-id.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/client-id.json">valkey/src/commands/client-id.json</a>.</p>

@@ -4,6 +4,7 @@ slug: commands/copy
 description: Copies the value of a key to a new key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/copy.md
 ---
 <ul class="meta-strip"><li>Since 6.2.0</li><li>Generic</li><li>Complexity: O(N) worst case for collections, where N is the number of nested items. O(1) for string values.</li><li>ACL: @keyspace @slow @write</li></ul>
 
@@ -42,4 +43,4 @@ GET clone
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/copy.md">valkey-doc/commands/copy.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/copy.md">valkey-doc/commands/copy.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/copy.json">valkey/src/commands/copy.json</a>.</p>

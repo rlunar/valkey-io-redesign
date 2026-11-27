@@ -3,7 +3,7 @@
 // docs/02-unified-site-plan.md: read source repos at their checked-out commit,
 // normalize, validate, and write plain Markdown + JSON the site builds from.
 //
-// Usage: node scripts/import-content.mjs [--repos DIR] [--only commands,topics,blog,planet] [--offline]
+// Usage: node scripts/import-content.mjs [--repos DIR] [--only commands,topics,blog,site,planet] [--offline]
 //   --repos   directory holding the sibling checkouts (default: ../..)
 //   --offline skip the network fetch for Planet and keep the last snapshot
 //
@@ -11,92 +11,38 @@
 //   commands  valkey-doc/commands/*.md + command JSON from valkey and the module repos
 //   topics    valkey-doc/topics/*.md (+ images), grouped by valkey-doc/topics/index.md
 //   blog      valkey-io.github.io/content/blog (+ authors, images)
+//   site      valkey-io.github.io: releases, events, clients + integrations (_data/libraries), participants,
+//             TSC, performance, Try Valkey, community subpages, connect, code of conduct
 //   planet    https://planet.valkey.io/atom.xml
 //
 // Output is committed, so a deploy does not need the source checkouts.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { parse as parseYaml, stringify as toYaml } from 'yaml';
+import { parse as parseYaml } from 'yaml';
 import { parse as parseToml } from 'smol-toml';
+import { buildCommandPage, fixFences, frontmatter, normalizeSource, rewriteDocLinks, splitYamlFrontmatter, summarizeGroups } from './lib/commands.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : dflt; };
 const REPOS = path.resolve(opt('repos', '../..'));
-const ONLY = new Set((opt('only', 'commands,topics,blog,planet')).split(','));
+const ONLY = new Set((opt('only', 'commands,topics,blog,site,planet')).split(','));
 const OFFLINE = args.includes('--offline');
 const ROOT = process.cwd();
 const GEN = path.join(ROOT, 'src/data/generated');
 const repo = (name) => path.join(REPOS, name);
-const sha = (dir) => { try { return execFileSync('git', ['-C', dir, 'rev-parse', '--short', 'HEAD']).toString().trim(); } catch { return 'unknown'; } };
+const git = (dir, ...a) => { try { return execFileSync('git', ['-C', dir, ...a], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } };
+const sha = (dir) => git(dir, 'rev-parse', '--short', 'HEAD') || 'unknown';
 const write = (file, text) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); };
 const writeJson = (name, data) => write(path.join(GEN, name), JSON.stringify(data, null, 1) + '\n');
 const rmrf = (dir) => fs.rmSync(dir, { recursive: true, force: true });
 const copy = (from, to) => { if (fs.existsSync(from)) { fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); return true; } return false; };
-// Code fence languages: lowercase ("C" -> "c") and map aliases the highlighter lacks.
-const FENCE_ALIAS = { conf: 'ini', 'valkey-cli': 'text', cli: 'text', redis: 'text' };
-const fixFences = (md) => md.replace(/^(\s*(?:```|~~~))([A-Za-z][\w+-]*)/gm, (_, f, lang) => f + (FENCE_ALIAS[lang.toLowerCase()] ?? lang.toLowerCase()));
-const frontmatter = (data) => `---\n${toYaml(data, { lineWidth: 0 })}---\n`;
 const warnings = [];
 const warn = (m) => warnings.push(m);
 const sources = {};
-// Strip a UTF-8 BOM, normalize CRLF and drop blank lines before frontmatter.
-const read = (f) => fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/^\s+(?=---|\+\+\+)/, '');
-
-function splitYamlFrontmatter(raw) {
-  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-  if (!m) return [{}, raw];
-  return [parseYaml(m[1]) ?? {}, raw.slice(m[0].length)];
-}
-
-// Markdown link rewriting shared by commands and topics (valkey-doc conventions).
-function rewriteDocLinks(md, { from, imagePrefix, images }) {
-  // Images first: ![alt](foo.png) and <img src="foo.png"> relative to the doc.
-  md = md.replace(/(!\[[^\]]*\]\()([^)\s]+)(\))/g, (all, a, url, b) => {
-    if (/^(https?:|\/|#|data:)/.test(url)) return all;
-    images.add(url.replace(/^\.\//, ''));
-    return `${a}${imagePrefix}${url.replace(/^\.\//, '')}${b}`;
-  });
-  md = md.replace(/(<img[^>]*\ssrc=")([^"]+)(")/g, (all, a, url, b) => {
-    if (/^(https?:|\/|data:)/.test(url)) return all;
-    images.add(url.replace(/^\.\//, ''));
-    return `${a}${imagePrefix}${url.replace(/^\.\//, '')}${b}`;
-  });
-  // Links: [text](target) and reference definitions [id]: target
-  const fix = (url) => {
-    const [p, hash = ''] = url.split('#');
-    const h = hash ? `#${hash}` : '';
-    let m;
-    if ((m = p.match(/^https?:\/\/valkey\.io\/(topics|commands)\/([^/]+)\/?$/))) return `/${m[1]}/${m[2]}/${h}`;
-    if (/^(https?:|mailto:|\/)/.test(p) || p === '') return url;
-    if ((m = p.match(/^\.\.\/(commands|topics)\/([^/]+?)(\.md)?\/?$/))) return `/${m[1]}/${m[2].toLowerCase()}/${h}`;
-    if ((m = p.match(/^\.\.\/(commands|topics)\/?$/))) return `/${m[1]}/${h}`;
-    if ((m = p.match(/^\.\.\/clients\/?/))) return `https://valkey.io/clients/${h}`;
-    if (/^(?:\.\/)?index\.md$/.test(p)) return `/${from}/${h}`;
-    if ((m = p.match(/^(?:\.\/)?([^/]+?)\.md$/))) return `/${from}/${m[1].toLowerCase()}/${h}`;
-    return url;
-  };
-  md = md.replace(/(\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g, (all, a, url, b) => `${a}${fix(url)}${b}`);
-  md = md.replace(/^(\s*\[[^\]]+\]:\s*)(\S+)/gm, (all, a, url) => `${a}${fix(url)}`);
-  return md;
-}
-
-// ---------------------------------------------------------------- commands
-function syntax(name, args = []) {
-  const one = (a) => {
-    let s;
-    if (a.type === 'pure-token') s = a.token;
-    else if (a.type === 'oneof') s = (a.arguments ?? []).map(one).join(' | ');
-    else if (a.type === 'block') s = (a.arguments ?? []).map(one).join(' ');
-    else s = a.display_text ?? a.name;
-    if (a.token && a.type !== 'pure-token') s = `${a.token} ${s}`;
-    if (a.type === 'oneof' && !a.optional) s = `<${s}>`;
-    if (a.multiple) s = `${s} [${a.multiple_token && a.token ? `${a.token} ` : ''}${a.type === 'block' || a.type === 'oneof' ? '...' : `${a.display_text ?? a.name} ...`}]`;
-    if (a.optional) s = `[${s}]`;
-    return s;
-  };
-  return [name, ...args.map(one)].join(' ');
-}
+// Full commit per source repo, so CI can check out the same inputs (see the drift check).
+const commits = {};
+const read = (f) => normalizeSource(fs.readFileSync(f, 'utf8'));
 
 function importCommands(groupsJson) {
   const doc = repo('valkey-doc');
@@ -107,64 +53,41 @@ function importCommands(groupsJson) {
     ['valkey-search', path.join(repo('valkey-search'), 'src/commands'), 'Valkey Search'],
     ['valkey-large-object', path.join(repo('valkey-large-object'), 'src/commands'), 'Valkey Large Object'],
   ];
-  for (const [n, d] of jsonDirs) sources[n] = sha(path.dirname(path.dirname(d)));
-  sources['valkey-doc'] = sha(doc);
+  for (const [n, d] of [...jsonDirs, ['valkey-doc', path.join(doc, 'x/x')]]) {
+    const dir = path.dirname(path.dirname(d));
+    sources[n] = sha(dir);
+    commits[n] = git(dir, 'rev-parse', 'HEAD') || undefined;
+  }
 
   const out = path.join(ROOT, 'src/content/docs/commands');
   rmrf(out);
   const list = [];
-  const files = fs.readdirSync(path.join(doc, 'commands')).filter((f) => f.endsWith('.md') && f !== 'index.md');
-  for (const f of files) {
-    const base = f.replace(/\.md$/, '');
+  // Every command with a valkey-doc page, plus commands that only have JSON
+  // metadata (new commands whose docs are not merged yet, e.g. PH* path hash).
+  const docFiles = new Set(fs.readdirSync(path.join(doc, 'commands')).filter((f) => f.endsWith('.md') && f !== 'index.md').map((f) => f.replace(/\.md$/, '')));
+  const jsonOnly = new Set();
+  for (const [, d] of jsonDirs) {
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d)) {
+      const b = f.replace(/\.json$/, '');
+      // Skip internal commands such as FT._DEBUG.
+      if (f.endsWith('.json') && !docFiles.has(b) && !b.includes('._')) jsonOnly.add(b);
+    }
+  }
+  for (const base of [...docFiles, ...jsonOnly].sort()) {
     const owners = jsonDirs.filter(([, d]) => fs.existsSync(path.join(d, `${base}.json`)));
     if (owners.length === 0) { warn(`command ${base}: no JSON metadata, skipped`); continue; }
     if (owners.length > 1) warn(`command ${base}: metadata in ${owners.map((o) => o[0]).join(' and ')}; using ${owners[0][0]}`);
     const [ownerRepo, dir, moduleName] = owners[0];
-    const json = JSON.parse(fs.readFileSync(path.join(dir, `${base}.json`), 'utf8'));
-    const key = Object.keys(json)[0];
-    const c = json[key];
-    const name = c.container ? `${c.container} ${key}` : key;
-    const slug = base.toLowerCase();
-    const groupKey = c.group ?? 'generic';
-    const group = groupsJson[groupKey]?.display ?? (groupKey.charAt(0).toUpperCase() + groupKey.slice(1)).replace(/_/g, ' ');
-    const since = c.since ?? c.module_since ?? '';
-    const deprecated = Boolean(c.deprecated_since) || (c.doc_flags ?? []).includes('DEPRECATED');
-    const images = new Set();
-    let [, body] = splitYamlFrontmatter(read(path.join(doc, 'commands', f)));
-    body = rewriteDocLinks(body, { from: 'commands', imagePrefix: '/commands/', images });
+    const json = JSON.parse(read(path.join(dir, `${base}.json`)));
+    const docBody = docFiles.has(base) ? splitYamlFrontmatter(read(path.join(doc, 'commands', `${base}.md`)))[1] : null;
+    const { markdown, entry, images } = buildCommandPage({ base, json, ownerRepo, moduleName, groupsJson, docBody });
     for (const img of images) copy(path.join(doc, 'commands', img), path.join(ROOT, 'public/commands', img)) || warn(`command ${base}: missing image ${img}`);
-
-    const acl = (c.acl_categories ?? []).map((a) => `@${a.toLowerCase()}`);
-    const meta = [
-      since && `${moduleName ? `${moduleName} ` : 'Since '}${since}`,
-      group,
-      c.complexity && `Complexity: ${c.complexity}`,
-      acl.length && `ACL: ${acl.join(' ')}`,
-      deprecated && `Deprecated since ${c.deprecated_since ?? ''}`.trim(),
-    ].filter(Boolean);
-    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const head = [
-      `<ul class="meta-strip">${meta.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`,
-      '',
-      `<div class="syntax"><b>${esc(name)}</b>${esc(syntax(name, c.arguments).slice(name.length))}</div>`,
-      '',
-      c.replaced_by ? `:::caution[Deprecated]\nThis command is deprecated. Use ${c.replaced_by} instead.\n:::\n` : '',
-    ].join('\n');
-    const history = (c.history ?? []).length
-      ? `\n\n## History\n\n| Version | Change |\n|---|---|\n${c.history.map(([v, t]) => `| ${v} | ${t.replace(/\|/g, '\\|').replace(/\n/g, ' ')} |`).join('\n')}\n`
-      : '';
-    const src = `\n\n---\n\n<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/${f}">valkey-doc/commands/${f}</a> and <code>${ownerRepo}</code> command metadata. CC BY-SA 4.0.</p>\n`;
-    write(path.join(out, `${slug}.md`), frontmatter({
-      title: name,
-      slug: `commands/${slug}`,
-      description: c.summary ?? '',
-      sidebar: { hidden: true },
-    }) + head + '\n' + fixFences(body.trim()) + history + src);
-    list.push({ name, slug, group, groupKey, since, module: moduleName ?? undefined, summary: c.summary ?? '', complexity: c.complexity ?? '', deprecated: deprecated || undefined });
+    write(path.join(out, `${entry.slug}.md`), markdown);
+    list.push(entry);
   }
   list.sort((a, b) => a.name.localeCompare(b.name));
-  const counts = list.reduce((m, c) => ((m[c.group] = (m[c.group] ?? 0) + 1), m), {});
-  const groups = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([g, n]) => ({ name: g, count: n, description: Object.values(groupsJson).find((x) => x.display === g)?.description ?? '' }));
+  const groups = summarizeGroups(list, groupsJson);
   writeJson('commands.json', { groups, commands: list });
   return list.length;
 }
@@ -175,6 +98,16 @@ function importTopics() {
   const out = path.join(ROOT, 'src/content/docs/topics');
   rmrf(out);
   const topics = new Map();
+  // Editorial flags from valkey-io.github.io config.toml: review_list shows an
+  // "under review" note, publish_hold hides the content (same as the Zola site).
+  let review = new Set();
+  let hold = new Set();
+  try {
+    const cfg = parseToml(read(path.join(repo('valkey-io.github.io'), 'config.toml')));
+    const slugOf = (p) => p.replace(/^\/topics\/|\/$/g, '');
+    review = new Set((cfg.extra?.review_list ?? []).map(slugOf));
+    hold = new Set((cfg.extra?.publish_hold ?? []).map(slugOf));
+  } catch (e) { warn(`topics: could not read review_list/publish_hold (${e.message})`); }
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.md') && x !== 'index.md')) {
     const slug = f.replace(/\.md$/, '').toLowerCase();
     let [fm, body] = splitYamlFrontmatter(read(path.join(dir, f)));
@@ -188,8 +121,20 @@ function importTopics() {
     for (const img of images) copy(path.join(dir, img), path.join(ROOT, 'public/topics', img)) || warn(`topic ${slug}: missing image ${img}`);
     const description = String(fm.description ?? '').trim();
     const src = `\n\n---\n\n<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/topics/${f}">valkey-doc/topics/${f}</a>. CC BY-SA 4.0.</p>\n`;
-    write(path.join(out, `${slug}.md`), frontmatter({ title: String(title).replace(/^"|"$/g, ''), slug: `topics/${slug}`, description }) + fixFences(body.trim()) + src);
-    topics.set(slug, { slug, title: String(title), description });
+    const flags = hold.has(slug)
+      ? { banner: { content: 'This page is on hold and may be available after revisions.' } }
+      : review.has(slug)
+        ? { banner: { content: '<strong>This page is under review.</strong> It may be incorrect, contain invalid links, or need technical review, and may change substantially or be removed.' } }
+        : {};
+    if (hold.has(slug)) body = `This topic is being revised. See the source in [valkey-doc](https://github.com/valkey-io/valkey-doc/blob/main/topics/${f}).`;
+    write(path.join(out, `${slug}.md`), frontmatter({
+      title: String(title).replace(/^"|"$/g, ''),
+      slug: `topics/${slug}`,
+      description,
+      editUrl: `https://github.com/valkey-io/valkey-doc/edit/main/topics/${f}`,
+      ...flags,
+    }) + fixFences(body.trim()) + src);
+    topics.set(slug, { slug, title: String(title), description, ...(review.has(slug) ? { review: true } : {}), ...(hold.has(slug) ? { hold: true } : {}) });
   }
 
   // Groups from topics/index.md: "## 2. Developer Guide" > "### Core Concepts" > "* [Label](file.md)"
@@ -228,15 +173,19 @@ function importBlog() {
     const p = path.join(out, f);
     if (fs.readFileSync(p, 'utf8').includes('\nsource: valkey-io/')) fs.rmSync(p);
   }
+  // Authors: every profile in content/authors, as a collection (bio = Markdown body).
   const authors = {};
-  const authorOf = (id) => {
-    if (authors[id]) return;
-    const f = path.join(site, 'content/authors', `${id}.md`);
-    if (!fs.existsSync(f)) { authors[id] = { id, name: id }; warn(`blog: unknown author ${id}`); return; }
-    const [y] = splitYamlFrontmatter(fs.readFileSync(f, 'utf8'));
+  const authorsOut = path.join(ROOT, 'src/content/authors');
+  rmrf(authorsOut);
+  for (const f of fs.readdirSync(path.join(site, 'content/authors')).filter((x) => x.endsWith('.md') && x !== '_index.md')) {
+    const id = f.replace(/\.md$/, '');
+    const [y, bio] = splitYamlFrontmatter(read(path.join(site, 'content/authors', f)));
     authors[id] = { id, name: y.title ?? id, github: y.extra?.github, photo: y.extra?.photo };
     if (y.extra?.photo) copy(path.join(site, 'static', y.extra.photo), path.join(ROOT, 'public', y.extra.photo));
-  };
+    const tsc = y.extra?.tsc ? { affiliation: y.extra.tsc.affiliation, position: y.extra.tsc.position } : undefined;
+    write(path.join(authorsOut, `${id}.md`), frontmatter({ name: authors[id].name, github: authors[id].github, photo: authors[id].photo, tsc }) + bio.trim() + '\n');
+  }
+  const authorOf = (id) => { if (!authors[id]) { authors[id] = { id, name: id }; warn(`blog: unknown author ${id}`); } };
   const entries = fs.readdirSync(blogDir).flatMap((f) => {
     const p = path.join(blogDir, f);
     if (fs.statSync(p).isDirectory() && fs.existsSync(path.join(p, 'index.md'))) return [{ name: f, file: path.join(p, 'index.md'), dir: p }];
@@ -321,17 +270,148 @@ async function importPlanet() {
   return items.length;
 }
 
+// -------------------------------------------------------------------- site
+// Everything else on valkey.io: downloads/releases, events, clients, participants,
+// leadership (TSC), performance, Try Valkey, community subpages and plain pages.
+function importSite() {
+  const site = repo('valkey-io.github.io');
+  const content = path.join(site, 'content');
+  sources['valkey-io.github.io'] = sha(site);
+  // Zola front matter is TOML (+++) or YAML (---).
+  const split = (raw) => {
+    const t = raw.match(/^\+\+\+\s*\n([\s\S]*?)\n\+\+\+\s*\n?/);
+    if (t) return [parseToml(t[1]), raw.slice(t[0].length)];
+    return splitYamlFrontmatter(raw);
+  };
+  const load = (rel) => split(read(path.join(content, rel)));
+  // Copy site-absolute assets (/img, /assets) that Markdown bodies reference.
+  const assets = (md) => {
+    for (const m of md.matchAll(/(?:\]\(|src="|href=")(\/(?:img|assets)\/[^)"\s]+)/g)) copy(path.join(site, 'static', m[1]), path.join(ROOT, 'public', m[1]));
+    return md;
+  };
+  const pagesOut = path.join(ROOT, 'src/content/pages');
+  rmrf(pagesOut);
+  const page = (id, title, body, extra = {}) => write(path.join(pagesOut, `${id}.md`), frontmatter({ title, ...extra }) + assets(fixFences(body.trim())) + '\n');
+  const counts = {};
+
+  // Plain pages
+  for (const [id, rel] of [['connect', 'connect.md'], ['participants', 'participants.md'], ['performance', 'performance.md'], ['leadership', 'leadership.md'], ['meetup-groups', 'community/meetup-groups.md']]) {
+    const [fm, body] = load(rel);
+    page(id, fm.title, body.replace(/^\s*#\s+.+\n/, ''), fm.description ? { description: fm.description } : {});
+  }
+  page('code-of-conduct', 'Code of Conduct', read(path.join(site, 'CODE_OF_CONDUCT.md')).replace(/^\s*#\s+.+\n/, ''));
+  // Clients and integrations: the catalog in _data/libraries/ (valkey-io.github.io#602,
+  // rendered by templates/libraries.html at /clients/ and /integrations/).
+  // manifest.json lists entry files in display order; metadata.json defines the
+  // client feature flags; _data/lang_colors.toml gives language badge colors.
+  const libDir = path.join(site, '_data/libraries');
+  const libManifest = JSON.parse(read(path.join(libDir, 'manifest.json')));
+  const entry = (rel) => {
+    const e = JSON.parse(read(path.join(libDir, rel)));
+    return { id: path.basename(rel, '.json'), ...e, firstParty: (e.repository ?? '').startsWith('https://github.com/valkey-io/') };
+  };
+  const libraries = {
+    features: JSON.parse(read(path.join(libDir, 'metadata.json'))).featureDescriptions,
+    langColors: parseToml(read(path.join(site, '_data/lang_colors.toml'))),
+    clients: libManifest.clients.map(entry),
+    integrations: libManifest.integrations.map(entry),
+  };
+  writeJson('libraries.json', libraries);
+  // The catalog behaviour (search, facets, Valkey toggle, sort, copy) is upstream's own script.
+  copy(path.join(site, 'static/assets/js/libraries.js'), path.join(ROOT, 'public/assets/js/libraries.js'));
+  copy(path.join(site, 'static/img/Valkey-logo.svg'), path.join(ROOT, 'public/img/Valkey-logo.svg'));
+  rmrf(path.join(GEN, 'clients.json'));
+  counts.clients = libraries.clients.length;
+  counts.integrations = libraries.integrations.length;
+
+  // Try Valkey (V86 emulator) pages
+  for (const [id, rel] of [['try-valkey', 'try-valkey/_index.md'], ['try-valkey-pyconafrica-workshop', 'try-valkey/pyconafrica-workshop.md']]) {
+    const [fm, body] = load(rel);
+    page(id, fm.title, body, { stateFile: fm.extra?.state_file, fsBaseUrl: fm.extra?.filesystem_base_url, fsBaseFs: fm.extra?.filesystem_base_fs });
+  }
+
+  // Releases
+  const relDir = path.join(content, 'download/releases');
+  const releases = fs.readdirSync(relDir).filter((f) => /^v[\d-]+.*\.md$/.test(f)).map((f) => {
+    const [fm, body] = split(read(path.join(relDir, f)));
+    return { slug: f.replace(/\.md$/, ''), title: String(fm.title), date: new Date(fm.date).toISOString().slice(0, 10), ...fm.extra, notes: body.trim() };
+  });
+  const ver = (t) => t.split(/[.-]/).map((x) => (/^\d+$/.test(x) ? Number(x) : x));
+  releases.sort((a, b) => {
+    const [x, y] = [ver(a.tag), ver(b.tag)];
+    for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return y[i] - x[i];
+    return (a.tag.includes('-') ? 1 : 0) - (b.tag.includes('-') ? 1 : 0) || b.date.localeCompare(a.date);
+  });
+  writeJson('releases.json', { releases });
+  counts.releases = releases.length;
+
+  // Events
+  const evOut = path.join(ROOT, 'src/content/events');
+  rmrf(evOut);
+  const evDir = path.join(content, 'events');
+  const evEntries = fs.readdirSync(evDir).flatMap((f) => {
+    if (f.endsWith('.md') && f !== '_index.md') return [{ slug: f.replace(/\.md$/, ''), rel: `events/${f}`, dir: null }];
+    if (fs.existsSync(path.join(evDir, f, 'index.md'))) return [{ slug: f, rel: `events/${f}/index.md`, dir: path.join(evDir, f) }];
+    return [];
+  });
+  for (const { slug, rel, dir } of evEntries) {
+    const f = `${slug}.md`;
+    let [fm, body] = load(rel);
+    if (dir) {
+      // Co-located images are copied; other files (slide PDFs, tens of MB) stay on valkey.io.
+      const isImg = (u) => /\.(png|jpe?g|gif|webp|svg)$/i.test(u);
+      for (const x of fs.readdirSync(dir)) if (isImg(x)) copy(path.join(dir, x), path.join(ROOT, 'public/events', slug, x));
+      body = body.replace(/(\]\(|src="|href=")\.?\/?((?!https?:|\/|#|mailto:)[^)"\s]+)/g, (all, a, u) => `${a}${isImg(u) ? `/events/${slug}/` : `https://valkey.io/events/${slug}/`}${u.replace(/^\.\//, '')}`);
+    }
+    write(path.join(evOut, f), frontmatter({
+      title: fm.title,
+      date: new Date(fm.date).toISOString().slice(0, 10),
+      type: fm.extra?.event_type ?? 'first-party',
+      location: fm.extra?.location,
+      locationUrl: fm.extra?.location_url,
+      externalUrl: fm.extra?.external_url,
+      logo: fm.extra?.event_logo,
+    }) + assets(body.trim()) + '\n');
+    if (fm.extra?.event_logo) copy(path.join(site, 'static', fm.extra.event_logo), path.join(ROOT, 'public', fm.extra.event_logo));
+    counts.events = (counts.events ?? 0) + 1;
+  }
+
+  // Community subpages (conference welcome pages with cards)
+  const comOut = path.join(ROOT, 'src/content/community');
+  rmrf(comOut);
+  for (const f of fs.readdirSync(path.join(content, 'community')).filter((x) => x.endsWith('.md') && !['_index.md', 'meetup-groups.md'].includes(x))) {
+    const [fm, body] = load(`community/${f}`);
+    write(path.join(comOut, f), frontmatter({ title: fm.title, description: fm.description, cards: fm.extra?.cards ?? [] }) + assets(body.trim()) + '\n');
+    counts.communityPages = (counts.communityPages ?? 0) + 1;
+  }
+
+  // Participants (Markdown offering/company -> page body) and performance data
+  const parts = parseYaml(read(path.join(site, '_data/participants.yml')));
+  const pOut = path.join(ROOT, 'src/content/participants');
+  rmrf(pOut);
+  for (const p of parts) {
+    const id = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    if (p.image?.path) copy(path.join(site, 'static', p.image.path), path.join(ROOT, 'public', p.image.path));
+    const body = `${p.offering ? `### Valkey offering\n\n${p.offering.trim()}\n\n` : ''}### About the organization\n\n${String(p.company ?? '').trim()}\n`;
+    write(path.join(pOut, `${id}.md`), frontmatter({ name: p.name, link: p.link, image: p.image?.path, alt: p.image?.alt ?? `${p.name} logo` }) + body);
+  }
+  counts.participants = parts.length;
+  writeJson('perf.json', parseToml(read(path.join(site, '_data/perf.toml'))));
+  return counts;
+}
+
 // -------------------------------------------------------------------- main
 const groupsJson = JSON.parse(fs.readFileSync(path.join(repo('valkey-doc'), 'groups.json'), 'utf8'));
 const report = {};
 if (ONLY.has('commands')) report.commands = importCommands(groupsJson);
 if (ONLY.has('topics')) report.topics = importTopics();
 if (ONLY.has('blog')) report.blog = importBlog();
+if (ONLY.has('site')) report.site = importSite();
 if (ONLY.has('planet')) {
   try { report.planet = await importPlanet(); } catch (e) { warn(`${e.message}; kept previous snapshot`); report.planet = 'failed'; }
 }
 const manifestPath = path.join(GEN, 'manifest.json');
 const prev = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
-writeJson('manifest.json', { importedAt: new Date().toISOString(), sources: { ...prev.sources, ...sources }, counts: { ...prev.counts, ...report } });
+writeJson('manifest.json', { importedAt: new Date().toISOString(), sources: { ...prev.sources, ...sources }, commits: { ...prev.commits, ...commits }, counts: { ...prev.counts, ...report } });
 console.log(JSON.stringify(report));
 if (warnings.length) console.log(`${warnings.length} warning(s):\n  ${warnings.slice(0, 40).join('\n  ')}${warnings.length > 40 ? '\n  ...' : ''}`);

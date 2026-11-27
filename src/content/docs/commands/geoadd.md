@@ -4,10 +4,11 @@ slug: commands/geoadd
 description: Adds one or more members to a geospatial index. The key is created if it doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/geoadd.md
 ---
 <ul class="meta-strip"><li>Since 3.2.0</li><li>Geospatial indices</li><li>Complexity: O(log(N)) for each item added, where N is the number of elements in the sorted set.</li><li>ACL: @geo @slow @write</li></ul>
 
-<div class="syntax"><b>GEOADD</b> key [NX | XX] [CH] longitude latitude member [...]</div>
+<div class="syntax"><b>GEOADD</b> key [NX | XX] [CH] longitude latitude member [longitude latitude member ...]</div>
 
 
 Adds the specified geospatial items (longitude, latitude, name) to the specified key. Data is stored into the key as a sorted set, in a way that makes it possible to query the items with the [`GEOSEARCH`](/commands/geosearch/) command.
@@ -78,4 +79,4 @@ Integer: When used without optional arguments, the number of elements added to t
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/geoadd.md">valkey-doc/commands/geoadd.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/geoadd.md">valkey-doc/commands/geoadd.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/geoadd.json">valkey/src/commands/geoadd.json</a>.</p>

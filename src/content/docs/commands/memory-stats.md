@@ -4,6 +4,7 @@ slug: commands/memory-stats
 description: Returns details about memory usage.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/memory-stats.md
 ---
 <ul class="meta-strip"><li>Since 4.0.0</li><li>Server</li><li>Complexity: O(1)</li><li>ACL: @slow</li></ul>
 
@@ -74,4 +75,4 @@ Map: memory usage metrics and their values.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/memory-stats.md">valkey-doc/commands/memory-stats.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/memory-stats.md">valkey-doc/commands/memory-stats.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/memory-stats.json">valkey/src/commands/memory-stats.json</a>.</p>

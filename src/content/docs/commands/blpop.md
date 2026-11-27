@@ -4,6 +4,7 @@ slug: commands/blpop
 description: Removes and returns the first element in a list. Blocks until an element is available otherwise. Deletes the list if the last element was popped.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/blpop.md
 ---
 <ul class="meta-strip"><li>Since 2.0.0</li><li>List</li><li>Complexity: O(N) where N is the number of provided keys.</li><li>ACL: @blocking @list @slow @write</li></ul>
 
@@ -152,4 +153,4 @@ EXEC
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/blpop.md">valkey-doc/commands/blpop.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/blpop.md">valkey-doc/commands/blpop.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/blpop.json">valkey/src/commands/blpop.json</a>.</p>

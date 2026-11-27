@@ -1,0 +1,56 @@
+---
+// Get-started overview, shared by /get-started/ and /<locale>/get-started/.
+// The four step pages themselves are English-only for now.
+import Page from '../../layouts/Page.astro';
+import Callout from '../learn/Callout.astro';
+import { steps } from '../../data/get-started';
+import { latestPerMajor } from '../../lib/releases';
+import { useT, type Locale, type MessageKey } from '../../i18n';
+const { locale = 'en' } = Astro.props as { locale?: Locale };
+const t = useT(locale);
+const total = steps.reduce((n, s) => n + s.minutes, 0);
+const [latest] = latestPerMajor();
+const step = (slug: string, part: 'title' | 'blurb') => t(`gs.step.${slug}.${part}` as MessageKey);
+---
+<Page title={t('gs.title')} current="/get-started/" description={t('gs.description')} locale={locale}>
+  <section class="hero compact">
+    <div class="wrap"><div>
+      <p class="eyebrow">{t('gs.eyebrow')}</p>
+      <h1>{t('gs.h1')}</h1>
+      <p class="lead">{t('gs.lead', { minutes: total })}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={`/get-started/${steps[0].slug}/`}>{t('gs.start', { step: step(steps[0].slug, 'title') })}</a>
+        <a class="btn btn-ghost" href="/try-valkey/">{t('gs.tryBrowser')}</a>
+      </div>
+    </div></div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      {locale !== 'en' && <p class="mockflag" style="margin-top:0">{t('gs.stepsEnglish')}</p>}
+      <ol class="path">
+        {steps.map((s, i) => (
+          <li>
+            <a class="card path-step" href={`/get-started/${s.slug}/`}>
+              <span class="stepnum">{i + 1}</span>
+              <div><h3>{step(s.slug, 'title')}</h3><p>{step(s.slug, 'blurb')}</p><p class="path-meta">{t('gs.about', { minutes: s.minutes })}</p></div>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div class="grid g2" style="margin-top:32px">
+        <Callout kind="note" title={t('gs.names.h')}>
+          <p>{t('gs.names.p1')}</p>
+          <p>{t('gs.names.p2')} <a href="/participants/">{t('footer.participants')} →</a></p>
+        </Callout>
+        <Callout kind="note" title={t('gs.need.h')}>
+          <ul>
+            <li>{t('gs.need.terminal')}</li>
+            <li>{t('gs.need.lang')}</li>
+            <li>{t('gs.need.latest')} <a href={`/download/releases/${latest.slug}/`}>Valkey {latest.tag}</a>.</li>
+          </ul>
+        </Callout>
+      </div>
+      <p class="mockflag">{t('gs.long')} <a href="/topics/quickstart/">quickstart</a> · <a href="/topics/installation/">installation</a></p>
+    </div>
+  </section>
+</Page>

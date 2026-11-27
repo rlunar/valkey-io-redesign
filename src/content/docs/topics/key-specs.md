@@ -2,6 +2,7 @@
 title: Command key specifications
 slug: topics/key-specs
 description: What are command key specification and how to use them in your client
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/key-specs.md
 ---
 Many of the commands in Valkey accept key names as input arguments.
 The 9th element in the reply of `COMMAND` (and `COMMAND INFO`) is an array that consists of the command's key specifications.

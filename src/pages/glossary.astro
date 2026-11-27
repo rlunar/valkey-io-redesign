@@ -1,0 +1,60 @@
+---
+// Glossary, after kubernetes.io/docs/reference/glossary: one line per term,
+// expand for more. Data: src/data/glossary.mjs (also drives the hover
+// definitions on topic and tutorial pages).
+import Page from '../layouts/Page.astro';
+import SimpleHero from '../components/site/SimpleHero.astro';
+import Feedback from '../components/learn/Feedback.astro';
+import { glossary } from '../data/glossary.mjs';
+
+const terms = [...glossary].sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
+const letter = (t: string) => t[0].toUpperCase();
+const letters = [...new Set(terms.map((t) => letter(t.term)))];
+const tags = [...new Set(glossary.flatMap((t) => t.tags))].sort();
+---
+<Page title="Glossary | Valkey" current="/glossary/" description={`${glossary.length} Valkey terms in one sentence each: hash slots, AOF, eviction, consumer groups and more.`}>
+  <SimpleHero eyebrow="Reference" title="Glossary" lead={`${glossary.length} Valkey terms, each in one sentence. Topic and tutorial pages underline the first mention of a term; hover or focus it to see the definition.`} />
+  <section class="block">
+    <div class="wrap glossary">
+      <nav class="glossary-letters" aria-label="Jump to letter">{letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}</nav>
+      <div class="chips" data-gloss-filter role="group" aria-label="Filter by area">
+        <button class="chip" type="button" aria-pressed="true" data-v="">All</button>
+        {tags.map((t) => <button class="chip" type="button" aria-pressed="false" data-v={t}>{t}</button>)}
+      </div>
+      {letters.map((l) => (
+        <section class="glossary-letter" id={`letter-${l}`} aria-labelledby={`letter-${l}-h`}>
+          <h2 id={`letter-${l}-h`}>{l}</h2>
+          <dl>
+            {terms.filter((t) => letter(t.term) === l).map((t) => (
+              <div class="glossary-term" id={t.id} data-tags={t.tags.join('|')}>
+                <dt><a href={`#${t.id}`}>{t.term}</a>{t.aliases?.length ? <span class="glossary-aka"> also: {t.aliases.slice(0, 3).join(', ')}</span> : null}</dt>
+                <dd>
+                  <p>{t.short}</p>
+                  {t.long && <details><summary>More</summary><p>{t.long}</p></details>}
+                  <p class="glossary-meta">{t.link && <a href={t.link}>Read more →</a>}<span>{t.tags.join(' · ')}</span></p>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+      <p class="glossary-note">Missing a term, or a definition that could be clearer? Use the feedback below.</p>
+      <Feedback />
+    </div>
+  </section>
+</Page>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-gloss-filter]');
+  bar?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-v]');
+    if (!btn) return;
+    bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    const v = btn.dataset.v;
+    document.querySelectorAll<HTMLElement>('.glossary-term').forEach((t) => { t.hidden = !!v && !t.dataset.tags!.split('|').includes(v); });
+    document.querySelectorAll<HTMLElement>('.glossary-letter').forEach((s) => { s.hidden = !s.querySelector('.glossary-term:not([hidden])'); });
+  });
+  // Open the target's "More" when arriving at /glossary/#term.
+  const open = () => { const d = document.getElementById(decodeURIComponent(location.hash.slice(1)))?.querySelector('details'); if (d) d.open = true; };
+  open(); addEventListener('hashchange', open);
+</script>

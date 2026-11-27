@@ -2,6 +2,9 @@
 title: Administration
 slug: topics/admin
 description: Advice for configuring and managing Valkey in production
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/admin.md
+banner:
+  content: <strong>This page is under review.</strong> It may be incorrect, contain invalid links, or need technical review, and may change substantially or be removed.
 ---
 ## Valkey setup tips
 

@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import AuthorPanel from '../../components/AuthorPanel.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  return (await getCollection('authors')).map((a) => ({ params: { id: a.id }, props: { author: a } }));
+}
+const { author } = Astro.props;
+const posts = (await getPosts()).filter((p) => p.data.authors.includes(author.id));
+---
+<Page title={`${author.data.name} | Valkey blog`} current="/blog/" description={`Posts by ${author.data.name} on the Valkey blog.`} image={author.data.photo}>
+  <section class="hero compact"><div class="wrap"><div>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/">Blog</a> / <a href="/authors/">Authors</a></nav>
+    <h1>{author.data.name}</h1>
+  </div></div></section>
+  <section class="block"><div class="wrap">
+    <div class="card"><AuthorPanel id={author.id} heading="h2" /></div>
+    <div class="section-head" style="margin-top:40px"><p class="kicker">Posts</p><h2>Posts by {author.data.name}</h2></div>
+    {posts.length ? <div class="grid g3">{posts.map((p) => <PostCard post={p} />)}</div> : <p class="mockflag">No posts yet.</p>}
+  </div></section>
+</Page>

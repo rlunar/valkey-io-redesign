@@ -1,0 +1,2 @@
+# Python dependencies for the tutorial examples (scripts/test-tutorials.mjs)
+valkey-glide==2.6.0

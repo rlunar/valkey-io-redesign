@@ -1,0 +1,76 @@
+---
+title: A reliable job queue with streams
+description: Queue background jobs in a stream, share them across workers with a consumer group, and recover jobs from crashed workers.
+goal: Messaging
+level: intermediate
+minutes: 25
+valkey: "7.0+"
+languages: [Python, Node.js]
+prerequisites:
+  - { label: "A running server (Get started, step 1)", href: "/get-started/run-valkey/" }
+  - { label: "A client installed (Get started, step 3)", href: "/get-started/connect/" }
+related:
+  - { label: Streams, href: /topics/streams-intro/ }
+  - { label: XREADGROUP, href: /commands/xreadgroup/ }
+  - { label: XAUTOCLAIM, href: /commands/xautoclaim/ }
+  - { label: Pub/Sub, href: /topics/pubsub/ }
+---
+import { Code } from '@astrojs/starlight/components';
+import CodeTabs from '../../components/CodeTabs.astro';
+import Callout from '../../components/learn/Callout.astro';
+import cli from '../../../examples/tutorials/job-queue/session.cli?raw';
+import py from '../../../examples/tutorials/job-queue/job_queue.py?raw';
+import js from '../../../examples/tutorials/job-queue/job_queue.mjs?raw';
+import out from '../../../examples/tutorials/job-queue/expected.txt?raw';
+
+A list (`LPUSH` / `RPOP`) makes a simple queue, but a job popped by a worker that then crashes is lost. [Streams](/topics/streams-intro/) with a consumer group fix that: each job is delivered to one worker, stays pending until the worker acknowledges it, and can be claimed by another worker if the first one dies.
+
+## The pieces
+
+| Command | Role |
+|---|---|
+| [XADD](/commands/xadd/) | Producer appends a job. `*` lets the server pick an increasing ID. |
+| [XGROUP CREATE](/commands/xgroup-create/) | Creates the `workers` group once. `$` means "only jobs added from now on"; `MKSTREAM` creates the stream if needed. |
+| [XREADGROUP](/commands/xreadgroup/) | A worker asks for new jobs (`>`). Each job goes to one worker in the group. |
+| [XACK](/commands/xack/) | The worker confirms the job is done; it leaves the pending list. |
+| [XPENDING](/commands/xpending/) | Shows jobs delivered but not acknowledged, per worker. |
+| [XAUTOCLAIM](/commands/xautoclaim/) | Moves jobs idle for too long to another worker. |
+
+## Try it in valkey-cli
+
+<Code lang="text" code={cli} />
+
+After the first read, `XPENDING` shows one job delivered to `worker-1` and not yet acknowledged. After both `XACK`s the pending count is `0`.
+
+## In your application
+
+The program creates the group, queues three jobs for `worker-1`, then lets `worker-2` take a fourth job and "crash" without acknowledging it. `worker-1` recovers it with XAUTOCLAIM.
+
+<CodeTabs labels={['Python', 'Node.js']} title="job_queue">
+  <Code lang="python" code={py} />
+  <Code lang="javascript" code={js} />
+</CodeTabs>
+
+Running it prints:
+
+<Code lang="text" code={out} />
+
+<Callout kind="verify"><p>Three jobs are processed, the fourth is recovered from the crashed worker, and nothing is left pending.</p></Callout>
+
+## Production notes
+
+- **Acknowledge after the work is done**, not before. A job that is read but not acknowledged is your safety net.
+- **Make jobs idempotent.** A recovered job may run twice (the first worker may have finished just before it crashed). Use the stream entry ID as a deduplication key.
+- **Recover on a timer.** Run XAUTOCLAIM every few seconds with a minimum idle time longer than your slowest job, for example `60000` ms. The example uses `0` so it recovers immediately.
+- **Retries and dead letters.** `XPENDING jobs workers - + 10` shows each job's delivery count. Move jobs delivered too many times to a separate stream for inspection instead of retrying forever.
+- **Trim the stream.** Acknowledged entries stay in the stream. Cap it with `XADD jobs MAXLEN ~ 100000 * ...` or [XTRIM](/commands/xtrim/).
+- **Block instead of polling.** `BLOCK 1000` in XREADGROUP waits up to one second for new jobs, so idle workers do not spin.
+
+<Callout kind="trouble">
+  <dl>
+    <dt><code>BUSYGROUP Consumer Group name already exists</code></dt>
+    <dd>The group was created on a previous run. That is fine: ignore this error at startup.</dd>
+    <dt><code>NOGROUP No such key 'jobs' or consumer group 'workers'</code></dt>
+    <dd>The group was not created, or the stream was deleted. Create it with <code>XGROUP CREATE jobs workers $ MKSTREAM</code>.</dd>
+  </dl>
+</Callout>

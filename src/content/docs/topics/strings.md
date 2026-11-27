@@ -2,6 +2,7 @@
 title: Strings
 slug: topics/strings
 description: Introduction to Strings
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/strings.md
 ---
 Strings store sequences of bytes, including text, serialized objects, and binary arrays.
 As such, strings are the simplest type of value you can associate with

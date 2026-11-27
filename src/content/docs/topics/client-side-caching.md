@@ -2,6 +2,7 @@
 title: Client-side caching
 slug: topics/client-side-caching
 description: Server-assisted, client-side caching in Valkey
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/client-side-caching.md
 ---
 Client-side caching is a technique used to create high performance services.
 It exploits the memory available on application servers, servers that are

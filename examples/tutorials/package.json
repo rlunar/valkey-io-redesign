@@ -1,0 +1,9 @@
+{
+  "name": "valkey-io-tutorial-examples",
+  "private": true,
+  "type": "module",
+  "description": "Node.js dependencies for the tutorial examples, used by scripts/test-tutorials.mjs.",
+  "dependencies": {
+    "@valkey/valkey-glide": "2.6.0"
+  }
+}

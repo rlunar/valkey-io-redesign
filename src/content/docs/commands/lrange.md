@@ -4,6 +4,7 @@ slug: commands/lrange
 description: Returns a range of elements from a list.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/lrange.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>List</li><li>Complexity: O(S+N) where S is the distance of start offset from HEAD for small lists, from nearest end (HEAD or TAIL) for large lists; and N is the number of elements in the specified range.</li><li>ACL: @list @read @slow</li></ul>
 
@@ -64,4 +65,4 @@ Array of elements in the specified range, or an empty array if the key doesn't e
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lrange.md">valkey-doc/commands/lrange.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lrange.md">valkey-doc/commands/lrange.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/lrange.json">valkey/src/commands/lrange.json</a>.</p>

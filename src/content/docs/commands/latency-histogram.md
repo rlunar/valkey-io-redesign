@@ -4,6 +4,7 @@ slug: commands/latency-histogram
 description: Returns the cumulative distribution of latencies of a subset or all commands.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/latency-histogram.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Server</li><li>Complexity: O(N) where N is the number of commands with latency information being retrieved.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -53,4 +54,4 @@ Map where each key is a command name, and each value is a map with the total cal
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/latency-histogram.md">valkey-doc/commands/latency-histogram.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/latency-histogram.md">valkey-doc/commands/latency-histogram.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/latency-histogram.json">valkey/src/commands/latency-histogram.json</a>.</p>

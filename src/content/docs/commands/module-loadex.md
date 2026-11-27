@@ -4,10 +4,11 @@ slug: commands/module-loadex
 description: Loads a module using extended parameters.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/module-loadex.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Server</li><li>Complexity: O(1)</li><li>ACL: @admin @dangerous @slow</li></ul>
 
-<div class="syntax"><b>MODULE LOADEX</b> path [CONFIG name value [CONFIG ...]] [ARGS args [args ...]]</div>
+<div class="syntax"><b>MODULE LOADEX</b> path [CONFIG name value [CONFIG name value ...]] [ARGS args [args ...]]</div>
 
 
 Loads a module from a dynamic library at runtime with configuration directives.
@@ -28,4 +29,4 @@ configuration directive in `valkey.conf`.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/module-loadex.md">valkey-doc/commands/module-loadex.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/module-loadex.md">valkey-doc/commands/module-loadex.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/module-loadex.json">valkey/src/commands/module-loadex.json</a>.</p>

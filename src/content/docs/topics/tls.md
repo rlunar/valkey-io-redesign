@@ -2,6 +2,7 @@
 title: TLS
 slug: topics/tls
 description: Valkey TLS support
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/tls.md
 ---
 SSL/TLS is supported by Valkey as an optional feature
 that needs to be enabled at compile time. See the 

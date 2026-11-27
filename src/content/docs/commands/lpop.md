@@ -4,6 +4,7 @@ slug: commands/lpop
 description: Returns and removes one or more elements from the beginning of a list. Deletes the list if the last element was popped.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/lpop.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>List</li><li>Complexity: O(N) where N is the number of elements returned</li><li>ACL: @fast @list @write</li></ul>
 
@@ -47,4 +48,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lpop.md">valkey-doc/commands/lpop.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lpop.md">valkey-doc/commands/lpop.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/lpop.json">valkey/src/commands/lpop.json</a>.</p>

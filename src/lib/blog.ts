@@ -15,6 +15,7 @@ export async function getPosts(): Promise<Post[]> {
 type Author = { id: string; name: string; github?: string; photo?: string };
 const authors = authorsData as Record<string, Author>;
 export const authorOf = (id: string): Author => authors[id] ?? { id, name: id };
+export const authorHref = (id: string): string | undefined => (authors[id] && id !== 'mockup' ? `/authors/${id}/` : undefined);
 
 export const formatDate = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });

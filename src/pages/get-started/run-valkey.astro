@@ -1,0 +1,85 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import StepLayout from '../../components/learn/StepLayout.astro';
+import CodeTabs from '../../components/CodeTabs.astro';
+import Callout from '../../components/learn/Callout.astro';
+import { latestPerMajor } from '../../lib/releases';
+const [latest] = latestPerMajor();
+---
+<StepLayout slug="run-valkey" lead="Pick the way that suits you. Every option gives you a server on port 6379 and the valkey-cli tool.">
+  <h2 id="choose">Choose how to run it</h2>
+  <CodeTabs labels={['Docker', 'macOS', 'Linux', 'From source', 'Kubernetes', 'In the browser']} title="Start a server">
+    <div class="tab-text">
+      <Code lang="bash" code={`# Start Valkey ${latest.tag}; 127.0.0.1 keeps it reachable from this machine only
+docker run -d --name valkey -p 127.0.0.1:6379:6379 valkey/valkey:${latest.tag}
+
+# Open valkey-cli inside the container
+docker exec -it valkey valkey-cli`} />
+    </div>
+    <div class="tab-text">
+      <Code lang="bash" code={`brew install valkey
+brew services start valkey   # or run it in the foreground: valkey-server
+valkey-cli`} />
+    </div>
+    <div class="tab-text">
+      <Code lang="bash" code={`# Debian / Ubuntu
+sudo apt update && sudo apt install valkey
+
+# Fedora / RHEL
+sudo dnf install valkey
+
+sudo systemctl start valkey-server   # Debian / Ubuntu
+sudo systemctl start valkey          # Fedora / RHEL
+valkey-cli`} />
+    </div>
+    <div class="tab-text">
+      <Code lang="bash" code={`git clone https://github.com/valkey-io/valkey.git
+cd valkey && make
+./src/valkey-server &
+./src/valkey-cli`} />
+    </div>
+    <div class="tab-text">
+      <Code lang="bash" code={`helm repo add valkey https://valkey.io/valkey-helm/
+helm install valkey valkey/valkey
+
+# Talk to it from your machine
+kubectl port-forward svc/valkey 6379:6379 &
+valkey-cli`} />
+      <p>For clusters and replicas, see the <a href="https://github.com/valkey-io/valkey-helm">Helm charts</a> and the <a href="https://github.com/valkey-io/valkey-operator">Valkey Operator</a>.</p>
+    </div>
+    <div class="tab-text">
+      <p><a class="btn btn-solid" href="/try-valkey/">Open Try Valkey</a></p>
+      <p>A full Valkey server and <code>valkey-cli</code> run inside your browser. Nothing to install; about 50 MB to download once.</p>
+    </div>
+  </CodeTabs>
+
+  <h2 id="verify">Check that it works</h2>
+  <p>In <code>valkey-cli</code>, send <a href="/commands/ping/">PING</a>:</p>
+  <Code lang="text" code={`127.0.0.1:6379> PING
+PONG`} />
+  <Callout kind="verify">
+    <p>You see <code>PONG</code>. Type <code>INFO server</code> to see the version (<code>valkey_version:</code>) you are running.</p>
+  </Callout>
+
+  <Callout kind="trouble">
+    <dl>
+      <dt><code>Could not connect to Valkey at 127.0.0.1:6379: Connection refused</code></dt>
+      <dd>The server is not running. Check <code>docker ps</code>, <code>brew services list</code> or <code>systemctl status valkey</code>.</dd>
+      <dt><code>port is already allocated</code> / <code>Address already in use</code></dt>
+      <dd>Something else uses port 6379. Use another host port, for example <code>-p 127.0.0.1:6380:6379</code>, then <code>valkey-cli -p 6380</code>.</dd>
+      <dt><code>DENIED Valkey is running in protected mode</code></dt>
+      <dd>You are connecting from another machine to a server without a password. Connect locally, or set a password and ACL users before exposing the port. Do not just turn protected mode off. See <a href="/topics/security/">Security</a>.</dd>
+      <dt><code>valkey-cli: command not found</code></dt>
+      <dd>With Docker, run it inside the container (<code>docker exec -it valkey valkey-cli</code>), or install the package for your OS.</dd>
+    </dl>
+  </Callout>
+
+  <Fragment slot="aside">
+    <div><h2>More detail</h2><ul>
+      <li><a href="/topics/installation/">Installation topic</a></li>
+      <li><a href="/download/">Downloads and binaries</a></li>
+      <li><a href="/topics/valkey.conf/">Configuration (valkey.conf)</a></li>
+      <li><a href="/topics/cli/">valkey-cli guide</a></li>
+    </ul></div>
+  </Fragment>
+</StepLayout>

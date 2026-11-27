@@ -1,0 +1,35 @@
+127.0.0.1:6379> XGROUP CREATE jobs workers $ MKSTREAM
+OK
+127.0.0.1:6379> XADD jobs * type resize image 1.png
+"1795803485816-0"
+127.0.0.1:6379> XADD jobs * type resize image 2.png
+"1795803485852-0"
+127.0.0.1:6379> XREADGROUP GROUP workers worker-1 COUNT 1 STREAMS jobs >
+1) 1) "jobs"
+   2) 1) 1) "1795803485816-0"
+         2) 1) "type"
+            2) "resize"
+            3) "image"
+            4) "1.png"
+127.0.0.1:6379> XPENDING jobs workers
+1) (integer) 1
+2) "1795803485816-0"
+3) "1795803485816-0"
+4) 1) 1) "worker-1"
+      2) "1"
+127.0.0.1:6379> XACK jobs workers 1795803485816-0
+(integer) 1
+127.0.0.1:6379> XREADGROUP GROUP workers worker-1 COUNT 1 STREAMS jobs >
+1) 1) "jobs"
+   2) 1) 1) "1795803485852-0"
+         2) 1) "type"
+            2) "resize"
+            3) "image"
+            4) "2.png"
+127.0.0.1:6379> XACK jobs workers 1795803485852-0
+(integer) 1
+127.0.0.1:6379> XPENDING jobs workers
+1) (integer) 0
+2) (nil)
+3) (nil)
+4) (nil)

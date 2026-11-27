@@ -1,0 +1,23 @@
+---
+// Use-case hub, after docs.opensearch.org's "Use cases".
+import Page from '../../layouts/Page.astro';
+import SimpleHero from '../../components/site/SimpleHero.astro';
+import { useCases } from '../../lib/use-cases';
+---
+<Page title="Use cases | Valkey" current="/use-cases/" description="What people build with Valkey: caching, sessions, queues, rate limiting, leaderboards, real-time messaging and vector search.">
+  <SimpleHero eyebrow="Use cases" title="What you can build with Valkey" lead="Each page explains the pattern, shows it working, and collects the tutorials, guides, commands, libraries and posts for that job." />
+  <section class="block">
+    <div class="wrap">
+      <div class="grid g3 uc-grid">
+        {useCases.map((u) => (
+          <a class="card uc-card" href={`/use-cases/${u.slug}/`}>
+            <h2>{u.title}</h2>
+            <p>{u.pitch}</p>
+            <p class="uc-card-meta">{[u.tutorials.length && `${u.tutorials.length} tutorial${u.tutorials.length > 1 ? 's' : ''}`, `${u.guides.length} guides`, `${u.commands.length} commands`].filter(Boolean).join(' · ')}</p>
+            <span class="more">Read →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Page>

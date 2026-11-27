@@ -4,6 +4,7 @@ slug: commands/cluster-syncslots
 description: A container for internal slot migration commands.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-syncslots.md
 ---
 <ul class="meta-strip"><li>Since 9.0.0</li><li>Cluster</li><li>Complexity: Depends on subcommand.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -17,4 +18,4 @@ For more information about atomic slot migration in Valkey please check the
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-syncslots.md">valkey-doc/commands/cluster-syncslots.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-syncslots.md">valkey-doc/commands/cluster-syncslots.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-syncslots.json">valkey/src/commands/cluster-syncslots.json</a>.</p>

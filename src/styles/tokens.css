@@ -44,4 +44,3 @@
 }
 
 /* Logo wordmark on dark backgrounds (marketing and docs pages). */
-:root[data-theme='dark'] .brand-name { color: #fff; }

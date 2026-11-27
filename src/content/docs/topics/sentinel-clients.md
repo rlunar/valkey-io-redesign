@@ -2,6 +2,7 @@
 title: Sentinel client spec
 slug: topics/sentinel-clients
 description: How to build clients for Valkey Sentinel
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/sentinel-clients.md
 ---
 Valkey Sentinel is a monitoring solution for Valkey instances that handles
 automatic failover of Valkey primaries and service discovery (who is the current

@@ -1,0 +1,160 @@
+---
+// Port of valkey-io.github.io templates/libraries.html + macros/catalog.html
+// (/clients/ and /integrations/). Data: src/data/generated/libraries.json from
+// _data/libraries/. Behaviour: upstream's own public/assets/js/libraries.js,
+// which reads the data-* attributes below, so keep them (and the class names
+// it queries) unchanged. Styling uses the mockup's tokens (src/styles/catalog.css).
+import data from '../data/generated/libraries.json';
+import '../styles/catalog.css';
+
+type Entry = { id: string; name: string; language?: string; license?: string; description: string; repository?: string; documentation?: string; installCommand?: string; features?: Record<string, boolean>; tags?: string[]; firstParty: boolean };
+type Kind = 'clients' | 'integrations';
+const { kind } = Astro.props as { kind: Kind };
+const clients = data.clients as Entry[];
+const entries = (kind === 'clients' ? clients : data.integrations) as Entry[];
+const langColors = data.langColors as Record<string, { color: string; fg: string; mono: string }>;
+
+// A feature every client supports, or none does, doesn't tell clients apart,
+// so upstream leaves it off the cards and out of the legend.
+const features = data.features.filter((f) => {
+  const n = clients.filter((c) => c.features?.[f.key]).length;
+  return !(n === 0 || n === clients.length);
+});
+const langSlug = (l: string) => l.toLowerCase().replace(/#/g, '-sharp').replace(/\./g, '-').replace(/ /g, '-');
+const tagsOf = (e: Entry) => [...new Set((e.tags ?? []).map((t) => t.trim()).filter(Boolean))];
+const facetValues = kind === 'clients'
+  ? [...new Set(clients.map((c) => c.language ?? '').filter(Boolean))]
+  : [...new Set(entries.flatMap(tagsOf))];
+const facetCount = (v: string) => entries.filter((e) => (kind === 'clients' ? e.language === v : tagsOf(e).includes(v))).length;
+const isHttp = (u?: string) => !!u && /^https?:\/\//.test(u);
+const one = kind === 'clients' ? 'client' : 'integration';
+---
+<div class="catalog" data-catalog-root data-page="libraries">
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  <p class="catalog-crosslink">See also: {kind === 'clients' ? <a href="/integrations/">Integrations</a> : <a href="/clients/">Clients</a>}</p>
+
+  <div class="toolbar" data-toolbar>
+    <div class="field field-search">
+      <label for="catalog-q">Search</label>
+      <span class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input id="catalog-q" type="search" class="search-input" data-search-input placeholder={`Search ${kind}…`} autocomplete="off" aria-label="Search" />
+      </span>
+    </div>
+    <div class="field field-toggle">
+      <span class="toggle-label" aria-hidden="true">Valkey</span>
+      <button type="button" class="fp-toggle" data-first-party-toggle role="switch" aria-checked="false">
+        <span class="fp-toggle-track" aria-hidden="true"><span class="fp-toggle-thumb"></span></span>
+        <span class="fp-toggle-text">Maintained by Valkey</span>
+      </button>
+    </div>
+    <div class="field field-sort">
+      <label id="catalog-sort-label">Sort</label>
+      <button type="button" id="catalog-sort" class="sort-control" data-sort-control aria-labelledby="catalog-sort-label catalog-sort-text">
+        <span class="sort-control-text" id="catalog-sort-text" data-sort-text>Name A–Z</span>
+        <svg class="sort-control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16"></path><path d="M4 8l3-4 3 4"></path><path d="M13 6h7"></path><path d="M13 12h5"></path><path d="M13 18h3"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="sr-only" role="status" data-result-count data-noun={kind} data-noun-one={one}></div>
+
+  <div class="filterbar" data-facet={kind === 'clients' ? 'language' : 'tags'} data-select="multi">
+    <span class="filterbar-label">{kind === 'clients' ? 'Language' : 'Category'}</span>
+    <div class="pills">
+      <button type="button" class="filter-pill" data-value="__all__" aria-pressed="true">All</button>
+      {facetValues.map((v) => <button type="button" class="filter-pill" data-value={v} data-slug={langSlug(v)} aria-pressed="false">{v} <span class="pill-count" data-count>{facetCount(v)}</span></button>)}
+    </div>
+  </div>
+
+  <section class="catalog-grid" data-catalog>
+    {entries.map((e) => {
+      const lang = e.language ?? '';
+      const tags = tagsOf(e);
+      const lc = langColors[langSlug(lang)];
+      const feats = features.filter((f) => e.features?.[f.key]);
+      return (
+        <article class="entry-card" id={e.id}
+          data-name-lower={e.name.toLowerCase()}
+          data-search={`${e.name} ${e.description} ${kind === 'clients' ? lang : tags.join(' ')}`.toLowerCase()}
+          data-desc={e.description.toLowerCase()}
+          data-language={kind === 'clients' ? lang : undefined}
+          data-tags={kind === 'integrations' ? tags.join('|') : undefined}
+          data-first-party={String(e.firstParty)}>
+          <div class="entry-head">
+            <h2 class="entry-name">{e.documentation ? <a href={e.documentation}>{e.name}</a> : e.name}</h2>
+            <div class="entry-tags">
+              {kind === 'clients'
+                ? <span class="lib-chip chip-language">{lc && <span class="lang-badge" aria-hidden="true" style={`background:${lc.color};color:${lc.fg}`}>{lc.mono}</span>}{lang}</span>
+                : tags.map((t) => <span class="lib-chip chip-tag">{t}</span>)}
+              {e.firstParty && <span class="lib-chip chip-project"><img class="chip-icon" src="/img/Valkey-logo.svg" alt="" aria-hidden="true" />Valkey</span>}
+            </div>
+          </div>
+          <p class="entry-desc">{e.description}</p>
+          <div class="entry-anchor">
+            <div class="entry-anchor-top">
+              {e.installCommand && (
+                <div class="lib-cmd">
+                  <span class="cmd-scroll"><code class="install-cmd">{e.installCommand}</code></span>
+                  <button type="button" class="copy-btn" data-copy={e.installCommand} aria-label="Copy install command">Copy</button>
+                </div>
+              )}
+              {kind === 'clients' && (
+                <details class="disc" data-disc-empty={feats.length === 0 ? '' : undefined}>
+                  <summary>Advanced features supported <span class="disc-count">({feats.length})</span></summary>
+                  {feats.length > 0
+                    ? <ul class="feature-list">{feats.map((f) => <li class="feature-badge" title={f.definition} data-feature={f.key}>{f.label}</li>)}</ul>
+                    : <p class="disc-none">None reported.</p>}
+                </details>
+              )}
+            </div>
+            <div class="entry-anchor-bottom">
+              {e.license && <dl class="kv"><dt>License</dt><dd><span class="num">{e.license}</span></dd></dl>}
+              <footer class="entry-foot">
+                {isHttp(e.repository) && <a class="link-repo" href={e.repository}>Repository</a>}
+                {e.documentation && <a class="link-site" href={e.documentation}>Documentation</a>}
+              </footer>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+
+    <div class="empty-state" data-empty-state hidden>
+      <p class="empty-msg">No {kind} match your current search and filters.</p>
+      <ul class="empty-recovery" data-recovery>
+        <li><button type="button" data-recover="clear-filters">Clear filters</button></li>
+        <li><button type="button" data-recover="clear-search">Clear search</button></li>
+      </ul>
+    </div>
+  </section>
+
+  {kind === 'clients' && (
+    <section class="legend" data-legend aria-label="Feature definitions">
+      <h2 class="legend-title">Feature definitions</h2>
+      <dl class="legend-list">
+        {features.map((f) => <div class="legend-item" data-feature={f.key}><dt class="legend-term">{f.label}</dt><dd class="legend-def">{f.definition}</dd></div>)}
+      </dl>
+    </section>
+  )}
+
+  <section class="submission">
+    <h2 class="submission-heading">Add your client, tool or integration</h2>
+    <p class="submission-lede">Building something on Valkey: a client, a module, a tool, or an AI integration? Everything on this page lives in the valkey-io.github.io repo, so adding yours is one pull request.</p>
+    <a class="submission-cta" href="https://github.com/valkey-io/valkey-io.github.io/blob/main/.github/PULL_REQUEST_TEMPLATE/add_library.md">Add your library</a>
+  </section>
+  <noscript><p class="catalog-nojs-note">Showing every {one}. Interactive filtering, search, and sorting require JavaScript.</p></noscript>
+</div>
+
+<script is:inline defer src="/assets/js/libraries.js"></script>
+<script is:inline>
+  // Mockup addition: /clients/#python (used by the home page language cards)
+  // preselects that language pill. Runs on `load`, after libraries.js has
+  // initialised on DOMContentLoaded.
+  addEventListener('load', () => {
+    const want = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    if (!want || document.getElementById(want)) return;
+    const pill = document.querySelector(`.filterbar .filter-pill[data-slug="${CSS.escape(want)}"]`);
+    if (pill && pill.getAttribute('aria-pressed') !== 'true') pill.click();
+  });
+</script>

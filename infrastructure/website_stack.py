@@ -21,19 +21,24 @@ from aws_cdk import (
 from constructs import Construct
 
 # Astro builds /commands/set/ as /commands/set/index.html. S3 has no directory
-# index, so rewrite viewer requests before they reach the origin.
+# index, so rewrite viewer requests before they reach the origin. Also redirect
+# the old site's URL aliases.
 INDEX_REWRITE = """\
+function redirect(location) {
+  return { statusCode: 301, statusDescription: 'Moved Permanently', headers: { location: { value: location } } };
+}
 function handler(event) {
   var request = event.request;
   var uri = request.uri;
+  // Old valkey.io URLs: /commands/SET/ (uppercase aliases) and /docs/topics/...
+  if (uri.indexOf('/commands/') === 0 && uri !== uri.toLowerCase()) return redirect(uri.toLowerCase());
+  if (uri.indexOf('/docs/topics/') === 0) return redirect(uri.slice(5));
+  var aliases = { '/connect.html': '/connect/', '/code_of_conduct.html': '/code_of_conduct/', '/slack.html': '/slack/' };
+  if (aliases[uri]) return redirect(aliases[uri]);
   if (uri.endsWith('/')) {
     request.uri = uri + 'index.html';
   } else if (uri.indexOf('.', uri.lastIndexOf('/')) === -1) {
-    return {
-      statusCode: 301,
-      statusDescription: 'Moved Permanently',
-      headers: { location: { value: uri + '/' } }
-    };
+    return redirect(uri + '/');
   }
   return request;
 }

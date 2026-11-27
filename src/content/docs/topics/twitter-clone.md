@@ -2,6 +2,7 @@
 title: Patterns example
 slug: topics/twitter-clone
 description: Learn several Valkey patterns by building a Twitter clone
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/twitter-clone.md
 ---
 This article describes the design and implementation of a [very simple Twitter clone](https://github.com/antirez/retwis) written using PHP with Valkey as the only database. The programming community has traditionally considered key-value stores as a special purpose database that couldn't be used as a drop-in replacement for a relational database for the development of web applications. This article will try to show that Valkey data structures on top of a key-value layer are an effective data model to implement many kinds of applications.
 

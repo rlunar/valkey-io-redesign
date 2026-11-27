@@ -4,6 +4,7 @@ slug: commands/evalsha_ro
 description: Executes a read-only server-side Lua script by SHA1 digest.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/evalsha_ro.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Scripting and Functions</li><li>Complexity: Depends on the script that is executed.</li><li>ACL: @scripting @slow</li></ul>
 
@@ -22,4 +23,4 @@ The return value depends on the script that was executed.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/evalsha_ro.md">valkey-doc/commands/evalsha_ro.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/evalsha_ro.md">valkey-doc/commands/evalsha_ro.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/evalsha_ro.json">valkey/src/commands/evalsha_ro.json</a>.</p>

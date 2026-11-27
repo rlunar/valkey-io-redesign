@@ -2,6 +2,7 @@
 title: Lists
 slug: topics/lists
 description: Introduction to Lists
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/lists.md
 ---
 Lists are linked lists of string values.
 Lists are frequently used to:

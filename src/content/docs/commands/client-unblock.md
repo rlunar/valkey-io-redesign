@@ -4,6 +4,7 @@ slug: commands/client-unblock
 description: Unblocks a client blocked by a blocking command from a different connection.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/client-unblock.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Connection</li><li>Complexity: O(log N) where N is the number of client connections</li><li>ACL: @admin @connection @dangerous @slow</li></ul>
 
@@ -71,4 +72,4 @@ NULL
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-unblock.md">valkey-doc/commands/client-unblock.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-unblock.md">valkey-doc/commands/client-unblock.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/client-unblock.json">valkey/src/commands/client-unblock.json</a>.</p>

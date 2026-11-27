@@ -2,6 +2,7 @@
 title: Pub/Sub
 slug: topics/pubsub
 description: How to use pub/sub channels in Valkey
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/pubsub.md
 ---
 `SUBSCRIBE`, `UNSUBSCRIBE` and `PUBLISH` implement the [Publish/Subscribe messaging paradigm](https://en.wikipedia.org/wiki/Publish/subscribe) where publishers send their messages to channels, without knowledge of what receivers (subscribers) there may be.
 Subscribers express interest in one or more channels and only receive messages that are of interest, without knowledge of what (if any) publishers there are.

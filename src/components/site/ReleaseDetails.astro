@@ -1,0 +1,39 @@
+---
+// Port of templates/includes/release.html.
+import { artifactUrl, type Release } from '../../lib/releases';
+const { release: r } = Astro.props as { release: Release };
+type Registry = { name: string; link: string; id: string; tags: string[] };
+type Pkg = { name: string; id: string; url?: string };
+const registries = (r.container_registry ?? []) as Registry[];
+const packages = (r.packages ?? []) as Pkg[];
+const artifacts = (r.artifacts ?? []) as { distro: string; arch: string[] }[];
+---
+<div class="release">
+  <dl class="release-meta">
+    <div><dt>Release date</dt><dd>{r.date}</dd></div>
+    <div><dt>GitHub release</dt><dd><a href={`https://github.com/valkey-io/valkey/releases/tag/${r.tag}`}>{r.tag}</a></dd></div>
+  </dl>
+  {registries.map((reg) => (
+    <div class="release-block">
+      <h4>{reg.name} <small>(<a href={reg.link}>{reg.id}</a>)</small></h4>
+      <div class="release-tags">{reg.tags.map((t) => <code>{reg.id}:{t}</code>)}</div>
+      <pre class="codeblock">docker run --rm {reg.id}:{reg.tags[0]}</pre>
+    </div>
+  ))}
+  {packages.length > 0 && (
+    <div class="release-block">
+      <h4>Package managers</h4>
+      <ul>{packages.map((p) => <li>{p.name}: {p.url ? <a href={p.url}>{p.id}</a> : <code>{p.id}</code>}</li>)}</ul>
+    </div>
+  )}
+  {artifacts.length > 0 && (
+    <div class="release-block">
+      <h4>Binary artifacts</h4>
+      <ul class="release-artifacts">
+        {artifacts.flatMap((a) => a.arch.map((arch) => (
+          <li><a href={artifactUrl(r, a.distro, arch)}>{arch} / {a.distro}</a> <small>(<a href={`${artifactUrl(r, a.distro, arch)}.sha256`}>sha256</a>)</small></li>
+        )))}
+      </ul>
+    </div>
+  )}
+</div>

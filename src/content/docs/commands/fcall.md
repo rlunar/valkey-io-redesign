@@ -4,6 +4,7 @@ slug: commands/fcall
 description: Invokes a function.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/fcall.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Scripting and Functions</li><li>Complexity: Depends on the function that is executed.</li><li>ACL: @scripting @slow</li></ul>
 
@@ -45,4 +46,4 @@ The following example will create a library named `mylib` with a single function
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/fcall.md">valkey-doc/commands/fcall.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/fcall.md">valkey-doc/commands/fcall.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/fcall.json">valkey/src/commands/fcall.json</a>.</p>

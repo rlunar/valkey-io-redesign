@@ -4,6 +4,7 @@ slug: commands/keys
 description: Returns all key names that match a pattern.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/keys.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Generic</li><li>Complexity: O(N) with N being the number of keys in the database, under the assumption that the key names in the database and the given pattern have limited length.</li><li>ACL: @dangerous @keyspace @read @slow</li></ul>
 
@@ -67,4 +68,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/keys.md">valkey-doc/commands/keys.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/keys.md">valkey-doc/commands/keys.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/keys.json">valkey/src/commands/keys.json</a>.</p>

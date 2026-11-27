@@ -1,0 +1,28 @@
+---
+// Port of templates/leadership.html: TSC members are authors with `tsc` set.
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import SimpleHero from '../components/site/SimpleHero.astro';
+import PageBody from '../components/site/PageBody.astro';
+const tsc = (await getCollection('authors')).filter((a) => a.data.tsc).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+<Page title="Leadership | Valkey" current="/community/" description="The Valkey Technical Steering Committee.">
+  <SimpleHero eyebrow="Governance" title="Leadership" />
+  <section class="block">
+    <div class="wrap">
+      <PageBody id="leadership" />
+      <div class="section-head" style="margin-top:32px"><p class="kicker">TSC</p><h2>Project Technical Steering Committee</h2></div>
+      <div class="grid g4">
+        {tsc.map((a) => (
+          <article class="card author-card">
+            {a.data.photo ? <img src={a.data.photo} alt="" loading="lazy" /> : <span class="avatar">{a.data.name.slice(0, 1)}</span>}
+            <h3>{a.data.name}</h3>
+            {a.data.tsc?.position && <p class="tsc-position">{a.data.tsc.position}</p>}
+            <p>{a.data.tsc?.affiliation}</p>
+            <p class="tsc-links"><a href={`/authors/${a.id}/`}>Profile</a>{a.data.github && <> · <a href={`https://github.com/${a.data.github}`}>GitHub</a></>}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Page>

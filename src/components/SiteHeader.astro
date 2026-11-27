@@ -2,17 +2,49 @@
 import BrandMark from './BrandMark.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import SiteSearch from './SiteSearch.astro';
+import LanguagePicker from './LanguagePicker.astro';
 import { nav } from '../data/site';
-const { current = '' } = Astro.props;
+import { localizePath, navKey, useT, type Locale } from '../i18n';
+const { current = '', locale = 'en' } = Astro.props as { current?: string; locale?: Locale };
+const t = useT(locale);
+const isCurrent = (href: string) => (current && current.startsWith(href) ? 'page' : undefined);
+const items = nav.map((n) => ({ href: localizePath(n.href, locale), label: navKey[n.href] ? t(navKey[n.href]) : n.label, active: isCurrent(n.href) }));
 ---
 <header class="site-header">
   <div class="wrap">
-    <a class="logo-link" href="/" aria-label="Valkey home"><BrandMark size={30} /></a>
-    <nav aria-label="Primary">
-      {nav.map((n) => <a href={n.href} aria-current={current && n.href !== '/#get-started' && current.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-      <SiteSearch />
-      <ThemeToggle />
-      <a class="btn btn-solid" href="https://github.com/valkey-io/valkey">GitHub</a>
+    <a class="logo-link" href={localizePath('/', locale)} aria-label={t('header.home')}><BrandMark size={30} /></a>
+    <nav class="site-nav" aria-label="Primary">
+      {items.map((n) => <a href={n.href} aria-current={n.active}>{n.label}</a>)}
     </nav>
+    <div class="site-tools">
+      <SiteSearch label={t('search.button')} placeholder={t('search.placeholder')} />
+      <LanguagePicker locale={locale} />
+      <ThemeToggle />
+      <a class="btn btn-solid github-btn" href="https://github.com/valkey-io/valkey">GitHub</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label={t('header.openMenu')} data-label-open={t('header.openMenu')} data-label-close={t('header.closeMenu')} data-menu-toggle>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="cross" d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
   </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Primary" hidden>
+    {items.map((n) => <a href={n.href} aria-current={n.active}>{n.label}</a>)}
+    <a href="/projects/">{t('nav.projects')}</a>
+    <a href="https://github.com/valkey-io/valkey">GitHub</a>
+  </nav>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    const set = (open: boolean) => {
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
+      document.documentElement.classList.toggle('menu-open', open);
+    };
+    toggle.addEventListener('click', () => set(menu.hidden));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); toggle.focus(); } });
+    matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+  }
+</script>

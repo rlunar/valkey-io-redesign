@@ -2,6 +2,7 @@
 title: ACL
 slug: topics/acl
 description: Valkey Access Control List
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/acl.md
 ---
 The Valkey ACL, short for Access Control List, is a feature that allows certain connections to be limited in terms of the commands that can be executed and the keys that can be accessed.
 The way it works is that, after connecting, a client is required to either provide a username and a valid password, or a valid TLS certificate to authenticate.

@@ -4,10 +4,11 @@ slug: commands/ft.aggregate
 description: Performs a search of the specified index. The keys which match the query expression are subjected to further processing as specified
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/ft.aggregate.md
 ---
-<ul class="meta-strip"><li>Valkey Search 1.1.0</li><li>Search</li><li>Complexity: O(log N)</li><li>ACL: @read @slow @search</li></ul>
+<ul class="meta-strip"><li>Valkey Search 1.1.0</li><li>Search</li><li>Complexity: O(log N)</li><li>ACL: @read @slow @search</li><li><a href="https://github.com/valkey-io/valkey-search">Module repo</a></li></ul>
 
-<div class="syntax"><b>FT.AGGREGATE</b> index query [ADDSCORES] [DIALECT DIALECT] [INORDER] [LOAD * | count field [AS alias] [...]] [PARAMS count name value [...]] [SCORER SCORER] [SLOP SLOP] [TIMEOUT TIMEOUT] [VERBATIM] [APPLY expression AS field [APPLY ...]] [FILTER FILTER [FILTER FILTER ...]] [GROUPBY count [field [field ...]] [REDUCE &lt;COUNT | COUNT_DISTINCT | COUNT_DISTINCTISH | SUM | MIN | MAX | AVG | STDDEV | TOLIST | FIRST_VALUE | RANDOM_SAMPLE | QUANTILE&gt; count [expression [expression ...]] [AS name] [REDUCE ...]] [GROUPBY ...]] [LIMIT offset count [LIMIT ...]] [SORTBY count sort_params [sort_params ...] [MAX max]] [WITHCURSOR [COUNT count] [MAXIDLE maxidle]]</div>
+<div class="syntax"><b>FT.AGGREGATE</b> index query [ADDSCORES] [DIALECT DIALECT] [INORDER] [LOAD * | count field [AS alias] [field [AS alias] ...]] [PARAMS count name value [name value ...]] [SCORER SCORER] [SLOP SLOP] [TIMEOUT TIMEOUT] [VERBATIM] [APPLY expression AS field [APPLY expression AS field ...]] [FILTER FILTER [FILTER FILTER ...]] [GROUPBY count [field [field ...]] [REDUCE &lt;COUNT | COUNT_DISTINCT | COUNT_DISTINCTISH | SUM | MIN | MAX | AVG | STDDEV | TOLIST | FIRST_VALUE | RANDOM_SAMPLE | QUANTILE&gt; count [expression [expression ...]] [AS name] [REDUCE &lt;COUNT | COUNT_DISTINCT | COUNT_DISTINCTISH | SUM | MIN | MAX | AVG | STDDEV | TOLIST | FIRST_VALUE | RANDOM_SAMPLE | QUANTILE&gt; count [expression [expression ...]] [AS name] ...]] [GROUPBY count [field [field ...]] [REDUCE &lt;COUNT | COUNT_DISTINCT | COUNT_DISTINCTISH | SUM | MIN | MAX | AVG | STDDEV | TOLIST | FIRST_VALUE | RANDOM_SAMPLE | QUANTILE&gt; count [expression [expression ...]] [AS name] [REDUCE &lt;COUNT | COUNT_DISTINCT | COUNT_DISTINCTISH | SUM | MIN | MAX | AVG | STDDEV | TOLIST | FIRST_VALUE | RANDOM_SAMPLE | QUANTILE&gt; count [expression [expression ...]] [AS name] ...]] ...]] [LIMIT offset count [LIMIT offset count ...]] [SORTBY count sort_params [sort_params ...] [MAX max]] [WITHCURSOR [COUNT count] [MAXIDLE maxidle]]</div>
 
 
 The `FT.AGGREGATE` command extends the query capabilities of the `FT.SEARCH` command with substantial server-side data processing capabilities.
@@ -131,4 +132,4 @@ The following reducer functions are available. The reducer functions that take a
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/ft.aggregate.md">valkey-doc/commands/ft.aggregate.md</a> and <code>valkey-search</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/ft.aggregate.md">valkey-doc/commands/ft.aggregate.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-search/blob/main/src/commands/ft.aggregate.json">valkey-search/src/commands/ft.aggregate.json</a>.</p>

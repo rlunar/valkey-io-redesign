@@ -4,6 +4,7 @@ slug: commands/cluster-bumpepoch
 description: Advances the cluster config epoch.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-bumpepoch.md
 ---
 <ul class="meta-strip"><li>Since 3.0.0</li><li>Cluster</li><li>Complexity: O(1)</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -25,4 +26,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-bumpepoch.md">valkey-doc/commands/cluster-bumpepoch.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-bumpepoch.md">valkey-doc/commands/cluster-bumpepoch.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-bumpepoch.json">valkey/src/commands/cluster-bumpepoch.json</a>.</p>

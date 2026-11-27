@@ -1,0 +1,17 @@
+---
+import Page from '../../../layouts/Page.astro';
+import SimpleHero from '../../../components/site/SimpleHero.astro';
+import ReleaseDetails from '../../../components/site/ReleaseDetails.astro';
+import ReleaseNotice from '../../../components/releases/ReleaseNotice.astro';
+import { releases, type Release } from '../../../lib/releases';
+export function getStaticPaths() {
+  return releases.map((r) => ({ params: { slug: r.slug }, props: { release: r } }));
+}
+const { release } = Astro.props as { release: Release };
+---
+<Page title={`Valkey ${release.tag} | Download`} current="/download/" description={`Download Valkey ${release.tag}, released ${release.date}.`}>
+  <SimpleHero eyebrow="Release" title={`Download Valkey ${release.title}`}>
+    <nav class="crumbs" aria-label="Breadcrumb" style="margin-top:16px"><a href="/download/">Download</a> / <a href="/download/releases/">Releases</a></nav>
+  </SimpleHero>
+  <section class="block"><div class="wrap"><ReleaseNotice release={release} /><div class="card"><ReleaseDetails release={release} /></div></div></section>
+</Page>

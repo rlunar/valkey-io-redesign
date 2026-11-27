@@ -2,6 +2,7 @@
 title: Valkey Bundle Getting Started Guide
 slug: topics/valkey-bundle
 description: How to get started with Valkey Bundle
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/valkey-bundle.md
 ---
 ## What is Valkey Bundle
 

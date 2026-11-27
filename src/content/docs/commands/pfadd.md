@@ -4,6 +4,7 @@ slug: commands/pfadd
 description: Adds elements to a HyperLogLog key. Creates the key if it doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/pfadd.md
 ---
 <ul class="meta-strip"><li>Since 2.8.9</li><li>HyperLogLog</li><li>Complexity: O(1) to add every element.</li><li>ACL: @fast @hyperloglog @write</li></ul>
 
@@ -38,4 +39,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pfadd.md">valkey-doc/commands/pfadd.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pfadd.md">valkey-doc/commands/pfadd.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/pfadd.json">valkey/src/commands/pfadd.json</a>.</p>

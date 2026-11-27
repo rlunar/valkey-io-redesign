@@ -4,6 +4,7 @@ slug: commands/eval
 description: Executes a server-side Lua script.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/eval.md
 ---
 <ul class="meta-strip"><li>Since 2.6.0</li><li>Scripting and Functions</li><li>Complexity: Depends on the script that is executed.</li><li>ACL: @scripting @slow</li></ul>
 
@@ -48,4 +49,4 @@ The following example will run a script that returns the first argument that it 
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/eval.md">valkey-doc/commands/eval.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/eval.md">valkey-doc/commands/eval.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/eval.json">valkey/src/commands/eval.json</a>.</p>

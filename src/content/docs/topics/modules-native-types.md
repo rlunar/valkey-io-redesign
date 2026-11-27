@@ -2,6 +2,7 @@
 title: Modules API for native types
 slug: topics/modules-native-types
 description: How to use native types in a Valkey module
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/modules-native-types.md
 ---
 Valkey modules can access Valkey built-in data structures both at high level,
 by calling Valkey commands, and at low level, by manipulating the data structures

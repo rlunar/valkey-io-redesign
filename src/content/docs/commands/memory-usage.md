@@ -4,6 +4,7 @@ slug: commands/memory-usage
 description: Estimates the memory usage of a key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/memory-usage.md
 ---
 <ul class="meta-strip"><li>Since 4.0.0</li><li>Server</li><li>Complexity: O(N) where N is the number of samples.</li><li>ACL: @read @slow</li></ul>
 
@@ -59,4 +60,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/memory-usage.md">valkey-doc/commands/memory-usage.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/memory-usage.md">valkey-doc/commands/memory-usage.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/memory-usage.json">valkey/src/commands/memory-usage.json</a>.</p>

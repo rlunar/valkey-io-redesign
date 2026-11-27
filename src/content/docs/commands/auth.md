@@ -4,6 +4,7 @@ slug: commands/auth
 description: Authenticates the connection.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/auth.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Connection</li><li>Complexity: O(N) where N is the number of passwords defined for the user</li><li>ACL: @connection @fast</li></ul>
 
@@ -49,4 +50,4 @@ A good way to generate strong passwords is via the [`ACL GENPASS`](/commands/acl
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/auth.md">valkey-doc/commands/auth.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/auth.md">valkey-doc/commands/auth.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/auth.json">valkey/src/commands/auth.json</a>.</p>

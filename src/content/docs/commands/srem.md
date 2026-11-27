@@ -4,6 +4,7 @@ slug: commands/srem
 description: Removes one or more members from a set. Deletes the set if the last member was removed.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/srem.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Set</li><li>Complexity: O(N) where N is the number of members to be removed.</li><li>ACL: @fast @set @write</li></ul>
 
@@ -48,4 +49,4 @@ Integer: the number of members that were removed from the set, not including non
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/srem.md">valkey-doc/commands/srem.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/srem.md">valkey-doc/commands/srem.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/srem.json">valkey/src/commands/srem.json</a>.</p>

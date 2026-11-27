@@ -4,6 +4,7 @@ slug: commands/sintercard
 description: Returns the number of members of the intersect of multiple sets.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/sintercard.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Set</li><li>Complexity: O(N*M) worst case where N is the cardinality of the smallest set and M is the number of sets.</li><li>ACL: @read @set @slow</li></ul>
 
@@ -52,4 +53,4 @@ Integer: the number of elements in the resulting intersection.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sintercard.md">valkey-doc/commands/sintercard.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sintercard.md">valkey-doc/commands/sintercard.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/sintercard.json">valkey/src/commands/sintercard.json</a>.</p>

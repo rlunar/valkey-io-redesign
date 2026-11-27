@@ -4,6 +4,7 @@ slug: commands/bgrewriteaof
 description: Asynchronously rewrites the append-only file to disk.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bgrewriteaof.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Server</li><li>Complexity: O(1)</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -43,4 +44,4 @@ The command may reply with an error in certain cases, as documented above.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bgrewriteaof.md">valkey-doc/commands/bgrewriteaof.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bgrewriteaof.md">valkey-doc/commands/bgrewriteaof.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/bgrewriteaof.json">valkey/src/commands/bgrewriteaof.json</a>.</p>

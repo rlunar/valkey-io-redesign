@@ -4,6 +4,7 @@ slug: commands/cluster-replicas
 description: Lists the replica nodes of a primary node.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-replicas.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Cluster</li><li>Complexity: O(N) where N is the number of replicas.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -28,4 +29,4 @@ Array of replica nodes replicating from the specified primary node provided in t
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-replicas.md">valkey-doc/commands/cluster-replicas.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-replicas.md">valkey-doc/commands/cluster-replicas.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-replicas.json">valkey/src/commands/cluster-replicas.json</a>.</p>

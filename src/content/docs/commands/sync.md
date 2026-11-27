@@ -4,6 +4,7 @@ slug: commands/sync
 description: An internal command used in replication.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/sync.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Server</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -27,4 +28,4 @@ For more information about replication in Valkey please check the
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sync.md">valkey-doc/commands/sync.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sync.md">valkey-doc/commands/sync.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/sync.json">valkey/src/commands/sync.json</a>.</p>

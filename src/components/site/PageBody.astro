@@ -1,0 +1,9 @@
+---
+// Renders an imported site page (src/content/pages/<id>.md) as prose.
+import { getEntry, render } from 'astro:content';
+const { id } = Astro.props as { id: string };
+const entry = await getEntry('pages', id);
+if (!entry) throw new Error(`Missing imported page "${id}". Run: node scripts/import-content.mjs --only site`);
+const { Content } = await render(entry);
+---
+<div class="prose"><Content /></div>

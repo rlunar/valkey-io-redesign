@@ -2,6 +2,7 @@
 title: Troubleshooting Valkey
 slug: topics/problems
 description: Problems with Valkey? Start here.
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/problems.md
 ---
 This page tries to help you with what to do if you have issues with Valkey. Part of the Valkey project is helping people that are experiencing problems because we don't like to leave people alone with their issues.
 

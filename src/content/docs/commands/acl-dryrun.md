@@ -4,6 +4,7 @@ slug: commands/acl-dryrun
 description: Simulates the execution of a command by a user, without executing the command.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/acl-dryrun.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Server</li><li>Complexity: O(1).</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -33,4 +34,4 @@ Any of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-dryrun.md">valkey-doc/commands/acl-dryrun.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-dryrun.md">valkey-doc/commands/acl-dryrun.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/acl-dryrun.json">valkey/src/commands/acl-dryrun.json</a>.</p>

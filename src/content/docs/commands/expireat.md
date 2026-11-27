@@ -4,6 +4,7 @@ slug: commands/expireat
 description: Sets the expiration time of a key to a Unix timestamp.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/expireat.md
 ---
 <ul class="meta-strip"><li>Since 1.2.0</li><li>Generic</li><li>Complexity: O(1)</li><li>ACL: @fast @keyspace @write</li></ul>
 
@@ -68,4 +69,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/expireat.md">valkey-doc/commands/expireat.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/expireat.md">valkey-doc/commands/expireat.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/expireat.json">valkey/src/commands/expireat.json</a>.</p>

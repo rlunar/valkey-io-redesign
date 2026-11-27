@@ -2,6 +2,7 @@
 title: Transactions
 slug: topics/transactions
 description: How transactions work in Valkey
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/transactions.md
 ---
 Valkey Transactions allow the execution of a group of commands
 in a single step, they are centered around the commands 

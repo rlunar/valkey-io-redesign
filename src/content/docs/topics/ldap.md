@@ -2,6 +2,7 @@
 title: LDAP Authentication
 slug: topics/ldap
 description: Introduction to LDAP / Active Directory Authentication
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/ldap.md
 ---
 Valkey supports LDAP authentication through the official [valkey-ldap module](https://github.com/valkey-io/valkey-ldap), compatible with Valkey versions 7.2.x and above. To enable this feature, you must load the module on your Valkey server.
 

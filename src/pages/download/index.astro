@@ -1,0 +1,40 @@
+---
+import Page from '../../layouts/Page.astro';
+import SimpleHero from '../../components/site/SimpleHero.astro';
+import ReleaseDetails from '../../components/site/ReleaseDetails.astro';
+import { latestPerMajor, major, statusFor, supportFor } from '../../lib/releases';
+import SupportBadge from '../../components/releases/SupportBadge.astro';
+const [latest, ...older] = latestPerMajor();
+---
+<Page title="Download | Valkey" current="/download/" description="Download the latest Valkey releases: containers, packages and binaries.">
+  <SimpleHero eyebrow="Download" title={`Valkey ${latest.tag}`} lead={`Latest release, ${latest.date}. Containers, packages and binaries below.`}>
+    <div class="actions">
+      <a class="btn btn-primary" href="/topics/installation/">Installation guide</a>
+      <a class="btn btn-ghost" href="/download/releases/">All releases</a>
+    </div>
+  </SimpleHero>
+  <section class="block">
+    <div class="wrap release-layout">
+      <div>
+        <div class="section-head"><p class="kicker">Latest</p><h2>Version {major(latest)}.x.x</h2></div>
+        <div class="card"><ReleaseDetails release={latest} /></div>
+        <div class="section-head" style="margin-top:48px"><p class="kicker">Supported</p><h2>Latest of past release lines</h2></div>
+        {older.map((r) => (
+          <div class="card" style="margin-bottom:18px">
+            <h3 class="line-head">Version {major(r)}.x.x: <a href={`/download/releases/${r.slug}/`}>{r.tag}</a> {supportFor(r) && <SupportBadge row={supportFor(r)!} status={statusFor(r)!} />}</h3>
+            <ReleaseDetails release={r} />
+          </div>
+        ))}
+      </div>
+      <aside class="post-aside">
+        <div><h2>Get started</h2><ul>
+          <li><a href="/topics/installation/">Install Valkey</a></li>
+          <li><a href="/topics/quickstart/">Quick start</a></li>
+          <li><a href="/try-valkey/">Try Valkey in your browser</a></li>
+          <li><a href="/clients/">Client libraries</a></li>
+        </ul></div>
+        <div><h2>Releases</h2><ul>{latestPerMajor().map((r) => <li><a href={`/download/releases/${r.slug}/`}>{r.tag}</a></li>)}<li><a href="/download/releases/#support">Support status →</a></li><li><a href="/download/releases/">All releases →</a></li></ul></div>
+      </aside>
+    </div>
+  </section>
+</Page>

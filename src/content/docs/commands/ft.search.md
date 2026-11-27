@@ -4,10 +4,11 @@ slug: commands/ft.search
 description: Performs a search of the specified index. The keys which match the query expression are returned
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/ft.search.md
 ---
-<ul class="meta-strip"><li>Valkey Search 1.0.0</li><li>Search</li><li>Complexity: O(log N)</li><li>ACL: @read @slow @search</li></ul>
+<ul class="meta-strip"><li>Valkey Search 1.0.0</li><li>Search</li><li>Complexity: O(log N)</li><li>ACL: @read @slow @search</li><li><a href="https://github.com/valkey-io/valkey-search">Module repo</a></li></ul>
 
-<div class="syntax"><b>FT.SEARCH</b> index query [ALLSHARDS | SOMESHARDS] [CONSISTENT | INCONSISTENT] [DIALECT DIALECT] [INKEYS count keys [keys ...]] [INORDER] [LIMIT offset count] [NOCONTENT] [PARAMS count name value [...]] [RETURN count field [AS name] [...]] [SLOP SLOP] [SORTBY field [ASC | DESC]] [TIMEOUT TIMEOUT] [SCORER SCORER] [VERBATIM] [WITHSCORES] [WITHSORTKEYS] [WITHCURSOR [COUNT count] [MAXIDLE maxidle]]</div>
+<div class="syntax"><b>FT.SEARCH</b> index query [ALLSHARDS | SOMESHARDS] [CONSISTENT | INCONSISTENT] [DIALECT DIALECT] [INKEYS count keys [keys ...]] [INORDER] [LIMIT offset count] [NOCONTENT] [PARAMS count name value [name value ...]] [RETURN count field [AS name] [field [AS name] ...]] [SLOP SLOP] [SORTBY field [ASC | DESC]] [TIMEOUT TIMEOUT] [SCORER SCORER] [VERBATIM] [WITHSCORES] [WITHSORTKEYS] [WITHCURSOR [COUNT count] [MAXIDLE maxidle]]</div>
 
 
 Performs a search of the specified index. The keys which match the query expression are returned.
@@ -305,4 +306,4 @@ Array: the first entry in the array represents the count of matching keys, follo
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/ft.search.md">valkey-doc/commands/ft.search.md</a> and <code>valkey-search</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/ft.search.md">valkey-doc/commands/ft.search.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-search/blob/main/src/commands/ft.search.json">valkey-search/src/commands/ft.search.json</a>.</p>

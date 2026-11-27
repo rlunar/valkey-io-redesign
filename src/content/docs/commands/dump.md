@@ -4,6 +4,7 @@ slug: commands/dump
 description: Returns a serialized representation of the value stored at a key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/dump.md
 ---
 <ul class="meta-strip"><li>Since 2.6.0</li><li>Generic</li><li>Complexity: O(1) to access the key and additional O(N*M) to serialize it, where N is the number of objects composing the value and M their average size. For small string values the time complexity is thus O(1)+O(1*M) where M is small, so simply O(1).</li><li>ACL: @keyspace @read @slow</li></ul>
 
@@ -51,4 +52,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/dump.md">valkey-doc/commands/dump.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/dump.md">valkey-doc/commands/dump.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/dump.json">valkey/src/commands/dump.json</a>.</p>

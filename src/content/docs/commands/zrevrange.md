@@ -4,8 +4,9 @@ slug: commands/zrevrange
 description: Returns members in a sorted set within a range of indexes in reverse order.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zrevrange.md
 ---
-<ul class="meta-strip"><li>Since 1.2.0</li><li>Sorted set</li><li>Complexity: O(log(N)+M) with N being the number of elements in the sorted set and M the number of elements returned.</li><li>ACL: @read @slow @sortedset</li></ul>
+<ul class="meta-strip"><li>Since 1.2.0</li><li>Sorted Set</li><li>Complexity: O(log(N)+M) with N being the number of elements in the sorted set and M the number of elements returned.</li><li>ACL: @read @slow @sortedset</li></ul>
 
 <div class="syntax"><b>ZREVRANGE</b> key start stop [WITHSCORES] [XX]</div>
 
@@ -53,4 +54,4 @@ Apart from the reversed ordering, `ZREVRANGE` is similar to `ZRANGE`.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrevrange.md">valkey-doc/commands/zrevrange.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrevrange.md">valkey-doc/commands/zrevrange.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zrevrange.json">valkey/src/commands/zrevrange.json</a>.</p>

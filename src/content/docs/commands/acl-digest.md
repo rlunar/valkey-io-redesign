@@ -4,6 +4,7 @@ slug: commands/acl-digest
 description: Returns a fingerprint of the ACL rules currently in effect.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/acl-digest.md
 ---
 <ul class="meta-strip"><li>Since 9.2.0</li><li>Server</li><li>Complexity: O(N). Where N is the number of configured users and roles.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -65,4 +66,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-digest.md">valkey-doc/commands/acl-digest.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-digest.md">valkey-doc/commands/acl-digest.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/acl-digest.json">valkey/src/commands/acl-digest.json</a>.</p>

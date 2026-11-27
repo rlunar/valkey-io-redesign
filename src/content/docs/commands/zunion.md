@@ -4,8 +4,9 @@ slug: commands/zunion
 description: Returns the union of multiple sorted sets.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zunion.md
 ---
-<ul class="meta-strip"><li>Since 6.2.0</li><li>Sorted set</li><li>Complexity: O(N)+O(M*log(M)) with N being the sum of the sizes of the input sorted sets, and M being the number of elements in the resulting sorted set.</li><li>ACL: @read @slow @sortedset</li></ul>
+<ul class="meta-strip"><li>Since 6.2.0</li><li>Sorted Set</li><li>Complexity: O(N)+O(M*log(M)) with N being the sum of the sizes of the input sorted sets, and M being the number of elements in the resulting sorted set.</li><li>ACL: @read @slow @sortedset</li></ul>
 
 <div class="syntax"><b>ZUNION</b> numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM | MIN | MAX] [WITHSCORES]</div>
 
@@ -47,4 +48,4 @@ Array: the result of the union with, optionally, their scores when _WITHSCORES_ 
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zunion.md">valkey-doc/commands/zunion.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zunion.md">valkey-doc/commands/zunion.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zunion.json">valkey/src/commands/zunion.json</a>.</p>

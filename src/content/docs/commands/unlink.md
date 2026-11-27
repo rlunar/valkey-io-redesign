@@ -4,6 +4,7 @@ slug: commands/unlink
 description: Asynchronously deletes one or more keys.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/unlink.md
 ---
 <ul class="meta-strip"><li>Since 4.0.0</li><li>Generic</li><li>Complexity: O(1) for each key removed regardless of its size. Then the command does O(N) work in a different thread in order to reclaim memory, where N is the number of allocations the deleted objects where composed of.</li><li>ACL: @fast @keyspace @write</li></ul>
 
@@ -34,4 +35,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/unlink.md">valkey-doc/commands/unlink.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/unlink.md">valkey-doc/commands/unlink.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/unlink.json">valkey/src/commands/unlink.json</a>.</p>

@@ -4,6 +4,7 @@ slug: commands/psubscribe
 description: Listens for messages published to channels that match one or more patterns.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/psubscribe.md
 ---
 <ul class="meta-strip"><li>Since 2.0.0</li><li>Pub/Sub</li><li>Complexity: O(N) where N is the number of patterns to subscribe to.</li><li>ACL: @pubsub @slow</li></ul>
 
@@ -33,4 +34,4 @@ When successful, this command doesn't return anything. Instead, for each pattern
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/psubscribe.md">valkey-doc/commands/psubscribe.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/psubscribe.md">valkey-doc/commands/psubscribe.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/psubscribe.json">valkey/src/commands/psubscribe.json</a>.</p>

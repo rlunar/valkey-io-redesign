@@ -2,6 +2,7 @@
 title: Modules and blocking commands
 slug: topics/modules-blocking-ops
 description: How to implement blocking commands in a Valkey module
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/modules-blocking-ops.md
 ---
 Valkey has a few blocking commands among the built-in set of commands.
 One of the most used is `BLPOP` (or the symmetric `BRPOP`) which blocks

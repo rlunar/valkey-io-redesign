@@ -4,6 +4,7 @@ slug: commands/lset
 description: Sets the value of an element in a list by its index.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/lset.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>List</li><li>Complexity: O(N) where N is the length of the list. Setting either the first or the last element of the list is O(1).</li><li>ACL: @list @slow @write</li></ul>
 
@@ -40,4 +41,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lset.md">valkey-doc/commands/lset.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lset.md">valkey-doc/commands/lset.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/lset.json">valkey/src/commands/lset.json</a>.</p>

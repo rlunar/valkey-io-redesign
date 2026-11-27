@@ -4,6 +4,7 @@ slug: commands/geopos
 description: Returns the longitude and latitude of members from a geospatial index.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/geopos.md
 ---
 <ul class="meta-strip"><li>Since 3.2.0</li><li>Geospatial indices</li><li>Complexity: O(1) for each member requested.</li><li>ACL: @geo @read @slow</li></ul>
 
@@ -35,4 +36,4 @@ Array where each element is a two elements array representing longitude and lati
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/geopos.md">valkey-doc/commands/geopos.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/geopos.md">valkey-doc/commands/geopos.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/geopos.json">valkey/src/commands/geopos.json</a>.</p>

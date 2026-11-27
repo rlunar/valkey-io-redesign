@@ -4,6 +4,7 @@ slug: commands/cluster-myshardid
 description: Returns the shard ID of a node.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-myshardid.md
 ---
 <ul class="meta-strip"><li>Since 7.2.0</li><li>Cluster</li><li>Complexity: O(1)</li><li>ACL: @slow</li></ul>
 
@@ -20,4 +21,4 @@ String: the node's shard ID.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-myshardid.md">valkey-doc/commands/cluster-myshardid.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-myshardid.md">valkey-doc/commands/cluster-myshardid.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-myshardid.json">valkey/src/commands/cluster-myshardid.json</a>.</p>

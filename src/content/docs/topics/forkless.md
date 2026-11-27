@@ -2,6 +2,7 @@
 title: Forkless operations
 slug: topics/forkless
 description: Overview of forkless operations
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/forkless.md
 ---
 Valkey uses the `fork()` system call for several background operations, including saving the dataset to disk and fully synchronizing replicas.
 Fork-based operations have been part of Valkey since its earliest days and are a simple, proven approach.

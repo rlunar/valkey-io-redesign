@@ -4,8 +4,9 @@ slug: commands/zinterstore
 description: Stores the intersect of multiple sorted sets in a key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zinterstore.md
 ---
-<ul class="meta-strip"><li>Since 2.0.0</li><li>Sorted set</li><li>Complexity: O(N*K)+O(M*log(M)) worst case with N being the smallest input sorted set, K being the number of input sorted sets and M being the number of elements in the resulting sorted set.</li><li>ACL: @slow @sortedset @write</li></ul>
+<ul class="meta-strip"><li>Since 2.0.0</li><li>Sorted Set</li><li>Complexity: O(N*K)+O(M*log(M)) worst case with N being the smallest input sorted set, K being the number of input sorted sets and M being the number of elements in the resulting sorted set.</li><li>ACL: @slow @sortedset @write</li></ul>
 
 <div class="syntax"><b>ZINTERSTORE</b> destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM | MIN | MAX]</div>
 
@@ -53,4 +54,4 @@ Integer: the number of members in the resulting sorted set at the _destination_.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zinterstore.md">valkey-doc/commands/zinterstore.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zinterstore.md">valkey-doc/commands/zinterstore.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zinterstore.json">valkey/src/commands/zinterstore.json</a>.</p>

@@ -4,8 +4,9 @@ slug: commands/zrangestore
 description: Stores a range of members from sorted set in a key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zrangestore.md
 ---
-<ul class="meta-strip"><li>Since 6.2.0</li><li>Sorted set</li><li>Complexity: O(log(N)+M) with N being the number of elements in the sorted set and M the number of elements stored into the destination key.</li><li>ACL: @slow @sortedset @write</li></ul>
+<ul class="meta-strip"><li>Since 6.2.0</li><li>Sorted Set</li><li>Complexity: O(log(N)+M) with N being the number of elements in the sorted set and M the number of elements stored into the destination key.</li><li>ACL: @slow @sortedset @write</li></ul>
 
 <div class="syntax"><b>ZRANGESTORE</b> dst src min max [BYSCORE | BYLEX] [REV] [LIMIT offset count]</div>
 
@@ -30,4 +31,4 @@ Integer: the number of elements in the resulting sorted set.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrangestore.md">valkey-doc/commands/zrangestore.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrangestore.md">valkey-doc/commands/zrangestore.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zrangestore.json">valkey/src/commands/zrangestore.json</a>.</p>

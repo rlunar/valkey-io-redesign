@@ -4,6 +4,7 @@ slug: commands/command-info
 description: Returns information about one, multiple or all commands.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/command-info.md
 ---
 <ul class="meta-strip"><li>Since 2.8.13</li><li>Server</li><li>Complexity: O(N) where N is the number of commands to look up</li><li>ACL: @connection @slow</li></ul>
 
@@ -259,4 +260,4 @@ Nested array of command details.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/command-info.md">valkey-doc/commands/command-info.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/command-info.md">valkey-doc/commands/command-info.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/command-info.json">valkey/src/commands/command-info.json</a>.</p>

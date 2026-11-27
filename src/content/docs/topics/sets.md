@@ -2,6 +2,7 @@
 title: Sets
 slug: topics/sets
 description: Introduction to Sets
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/sets.md
 ---
 A Set is an unordered collection of unique strings (members).
 You can use Sets to efficiently:

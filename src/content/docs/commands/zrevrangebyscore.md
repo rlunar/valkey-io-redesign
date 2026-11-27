@@ -4,8 +4,9 @@ slug: commands/zrevrangebyscore
 description: Returns members in a sorted set within a range of scores in reverse order.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zrevrangebyscore.md
 ---
-<ul class="meta-strip"><li>Since 2.2.0</li><li>Sorted set</li><li>Complexity: O(log(N)+M) with N being the number of elements in the sorted set and M the number of elements being returned. If M is constant (e.g. always asking for the first 10 elements with LIMIT), you can consider it O(log(N)).</li><li>ACL: @read @slow @sortedset</li></ul>
+<ul class="meta-strip"><li>Since 2.2.0</li><li>Sorted Set</li><li>Complexity: O(log(N)+M) with N being the number of elements in the sorted set and M the number of elements being returned. If M is constant (e.g. always asking for the first 10 elements with LIMIT), you can consider it O(log(N)).</li><li>ACL: @read @slow @sortedset</li></ul>
 
 <div class="syntax"><b>ZREVRANGEBYSCORE</b> key max min [WITHSCORES] [XX] [LIMIT offset count]</div>
 
@@ -61,4 +62,4 @@ Apart from the reversed ordering, `ZREVRANGEBYSCORE` is similar to
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrevrangebyscore.md">valkey-doc/commands/zrevrangebyscore.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zrevrangebyscore.md">valkey-doc/commands/zrevrangebyscore.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zrevrangebyscore.json">valkey/src/commands/zrevrangebyscore.json</a>.</p>

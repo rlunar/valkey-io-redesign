@@ -4,6 +4,7 @@ slug: commands/flushdb
 description: Removes all keys from the current database.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/flushdb.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Server</li><li>Complexity: O(N) where N is the number of keys in the selected database</li><li>ACL: @dangerous @keyspace @slow @write</li></ul>
 
@@ -37,4 +38,4 @@ Note: an asynchronous `FLUSHDB` command only deletes keys that were present at t
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/flushdb.md">valkey-doc/commands/flushdb.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/flushdb.md">valkey-doc/commands/flushdb.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/flushdb.json">valkey/src/commands/flushdb.json</a>.</p>

@@ -4,6 +4,7 @@ slug: commands/cluster-reset
 description: Resets a node.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-reset.md
 ---
 <ul class="meta-strip"><li>Since 3.0.0</li><li>Cluster</li><li>Complexity: O(N) where N is the number of known nodes. The command may execute a FLUSHALL as a side effect.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -38,4 +39,4 @@ If no reset type is specified, the default is **soft**.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-reset.md">valkey-doc/commands/cluster-reset.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-reset.md">valkey-doc/commands/cluster-reset.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-reset.json">valkey/src/commands/cluster-reset.json</a>.</p>

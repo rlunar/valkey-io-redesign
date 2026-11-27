@@ -2,6 +2,9 @@
 title: History
 slug: topics/history
 description: How the Valkey project started
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/history.md
+banner:
+  content: <strong>This page is under review.</strong> It may be incorrect, contain invalid links, or need technical review, and may change substantially or be removed.
 ---
 Valkey is a fork of the open-source Redis (REmote DIctionary Server) database
 created in 2009 by the Italian hacker Salvatore “antirez” Sanfilippo. He

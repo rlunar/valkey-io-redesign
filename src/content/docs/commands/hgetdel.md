@@ -4,6 +4,7 @@ slug: commands/hgetdel
 description: Returns the values of one or more fields and deletes them from a hash.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hgetdel.md
 ---
 <ul class="meta-strip"><li>Since 9.1.0</li><li>Hash</li><li>Complexity: O(N) where N is the number of fields to be retrieved and deleted.</li><li>ACL: @fast @hash @write</li></ul>
 
@@ -52,4 +53,4 @@ Array of values associated with the given fields that are deleted or null for th
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hgetdel.md">valkey-doc/commands/hgetdel.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hgetdel.md">valkey-doc/commands/hgetdel.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hgetdel.json">valkey/src/commands/hgetdel.json</a>.</p>

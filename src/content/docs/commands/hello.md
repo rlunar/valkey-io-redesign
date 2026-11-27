@@ -4,6 +4,7 @@ slug: commands/hello
 description: Handshakes with the server.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hello.md
 ---
 <ul class="meta-strip"><li>Since 6.0.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @connection @fast</li></ul>
 
@@ -89,4 +90,4 @@ Error: if the `protover` requested does not exist.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hello.md">valkey-doc/commands/hello.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hello.md">valkey-doc/commands/hello.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hello.json">valkey/src/commands/hello.json</a>.</p>

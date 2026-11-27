@@ -4,6 +4,7 @@ slug: commands/cluster-forget
 description: Removes a node from the nodes table.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/cluster-forget.md
 ---
 <ul class="meta-strip"><li>Since 3.0.0</li><li>Cluster</li><li>Complexity: O(1)</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -70,4 +71,4 @@ The command does not succeed and returns an error in the following cases:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-forget.md">valkey-doc/commands/cluster-forget.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/cluster-forget.md">valkey-doc/commands/cluster-forget.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/cluster-forget.json">valkey/src/commands/cluster-forget.json</a>.</p>

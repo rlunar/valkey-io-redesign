@@ -2,6 +2,7 @@
 title: Signal handling
 slug: topics/signals
 description: How Valkey handles common Unix signals
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/signals.md
 ---
 This document provides information about how Valkey reacts to different POSIX signals such as `SIGTERM` and `SIGSEGV`.
 

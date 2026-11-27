@@ -4,6 +4,7 @@ slug: commands/xautoclaim
 description: Changes, or acquires, ownership of messages in a consumer group, as if the messages were delivered to a consumer group member.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/xautoclaim.md
 ---
 <ul class="meta-strip"><li>Since 6.2.0</li><li>Stream</li><li>Complexity: O(1) if COUNT is small.</li><li>ACL: @fast @stream @write</li></ul>
 
@@ -70,4 +71,4 @@ We can also see that `XAUTOCLAIM` did not stumble upon any deleted messages (the
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xautoclaim.md">valkey-doc/commands/xautoclaim.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xautoclaim.md">valkey-doc/commands/xautoclaim.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/xautoclaim.json">valkey/src/commands/xautoclaim.json</a>.</p>

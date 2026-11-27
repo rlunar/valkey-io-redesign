@@ -4,6 +4,7 @@ slug: commands/acl-roles
 description: Lists all ACL roles.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/acl-roles.md
 ---
 <ul class="meta-strip"><li>Since 9.2.0</li><li>Server</li><li>Complexity: O(N). Where N is the number of configured roles.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -23,4 +24,4 @@ The command shows a list of all the names of the currently configured roles in t
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-roles.md">valkey-doc/commands/acl-roles.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-roles.md">valkey-doc/commands/acl-roles.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/acl-roles.json">valkey/src/commands/acl-roles.json</a>.</p>

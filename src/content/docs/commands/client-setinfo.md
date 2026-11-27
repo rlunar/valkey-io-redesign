@@ -4,6 +4,7 @@ slug: commands/client-setinfo
 description: Sets information specific to the client or connection.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/client-setinfo.md
 ---
 <ul class="meta-strip"><li>Since 7.2.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @connection @slow</li></ul>
 
@@ -29,4 +30,4 @@ Note that these attributes are **not** cleared by the [`RESET`](/commands/reset/
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-setinfo.md">valkey-doc/commands/client-setinfo.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-setinfo.md">valkey-doc/commands/client-setinfo.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/client-setinfo.json">valkey/src/commands/client-setinfo.json</a>.</p>

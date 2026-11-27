@@ -4,6 +4,7 @@ slug: commands/acl-getrole
 description: Returns the ACL rules of an ACL role.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/acl-getrole.md
 ---
 <ul class="meta-strip"><li>Since 9.2.0</li><li>Server</li><li>Complexity: O(N). Where N is the number of rules defined for the role.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -48,4 +49,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-getrole.md">valkey-doc/commands/acl-getrole.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-getrole.md">valkey-doc/commands/acl-getrole.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/acl-getrole.json">valkey/src/commands/acl-getrole.json</a>.</p>

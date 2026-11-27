@@ -4,6 +4,7 @@ slug: commands/flushall
 description: Removes all keys from all databases.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/flushall.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Server</li><li>Complexity: O(N) where N is the total number of keys in all databases</li><li>ACL: @dangerous @keyspace @slow @write</li></ul>
 
@@ -41,4 +42,4 @@ to all databases (the `alldbs` rule). See
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/flushall.md">valkey-doc/commands/flushall.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/flushall.md">valkey-doc/commands/flushall.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/flushall.json">valkey/src/commands/flushall.json</a>.</p>

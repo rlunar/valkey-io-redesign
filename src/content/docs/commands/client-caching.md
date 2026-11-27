@@ -4,6 +4,7 @@ slug: commands/client-caching
 description: Instructs the server whether to track the keys in the next request.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/client-caching.md
 ---
 <ul class="meta-strip"><li>Since 6.0.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @connection @slow</li></ul>
 
@@ -35,4 +36,4 @@ tracking.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-caching.md">valkey-doc/commands/client-caching.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-caching.md">valkey-doc/commands/client-caching.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/client-caching.json">valkey/src/commands/client-caching.json</a>.</p>

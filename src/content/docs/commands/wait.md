@@ -4,6 +4,7 @@ slug: commands/wait
 description: Blocks until the asynchronous replication of all preceding write commands sent by the connection is completed.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/wait.md
 ---
 <ul class="meta-strip"><li>Since 3.0.0</li><li>Generic</li><li>Complexity: O(1)</li><li>ACL: @blocking @connection @slow</li></ul>
 
@@ -68,4 +69,4 @@ In the following example the first call to `WAIT` does not use a timeout and ask
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/wait.md">valkey-doc/commands/wait.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/wait.md">valkey-doc/commands/wait.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/wait.json">valkey/src/commands/wait.json</a>.</p>

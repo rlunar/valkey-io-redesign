@@ -2,6 +2,7 @@
 title: Data types
 slug: topics/data-types
 description: Overview of data types supported by Valkey
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/data-types.md
 ---
 Valkey is a data structure server.
 At its core, Valkey provides a collection of native data types that help you solve a wide variety of problems, from [caching](/topics/client-side-caching/) to [queuing](/topics/lists/) to [event processing](/topics/streams-intro/).

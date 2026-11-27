@@ -4,8 +4,9 @@ slug: commands/bf.mexists
 description: Determines if the bloom filter contains one or more items
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bf.mexists.md
 ---
-<ul class="meta-strip"><li>Valkey Bloom 1.0.0</li><li>Bloom filter</li><li>Complexity: O(K * N), where N is the number of hash functions used by the bloom filter and K is the number of items</li><li>ACL: @read @fast @bloom</li></ul>
+<ul class="meta-strip"><li>Valkey Bloom 1.0.0</li><li>Bloom filter</li><li>Complexity: O(K * N), where N is the number of hash functions used by the bloom filter and K is the number of items</li><li>ACL: @read @fast @bloom</li><li><a href="https://github.com/valkey-io/valkey-bloom">Module repo</a></li></ul>
 
 <div class="syntax"><b>BF.MEXISTS</b> key value [value ...]</div>
 
@@ -38,4 +39,4 @@ Array of integers (`1` or `0`)
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bf.mexists.md">valkey-doc/commands/bf.mexists.md</a> and <code>valkey-bloom</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bf.mexists.md">valkey-doc/commands/bf.mexists.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-bloom/blob/main/src/commands/bf.mexists.json">valkey-bloom/src/commands/bf.mexists.json</a>.</p>

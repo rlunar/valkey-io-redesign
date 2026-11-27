@@ -4,6 +4,7 @@ slug: commands/xdel
 description: Returns the number of messages after removing them from a stream.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/xdel.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Stream</li><li>Complexity: O(1) for each single item to delete in the stream, regardless of the stream size.</li><li>ACL: @fast @stream @write</li></ul>
 
@@ -66,4 +67,4 @@ Integer: the number of entries that were deleted.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xdel.md">valkey-doc/commands/xdel.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/xdel.md">valkey-doc/commands/xdel.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/xdel.json">valkey/src/commands/xdel.json</a>.</p>

@@ -4,8 +4,9 @@ slug: commands/bzpopmax
 description: Removes and returns the member with the highest score from one or more sorted sets. Blocks until a member is available otherwise. Deletes the sorted set if the last element was popped.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bzpopmax.md
 ---
-<ul class="meta-strip"><li>Since 5.0.0</li><li>Sorted set</li><li>Complexity: O(log(N)) with N being the number of elements in the sorted set.</li><li>ACL: @blocking @fast @sortedset @write</li></ul>
+<ul class="meta-strip"><li>Since 5.0.0</li><li>Sorted Set</li><li>Complexity: O(log(N)) with N being the number of elements in the sorted set.</li><li>ACL: @blocking @fast @sortedset @write</li></ul>
 
 <div class="syntax"><b>BZPOPMAX</b> key [key ...] timeout</div>
 
@@ -55,4 +56,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bzpopmax.md">valkey-doc/commands/bzpopmax.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bzpopmax.md">valkey-doc/commands/bzpopmax.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/bzpopmax.json">valkey/src/commands/bzpopmax.json</a>.</p>

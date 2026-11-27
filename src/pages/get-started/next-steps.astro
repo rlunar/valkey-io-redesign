@@ -1,0 +1,33 @@
+---
+import StepLayout from '../../components/learn/StepLayout.astro';
+import Callout from '../../components/learn/Callout.astro';
+const paths = [
+  { title: 'Caching', blurb: 'Cache-aside with TTLs, eviction policies and client-side caching.', links: [['Key eviction', '/topics/lru-cache/'], ['Client-side caching', '/topics/client-side-caching/'], ['EXPIRE', '/commands/expire/']] },
+  { title: 'Sessions and counters', blurb: 'Hashes for user data, atomic counters, expiring keys.', links: [['Hashes', '/topics/hashes/'], ['INCR', '/commands/incr/'], ['Keyspace', '/topics/keyspace/']] },
+  { title: 'Queues and events', blurb: 'Pub/Sub for fan-out, streams with consumer groups for durable queues.', links: [['Streams', '/topics/streams-intro/'], ['Pub/Sub', '/topics/pubsub/'], ['Keyspace notifications', '/topics/notifications/']] },
+  { title: 'Search and AI', blurb: 'Full-text and vector search, JSON documents, Bloom filters.', links: [['Valkey Search', '/topics/search/'], ['Valkey JSON', '/topics/valkey-json/'], ['Bloom filters', '/topics/bloomfilters/']] },
+  { title: 'Scale and high availability', blurb: 'Replicas, automatic failover with Sentinel, sharding with cluster.', links: [['Replication', '/topics/replication/'], ['Sentinel', '/topics/sentinel/'], ['Cluster tutorial', '/topics/cluster-tutorial/']] },
+  { title: 'Production checklist', blurb: 'Persistence, security, memory and latency before you go live.', links: [['Persistence', '/topics/persistence/'], ['Security and ACL', '/topics/security/'], ['Latency', '/topics/latency/']] },
+];
+---
+<StepLayout slug="next-steps" lead="You have a server, you know the basic commands and your app can talk to it. Pick what you want to build next.">
+  <div class="grid g2 next-paths">
+    {paths.map((p) => (
+      <div class="card">
+        <h3>{p.title}</h3>
+        <p>{p.blurb}</p>
+        <ul>{p.links.map(([t, h]) => <li><a href={h}>{t} →</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <Callout kind="note" title="Keep learning">
+    <ul>
+      <li>See <a href="/use-cases/">what people build with Valkey</a>: caching, sessions, queues, rate limiting, leaderboards, messaging and vector search.</li>
+      <li>Build something real with a hands-on <a href="/tutorials/">tutorial</a>: rate limiting, sessions or a job queue, with tested code.</li>
+      <li>Browse every guide in <a href="/topics/">Topics</a> and every command in the <a href="/commands/">reference</a>.</li>
+      <li>Watch talks and demos on the <a href="https://www.youtube.com/@valkeyproject">Valkey YouTube channel</a>.</li>
+      <li>Manage and monitor your server with <a href="/valkey-admin/">Valkey Admin</a>.</li>
+      <li>Ask questions and meet other users on the <a href="/community/">community page</a>.</li>
+    </ul>
+  </Callout>
+</StepLayout>

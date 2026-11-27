@@ -2,6 +2,7 @@
 title: Releases and versioning schema
 slug: topics/releases
 description: How new versions of Valkey are released and supported
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/releases.md
 ---
 Valkey is usually among the most critical pieces of a software stack.
 For this reason, Valkey's release cycle prioritizes highly stable releases at the cost of slower release cycles.

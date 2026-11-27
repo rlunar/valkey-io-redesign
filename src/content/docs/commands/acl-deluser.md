@@ -4,6 +4,7 @@ slug: commands/acl-deluser
 description: Deletes ACL users, and terminates their connections.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/acl-deluser.md
 ---
 <ul class="meta-strip"><li>Since 6.0.0</li><li>Server</li><li>Complexity: O(1) amortized time considering the typical user.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -29,4 +30,4 @@ Integer: the number of users that were deleted. This number will not always matc
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-deluser.md">valkey-doc/commands/acl-deluser.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-deluser.md">valkey-doc/commands/acl-deluser.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/acl-deluser.json">valkey/src/commands/acl-deluser.json</a>.</p>

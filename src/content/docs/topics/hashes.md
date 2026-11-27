@@ -2,6 +2,9 @@
 title: Hashes
 slug: topics/hashes
 description: Introduction to Hashes
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/hashes.md
+banner:
+  content: <strong>This page is under review.</strong> It may be incorrect, contain invalid links, or need technical review, and may change substantially or be removed.
 ---
 Hashes are record types structured as collections of field-value pairs.
 You can use hashes to represent basic objects and to store groupings of counters, among other things.

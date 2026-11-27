@@ -1,0 +1,6 @@
+127.0.0.1:6379> PUBLISH chat:room:1 "hello"
+(integer) 0
+127.0.0.1:6379> SPUBLISH orders:eu "order 1001 paid"
+(integer) 0
+127.0.0.1:6379> CONFIG SET notify-keyspace-events Ex
+OK

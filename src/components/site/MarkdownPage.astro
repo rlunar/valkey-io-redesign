@@ -1,0 +1,12 @@
+---
+import { getEntry } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import SimpleHero from './SimpleHero.astro';
+import PageBody from './PageBody.astro';
+const { id, eyebrow, current = '/community/' } = Astro.props as { id: string; eyebrow?: string; current?: string };
+const entry = (await getEntry('pages', id))!;
+---
+<Page title={`${entry.data.title} | Valkey`} current={current} description={entry.data.description ?? entry.data.title}>
+  <SimpleHero eyebrow={eyebrow} title={entry.data.title} />
+  <section class="block"><div class="wrap"><PageBody id={id} /></div></section>
+</Page>

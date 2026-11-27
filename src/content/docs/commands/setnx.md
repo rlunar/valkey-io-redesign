@@ -4,6 +4,7 @@ slug: commands/setnx
 description: Sets the string value of a key only when the key doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/setnx.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>String</li><li>Complexity: O(1)</li><li>ACL: @fast @string @write</li></ul>
 
@@ -119,4 +120,4 @@ client).
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/setnx.md">valkey-doc/commands/setnx.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/setnx.md">valkey-doc/commands/setnx.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/setnx.json">valkey/src/commands/setnx.json</a>.</p>

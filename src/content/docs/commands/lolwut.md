@@ -4,6 +4,7 @@ slug: commands/lolwut
 description: Displays computer art and the server version.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/lolwut.md
 ---
 <ul class="meta-strip"><li>Since 5.0.0</li><li>Server</li><li>ACL: @fast @read</li></ul>
 
@@ -39,4 +40,4 @@ Verbatim string containing generative computer art and the Valkey version.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lolwut.md">valkey-doc/commands/lolwut.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/lolwut.md">valkey-doc/commands/lolwut.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/lolwut.json">valkey/src/commands/lolwut.json</a>.</p>

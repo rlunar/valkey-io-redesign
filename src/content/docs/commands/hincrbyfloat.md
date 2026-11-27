@@ -4,6 +4,7 @@ slug: commands/hincrbyfloat
 description: Increments the floating point value of a field by a number. Uses 0 as initial value if the field doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/hincrbyfloat.md
 ---
 <ul class="meta-strip"><li>Since 2.6.0</li><li>Hash</li><li>Complexity: O(1)</li><li>ACL: @fast @hash @write</li></ul>
 
@@ -51,4 +52,4 @@ math implementation will not be sources of inconsistency.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hincrbyfloat.md">valkey-doc/commands/hincrbyfloat.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hincrbyfloat.md">valkey-doc/commands/hincrbyfloat.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/hincrbyfloat.json">valkey/src/commands/hincrbyfloat.json</a>.</p>

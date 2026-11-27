@@ -4,6 +4,7 @@ slug: commands/client-pause
 description: Suspends commands processing.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/client-pause.md
 ---
 <ul class="meta-strip"><li>Since 3.0.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @admin @connection @dangerous @slow</li></ul>
 
@@ -58,4 +59,4 @@ but also from the point of view of internal operations.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-pause.md">valkey-doc/commands/client-pause.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-pause.md">valkey-doc/commands/client-pause.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/client-pause.json">valkey/src/commands/client-pause.json</a>.</p>

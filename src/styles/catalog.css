@@ -1,0 +1,101 @@
+/* Library catalog (/clients/, /integrations/). Layout follows valkey-io.github.io
+   sass/_catalog.scss; colors come from the mockup tokens so light/dark both work.
+   Class names are the ones upstream libraries.js toggles (.is-hidden, .is-on,
+   .is-desc, .is-copied, .catalog-ready, html.js). */
+
+.catalog { --cat-accent: var(--purple); }
+.catalog .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.catalog-crosslink { margin: 0 0 24px; color: var(--muted); }
+
+/* Toolbar: search, Valkey toggle, sort */
+.catalog .toolbar { grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px 24px; align-items: end; margin: 0 0 24px; }
+.catalog .field { display: grid; gap: 6px; min-width: 0; }
+.catalog .field > label, .catalog .toggle-label { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.catalog .search-wrap { position: relative; display: block; }
+.catalog .search-icon { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.catalog .search-input { width: 100%; min-height: 44px; padding: 10px 14px 10px 42px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
+.catalog .search-input:focus-visible, .catalog button:focus-visible { outline: 2px solid var(--cat-accent); outline-offset: 2px; }
+.catalog .fp-toggle, .catalog .sort-control { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; font: inherit; font-size: .9rem; font-weight: 700; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.catalog .fp-toggle-track { position: relative; width: 36px; height: 20px; background: var(--line); border-radius: 999px; transition: background .15s; }
+.catalog .fp-toggle-thumb { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: #fff; border-radius: 50%; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s; }
+.catalog .fp-toggle.is-on { border-color: var(--cat-accent); }
+.catalog .fp-toggle.is-on .fp-toggle-track { background: var(--cat-accent); }
+.catalog .fp-toggle.is-on .fp-toggle-thumb { transform: translateX(16px); }
+.catalog .sort-control-icon { width: 18px; height: 18px; transition: transform .15s; }
+.catalog .sort-control.is-desc .sort-control-icon { transform: scaleY(-1); }
+
+/* Facet pills */
+.catalog .filterbar { flex-wrap: wrap; gap: 10px; margin: 0 0 32px; }
+.catalog .filterbar[hidden] { display: none; }
+.catalog .filterbar-label { flex: 0 0 100%; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.catalog .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.catalog .filter-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 7px 14px; font: inherit; font-size: .86rem; font-weight: 700; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.catalog .filter-pill:hover { border-color: var(--cat-accent); }
+.catalog .filter-pill[disabled] { opacity: .4; cursor: default; pointer-events: none; }
+.catalog .filter-pill[aria-pressed='true'] { color: #fff; background: var(--cat-accent); border-color: var(--cat-accent); }
+.catalog .pill-count { min-width: 1.6em; padding: 0 .5em; font-size: .72rem; text-align: center; color: var(--muted); background: var(--tag-bg); border-radius: 999px; }
+.catalog .filter-pill[aria-pressed='true'] .pill-count { color: #fff; background: rgba(255,255,255,.25); }
+
+/* Cards */
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin: 0 0 56px; }
+.catalog-grid .entry-card.is-hidden { display: none; }
+.catalog .entry-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 12px; min-width: 0; padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); scroll-margin-top: 96px; }
+.catalog .entry-card:target { border-color: var(--cat-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cat-accent) 25%, transparent); }
+.catalog .entry-head { display: grid; gap: 10px; }
+.catalog .entry-name { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+.catalog .entry-name a { color: inherit; text-decoration: none; } .catalog .entry-name a:hover { color: var(--purple); }
+.catalog .entry-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.catalog .lib-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; font-size: .74rem; font-weight: 700; color: var(--ink-2); background: var(--tag-bg); border-radius: 999px; }
+.catalog .lang-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 3px; font-size: .58rem; font-weight: 800; border-radius: 4px; }
+.catalog .chip-project { color: var(--accent-ink); }
+.catalog .chip-icon { width: 14px; height: 14px; }
+.catalog .entry-desc { margin: 0; font-size: .92rem; line-height: 1.55; color: var(--muted); }
+.catalog .entry-desc mark { color: inherit; background: color-mix(in srgb, var(--cat-accent) 25%, transparent); border-radius: 2px; }
+.catalog .entry-anchor { display: grid; grid-template-rows: auto 1fr; gap: 12px; min-width: 0; }
+.catalog .entry-anchor-top { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.catalog .entry-anchor-bottom { display: grid; gap: 10px; align-content: end; }
+.catalog .lib-cmd { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 6px 6px 12px; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; }
+.catalog .cmd-scroll { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
+.catalog .cmd-scroll::-webkit-scrollbar { display: none; }
+.catalog .install-cmd { font-family: var(--mono); font-size: .8rem; background: none; padding: 0; }
+.catalog .copy-btn { flex: none; padding: 5px 10px; font: inherit; font-size: .76rem; font-weight: 700; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.catalog .copy-btn.is-copied { color: #fff; background: #16a34a; border-color: #16a34a; }
+.catalog .copy-btn.is-failed { color: #fff; background: #dc2626; border-color: #dc2626; }
+.catalog .disc summary { font-size: .84rem; font-weight: 700; cursor: pointer; color: var(--ink-2); }
+.catalog .disc[data-disc-empty] summary { color: var(--muted); }
+.catalog .disc-count { color: var(--muted); font-weight: 600; }
+.catalog .disc-none { margin: 8px 0 0; font-size: .82rem; color: var(--muted); }
+.catalog .feature-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.catalog .feature-badge { padding: 3px 9px; font-size: .74rem; font-weight: 600; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; cursor: help; }
+.catalog .kv { display: flex; gap: 8px; margin: 0; font-size: .8rem; } .catalog .kv dt { color: var(--muted); } .catalog .kv dd { margin: 0; font-weight: 700; }
+.catalog .entry-foot { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .86rem; font-weight: 700; }
+.catalog .entry-foot a { color: var(--link); text-decoration: none; } .catalog .entry-foot a:hover { text-decoration: underline; }
+
+/* Empty state, legend, submission */
+.catalog .empty-state { grid-column: 1 / -1; padding: 40px 24px; text-align: center; background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); }
+.catalog .empty-msg { margin: 0 0 12px; font-weight: 700; }
+.catalog .empty-recovery { display: flex; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.catalog .empty-recovery button { font: inherit; font-weight: 700; color: var(--link); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+.catalog .legend { margin: 0 0 56px; }
+.catalog .legend-title, .catalog .submission-heading { margin: 0 0 16px; font-size: 1.4rem; }
+.catalog .legend-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px 28px; margin: 0; }
+.catalog .legend-term { font-weight: 700; } .catalog .legend-def { margin: 2px 0 0; font-size: .9rem; color: var(--muted); }
+.catalog .submission { padding: 28px; background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); }
+.catalog .submission-lede { margin: 0 0 16px; color: var(--muted); max-width: 70ch; }
+.catalog .submission-cta { display: inline-block; padding: 10px 20px; font-weight: 700; color: #fff; background: var(--purple); border-radius: 999px; text-decoration: none; }
+.catalog-nojs-note { margin: 16px 0 0; font-size: .86rem; color: var(--muted); }
+
+/* Without JS every card shows and the JS-only controls stay hidden. */
+.catalog .toolbar, .catalog .copy-btn, .catalog .filterbar, .catalog .empty-state { display: none; }
+.js .catalog .toolbar { display: grid; }
+.js .catalog .copy-btn { display: inline-block; }
+.js .catalog .filterbar:not([hidden]) { display: flex; }
+.js .catalog .empty-state:not([hidden]) { display: block; }
+.js .catalog-ready [data-catalog] .entry-card { display: grid; }
+.js .catalog-ready [data-catalog] .entry-card.is-hidden { display: none; }
+
+@media (max-width: 680px) {
+  .catalog-grid { grid-template-columns: minmax(0, 1fr); }
+  .js .catalog .toolbar { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .catalog .fp-toggle, .catalog .sort-control { width: 100%; justify-content: flex-start; }
+}

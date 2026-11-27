@@ -4,10 +4,11 @@ slug: commands/blob.rdma_get
 description: Writes the payload of a large object into client memory regions with RDMA
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/blob.rdma_get.md
 ---
-<ul class="meta-strip"><li>Valkey Large Object 0.1.0</li><li>Large object</li><li>Complexity: O(N), where N is the size of the object in bytes.</li><li>ACL: @read @fast @largeobj</li></ul>
+<ul class="meta-strip"><li>Valkey Large Object 0.1.0</li><li>Large object</li><li>Complexity: O(N), where N is the size of the object in bytes.</li><li>ACL: @read @fast @largeobj</li><li><a href="https://github.com/valkey-io/valkey-large-object">Module repo</a></li></ul>
 
-<div class="syntax"><b>BLOB.RDMA_GET</b> key rkey addr len [...]</div>
+<div class="syntax"><b>BLOB.RDMA_GET</b> key rkey addr len [rkey addr len ...]</div>
 
 
 Writes the payload of the large object stored at `key` directly into client memory with RDMA.
@@ -94,4 +95,4 @@ The server checks the regions before the session:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/blob.rdma_get.md">valkey-doc/commands/blob.rdma_get.md</a> and <code>valkey-large-object</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/blob.rdma_get.md">valkey-doc/commands/blob.rdma_get.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-large-object/blob/main/src/commands/blob.rdma_get.json">valkey-large-object/src/commands/blob.rdma_get.json</a>.</p>

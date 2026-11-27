@@ -4,6 +4,7 @@ slug: commands/blmove
 description: Pops an element from a list, pushes it to another list and returns it. Blocks until an element is available otherwise. Deletes the list if the last element was moved.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/blmove.md
 ---
 <ul class="meta-strip"><li>Since 6.2.0</li><li>List</li><li>Complexity: O(1)</li><li>ACL: @blocking @list @slow @write</li></ul>
 
@@ -39,4 +40,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/blmove.md">valkey-doc/commands/blmove.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/blmove.md">valkey-doc/commands/blmove.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/blmove.json">valkey/src/commands/blmove.json</a>.</p>

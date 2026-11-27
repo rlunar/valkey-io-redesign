@@ -4,10 +4,11 @@ slug: commands/geosearch
 description: Queries a geospatial index for members inside an area of a box, circle, or a polygon.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/geosearch.md
 ---
 <ul class="meta-strip"><li>Since 6.2.0</li><li>Geospatial indices</li><li>Complexity: O(N+log(M)) where N is the number of elements in the grid-aligned bounding box area around the shape provided as the filter and M is the number of items inside the shape</li><li>ACL: @geo @read @slow</li></ul>
 
-<div class="syntax"><b>GEOSEARCH</b> key [FROMMEMBER member | FROMLONLAT longitude latitude] &lt;BYRADIUS radius &lt;m | km | ft | mi&gt; | BYBOX width height &lt;m | km | ft | mi&gt; | BYPOLYGON num-vertices longitude latitude [...]&gt; [ASC | DESC] [COUNT count [ANY]] [WITHCOORD] [WITHDIST] [WITHHASH]</div>
+<div class="syntax"><b>GEOSEARCH</b> key [FROMMEMBER member | FROMLONLAT longitude latitude] &lt;BYRADIUS radius &lt;m | km | ft | mi&gt; | BYBOX width height &lt;m | km | ft | mi&gt; | BYPOLYGON num-vertices longitude latitude [longitude latitude ...]&gt; [ASC | DESC] [COUNT count [ANY]] [WITHCOORD] [WITHDIST] [WITHHASH]</div>
 
 
 Return the members of a sorted set populated with geospatial information using [`GEOADD`](/commands/geoadd/), which are within the borders of the area specified by a given shape. This command extends the [`GEORADIUS`](/commands/georadius/) command, so in addition to searching within circular areas, it supports searching within rectangular areas and polygon shaped areas.
@@ -105,4 +106,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/geosearch.md">valkey-doc/commands/geosearch.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/geosearch.md">valkey-doc/commands/geosearch.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/geosearch.json">valkey/src/commands/geosearch.json</a>.</p>

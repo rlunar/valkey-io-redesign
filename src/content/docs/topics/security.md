@@ -2,6 +2,7 @@
 title: Security
 slug: topics/security
 description: Security model and features in Valkey
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/security.md
 ---
 This document provides an introduction to the topic of security from the point of
 view of Valkey.

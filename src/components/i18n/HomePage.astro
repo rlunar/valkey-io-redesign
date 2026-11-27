@@ -1,0 +1,195 @@
+---
+// Home page body, shared by / and /<locale>/ (src/pages/[locale]/index.astro).
+// Data-driven blocks (use cases, releases, blog posts) stay in English.
+import Page from '../../layouts/Page.astro';
+import PostCard from '../PostCard.astro';
+import SiteSearch from '../SiteSearch.astro';
+import { getPosts } from '../../lib/blog';
+import { latestPerMajor } from '../../lib/releases';
+import perf from '../../data/generated/perf.json';
+// valkey-io.github.io dropped the homepage `dashboards` card from perf.toml;
+// fall back to the first /performance/ section (Markdown links stripped).
+type PerfCard = { title: string; description: string; link: string };
+const perfData = perf as { dashboards?: PerfCard[]; sections?: { title: string; description: string }[] };
+const perfCards: PerfCard[] = perfData.dashboards ?? (perfData.sections ?? []).slice(0, 1).map((s) => ({ title: s.title, description: s.description.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'), link: '/performance/' }));
+import libraries from '../../data/generated/libraries.json';
+import { useCases } from '../../data/use-cases';
+const posts = (await getPosts()).slice(0, 3);
+const [latest, ...older] = latestPerMajor();
+const clientList = libraries.clients;
+const langs = [...new Set(clientList.map((c) => c.language))];
+// Same slug as the catalog's language pills, so /clients/#node-js preselects Node.js.
+const langSlug = (l: string) => l.toLowerCase().replace(/#/g, '-sharp').replace(/\./g, '-').replace(/ /g, '-');
+import UntranslatedNotice from './UntranslatedNotice.astro';
+import { localizePath, useT, type Locale } from '../../i18n';
+const { locale = 'en' } = Astro.props as { locale?: Locale };
+const t = useT(locale);
+const L = (p: string) => localizePath(p, locale);
+---
+<Page title={t('home.title')} description={t('home.description')} locale={locale}>
+  <UntranslatedNotice locale={locale} />
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">{t('home.eyebrow')}</p>
+        <h1>{t('home.h1a')}<br /><em>{t('home.h1b')}</em></h1>
+        <p class="lead">{t('home.lead')}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={L('/get-started/')}>{t('home.ctaStart')}</a>
+          <a class="btn btn-ghost" href="/topics/">{t('home.ctaDocs')}</a>
+        </div>
+      </div>
+      <div class="terminal" aria-label={t('home.terminalLabel')}>
+        <div class="terminal-bar"><i></i><i></i><i></i></div>
+<pre><span class="c">{t('home.terminalComment')}</span>
+<span class="p">$</span> valkey-cli
+<span class="p">127.0.0.1:6379&gt;</span> SET greeting "hello"
+<span class="o">OK</span>
+<span class="p">127.0.0.1:6379&gt;</span> GET greeting
+<span class="o">"hello"</span>
+<span class="p">127.0.0.1:6379&gt;</span> INCR visits
+<span class="o">(integer) 1</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">{t('home.search.kicker')}</p>
+        <h2>{t('home.search.h2')}</h2>
+        <p>{t('home.search.p')}</p>
+      </div>
+      <SiteSearch variant="inline" placeholder={t('home.search.placeholder')} />
+      <span class="mockflag">{t('home.search.note')}{locale !== 'en' && ` ${t('search.englishOnly')}`}</span>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">{t('home.news.kicker')}</p><h2>{t('home.news.h2')}</h2></div>
+      <div class="home-news">
+        <a class="card" href={`/download/releases/${latest.slug}/`}>
+          <span class="tag">{t('home.news.latest')}</span>
+          <h3>Valkey {latest.tag}</h3>
+          <p>{t('home.news.released', { date: latest.date })}</p>
+          <span class="more">{t('home.news.download')}</span>
+        </a>
+        <div class="card">
+          <span class="tag">{t('home.news.supported')}</span>
+          <ul class="release-list">{older.map((r) => <li><a href={`/download/releases/${r.slug}/`}>{r.tag}</a> <small>{r.date}</small></li>)}</ul>
+          <a class="more" href="/download/releases/">{t('home.news.allReleases')}</a>
+        </div>
+        {perfCards.map((d) => (
+          <a class="card" href={d.link}><span class="tag">{t('home.news.performance')}</span><h3>{d.title}</h3><p>{d.description}</p><span class="more">{t('home.news.explore')}</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="get-started">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">{t('home.run.kicker')}</p>
+        <h2>{t('home.run.h2')}</h2>
+      </div>
+      <div class="tabs">
+        <input type="radio" name="t" id="t1" checked /><label for="t1">{t('home.run.docker')}</label>
+        <input type="radio" name="t" id="t2" /><label for="t2">{t('home.run.package')}</label>
+        <input type="radio" name="t" id="t3" /><label for="t3">{t('home.run.source')}</label>
+        <div class="panels">
+          <div class="panel p1"><pre class="codeblock">docker run -d --name valkey -p 6379:6379 valkey/valkey
+docker exec -it valkey valkey-cli ping</pre></div>
+          <div class="panel p2"><pre class="codeblock">brew install valkey
+valkey-server &amp;
+valkey-cli ping</pre></div>
+          <div class="panel p3"><pre class="codeblock">git clone https://github.com/valkey-io/valkey.git
+cd valkey &amp;&amp; make
+src/valkey-server</pre></div>
+        </div>
+      </div>
+      <div class="actions"><a class="btn btn-solid" href={L('/get-started/')}>{t('home.run.guided')}</a><a class="btn btn-line" href="/download/">{t('home.run.download')}</a><a class="btn btn-line" href="/commands/">{t('home.run.commands')}</a></div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">{t('home.why.kicker')}</p>
+        <h2>{t('home.why.h2')}</h2>
+      </div>
+      <div class="grid g3">
+        <div class="card"><div class="icon">⚡</div><h3>{t('home.why.perf.h')}</h3><p>{t('home.why.perf.p')}</p></div>
+        <div class="card"><div class="icon">⇄</div><h3>{t('home.why.compat.h')}</h3><p>{t('home.why.compat.p')}</p></div>
+        <div class="card"><div class="icon">✦</div><h3>{t('home.why.ext.h')}</h3><p>{t('home.why.ext.p')}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="use-cases">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">{t('home.uc.kicker')}</p>
+        <h2>{t('home.uc.h2')}</h2>
+        <p><a href="/use-cases/">{t('home.uc.all')}</a></p>
+        {locale !== 'en' && <p class="mockflag">{t('home.englishContent')}</p>}
+      </div>
+      <div class="grid g4 uc-home">
+        {useCases.map((u) => <a class="card" href={`/use-cases/${u.slug}/`}><h3>{u.title}</h3><p>{u.pitch}</p></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="clients">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">{t('home.clients.kicker')}</p>
+        <h2>{t('home.clients.h2')}</h2>
+        <p>{t('home.clients.p', { clients: clientList.length, langs: langs.length, integrations: libraries.integrations.length })} <a href="/integrations/">{t('footer.integrations')} →</a></p>
+      </div>
+      <div class="grid g4">
+        {langs.map((l) => {
+          const list = clientList.filter((c) => c.language === l);
+          return <a class="card" href={`/clients/#${langSlug(l)}`}><h3>{l}</h3><p>{list.map((c) => c.name.replace(/ (Python|Node\.js|Java|Go|PHP|C#|Ruby|Swift|Kotlin|Scala)$/i, '')).join(', ')}</p><span class="more">{t('home.clients.more')}</span></a>;
+        })}
+        <a class="card" href="/try-valkey/"><h3>{t('home.clients.noInstall.h')}</h3><p>{t('home.clients.noInstall.p')}</p><span class="more">{t('home.clients.noInstall.more')}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap agents">
+      <div class="section-head" style="margin:0">
+        <p class="kicker">{t('home.agents.kicker')}</p>
+        <h2>{t('home.agents.h2')}</h2>
+        <p>{t('home.agents.p')}</p>
+        <div class="actions"><a class="btn btn-solid" href="/llms.txt">llms.txt</a><a class="btn btn-line" href="/api/index.json">index.json</a></div>
+      </div>
+      <pre class="codeblock">GET /commands/set.md
+GET /llms.txt
+GET /api/index.json
+
+&#123; "title": "SET",
+  "kind": "command",
+  "since": "1.0.0",
+  "source": "valkey-io/valkey-doc" &#125;</pre>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">{t('home.blog.kicker')}</p><h2>{t('home.blog.h2')}</h2><p><a href="/blog/">{t('home.blog.all')}</a></p></div>
+      <div class="grid g3">
+        {posts.map((p) => <PostCard post={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>{t('home.cta.h2')}</h2>
+      <p>{t('home.cta.p')}</p>
+      <div class="actions"><a class="btn btn-primary" href="/community/">{t('home.cta.button')}</a></div>
+    </div>
+  </section>
+</Page>

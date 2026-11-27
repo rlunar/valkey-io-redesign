@@ -4,6 +4,7 @@ slug: commands/config-rewrite
 description: Persists the effective configuration to file.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/config-rewrite.md
 ---
 <ul class="meta-strip"><li>Since 2.8.0</li><li>Server</li><li>Complexity: O(1)</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -32,4 +33,4 @@ In order to make sure the valkey.conf file is always consistent, that is, on err
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/config-rewrite.md">valkey-doc/commands/config-rewrite.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/config-rewrite.md">valkey-doc/commands/config-rewrite.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/config-rewrite.json">valkey/src/commands/config-rewrite.json</a>.</p>

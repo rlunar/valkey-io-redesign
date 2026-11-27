@@ -4,6 +4,7 @@ slug: commands/client-getredir
 description: Returns the client ID to which the connection's tracking notifications are redirected.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/client-getredir.md
 ---
 <ul class="meta-strip"><li>Since 6.0.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @connection @slow</li></ul>
 
@@ -28,4 +29,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-getredir.md">valkey-doc/commands/client-getredir.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-getredir.md">valkey-doc/commands/client-getredir.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/client-getredir.json">valkey/src/commands/client-getredir.json</a>.</p>

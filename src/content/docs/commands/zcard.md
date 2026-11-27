@@ -4,8 +4,9 @@ slug: commands/zcard
 description: Returns the number of members in a sorted set.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/zcard.md
 ---
-<ul class="meta-strip"><li>Since 1.2.0</li><li>Sorted set</li><li>Complexity: O(1)</li><li>ACL: @fast @read @sortedset</li></ul>
+<ul class="meta-strip"><li>Since 1.2.0</li><li>Sorted Set</li><li>Complexity: O(1)</li><li>ACL: @fast @read @sortedset</li></ul>
 
 <div class="syntax"><b>ZCARD</b> key</div>
 
@@ -30,4 +31,4 @@ Integer: the cardinality (number of members) of the sorted set, or 0 if the key 
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zcard.md">valkey-doc/commands/zcard.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/zcard.md">valkey-doc/commands/zcard.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/zcard.json">valkey/src/commands/zcard.json</a>.</p>

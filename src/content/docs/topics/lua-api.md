@@ -2,6 +2,9 @@
 title: Lua API reference
 slug: topics/lua-api
 description: Executing Lua in Valkey
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/lua-api.md
+banner:
+  content: <strong>This page is under review.</strong> It may be incorrect, contain invalid links, or need technical review, and may change substantially or be removed.
 ---
 Valkey includes an embedded [Lua 5.1](https://www.lua.org/) interpreter.
 The interpreter runs user-defined [ephemeral scripts](/topics/eval-intro/) and [functions](/topics/functions-intro/). Scripts run in a sandboxed context and can only access specific Lua packages. This page describes the packages and APIs available inside the execution's context.

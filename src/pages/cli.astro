@@ -1,0 +1,67 @@
+---
+// valkey-cli quick reference, after kubernetes.io's kubectl Quick Reference.
+// Content: examples/cli-reference/*.sh, run line by line in CI by
+// scripts/test-tutorials.mjs (format in src/lib/cli-reference-core.ts).
+import { Code } from '@astrojs/starlight/components';
+import Page from '../layouts/Page.astro';
+import Tested from '../components/tutorials/Tested.astro';
+import Feedback from '../components/learn/Feedback.astro';
+import { parseSection, renderSection, type CliSection } from '../lib/cli-reference-core';
+import commandData from '../data/generated/commands.json';
+
+const files = import.meta.glob('../../examples/cli-reference/*.sh', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const sections: CliSection[] = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([file, text]) => parseSection(file.split('/').pop()!.replace(/^\d+-|\.sh$/g, ''), text));
+
+// Link each section to the command pages it uses (two-word container commands first: ACL SETUSER).
+const bySlug = new Map(commandData.commands.map((c) => [c.name.toUpperCase(), c]));
+function commandsIn(s: CliSection) {
+  const found = new Map<string, { name: string; slug: string }>();
+  for (const item of s.items.filter((i) => !i.setup)) {
+    for (const part of item.cmd.split(/\|\||&&|[|;]/)) {
+      const tokens = part.trim().replace(/^(\w+=\S+\s+)+/, '').split(/\s+/);
+      if (tokens[0] !== 'valkey-cli') continue;
+      const at = tokens.findIndex((t) => /^[A-Z][A-Z.]*$/.test(t));
+      if (at < 0) continue;
+      const two = `${tokens[at]} ${tokens[at + 1] ?? ''}`.trim();
+      const hit = (/^[A-Z]+$/.test(tokens[at + 1] ?? '') && bySlug.get(two)) || bySlug.get(tokens[at]);
+      if (hit) found.set(hit.slug, { name: hit.name, slug: hit.slug });
+    }
+  }
+  return [...found.values()];
+}
+const ran = sections.flatMap((s) => s.items).filter((i) => !i.setup && !i.skip).length;
+---
+<Page title="valkey-cli quick reference | Valkey" current="/cli/" description="The valkey-cli commands and options you need day to day, grouped by task. Every line is tested against a real Valkey server.">
+  <section class="hero compact">
+    <div class="wrap"><div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/topics/">Docs</a> / Reference</nav>
+      <h1>valkey-cli quick reference</h1>
+      <p class="lead">Common valkey-cli commands and options, grouped by task. Copy a line, change the key names, run it.</p>
+    </div></div>
+  </section>
+  <section class="block">
+    <div class="wrap cli-ref">
+      <Tested path="examples/cli-reference" text="Every line on this page runs in CI against Valkey {version}, except the few noted under a section." />
+      <p class="cli-ref-meta">{ran} lines run against a real server. Lines that need a cluster, TLS or a terminal have their options checked against <code>valkey-cli --help</code> instead. For every option and the interactive mode, see the <a href="/topics/cli/">valkey-cli guide</a>.</p>
+      <nav class="chips" aria-label="Sections">
+        {sections.map((s) => <a class="chip" href={`#${s.slug}`}>{s.title}</a>)}
+      </nav>
+      {sections.map((s) => {
+        const skipped = s.items.filter((i) => i.skip);
+        const cmds = commandsIn(s);
+        return (
+          <section class="cli-section" id={s.slug} aria-labelledby={`${s.slug}-h`}>
+            <h2 id={`${s.slug}-h`}><a href={`#${s.slug}`}>{s.title}</a></h2>
+            <p>{s.about}</p>
+            <Code code={renderSection(s)} lang="sh" title={s.title} />
+            {skipped.length > 0 && <p class="cli-skip">Not run in CI: {[...new Set(skipped.map((i) => i.skip))].join('; ')}.</p>}
+            {cmds.length > 0 && <p class="cli-cmds">Commands: {cmds.map((c, i) => <>{i > 0 && ', '}<a href={`/commands/${c.slug}/`}>{c.name}</a></>)}</p>}
+          </section>
+        );
+      })}
+      <Feedback />
+    </div>
+  </section>
+</Page>

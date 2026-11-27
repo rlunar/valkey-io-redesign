@@ -4,6 +4,7 @@ slug: commands/sinter
 description: Returns the intersect of multiple sets.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/sinter.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Set</li><li>Complexity: O(N*M) worst case where N is the cardinality of the smallest set and M is the number of sets.</li><li>ACL: @read @set @slow</li></ul>
 
@@ -51,4 +52,4 @@ Set: the resulting set.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sinter.md">valkey-doc/commands/sinter.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/sinter.md">valkey-doc/commands/sinter.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/sinter.json">valkey/src/commands/sinter.json</a>.</p>

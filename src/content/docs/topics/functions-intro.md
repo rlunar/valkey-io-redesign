@@ -2,6 +2,9 @@
 title: Functions
 slug: topics/functions-intro
 description: Scripting with functions stored on the server
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/functions-intro.md
+banner:
+  content: <strong>This page is under review.</strong> It may be incorrect, contain invalid links, or need technical review, and may change substantially or be removed.
 ---
 Valkey Functions is an API for managing code to be executed on the server.
 This feature is as a complement to [EVAL scripts](/topics/eval-intro/).

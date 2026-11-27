@@ -1,0 +1,797 @@
+{
+ "features": [
+  {
+   "key": "replica",
+   "label": "Replica reads",
+   "definition": "Route read commands to replicas instead of the primary, spreading read load across the topology."
+  },
+  {
+   "key": "backoff",
+   "label": "Retry & backoff",
+   "definition": "Back off progressively instead of hammering a server that is overloaded or restarting, avoiding connection storms."
+  },
+  {
+   "key": "pubsub",
+   "label": "Pub/Sub",
+   "definition": "Re-subscribe to channels and patterns automatically after a reconnect or topology change, so subscribers never go silently deaf."
+  },
+  {
+   "key": "scan",
+   "label": "SCAN family",
+   "definition": "Iterate keys consistently across every shard, tracking slot migrations that happen mid-scan."
+  },
+  {
+   "key": "latency",
+   "label": "Low-latency",
+   "definition": "Send reads to whichever replica is currently answering fastest, measured by the client itself."
+  },
+  {
+   "key": "az",
+   "label": "AZ affinity",
+   "definition": "Prefer replicas in the client’s own availability zone to cut cross-AZ latency and transfer cost."
+  },
+  {
+   "key": "csc",
+   "label": "Client-side caching",
+   "definition": "Keep hot values in the application process and let the server invalidate them, removing a round trip entirely."
+  },
+  {
+   "key": "capa",
+   "label": "Advanced capabilities",
+   "definition": "Announce client capabilities so the server can hand off slot redirections cleanly during upgrades and failover."
+  },
+  {
+   "key": "pool",
+   "label": "Connection pooling",
+   "definition": "Reuse a pool of established connections rather than dialing one per command."
+  }
+ ],
+ "langColors": {
+  "python": {
+   "color": "#3572A5",
+   "fg": "#fff",
+   "mono": "Py"
+  },
+  "node-js": {
+   "color": "#f1e05a",
+   "fg": "#000",
+   "mono": "Js"
+  },
+  "java": {
+   "color": "#b07219",
+   "fg": "#fff",
+   "mono": "Jv"
+  },
+  "c-sharp": {
+   "color": "#178600",
+   "fg": "#fff",
+   "mono": "C#"
+  },
+  "go": {
+   "color": "#00ADD8",
+   "fg": "#fff",
+   "mono": "Go"
+  },
+  "php": {
+   "color": "#4F5D95",
+   "fg": "#fff",
+   "mono": "PHP"
+  },
+  "swift": {
+   "color": "#F05138",
+   "fg": "#fff",
+   "mono": "Sw"
+  },
+  "ruby": {
+   "color": "#701516",
+   "fg": "#fff",
+   "mono": "Rb"
+  },
+  "kotlin": {
+   "color": "#A97BFF",
+   "fg": "#000",
+   "mono": "Kt"
+  }
+ },
+ "clients": [
+  {
+   "id": "valkey-glide-python",
+   "name": "Valkey GLIDE Python",
+   "language": "Python",
+   "license": "Apache-2.0",
+   "description": "Designed for reliability, optimized performance, and high-availability. GLIDE is a multi-language client with one shared Rust core and per-language bindings.",
+   "repository": "https://github.com/valkey-io/valkey-glide/tree/main/python",
+   "documentation": "https://glide.valkey.io/getting-started/quickstart/?lang=python",
+   "installCommand": "pip install valkey-glide",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": true,
+    "scan": true,
+    "latency": false,
+    "az": true,
+    "csc": false,
+    "capa": false,
+    "pool": false
+   },
+   "firstParty": true
+  },
+  {
+   "id": "valkey-py",
+   "name": "valkey-py",
+   "language": "Python",
+   "license": "MIT",
+   "description": "The community fork of the long-standing Python client, maintained by the Valkey project. Familiar synchronous and asyncio APIs.",
+   "repository": "https://github.com/valkey-io/valkey-py",
+   "documentation": "https://valkey-py.readthedocs.io/en/latest/",
+   "installCommand": "pip install valkey",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": true,
+    "scan": false,
+    "latency": false,
+    "az": false,
+    "csc": true,
+    "capa": false,
+    "pool": true
+   },
+   "firstParty": true
+  },
+  {
+   "id": "valkey-glide-node-js",
+   "name": "Valkey GLIDE Node.js",
+   "language": "Node.js",
+   "license": "Apache-2.0",
+   "description": "Designed for reliability, optimized performance, and high-availability. GLIDE is a multi-language client with one shared Rust core and per-language bindings.",
+   "repository": "https://github.com/valkey-io/valkey-glide/tree/main/node",
+   "documentation": "https://glide.valkey.io/getting-started/quickstart/?lang=node",
+   "installCommand": "npm install @valkey/valkey-glide",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": true,
+    "scan": true,
+    "latency": false,
+    "az": true,
+    "csc": false,
+    "capa": false,
+    "pool": false
+   },
+   "firstParty": true
+  },
+  {
+   "id": "iovalkey",
+   "name": "iovalkey",
+   "language": "Node.js",
+   "license": "MIT",
+   "description": "A friendly fork of a widely used Node.js client, tracking Valkey. Promise-based API, Lua scripting and cluster support.",
+   "repository": "https://github.com/valkey-io/iovalkey",
+   "documentation": "https://github.com/valkey-io/iovalkey/blob/v0.4.0/README.md#quick-start",
+   "installCommand": "npm install iovalkey",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": true,
+    "scan": false,
+    "latency": false,
+    "az": false,
+    "csc": false,
+    "capa": false,
+    "pool": true
+   },
+   "firstParty": true
+  },
+  {
+   "id": "valkey-glide-java",
+   "name": "Valkey GLIDE Java",
+   "language": "Java",
+   "license": "Apache-2.0",
+   "description": "Designed for reliability, optimized performance, and high-availability. Pick the classifier that matches your platform: osx-aarch_64, linux-aarch_64 or linux-x86_64.",
+   "repository": "https://github.com/valkey-io/valkey-glide/tree/main/java",
+   "documentation": "https://glide.valkey.io/getting-started/quickstart/?lang=java",
+   "installCommand": "implementation 'io.valkey:valkey-glide:2.+'",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": true,
+    "scan": true,
+    "latency": false,
+    "az": true,
+    "csc": false,
+    "capa": false,
+    "pool": false
+   },
+   "firstParty": true
+  },
+  {
+   "id": "valkey-java",
+   "name": "valkey-java",
+   "language": "Java",
+   "license": "MIT",
+   "description": "The Jedis-derived Java client maintained under valkey-io. Blocking API, connection pooling and cluster support.",
+   "repository": "https://github.com/valkey-io/valkey-java",
+   "documentation": "https://github.com/valkey-io/valkey-java/blob/v5.5.0/README.md#getting-started",
+   "installCommand": "implementation 'io.valkey:valkey-java:5.+'",
+   "features": {
+    "replica": false,
+    "backoff": true,
+    "pubsub": false,
+    "scan": false,
+    "latency": false,
+    "az": false,
+    "csc": false,
+    "capa": true,
+    "pool": true
+   },
+   "firstParty": true
+  },
+  {
+   "id": "redisson",
+   "name": "redisson",
+   "language": "Java",
+   "license": "Apache-2.0",
+   "description": "A Java client that extends Valkey with distributed locks, caches, executor services and Live Objects. Client-side caching and Spring, Hibernate, Quarkus and JCache integrations.",
+   "repository": "https://github.com/redisson/redisson",
+   "documentation": "https://redisson.pro/docs/getting-started/",
+   "installCommand": "implementation 'org.redisson:redisson:4.+'",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": true,
+    "scan": true,
+    "latency": false,
+    "az": true,
+    "csc": true,
+    "capa": true,
+    "pool": true
+   },
+   "firstParty": false
+  },
+  {
+   "id": "valkey-glide-go",
+   "name": "Valkey GLIDE Go",
+   "language": "Go",
+   "license": "Apache-2.0",
+   "description": "Designed for reliability, optimized performance, and high-availability. GLIDE is a multi-language client with one shared Rust core and per-language bindings.",
+   "repository": "https://github.com/valkey-io/valkey-glide/tree/main/go",
+   "documentation": "https://glide.valkey.io/getting-started/quickstart/?lang=go",
+   "installCommand": "go get github.com/valkey-io/valkey-glide/go/v2",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": true,
+    "scan": true,
+    "latency": false,
+    "az": true,
+    "csc": false,
+    "capa": false,
+    "pool": false
+   },
+   "firstParty": true
+  },
+  {
+   "id": "valkey-go",
+   "name": "valkey-go",
+   "language": "Go",
+   "license": "Apache-2.0",
+   "description": "A fast Go client with automatic pipelining, server-assisted client-side caching and generic-typed command building.",
+   "repository": "https://github.com/valkey-io/valkey-go",
+   "documentation": "https://pkg.go.dev/github.com/valkey-io/valkey-go#readme-getting-started",
+   "installCommand": "go get github.com/valkey-io/valkey-go",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": true,
+    "scan": false,
+    "latency": false,
+    "az": true,
+    "csc": true,
+    "capa": true,
+    "pool": true
+   },
+   "firstParty": true
+  },
+  {
+   "id": "phpredis",
+   "name": "phpredis",
+   "language": "PHP",
+   "license": "PHP-3.01",
+   "description": "A client implemented as a PHP extension in C. Supports clustering, Sentinel, client-side sharding and storing PHP sessions.",
+   "repository": "https://github.com/phpredis/phpredis",
+   "documentation": "https://github.com/phpredis/phpredis/blob/6.3.0/README.md#connect-open",
+   "installCommand": "pie install phpredis/phpredis",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": false,
+    "scan": false,
+    "latency": false,
+    "az": false,
+    "csc": false,
+    "capa": false,
+    "pool": true
+   },
+   "firstParty": false
+  },
+  {
+   "id": "predis",
+   "name": "predis",
+   "language": "PHP",
+   "license": "MIT",
+   "description": "A pure-PHP client with no extension to compile. Supports clustering, replication and transparent key prefixing.",
+   "repository": "https://github.com/predis/predis",
+   "documentation": "https://github.com/predis/predis/blob/v3.6.1/README.md#connecting-to-redis",
+   "installCommand": "composer require predis/predis",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": false,
+    "scan": false,
+    "latency": false,
+    "az": false,
+    "csc": false,
+    "capa": false,
+    "pool": false
+   },
+   "firstParty": false
+  },
+  {
+   "id": "valkey-swift",
+   "name": "valkey-swift",
+   "language": "Swift",
+   "license": "Apache-2.0",
+   "description": "A Swift client built on Swift Concurrency and NIO, for server-side Swift and Apple platforms.",
+   "repository": "https://github.com/valkey-io/valkey-swift",
+   "documentation": "https://swiftpackageindex.com/valkey-io/valkey-swift/documentation/valkey/getting-started",
+   "installCommand": "swift package add-dependency https://github.com/valkey-io/valkey-swift",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": false,
+    "scan": false,
+    "latency": false,
+    "az": false,
+    "csc": false,
+    "capa": true,
+    "pool": true
+   },
+   "firstParty": true
+  },
+  {
+   "id": "sage",
+   "name": "Sage",
+   "language": "Scala",
+   "license": "Apache-2.0",
+   "description": "A Scala 3 client with its own RESP3 implementation and modules for ZIO, Cats Effect, Kyo, Ox, Pekko and direct-style code. Supports cluster, transactions, sharded pub/sub and client-side caching.",
+   "repository": "https://github.com/ghostdogpr/sage",
+   "documentation": "https://ghostdogpr.github.io/sage/getting-started#your-first-connection",
+   "installCommand": "libraryDependencies += \"com.github.ghostdogpr\" %% \"sage-client-direct\" % \"0.5.0\"",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": true,
+    "scan": false,
+    "latency": false,
+    "az": false,
+    "csc": true,
+    "capa": false,
+    "pool": true
+   },
+   "firstParty": false
+  },
+  {
+   "id": "valkey-glide-csharp",
+   "name": "Valkey GLIDE C#",
+   "language": "C#",
+   "license": "Apache-2.0",
+   "description": "Designed for reliability, optimized performance, and high-availability. The .NET client over the shared Rust core, with StackExchange.Redis API compatibility.",
+   "repository": "https://github.com/valkey-io/valkey-glide-csharp",
+   "documentation": "https://glide.valkey.io/getting-started/quickstart/?lang=c%23",
+   "installCommand": "dotnet add package Valkey.Glide",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": true,
+    "scan": true,
+    "latency": false,
+    "az": false,
+    "csc": false,
+    "capa": false,
+    "pool": true
+   },
+   "firstParty": true
+  },
+  {
+   "id": "valkey-glide-php",
+   "name": "Valkey GLIDE PHP",
+   "language": "PHP",
+   "license": "Apache-2.0",
+   "description": "Designed for reliability, optimized performance, and high-availability. GLIDE is a multi-language client with one shared Rust core and per-language bindings.",
+   "repository": "https://github.com/valkey-io/valkey-glide-php",
+   "documentation": "https://glide.valkey.io/getting-started/quickstart/?lang=php",
+   "installCommand": "pie install valkey-io/valkey-glide-php",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": true,
+    "scan": true,
+    "latency": false,
+    "az": true,
+    "csc": false,
+    "capa": false,
+    "pool": false
+   },
+   "firstParty": true
+  },
+  {
+   "id": "valkey-glide-ruby",
+   "name": "Valkey GLIDE Ruby",
+   "language": "Ruby",
+   "license": "Apache-2.0",
+   "description": "Designed for reliability, optimized performance, and high-availability. A synchronous Ruby client over the shared Rust core, prebuilt for Linux and Apple silicon macOS.",
+   "repository": "https://github.com/valkey-io/valkey-glide-ruby",
+   "documentation": "https://glide.valkey.io/getting-started/quickstart/?lang=ruby",
+   "installCommand": "gem install valkey-glide-rb",
+   "features": {
+    "replica": true,
+    "backoff": true,
+    "pubsub": false,
+    "scan": false,
+    "latency": false,
+    "az": true,
+    "csc": false,
+    "capa": false,
+    "pool": false
+   },
+   "firstParty": true
+  },
+  {
+   "id": "kotlin-valkey",
+   "name": "kotlin-valkey",
+   "language": "Kotlin",
+   "license": "MIT",
+   "description": "A Kotlin client for the JVM with no dependencies besides SLF4J. Streaming-first and pipelining-first, binary safe, with transactions, Pub/Sub and TLS support.",
+   "repository": "https://codeberg.org/sebdehne/kotlin-valkey",
+   "documentation": "https://dehnes.com/kotlin-valkey/",
+   "installCommand": "implementation(\"com.dehnes.kotlinvalkey:kotlin-valkey:0.+\")",
+   "features": {
+    "replica": false,
+    "backoff": false,
+    "pubsub": true,
+    "scan": false,
+    "latency": false,
+    "az": false,
+    "csc": false,
+    "capa": false,
+    "pool": true
+   },
+   "firstParty": false
+  }
+ ],
+ "integrations": [
+  {
+   "id": "valkey-admin",
+   "name": "Valkey Admin",
+   "language": "TypeScript",
+   "license": "Apache-2.0",
+   "description": "Administration console for standalone and clustered deployments: browse and edit keys, inspect slots and replication, watch live metrics and run commands from a single web interface.",
+   "repository": "https://github.com/valkey-io/valkey-admin",
+   "documentation": "https://valkey-admin.valkey.io/deployment/docker/",
+   "tags": [
+    "CLI & GUI"
+   ],
+   "firstParty": true
+  },
+  {
+   "id": "valkey-cli",
+   "name": "valkey-cli",
+   "language": "C",
+   "license": "BSD-3-Clause",
+   "description": "The interactive terminal client shipped with valkey-server, with cluster-aware routing, --scan, --bigkeys and latency diagnostics built in.",
+   "repository": "https://github.com/valkey-io/valkey",
+   "documentation": "/topics/cli/",
+   "tags": [
+    "CLI & GUI"
+   ],
+   "firstParty": true
+  },
+  {
+   "id": "valkey-operator",
+   "name": "valkey-operator",
+   "language": "Go",
+   "license": "Apache-2.0",
+   "description": "Kubernetes operator for deploying Valkey clusters and managing their lifecycle. Work in progress.",
+   "repository": "https://github.com/valkey-io/valkey-operator",
+   "documentation": "https://github.com/valkey-io/valkey-operator/blob/v0.7.1/docs/quickstart.md",
+   "tags": [
+    "Deploy & operate"
+   ],
+   "firstParty": true
+  },
+  {
+   "id": "valkey-helm",
+   "name": "valkey-helm",
+   "license": "BSD-3-Clause",
+   "description": "Official Helm chart for installing Valkey on Kubernetes.",
+   "repository": "https://github.com/valkey-io/valkey-helm",
+   "documentation": "https://github.com/valkey-io/valkey-helm/blob/valkey-0.12.0/README.md#tldr",
+   "tags": [
+    "Deploy & operate"
+   ],
+   "firstParty": true
+  },
+  {
+   "id": "valkey-container",
+   "name": "valkey-container",
+   "language": "Shell",
+   "license": "BSD-3-Clause",
+   "description": "Sources for the official Valkey container images.",
+   "repository": "https://github.com/valkey-io/valkey-container",
+   "documentation": "https://hub.docker.com/r/valkey/valkey",
+   "tags": [
+    "Deploy & operate"
+   ],
+   "firstParty": true
+  },
+  {
+   "id": "spring-data-valkey",
+   "name": "Spring Data Valkey",
+   "language": "Java",
+   "license": "Apache-2.0",
+   "description": "Spring Data module for Valkey — templates, repositories and Spring Cache backing for JVM applications.",
+   "repository": "https://github.com/valkey-io/spring-data-valkey",
+   "documentation": "https://spring.valkey.io/valkey/getting-started/",
+   "tags": [
+    "Frameworks & ORMs"
+   ],
+   "installCommand": "implementation 'io.valkey.springframework.boot:spring-boot-starter-data-valkey:2.0.1'",
+   "firstParty": true
+  },
+  {
+   "id": "redsync",
+   "name": "Redsync",
+   "language": "Go",
+   "license": "BSD-3-Clause",
+   "description": "Distributed mutual-exclusion lock for Go, coordinating a quorum across several independent nodes.",
+   "repository": "https://github.com/go-redsync/redsync",
+   "documentation": "https://github.com/go-redsync/redsync/blob/v4.18.0/examples/valkego/main.go",
+   "installCommand": "go get github.com/go-redsync/redsync/v4",
+   "tags": [
+    "Frameworks & ORMs"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "rq",
+   "name": "Rq",
+   "language": "Python",
+   "license": "BSD-2-Clause",
+   "description": "Minimalistic Python task queue that supports Valkey.",
+   "repository": "https://github.com/rq/rq",
+   "documentation": "https://python-rq.org/",
+   "installCommand": "pip install rq",
+   "tags": [
+    "Queues & background jobs"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "huey",
+   "name": "huey",
+   "language": "Python",
+   "license": "MIT",
+   "description": "Python task queue with periodic tasks and retries, with a Valkey backend built on the official Valkey GLIDE client.",
+   "repository": "https://github.com/coleifer/huey",
+   "documentation": "https://huey.readthedocs.io/en/latest/recipes.html#high-availability-redis-sentinel-valkey-and-cluster",
+   "installCommand": "pip install huey valkey-glide-sync",
+   "tags": [
+    "Queues & background jobs"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "sidekiq",
+   "name": "Sidekiq",
+   "language": "Ruby",
+   "license": "LGPL-3.0-only",
+   "description": "Background job processing for Ruby applications, with maintained support for Valkey 7.2 and above.",
+   "repository": "https://github.com/sidekiq/sidekiq",
+   "documentation": "https://github.com/sidekiq/sidekiq/wiki/Using-Redis/b685f8063a1147679a5221f675433d40588bdaff",
+   "installCommand": "gem install sidekiq",
+   "tags": [
+    "Queues & background jobs"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "cocoindex",
+   "name": "CocoIndex",
+   "language": "Python",
+   "license": "Apache-2.0",
+   "description": "Data transformation framework for AI that builds and incrementally updates indexes as your sources change.",
+   "repository": "https://github.com/cocoindex-io/cocoindex",
+   "documentation": "https://cocoindex.io/docs/connectors/valkey/",
+   "installCommand": "pip install 'cocoindex[valkey]'",
+   "tags": [
+    "RAG & retrieval"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "valkey-integration-for-haystack",
+   "name": "Valkey Integration for Haystack",
+   "language": "Python",
+   "license": "Apache-2.0",
+   "description": "Document and embedding store for Haystack RAG pipelines, backed by Valkey (requires valkey-bundle).",
+   "repository": "https://github.com/deepset-ai/haystack-core-integrations",
+   "documentation": "https://haystack.deepset.ai/integrations/valkey",
+   "installCommand": "pip install valkey-haystack",
+   "tags": [
+    "RAG & retrieval"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "cognee-valkey-adapter",
+   "name": "Cognee Valkey Adapter",
+   "language": "Python",
+   "license": "Apache-2.0",
+   "description": "Cognee is an AI memory engine building knowledge graphs from your data, which has an adapter for storing embeddings in Valkey (requires valkey-bundle).",
+   "repository": "https://github.com/topoteretes/cognee-community",
+   "documentation": "https://github.com/topoteretes/cognee-community/blob/25980633a5d047e6e41b1f65e5607a44ca0dd7a2/packages/vector/valkey/examples/example.py",
+   "installCommand": "pip install cognee-community-vector-adapter-valkey",
+   "tags": [
+    "Agent memory"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "praisonai",
+   "name": "PraisonAI",
+   "language": "Python",
+   "license": "MIT",
+   "description": "Multi-agent framework for building production agent teams, with pluggable retrieval (requires valkey-bundle), and storage.",
+   "repository": "https://github.com/MervinPraison/PraisonAI",
+   "documentation": "https://praison.ai/docs/features/persistence#url-schemes-per-store-kind",
+   "installCommand": "pip install 'praisonai[valkey]'",
+   "tags": [
+    "Agent frameworks"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "valkey-skills",
+   "name": "valkey-skills",
+   "license": "BSD-3-Clause",
+   "description": "Reusable, domain-specific skills that teach coding agents how to work with Valkey correctly.",
+   "repository": "https://github.com/valkey-io/valkey-skills",
+   "documentation": "https://github.com/valkey-io/valkey-skills/blob/c7f563970ae4702d1c83c9da27ac8cdbca15fa7b/README.md#install",
+   "tags": [
+    "Agent frameworks"
+   ],
+   "firstParty": true
+  },
+  {
+   "id": "agno",
+   "name": "Agno",
+   "language": "Python",
+   "license": "Apache-2.0",
+   "description": "Agent framework with Valkey as a session and state store, plus a Valkey vector store (requires valkey-bundle) supporting vector and keyword search.",
+   "repository": "https://github.com/agno-agi/agno",
+   "documentation": "https://docs.agno.com/database/providers/valkey/overview",
+   "installCommand": "pip install 'agno[valkey]'",
+   "tags": [
+    "Agent frameworks"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "langbot",
+   "name": "LangBot",
+   "language": "Python",
+   "license": "Apache-2.0",
+   "description": "Chat-bot platform whose knowledge base can use a Valkey vector store, built on the official Valkey GLIDE client (requires valkey-bundle; not available on Windows).",
+   "repository": "https://github.com/langbot-app/LangBot",
+   "documentation": "https://github.com/langbot-app/LangBot/blob/v4.10.11/docs/VALKEY_SEARCH_INTEGRATION.md",
+   "installCommand": "pip install langbot",
+   "tags": [
+    "Agent frameworks"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "langflow",
+   "name": "Langflow",
+   "language": "Python",
+   "license": "MIT",
+   "description": "Visual builder for agent and RAG flows, with Valkey vector store (requires valkey-bundle) and chat memory components shipped as extensions.",
+   "repository": "https://github.com/langflow-ai/langflow",
+   "documentation": "https://docs.langflow.org/bundles-valkey",
+   "installCommand": "pip install \"langflow[bundles]\"",
+   "tags": [
+    "RAG & retrieval"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "litellm",
+   "name": "LiteLLM",
+   "language": "Python",
+   "license": "MIT",
+   "description": "Unified gateway for 100+ LLM APIs, with a Valkey-backed semantic cache for prompt and response reuse (requires valkey-bundle).",
+   "repository": "https://github.com/BerriAI/litellm",
+   "documentation": "https://docs.litellm.ai/docs/proxy/caching_semantic#valkey",
+   "installCommand": "pip install litellm 'redis<6'",
+   "tags": [
+    "Inference & serving"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "valkey-mcp-server",
+   "name": "Valkey MCP Server",
+   "language": "Python",
+   "license": "Apache-2.0",
+   "description": "Model Context Protocol server exposing Valkey to AI agents through search, JSON, and tiered read/write/admin command tools (requires valkey-bundle).",
+   "repository": "https://github.com/awslabs/mcp/tree/main/src/valkey-mcp-server",
+   "documentation": "https://awslabs.github.io/mcp/servers/valkey-mcp-server",
+   "installCommand": "uvx awslabs.valkey-mcp-server@latest",
+   "tags": [
+    "Agent frameworks"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "valkey-message-queue-starter",
+   "name": "Valkey Message Queue Starter",
+   "language": "TypeScript",
+   "license": "MIT",
+   "description": "Next.js starter template demonstrating a reliable message queue built on Valkey Streams, using consumer groups and pending-entry acknowledgement.",
+   "repository": "https://github.com/vercel/examples/tree/main/solutions/aws-message-queue-elasticache",
+   "documentation": "https://vercel.com/templates/next.js/valkey-message-queue-with-elasticache-and-next-js",
+   "installCommand": "pnpm create next-app --example https://github.com/vercel/examples/tree/main/solutions/aws-message-queue-elasticache",
+   "tags": [
+    "Deploy & operate"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "vllm-semantic-router",
+   "name": "vLLM Semantic Router",
+   "language": "Go",
+   "license": "Apache-2.0",
+   "description": "Mixture-of-Models router for LLM inference, with a Valkey-backed semantic cache, conversation memory and vector store (requires valkey-bundle).",
+   "repository": "https://github.com/vllm-project/semantic-router",
+   "documentation": "https://vllm-sr.ai/docs/installation/valkey-memory/",
+   "tags": [
+    "Inference & serving"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "falkordb",
+   "name": "FalkorDB",
+   "license": "AGPL-3.0-only",
+   "description": "Graph database that provides Cypher queries and graph operations through a Valkey-compatible command interface.",
+   "repository": "https://github.com/FalkorDB/FalkorDB",
+   "documentation": "https://docs.falkordb.com",
+   "tags": [
+    "Graph databases"
+   ],
+   "firstParty": false
+  },
+  {
+   "id": "dbine",
+   "name": "DBine",
+   "license": "Apache-2.0",
+   "description": "Desktop database manager for Windows, macOS and Linux: browse keys with SCAN, edit values as commands you review first, run any Valkey command, and inspect clients, ACL users and server stats.",
+   "repository": "https://github.com/addlayer-io/dbine",
+   "documentation": "https://dbine.com/en/engines/valkey",
+   "tags": [
+    "CLI & GUI"
+   ],
+   "firstParty": false
+  }
+ ]
+}

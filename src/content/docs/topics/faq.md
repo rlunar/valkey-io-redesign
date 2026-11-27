@@ -2,6 +2,9 @@
 title: FAQ
 slug: topics/faq
 description: Commonly asked questions when getting started with Valkey
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/faq.md
+banner:
+  content: <strong>This page is under review.</strong> It may be incorrect, contain invalid links, or need technical review, and may change substantially or be removed.
 ---
 ## How is Valkey different from other key-value stores?
 

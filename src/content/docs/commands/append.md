@@ -4,6 +4,7 @@ slug: commands/append
 description: Appends a string to the value of a key. Creates the key if it doesn't exist.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/append.md
 ---
 <ul class="meta-strip"><li>Since 2.0.0</li><li>String</li><li>Complexity: O(1). The amortized time complexity is O(1) assuming the appended value is small and the already present value is of any size, since the dynamic string library used by the server will double the free space available on every reallocation.</li><li>ACL: @fast @string @write</li></ul>
 
@@ -77,4 +78,4 @@ a binary format is better in real implementations).
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/append.md">valkey-doc/commands/append.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/append.md">valkey-doc/commands/append.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/append.json">valkey/src/commands/append.json</a>.</p>

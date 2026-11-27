@@ -4,6 +4,7 @@ slug: commands/function-dump
 description: Dumps all libraries into a serialized binary payload.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/function-dump.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Scripting and Functions</li><li>Complexity: O(N) where N is the number of functions</li><li>ACL: @scripting @slow</li></ul>
 
@@ -49,4 +50,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/function-dump.md">valkey-doc/commands/function-dump.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/function-dump.md">valkey-doc/commands/function-dump.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/function-dump.json">valkey/src/commands/function-dump.json</a>.</p>

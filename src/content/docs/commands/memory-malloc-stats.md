@@ -4,6 +4,7 @@ slug: commands/memory-malloc-stats
 description: Returns the allocator statistics.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/memory-malloc-stats.md
 ---
 <ul class="meta-strip"><li>Since 4.0.0</li><li>Server</li><li>Complexity: Depends on how much memory is allocated, could be slow</li><li>ACL: @slow</li></ul>
 
@@ -22,4 +23,4 @@ Verbatim string: the memory allocator's internal statistics report.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/memory-malloc-stats.md">valkey-doc/commands/memory-malloc-stats.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/memory-malloc-stats.md">valkey-doc/commands/memory-malloc-stats.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/memory-malloc-stats.json">valkey/src/commands/memory-malloc-stats.json</a>.</p>

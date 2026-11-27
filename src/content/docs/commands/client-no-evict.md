@@ -4,6 +4,7 @@ slug: commands/client-no-evict
 description: Sets the client eviction mode of the connection.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/client-no-evict.md
 ---
 <ul class="meta-strip"><li>Since 7.0.0</li><li>Connection</li><li>Complexity: O(1)</li><li>ACL: @admin @connection @dangerous @slow</li></ul>
 
@@ -24,4 +25,4 @@ See [client eviction](/topics/clients/#client-eviction) for more details.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-no-evict.md">valkey-doc/commands/client-no-evict.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/client-no-evict.md">valkey-doc/commands/client-no-evict.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/client-no-evict.json">valkey/src/commands/client-no-evict.json</a>.</p>

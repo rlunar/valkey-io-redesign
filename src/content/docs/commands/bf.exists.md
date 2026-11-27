@@ -4,8 +4,9 @@ slug: commands/bf.exists
 description: Determines if the bloom filter contains the specified item
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/bf.exists.md
 ---
-<ul class="meta-strip"><li>Valkey Bloom 1.0.0</li><li>Bloom filter</li><li>Complexity: O(N), where N is the number of hash functions used by the bloom filter.</li><li>ACL: @read @fast @bloom</li></ul>
+<ul class="meta-strip"><li>Valkey Bloom 1.0.0</li><li>Bloom filter</li><li>Complexity: O(N), where N is the number of hash functions used by the bloom filter.</li><li>ACL: @read @fast @bloom</li><li><a href="https://github.com/valkey-io/valkey-bloom">Module repo</a></li></ul>
 
 <div class="syntax"><b>BF.EXISTS</b> key value</div>
 
@@ -38,4 +39,4 @@ One of the following:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bf.exists.md">valkey-doc/commands/bf.exists.md</a> and <code>valkey-bloom</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/bf.exists.md">valkey-doc/commands/bf.exists.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-bloom/blob/main/src/commands/bf.exists.json">valkey-bloom/src/commands/bf.exists.json</a>.</p>

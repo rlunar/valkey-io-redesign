@@ -1,0 +1,26 @@
+---
+// Port of templates/performance.html (sections from _data/perf.toml).
+import Page from '../layouts/Page.astro';
+import SimpleHero from '../components/site/SimpleHero.astro';
+import PageBody from '../components/site/PageBody.astro';
+import perf from '../data/generated/perf.json';
+// Minimal inline Markdown used in perf.toml: [text](url) and `code`.
+const md = (s = '') => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]+)\)/g, '<a href="$2">$1</a>');
+---
+<Page title="Performance | Valkey" current="/" description="Valkey performance dashboards: throughput across versions and methodology.">
+  <SimpleHero eyebrow="Performance" title="Valkey performance dashboards" />
+  <section class="block">
+    <div class="wrap">
+      <PageBody id="performance" />
+      {perf.sections.map((s) => (
+        <section class="perf-section">
+          <h2>{s.title}</h2>
+          {s.iframe_url && <iframe src={s.iframe_url} title={s.title} loading="lazy" referrerpolicy="no-referrer"></iframe>}
+          {s.description && <p set:html={md(s.description)} />}
+          {s.methodology && <><h3>Methodology</h3><p set:html={md(s.methodology)} /></>}
+        </section>
+      ))}
+      <p class="mockflag">Questions or benchmark data? See the <a href="/community/">community page</a> or <a href="https://github.com/orgs/valkey-io/discussions">GitHub Discussions</a>.</p>
+    </div>
+  </section>
+</Page>

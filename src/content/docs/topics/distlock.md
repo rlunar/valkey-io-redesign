@@ -2,6 +2,9 @@
 title: Distributed Locks
 slug: topics/distlock
 description: A distributed lock pattern with Valkey
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/distlock.md
+banner:
+  content: <strong>This page is under review.</strong> It may be incorrect, contain invalid links, or need technical review, and may change substantially or be removed.
 ---
 Distributed locks are a very useful primitive in many environments where
 different processes must operate with shared resources in a mutually

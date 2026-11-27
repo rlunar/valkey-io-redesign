@@ -4,6 +4,7 @@ slug: commands/pttl
 description: Returns the expiration time in milliseconds of a key.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/pttl.md
 ---
 <ul class="meta-strip"><li>Since 2.6.0</li><li>Generic</li><li>Complexity: O(1)</li><li>ACL: @fast @keyspace @read</li></ul>
 
@@ -47,4 +48,4 @@ OK
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pttl.md">valkey-doc/commands/pttl.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/pttl.md">valkey-doc/commands/pttl.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/pttl.json">valkey/src/commands/pttl.json</a>.</p>

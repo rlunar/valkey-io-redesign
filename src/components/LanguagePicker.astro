@@ -1,0 +1,59 @@
+---
+// Language menu for both headers. Each option links to the same page in that
+// language when it is translated, else to that language's home page with
+// ?from=<page> (which then says the page is English-only). A plain <details>
+// menu, so it works without JavaScript; the script only closes it on Escape
+// or an outside click and remembers the choice in localStorage.
+import { isTranslated, localeInfo, locales, splitPath, switchTarget, useT, type Locale } from '../i18n';
+const { locale: forced } = Astro.props as { locale?: Locale };
+const { locale: fromUrl, path } = splitPath(Astro.url.pathname);
+const locale = forced ?? fromUrl;
+const t = useT(locale);
+const current = localeInfo(locale);
+const translated = isTranslated(path);
+---
+<details class="lang-picker" data-lang-picker>
+  <summary aria-label={t('lang.current', { lang: current.label })}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" /></svg>
+    <span class="lang-code">{current.code === 'en' ? 'EN' : current.code.toUpperCase()}</span>
+  </summary>
+  <div class="lang-menu" role="group" aria-label={t('lang.button')}>
+    <ul>
+      {locales.map((l) => (
+        <li>
+          <a href={switchTarget(path, l.code)} hreflang={l.hreflang} lang={l.htmlLang} aria-current={l.code === locale ? 'true' : undefined} data-lang={l.code}>
+            {l.label}{l.code === locale && <span aria-hidden="true"> ✓</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+    {!translated && <p class="lang-note">{t('lang.englishOnly')}</p>}
+    {locale !== 'en' && <p class="lang-note">{t('lang.draft')}</p>}
+  </div>
+</details>
+
+<script>
+  for (const d of document.querySelectorAll<HTMLDetailsElement>('[data-lang-picker]')) {
+    d.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-lang]');
+      if (a) try { localStorage.setItem('valkey-lang', a.dataset.lang!); } catch {}
+    });
+    document.addEventListener('click', (e) => { if (d.open && !d.contains(e.target as Node)) d.open = false; });
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary')!.focus(); } });
+  }
+</script>
+
+<style is:global>
+  .lang-picker { position: relative; }
+  .lang-picker summary { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px; font-size: .8rem; font-weight: 700; color: var(--ink, var(--sl-color-white)); background: var(--card, transparent); border: 1px solid var(--line, var(--sl-color-gray-5)); border-radius: 10px; cursor: pointer; list-style: none; }
+  .lang-picker summary::-webkit-details-marker { display: none; }
+  .lang-picker summary:focus-visible { outline: 2px solid var(--purple, var(--sl-color-accent)); outline-offset: 2px; }
+  .lang-picker svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .lang-menu { position: absolute; z-index: 60; inset-inline-end: 0; top: calc(100% + 6px); width: 240px; padding: 8px; background: var(--card, var(--sl-color-bg-nav)); border: 1px solid var(--line, var(--sl-color-gray-5)); border-radius: 12px; box-shadow: 0 12px 32px rgba(15, 23, 42, .18); }
+  .lang-menu ul { margin: 0; padding: 0; list-style: none; }
+  .lang-menu a { display: block; padding: 8px 10px; font-size: .9rem; font-weight: 600; color: var(--ink, var(--sl-color-white)); text-decoration: none; border-radius: 8px; }
+  .lang-menu a:hover, .lang-menu a:focus-visible { background: var(--hover-bg, var(--sl-color-gray-6)); }
+  .lang-menu a[aria-current] { color: var(--purple, var(--sl-color-accent)); }
+  .lang-note { margin: 6px 4px 2px; font-size: .76rem; line-height: 1.4; color: var(--muted, var(--sl-color-gray-3)); }
+  @media (max-width: 560px) { .lang-picker .lang-code { display: none; } .lang-picker summary { padding: 0 9px; } }
+</style>

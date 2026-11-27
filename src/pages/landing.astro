@@ -4,12 +4,29 @@ import { getCollection } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import { categories, categorySlug, getPosts } from '../lib/blog';
 import manifest from '../data/generated/manifest.json';
+import commandData from '../data/generated/commands.json';
+import { releases } from '../lib/releases';
+const events = (await getCollection('events')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const communityPages = await getCollection('community');
 
-type Row = { title: string; url: string; section: string; source: string; status: 'Real content' | 'Mockup' | 'Port' };
+type Row = { title: string; url: string; section: string; source: string; status: 'Real content' | 'Mockup' | 'Port' | 'Metadata only' };
+const undocumented = new Set(commandData.commands.filter((c) => c.undocumented).map((c) => `commands/${c.slug}`));
 
 const rows: Row[] = [
   { title: 'Landing', url: '/', section: 'Site', source: 'Hand-written', status: 'Mockup' },
   { title: 'Page index (this page)', url: '/landing/', section: 'Site', source: 'Generated', status: 'Real content' },
+  ...(['es', 'zh-cn', 'pt-br', 'de'] as const).flatMap((l) => [
+    { title: `Home (${l})`, url: `/${l}/`, section: 'Site', source: `src/i18n/${l}.ts (draft translation)`, status: 'Mockup' as const },
+    { title: `Get started (${l})`, url: `/${l}/get-started/`, section: 'Site', source: `src/i18n/${l}.ts (draft translation)`, status: 'Mockup' as const },
+  ]),
+  { title: 'Use cases', url: '/use-cases/', section: 'Site', source: 'src/data/use-cases.ts; snippets in examples/use-cases/*.cli, run in CI', status: 'Mockup' },
+  ...['caching', 'sessions', 'queues', 'rate-limiting', 'leaderboards', 'messaging', 'vector-search'].map((s) => ({ title: `Use case: ${s.replace(/-/g, ' ')}`, url: `/use-cases/${s}/`, section: 'Site', source: 'Hand-written links to existing pages (checked at build time)', status: 'Mockup' as const })),
+  { title: 'Glossary', url: '/glossary/', section: 'Site', source: 'src/data/glossary.mjs (mockup wording; hover definitions via src/lib/rehype-glossary.mjs)', status: 'Mockup' },
+  { title: 'valkey-cli quick reference', url: '/cli/', section: 'Site', source: 'examples/cli-reference/*.sh, run in CI by test-tutorials.mjs', status: 'Mockup' },
+  { title: 'Tutorials', url: '/tutorials/', section: 'Site', source: 'Hand-written (proposal 04, phase B)', status: 'Mockup' },
+  ...['rate-limiting', 'sessions', 'job-queue'].map((s) => ({ title: `Tutorial: ${s.replace(/-/g, ' ')}`, url: `/tutorials/${s}/`, section: 'Site', source: 'Hand-written; code in examples/tutorials, tested by test-tutorials.mjs', status: 'Mockup' as const })),
+  { title: 'Get started', url: '/get-started/', section: 'Site', source: 'Hand-written (proposal 04, phase A)', status: 'Mockup' },
+  ...['run-valkey', 'first-commands', 'connect', 'next-steps'].map((s) => ({ title: `Get started: ${s.replace(/-/g, ' ')}`, url: `/get-started/${s}/`, section: 'Site', source: 'Hand-written; samples from GLIDE and valkey-swift docs', status: 'Mockup' as const })),
   { title: 'Commands index', url: '/commands/', section: 'Commands', source: 'valkey-doc + command JSON', status: 'Real content' },
   { title: 'Topics index', url: '/topics/', section: 'Topics', source: 'valkey-doc topics/index.md', status: 'Real content' },
   { title: 'Blog index', url: '/blog/', section: 'Blog', source: 'valkey-io.github.io', status: 'Real content' },
@@ -22,18 +39,41 @@ const rows: Row[] = [
   { title: 'Spring Data Valkey', url: '/spring/', section: 'Projects', source: 'spring-data-valkey README', status: 'Mockup' },
   { title: 'Search index (JSON)', url: '/search-index.json', section: 'Site', source: 'Generated at build', status: 'Real content' },
   { title: '404', url: '/404.html', section: 'Site', source: 'Starlight', status: 'Mockup' },
+  { title: 'Atom feed', url: '/atom.xml', section: 'Blog', source: 'valkey-io.github.io', status: 'Real content' },
+  { title: 'Download', url: '/download/', section: 'Download', source: 'valkey-io.github.io content/download', status: 'Real content' },
+  { title: 'Releases', url: '/download/releases/', section: 'Download', source: 'valkey-io.github.io content/download/releases', status: 'Real content' },
+  ...releases.map((r) => ({ title: `Release ${r.tag}`, url: `/download/releases/${r.slug}/`, section: 'Download', source: `content/download/releases/${r.slug}.md`, status: 'Real content' as const })),
+  { title: 'Clients', url: '/clients/', section: 'Site', source: 'valkey-io.github.io _data/libraries (clients) + assets/js/libraries.js', status: 'Real content' },
+  { title: 'Integrations', url: '/integrations/', section: 'Site', source: 'valkey-io.github.io _data/libraries (integrations) + assets/js/libraries.js', status: 'Real content' },
+  { title: 'Events', url: '/events/', section: 'Community', source: 'valkey-io.github.io content/events', status: 'Real content' },
+  ...events.map((e) => ({ title: `Event: ${e.data.title}`, url: `/events/${e.id}/`, section: 'Community', source: e.data.externalUrl ? 'Redirect to external site' : `content/events/${e.id}.md`, status: 'Real content' as const })),
+  { title: 'Participants', url: '/participants/', section: 'Community', source: 'valkey-io.github.io _data/participants.yml', status: 'Real content' },
+  { title: 'Leadership', url: '/leadership/', section: 'Community', source: 'authors with extra.tsc', status: 'Real content' },
+  { title: 'Connect', url: '/connect/', section: 'Community', source: 'content/connect.md', status: 'Real content' },
+  { title: 'Code of Conduct', url: '/code_of_conduct/', section: 'Community', source: 'CODE_OF_CONDUCT.md', status: 'Real content' },
+  { title: 'Meetup groups', url: '/community/meetup-groups/', section: 'Community', source: 'content/community/meetup-groups.md', status: 'Real content' },
+  ...communityPages.map((c) => ({ title: `Community: ${c.data.title}`, url: `/community/${c.id}/`, section: 'Community', source: `content/community/${c.id}.md`, status: 'Real content' as const })),
+  { title: 'Slack (redirect)', url: '/slack/', section: 'Community', source: 'content/slack.md', status: 'Real content' },
+  { title: 'Performance', url: '/performance/', section: 'Site', source: '_data/perf.toml', status: 'Real content' },
+  { title: 'Try Valkey', url: '/try-valkey/', section: 'Site', source: 'content/try-valkey', status: 'Real content' },
+  { title: 'Try Valkey: PyCon Africa workshop', url: '/try-valkey/pyconafrica-workshop/', section: 'Site', source: 'content/try-valkey', status: 'Real content' },
+  { title: 'Authors index', url: '/authors/', section: 'Blog', source: 'valkey-io.github.io content/authors', status: 'Real content' },
 ];
 
 const docs = (await getCollection('docs')).sort((a, b) => a.data.title.localeCompare(b.data.title));
 for (const d of docs) {
   const section = d.id.startsWith('commands/') ? 'Commands' : 'Topics';
-  rows.push({ title: d.data.title, url: `/${d.id}/`, section, source: `valkey-doc/${d.id}.md`, status: 'Real content' });
+  const meta = undocumented.has(d.id);
+  rows.push({ title: d.data.title, url: `/${d.id}/`, section, source: meta ? 'Command JSON only (no valkey-doc page)' : `valkey-doc/${d.id}.md`, status: meta ? 'Metadata only' : 'Real content' });
+}
+for (const a of (await getCollection('authors')).sort((x, y) => x.data.name.localeCompare(y.data.name))) {
+  rows.push({ title: `Author: ${a.data.name}`, url: `/authors/${a.id}/`, section: 'Blog', source: 'valkey-io.github.io content/authors', status: 'Real content' });
 }
 for (const p of await getPosts()) {
   rows.push({ title: p.data.title, url: `/blog/${p.id}/`, section: 'Blog', source: p.data.source ? 'valkey-io.github.io' : 'Mockup post', status: p.data.source ? 'Real content' : 'Mockup' });
 }
 
-const sections = ['Site', 'Commands', 'Topics', 'Blog', 'Community', 'Projects'];
+const sections = ['Site', 'Commands', 'Topics', 'Blog', 'Download', 'Community', 'Projects'];
 const summary = sections.map((s) => ({ s, n: rows.filter((r) => r.section === s).length }));
 const statusCount = (st: Row['status']) => rows.filter((r) => r.status === st).length;
 ---
@@ -42,14 +82,14 @@ const statusCount = (st: Row['status']) => rows.filter((r) => r.status === st).l
     <div class="wrap"><div>
       <p class="eyebrow">Mockup map</p>
       <h1>All pages</h1>
-      <p class="lead">{rows.length} pages in the valkey.io Astro mockup: {statusCount('Real content')} with real content, {statusCount('Port')} ported, {statusCount('Mockup')} mockups.</p>
+      <p class="lead">{rows.length} pages in the valkey.io Astro mockup: {statusCount('Real content')} with real content, {statusCount('Metadata only')} generated from command metadata only, {statusCount('Port')} ported, {statusCount('Mockup')} mockups.</p>
     </div></div>
   </section>
 
   <section class="block">
     <div class="wrap">
       <div class="stats" aria-label="Pages per section">
-        {summary.slice(0, 4).map(({ s, n }) => <div><strong>{n}</strong><span>{s}</span></div>)}
+        {summary.filter((x) => ['Commands', 'Topics', 'Blog', 'Community'].includes(x.s)).map(({ s, n }) => <div><strong>{n}</strong><span>{s}</span></div>)}
       </div>
       <p class="mockflag">Content imported {new Date(manifest.importedAt).toISOString().slice(0, 10)} from {Object.entries(manifest.sources).map(([r, c]) => `${r}@${c}`).join(', ')}.</p>
 
@@ -72,7 +112,7 @@ const statusCount = (st: Row['status']) => rows.filter((r) => r.status === st).l
                 <td><code>{r.url}</code></td>
                 <td>{r.section}</td>
                 <td>{r.source}</td>
-                <td><span class:list={['status', r.status === 'Real content' ? 'real' : r.status === 'Port' ? 'port' : 'mock']}>{r.status}</span></td>
+                <td><span class:list={['status', r.status === 'Real content' ? 'real' : r.status === 'Port' ? 'port' : r.status === 'Metadata only' ? 'meta' : 'mock']}>{r.status}</span></td>
               </tr>
             ))}
           </tbody>
@@ -107,22 +147,15 @@ const statusCount = (st: Row['status']) => rows.filter((r) => r.status === st).l
 </script>
 
 <style>
-  .landing-tools { margin-top: 36px; display: grid; gap: 16px; }
+.landing-tools { margin-top: 36px; display: grid; gap: 16px; }
   .landing-tools .chips { margin: 0; }
   .landing-tools .cmd-count { margin: 0; }
-  .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
-  .page-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-  .page-table th { position: sticky; top: 0; padding: 12px 16px; text-align: left; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: var(--card); border-bottom: 1px solid var(--line); }
-  .page-table td { padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
-  .page-table tr:last-child td { border-bottom: 0; }
-  .page-table tbody tr:hover { background: var(--hover-bg); }
-  .page-table a { font-weight: 700; color: var(--ink); text-decoration: none; }
-  .page-table a:hover { color: var(--purple); }
-  .page-table code { font: .8rem var(--mono); color: var(--muted); }
   .status { display: inline-block; padding: 2px 9px; font-size: .7rem; font-weight: 700; border-radius: 999px; white-space: nowrap; }
   .status.real { color: #166534; background: #dcfce7; }
   .status.port { color: var(--accent-ink); background: var(--tag-bg); }
   .status.mock { color: #9a3412; background: #ffedd5; }
+  .status.meta { color: #854d0e; background: #fef9c3; }
+  :global([data-theme='dark']) .status.meta { color: #fde047; background: #422006; }
   :global([data-theme='dark']) .status.real { color: #86efac; background: #14532d; }
   :global([data-theme='dark']) .status.mock { color: #fdba74; background: #431407; }
 </style>

@@ -2,6 +2,7 @@
 title: Valkey Search - Overview
 slug: topics/search
 description: Valkey Search Module Overview
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/search.md
 ---
 **Valkey-Search** (BSD-3-Clause), provided as a Valkey module, is a high-performance Search engine
 optimized for AI-driven, Search, Analytics and Recommendation System related workloads. It delivers single-digit millisecond

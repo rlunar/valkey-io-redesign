@@ -26,7 +26,7 @@ const { groups, commands } = data;
       <div class="cmd-list" id="list">
         {commands.map((c) => (
           <a class="cmd" href={`/commands/${c.slug}/`} data-group={c.group} data-name={c.name.toLowerCase()} data-text={`${c.name} ${c.summary}`.toLowerCase()}>
-            <code>{c.name}{c.deprecated && <small class="dep">deprecated</small>}</code>
+            <code>{c.name}{c.deprecated && <small class="dep">deprecated</small>}{c.undocumented && <small class="dep nodoc" title="No valkey-doc page yet">no docs</small>}</code>
             <span>{c.summary}</span>
             <small>{c.group}{c.module ? ` · ${c.module}` : ''}{c.since ? ` · ${c.since}` : ''}</small>
           </a>

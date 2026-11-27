@@ -2,6 +2,7 @@
 title: Valkey Search - Metrics and configurations
 slug: topics/search-monitoring
 description: Valkey Search Module INFO SEARCH
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/search-monitoring.md
 ---
 ## Metrics - INFO SEARCH
 

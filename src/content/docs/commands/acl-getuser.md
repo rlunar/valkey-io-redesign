@@ -4,6 +4,7 @@ slug: commands/acl-getuser
 description: Lists the ACL rules of a user.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/acl-getuser.md
 ---
 <ul class="meta-strip"><li>Since 6.0.0</li><li>Server</li><li>Complexity: O(N). Where N is the number of password, command and pattern rules that the user has.</li><li>ACL: @admin @dangerous @slow</li></ul>
 
@@ -78,4 +79,4 @@ Here's an example configuration for a user
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-getuser.md">valkey-doc/commands/acl-getuser.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/acl-getuser.md">valkey-doc/commands/acl-getuser.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/acl-getuser.json">valkey/src/commands/acl-getuser.json</a>.</p>

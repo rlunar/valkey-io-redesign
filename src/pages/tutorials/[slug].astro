@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Feedback from '../../components/learn/Feedback.astro';
+import Tested from '../../components/tutorials/Tested.astro';
+import GlossaryTips from '../../components/GlossaryTips.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('tutorials')).map((t) => ({ params: { slug: t.id }, props: { tutorial: t } }));
+}
+const { tutorial } = Astro.props;
+const { Content, headings } = await render(tutorial);
+const d = tutorial.data;
+const toc = headings.filter((h) => h.depth === 2);
+---
+<Page title={`${d.title} | Tutorials | Valkey`} current="/tutorials/" description={d.description} type="article">
+  <section class="hero compact">
+    <div class="wrap"><div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/tutorials/">Tutorials</a> / {d.goal}</nav>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.description}</p>
+      <ul class="tut-meta" aria-label="About this tutorial">
+        <li class="lvl-cap">{d.level}</li>
+        <li>{d.minutes} min</li>
+        <li>Valkey {d.valkey}</li>
+        {d.languages.length > 0 && <li>{d.languages.join(' · ')}</li>}
+      </ul>
+    </div></div>
+  </section>
+  <div class="wrap post-layout">
+    <article class="prose learn">
+      <Tested slug={tutorial.id} />
+      {d.prerequisites.length > 0 && (
+        <aside class="callout note" aria-label="Before you start">
+          <p class="callout-title"><span class="callout-icon" aria-hidden="true">i</span>Before you start</p>
+          <div class="callout-body"><ul>{d.prerequisites.map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul></div>
+        </aside>
+      )}
+      <Content />
+      <Feedback />
+    </article>
+    <aside class="post-aside">
+      {toc.length > 0 && <nav aria-label="On this page"><h2>On this page</h2><ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
+      {d.related.length > 0 && <div><h2>Related</h2><ul>{d.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul></div>}
+      <div><h2>More</h2><ul><li><a href="/tutorials/">All tutorials</a></li><li><a href="/get-started/">Get started</a></li></ul></div>
+    </aside>
+  </div>
+  <GlossaryTips />
+</Page>

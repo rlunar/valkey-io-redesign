@@ -2,6 +2,7 @@
 title: Modules Introduction
 slug: topics/modules-intro
 description: Introduction to writing Valkey modules
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/topics/modules-intro.md
 ---
 The modules documentation is composed of the following pages:
 

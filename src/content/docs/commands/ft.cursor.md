@@ -4,8 +4,9 @@ slug: commands/ft.cursor
 description: Reads rows from, or deletes, a cursor created by the WITHCURSOR option of FT.AGGREGATE, FT.HYBRID or FT.SEARCH
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/ft.cursor.md
 ---
-<ul class="meta-strip"><li>Valkey Search 1.3.0</li><li>Search</li><li>Complexity: O(N) where N is the number of rows returned</li><li>ACL: @read @slow @search</li></ul>
+<ul class="meta-strip"><li>Valkey Search 1.3.0</li><li>Search</li><li>Complexity: O(N) where N is the number of rows returned</li><li>ACL: @read @slow @search</li><li><a href="https://github.com/valkey-io/valkey-search">Module repo</a></li></ul>
 
 <div class="syntax"><b>FT.CURSOR</b> &lt;READ index-name cursor-id [COUNT count] | DEL index-name cursor-id&gt;</div>
 
@@ -69,4 +70,4 @@ Errors:
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/ft.cursor.md">valkey-doc/commands/ft.cursor.md</a> and <code>valkey-search</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/ft.cursor.md">valkey-doc/commands/ft.cursor.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey-search/blob/main/src/commands/ft.cursor.json">valkey-search/src/commands/ft.cursor.json</a>.</p>

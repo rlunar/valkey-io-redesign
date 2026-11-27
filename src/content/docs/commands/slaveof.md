@@ -4,13 +4,14 @@ slug: commands/slaveof
 description: Sets a server as a replica of another, or promotes it to being a primary.
 sidebar:
   hidden: true
+editUrl: https://github.com/valkey-io/valkey-doc/edit/main/commands/slaveof.md
 ---
 <ul class="meta-strip"><li>Since 1.0.0</li><li>Server</li><li>Complexity: O(1)</li><li>ACL: @admin @dangerous @slow</li><li>Deprecated since 5.0.0</li></ul>
 
 <div class="syntax"><b>SLAVEOF</b> &lt;host port | NO ONE&gt;</div>
 
 :::caution[Deprecated]
-This command is deprecated. Use `REPLICAOF` instead.
+Instead of `SLAVEOF`, use `REPLICAOF`.
 :::
 
 **A note about the word slave used in this man page and command name**: If not for backward compatibility, the Valkey project no longer uses the words "master" and "slave". Please use the new command `REPLICAOF`. The command `SLAVEOF` will continue to work for backward compatibility.
@@ -38,4 +39,4 @@ replica.
 
 ---
 
-<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/slaveof.md">valkey-doc/commands/slaveof.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>
+<p class="doc-source">Description: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/slaveof.md">valkey-doc/commands/slaveof.md</a> (CC BY-SA 4.0). Metadata: <a href="https://github.com/valkey-io/valkey/blob/unstable/src/commands/slaveof.json">valkey/src/commands/slaveof.json</a>.</p>

@@ -1,0 +1,98 @@
+---
+// Task-based tutorials (proposal 04): hands-on tutorials with tested code, plus
+// existing valkey-doc guides, grouped by goal.
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { tutorialGoals } from '../../content.config';
+import { guides } from '../../data/tutorial-guides';
+
+const tutorials = await getCollection('tutorials');
+const docs = new Map((await getCollection('docs')).map((d) => [d.id, d]));
+type Item = { title: string; description: string; href: string; goal: string; level: string; minutes: number; kind: 'hands-on' | 'guide'; languages: string[] };
+const items: Item[] = [
+  ...tutorials.map((t) => ({ title: t.data.title, description: t.data.description, href: `/tutorials/${t.id}/`, goal: t.data.goal, level: t.data.level, minutes: t.data.minutes, kind: 'hands-on' as const, languages: t.data.languages })),
+  ...guides.flatMap((g) => {
+    const d = docs.get(`topics/${g.slug}`);
+    if (!d) return [];
+    const words = (d.body ?? '').split(/\s+/).length;
+    return [{ title: d.data.title, description: d.data.description ?? '', href: `/topics/${g.slug}/`, goal: g.goal, level: g.level, minutes: Math.max(5, Math.round(words / 220 / 5) * 5), kind: 'guide' as const, languages: [] }];
+  }),
+];
+const LEVELS = ['beginner', 'intermediate', 'advanced'];
+const order = (i: Item) => (i.kind === 'hands-on' ? 0 : 1) * 10 + LEVELS.indexOf(i.level);
+const byGoal = tutorialGoals.map((g) => ({ goal: g, list: items.filter((i) => i.goal === g).sort((a, b) => order(a) - order(b) || a.title.localeCompare(b.title)) })).filter((g) => g.list.length);
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<Page title="Tutorials | Valkey" current="/tutorials/" description="Task-based Valkey tutorials: caching, sessions, rate limiting, queues, search, high availability and migration.">
+  <section class="hero compact">
+    <div class="wrap"><div>
+      <p class="eyebrow">Learn</p>
+      <h1>Tutorials</h1>
+      <p class="lead">Build something specific. Hands-on tutorials have runnable code that is tested in CI; guides go deeper into one feature.</p>
+      <div class="actions"><a class="btn btn-primary" href="/get-started/">New to Valkey? Get started</a></div>
+    </div></div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="tut-filters" role="group" aria-label="Filter tutorials">
+        <div class="chips" data-filter="goal">
+          <button class="chip" aria-pressed="true" data-v="">All goals</button>
+          {byGoal.map(({ goal }) => <button class="chip" aria-pressed="false" data-v={goal}>{goal}</button>)}
+        </div>
+        <div class="chips" data-filter="level">
+          <button class="chip" aria-pressed="true" data-v="">Any level</button>
+          {LEVELS.map((l) => <button class="chip" aria-pressed="false" data-v={l}><span class="lvl-cap">{l}</span></button>)}
+          <button class="chip" aria-pressed="false" data-v="hands-on" data-kind>Hands-on only</button>
+        </div>
+      </div>
+      <p class="cmd-count" id="tut-count" aria-live="polite">{items.length} tutorials and guides</p>
+      {byGoal.map(({ goal, list }) => (
+        <section class="tut-goal" id={slug(goal)} data-goal={goal}>
+          <h2>{goal}</h2>
+          <div class="grid g3">
+            {list.map((i) => (
+              <a class="card tut-card" href={i.href} data-level={i.level} data-kind={i.kind}>
+                <span class:list={['tag', { handson: i.kind === 'hands-on' }]}>{i.kind === 'hands-on' ? 'Hands-on · tested' : 'Guide'}</span>
+                <h3>{i.title}</h3>
+                <p>{i.description}</p>
+                <p class="tut-card-meta"><span class={`lvl ${i.level}`}>{i.level}</span> · {i.kind === 'hands-on' ? `${i.minutes} min` : `~${i.minutes} min read`}{i.languages.length ? ` · ${i.languages.join(', ')}` : ''}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="mockflag">Guides are valkey-doc topics, listed here by goal. Hands-on tutorials live in <code>examples/tutorials/</code> with their code and are run by <code>scripts/test-tutorials.mjs</code>.</p>
+    </div>
+  </section>
+</Page>
+<script>
+  const state = { goal: '', level: '', handsOn: false };
+  const groups = document.querySelectorAll<HTMLElement>('[data-filter]');
+  const apply = () => {
+    let n = 0;
+    document.querySelectorAll<HTMLElement>('.tut-goal').forEach((sec) => {
+      let shown = 0;
+      sec.querySelectorAll<HTMLElement>('.tut-card').forEach((c) => {
+        const ok = (!state.level || c.dataset.level === state.level) && (!state.handsOn || c.dataset.kind === 'hands-on') && (!state.goal || sec.dataset.goal === state.goal);
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      sec.hidden = shown === 0;
+      n += shown;
+    });
+    document.getElementById('tut-count')!.textContent = `${n} tutorial${n === 1 ? '' : 's'} and guides`;
+  };
+  groups.forEach((g) => g.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.hasAttribute('data-kind')) {
+      state.handsOn = !state.handsOn;
+      b.setAttribute('aria-pressed', String(state.handsOn));
+    } else {
+      const key = g.dataset.filter as 'goal' | 'level';
+      state[key] = b.dataset.v!;
+      g.querySelectorAll('button:not([data-kind])').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }
+    apply();
+  }));
+</script>
