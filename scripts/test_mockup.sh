@@ -12,7 +12,32 @@ SHOTS=false
 PREVIEW_PID=""
 FAILS=0
 
-command -v gum >/dev/null || { echo "gum is required: brew install gum" >&2; exit 1; }
+if ! command -v gum >/dev/null; then
+  if [[ "${CI:-}" == "true" ]]; then
+    # CI runners have no gum: plain-text stand-in for the two subcommands used here.
+    gum() {
+      local sub="$1"; shift
+      case "${sub}" in
+        style)
+          local text=""
+          while (($#)); do
+            case "$1" in
+              --bold|--italic|--underline) ;;
+              --*) shift ;;
+              *) text="$1" ;;
+            esac
+            shift
+          done
+          printf '%s\n' "${text}" ;;
+        spin)
+          while (($#)) && [[ "$1" != "--" ]]; do shift; done
+          shift; echo "::group::$*"; "$@"; local rc=$?; echo "::endgroup::"; return "${rc}" ;;
+      esac
+    }
+  else
+    echo "gum is required: brew install gum" >&2; exit 1
+  fi
+fi
 cd "${ROOT}"
 NODE_VERSION_FILE="${ROOT}/.nvmrc"
 

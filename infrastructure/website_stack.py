@@ -4,6 +4,8 @@ The content is public marketing material, so viewers are anonymous. The bucket
 itself is never public: only CloudFront can read it (origin access control).
 """
 
+import re
+
 from aws_cdk import (
     CfnOutput,
     CfnParameter,
@@ -112,6 +114,23 @@ class WebsiteStack(Stack):
             retain_on_delete=True,
         )
 
+        def grant_publish(role: iam.Role) -> None:
+            role.add_to_policy(iam.PolicyStatement(
+                sid="ListWebsiteBucket",
+                actions=["s3:GetBucketLocation", "s3:ListBucket"],
+                resources=[site_bucket.bucket_arn],
+            ))
+            role.add_to_policy(iam.PolicyStatement(
+                sid="PublishWebsiteObjects",
+                actions=["s3:AbortMultipartUpload", "s3:DeleteObject", "s3:PutObject"],
+                resources=[site_bucket.arn_for_objects("*")],
+            ))
+            role.add_to_policy(iam.PolicyStatement(
+                sid="InvalidateWebsiteCache",
+                actions=["cloudfront:CreateInvalidation", "cloudfront:GetInvalidation"],
+                resources=[distribution.distribution_arn],
+            ))
+
         publisher_role = iam.Role(
             self,
             "WebsitePublisherRole",
@@ -119,21 +138,53 @@ class WebsiteStack(Stack):
             description="Publishes built files and invalidates this stack's distribution.",
             max_session_duration=Duration.hours(1),
         )
-        publisher_role.add_to_policy(iam.PolicyStatement(
-            sid="ListWebsiteBucket",
-            actions=["s3:GetBucketLocation", "s3:ListBucket"],
-            resources=[site_bucket.bucket_arn],
-        ))
-        publisher_role.add_to_policy(iam.PolicyStatement(
-            sid="PublishWebsiteObjects",
-            actions=["s3:AbortMultipartUpload", "s3:DeleteObject", "s3:PutObject"],
-            resources=[site_bucket.arn_for_objects("*")],
-        ))
-        publisher_role.add_to_policy(iam.PolicyStatement(
-            sid="InvalidateWebsiteCache",
-            actions=["cloudfront:CreateInvalidation", "cloudfront:GetInvalidation"],
-            resources=[distribution.distribution_arn],
-        ))
+        grant_publish(publisher_role)
+
+        # Optional GitHub Actions deploy role (OIDC, no stored keys). Created only
+        # when the `github_repo` context is set (cdk.json, written by
+        # scripts/enable_github_deploy.sh). Removing it deletes the role on next deploy.
+        github_repo = self.node.try_get_context("github_repo")
+        if github_repo:
+            if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", github_repo):
+                raise ValueError(f"github_repo must look like owner/name, got {github_repo!r}")
+            environment = self.node.try_get_context("github_environment") or "valkey-io-mockup"
+            if not re.fullmatch(r"[A-Za-z0-9_.-]+", environment):
+                raise ValueError(f"github_environment must be a plain name, got {environment!r}")
+            provider_arn = self.node.try_get_context("github_oidc_provider_arn")
+            if provider_arn:
+                provider = iam.OidcProviderNative.from_oidc_provider_arn(self, "GitHubOidc", provider_arn)
+            else:
+                # One provider per URL per account: pass github_oidc_provider_arn if it already exists.
+                provider = iam.OidcProviderNative(
+                    self,
+                    "GitHubOidc",
+                    url="https://token.actions.githubusercontent.com",
+                    client_ids=["sts.amazonaws.com"],
+                    removal_policy=RemovalPolicy.RETAIN,
+                )
+            github_role = iam.Role(
+                self,
+                "GitHubDeployRole",
+                # Only jobs that run in this repo's protected environment can assume it.
+                assumed_by=iam.WebIdentityPrincipal(
+                    provider.oidc_provider_arn,
+                    conditions={
+                        "StringEquals": {
+                            "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+                            "token.actions.githubusercontent.com:sub": f"repo:{github_repo}:environment:{environment}",
+                        }
+                    },
+                ),
+                description=f"GitHub Actions deploy for {github_repo} (environment {environment}).",
+                max_session_duration=Duration.hours(1),
+            )
+            grant_publish(github_role)
+            github_role.add_to_policy(iam.PolicyStatement(
+                sid="ReadStackOutputs",
+                actions=["cloudformation:DescribeStacks"],
+                resources=[self.format_arn(service="cloudformation", resource="stack", resource_name=f"{self.stack_name}/*")],
+            ))
+            CfnOutput(self, "GitHubDeployRoleArn", value=github_role.role_arn, description="Set as AWS_DEPLOY_ROLE_ARN in the GitHub environment.")
 
         CfnOutput(self, "WebsiteUrl", value=f"https://{distribution.distribution_domain_name}", description="HTTPS URL.")
         CfnOutput(self, "SiteBucketName", value=site_bucket.bucket_name, description="Private content bucket.")
