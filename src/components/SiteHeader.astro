@@ -1,5 +1,7 @@
 ---
 import BrandMark from './BrandMark.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import SiteSearch from './SiteSearch.astro';
 import { nav } from '../data/site';
 const { current = '' } = Astro.props;
 ---
@@ -7,7 +9,9 @@ const { current = '' } = Astro.props;
   <div class="wrap">
     <a class="logo-link" href="/" aria-label="Valkey home"><BrandMark size={30} /></a>
     <nav aria-label="Primary">
-      {nav.map((n) => <a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}
+      {nav.map((n) => <a href={n.href} aria-current={current && n.href !== '/#get-started' && current.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      <SiteSearch />
+      <ThemeToggle />
       <a class="btn btn-solid" href="https://github.com/valkey-io/valkey">GitHub</a>
     </nav>
   </div>

@@ -1,0 +1,630 @@
+// Ported from valkey-io.github.io (commit 9bb5086):
+//   sass/_valkey.scss lines 1920-2091 (shared community/leadership cards)
+//   sass/_community.scss (community landing page)
+// rem values are scaled by 0.625 because valkey.io uses html { font-size: 10px }
+// and this site keeps the 16px browser default. Scoped under .legacy-community.
+
+// From sass/_colors.scss
+@mixin respond-min($width) {
+  @media screen and (min-width: $width) {
+    @content;
+  }
+}
+
+.legacy-community {
+// Community Page Styles
+.community-hero {
+  background: linear-gradient(90deg, #4e3bbd 0%, #6983ff 100%);
+  padding: 1.875rem 0 1.25rem 0;
+  text-align: center;
+}
+
+.community-header, .leadership-header {
+  h1 {
+    text-align: center;
+    background-image: linear-gradient(#382270, #4e51bf);
+    padding: 80px;
+    margin: 0 0 3.125rem;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+  }
+
+  h2 {
+    color: #30176e;
+    font-size: 2.0312rem;
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+
+  p {
+    color: #30176e;
+    margin: 0 0 0;
+
+  }
+}
+
+.leadership-header p {
+  margin-left: 25%;
+  margin-right: 25%;
+}
+
+.community-title {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.community-section, .leadership-section {
+  background: #e9eef7;
+  text-align: center;
+  padding-bottom: 3.75rem;
+}
+
+.community-card-grid, .leadership-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5625rem;
+  max-width: 1100px;
+  margin: 1.875rem auto 0;
+  @media (max-width: 1100px) {
+    padding: 0 1.875rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .community-card-grid, .leadership-card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .community-card-grid, .leadership-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.community-card, .leadership-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px 0 rgba(105, 131, 255, 0.10);
+  padding: 1.875rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.2s;
+}
+.community-card:hover, .leadership-card:hover {
+  box-shadow: 0 8px 32px 0 rgba(105, 131, 255, 0.18);
+}
+
+.community-card-icon, .leadership-card-photo {
+  margin-bottom: 0.75rem;
+}
+.leadership-card-photo {
+  height: 150px;
+}
+
+.community-card-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.community-card h3, .leadership-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2d2471;
+  margin: 0 0 0.4375rem 0;
+  text-align: center;
+  & + h4 {
+    margin-top: 0;
+  }
+}
+
+.community-card p, .leadership-card p {
+  color: #3a3a4d;
+  font-size: 1.0938rem;
+  margin: 0 0 0.9375rem 0;
+  text-align: left;
+}
+
+.community-card-actions, .leadership-card-actions {
+  display: flex;
+  gap: 0.4375rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  margin-top: auto;
+}
+
+.community-card .btn, .leadership-card .btn {
+  background: none;
+  color: #072150;
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem;
+  font-size: 0.9375rem;
+}
+
+.leadership-card h4 {
+  margin-bottom: 0.25em;
+}
+
+.leadership-card .icon {
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: -0.125em;
+  path {
+    fill: #d1d9ff;
+  }
+}
+
+
+.community-card .btn {
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid #072150;
+  border-radius: 24px;
+  padding: 0.4688rem 0.9375rem;
+  transition: background 0.15s, color 0.15s, border 0.15s;
+}
+.leadership-card .btn .icon path {
+  transition: fill 0.15s, color 0.15s, border 0.15s;
+}
+
+.leadership-card .btn:hover {
+  .icon path {
+    fill: #2d2471
+  }  
+}
+.community-card .btn:hover {
+  background: #072150;
+  color: #fff;
+  border: 1px solid #072150;
+}
+
+// Community landing page (templates/community-home.html)
+// The "Ways to contribute" tiles reuse the shared .community-card styles
+// from _valkey.scss. Everything here is specific to the landing page:
+// participant logo strip, photo hero, connect bar, and photo carousel.
+
+$community-purple-900: #2d2471;
+$community-purple-800: #35247e;
+$community-blue-500: #5b6fff;
+$community-ink: #072150;
+
+// Shared pieces --------------------------------------------------------------
+
+.community-home-kicker {
+  display: inline-block;
+  margin: 0;
+  color: $community-blue-500;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  &:hover {
+    color: $community-purple-800;
+  }
+}
+
+.community-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.8125rem;
+  border: 1px solid $community-ink;
+  border-radius: 24px;
+  background: #fff;
+  color: $community-ink;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, border 0.15s;
+
+  &:hover {
+    background: $community-ink;
+    color: #fff;
+  }
+
+  &-light {
+    border-color: #fff;
+    background: #fff;
+    color: $community-purple-900;
+
+    &:hover {
+      background: transparent;
+      color: #fff;
+    }
+  }
+}
+
+// Participant logo strip ----------------------------------------------------
+
+.community-logo-band {
+  padding: 1.0625rem 1.25rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid #e9ebf4;
+}
+
+.community-logo-band-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.community-logo-band-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  margin-bottom: 0.6875rem;
+}
+
+// Visible pause/play control for the auto-scrolling marquee (WCAG 2.2.2:
+// moving content that lasts more than 5s needs a mechanism to pause it).
+.community-logo-pause {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.6875rem;
+  border: 1px solid #bfc6dd;
+  border-radius: 20px;
+  background: #fff;
+  color: #47506b;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $community-purple-800;
+    color: $community-purple-800;
+  }
+}
+
+.community-logo-row {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.community-logo-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: community-logo-marquee 55s linear infinite;
+  will-change: transform;
+}
+
+// Paused via the visible toggle button (see community.js). The logos
+// themselves are non-interactive, so there is no focus-based pause.
+.community-logo-track.is-paused {
+  animation-play-state: paused;
+}
+
+.community-logo-set {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2.125rem;
+  padding-right: 2.125rem;
+}
+
+// Each cell is the same height so the row stays level; the image inside is
+// sized per logo (--logo-height, set at build time from the image's aspect
+// ratio) so square marks and long wordmarks carry similar visual weight.
+.community-logo-cell {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+
+  img {
+    display: block;
+    width: auto;
+    height: var(--logo-height, 24px);
+    // Shared width budget; keep in sync with the budget in macros/community.html.
+    max-width: 210px;
+    max-height: var(--logo-height, 24px);
+    object-fit: contain;
+  }
+}
+
+@keyframes community-logo-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-logo-row {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .community-logo-track {
+    animation: none;
+    transform: none;
+  }
+
+  .community-logo-set[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+// Hero -----------------------------------------------------------------------
+
+.community-home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 3.75rem 1.25rem;
+  overflow: hidden;
+  background-color: #30186e;
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+  text-align: center;
+
+  @include respond-min(768px) {
+    min-height: 420px;
+  }
+}
+
+.community-home-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+
+  h1 {
+    margin: 0 0 1.25rem;
+    color: #fff;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+
+    @include respond-min(480px) {
+      font-size: 2.5rem;
+      letter-spacing: -0.04em;
+    }
+
+    @include respond-min(768px) {
+      font-size: 3.8125rem;
+      line-height: 1.02;
+    }
+  }
+
+  p {
+    max-width: 760px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.125rem;
+    line-height: 1.55;
+
+    @include respond-min(768px) {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+// Connect with us and photo carousel sit on a faint blue canvas so the white
+// Connect card and its shadow read against the page.
+.community-home-canvas {
+  // 0.1px top/bottom keeps child margins inside the tinted area; the side
+  // gutter is the single, page-wide rule so everything lines up with the
+  // header/footer content column (--max-width).
+  padding: 0.1px 1.25rem;
+  background: #f8faff;
+}
+
+// Connect with us -----------------------------------------------------------
+
+.community-home-connect {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: var(--max-width);
+  margin: 2.125rem auto;
+  padding: 1.6875rem 2.125rem;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(60, 60, 130, 0.08);
+
+  @include respond-min(900px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  h2 {
+    margin: 0 0 0.375rem;
+    color: $community-purple-800;
+    font-size: 1.875rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: #47506b;
+    font-size: 1rem;
+  }
+}
+
+.community-home-connect-actions {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: 0.6875rem;
+}
+
+// Photo carousel ------------------------------------------------------------
+
+.community-home-photos {
+  max-width: var(--max-width);
+  margin: 2.75rem auto 3rem;
+}
+
+.community-home-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.community-home-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+}
+
+.community-home-carousel-button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #bfc6dd;
+  border-radius: 50%;
+  background: #fff;
+  color: $community-purple-800;
+  font-size: 1.1875rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: $community-purple-800;
+  }
+
+  &:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+}
+
+.community-home-carousel-status {
+  min-width: 34px;
+  color: #606985;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.community-home-photo-viewport {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.community-home-photo-track {
+  display: flex;
+  gap: 18px;
+  transition: transform 0.45s ease;
+  will-change: transform;
+
+  figure {
+    position: relative;
+    flex: 0 0 calc((100% - 36px) / 3);
+    margin: 0;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(47, 36, 113, 0.13);
+
+    @media (max-width: 1024px) {
+      flex-basis: calc((100% - 18px) / 2);
+    }
+
+    @media (max-width: 640px) {
+      flex-basis: 100%;
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-home-photo-track {
+    transition: none;
+  }
+}
+
+// Ways to contribute --------------------------------------------------------
+
+// Section band colour and heading rhythm match the mockup; the shared
+// .community-section used by event subpages keeps its own colour.
+.community-section-home {
+  background: #edf2ff;
+  padding-bottom: 3.75rem; // band continues below the last row of tiles, as in the mockup
+
+  .community-header {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 3.25rem 1.25rem 0;
+
+    h2 {
+      margin: 0 0 0.5rem;
+      color: $community-purple-800;
+      font-size: 2.25rem;
+    }
+
+    p {
+      color: #576077;
+      font-size: 1rem;
+    }
+  }
+}
+
+// The landing page centres tile copy like the mockup and uses the mockup's
+// lighter type; the shared card style used elsewhere keeps left-aligned
+// text. Tiles share one height so the grid rows stay level. The grid uses
+// the site content column (--max-width) with a constant side gutter so it
+// lines up with the header, footer, and the rest of the page.
+.community-card-grid-centered {
+  grid-auto-rows: 1fr;
+  max-width: var(--max-width);
+  margin-top: 1.75rem;
+  padding: 0 1.25rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+
+  .community-card {
+    padding: 1.875rem 1.625rem;
+
+    h3 {
+      margin-bottom: 0.625rem;
+      font-size: 1.1875rem;
+    }
+
+    p {
+      color: #53586b;
+      font-size: 0.9375rem;
+      line-height: 1.48;
+      text-align: center;
+    }
+
+    .btn {
+      padding: 0.375rem 0.6875rem;
+      font-size: 0.8125rem;
+    }
+  }
+}
+
+}

@@ -1,0 +1,33 @@
+---
+import { categories, categorySlug, type Post } from '../lib/blog';
+import PostCard from './PostCard.astro';
+interface Props { posts: Post[]; active?: string; heading: string; lead: string; counts: Record<string, number>; total: number }
+const { posts, active, heading, lead, counts, total } = Astro.props;
+const featured = active ? undefined : (posts.find((p) => p.data.featured) ?? posts[0]);
+const rest = posts.filter((p) => p !== featured);
+---
+<section class="hero compact">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">{active ? 'Blog category' : 'Blog'}</p>
+      <h1>{heading}</h1>
+      <p class="lead">{lead}</p>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <div class="wrap">
+    <nav class="chips" aria-label="Blog categories">
+      <a class="chip" href="/blog/" aria-current={!active ? 'page' : undefined}>All <span>{total}</span></a>
+      {categories.map((c) => (
+        <a class="chip" href={`/blog/category/${categorySlug(c)}/`} aria-current={active === c ? 'page' : undefined}>{c} <span>{counts[c] ?? 0}</span></a>
+      ))}
+      <a class="chip chip-feed" href="/atom.xml">RSS / Atom</a>
+    </nav>
+    {featured && <PostCard post={featured} large />}
+    <div class="grid g3 post-grid">
+      {rest.map((p) => <PostCard post={p} />)}
+    </div>
+    {posts.length === 0 && <p class="mockflag">No posts in this category yet.</p>}
+  </div>
+</section>

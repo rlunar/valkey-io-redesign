@@ -1,0 +1,26 @@
+---
+title: EVALSHA
+slug: commands/evalsha
+description: Executes a server-side Lua script by SHA1 digest.
+sidebar:
+  hidden: true
+---
+<ul class="meta-strip"><li>Since 2.6.0</li><li>Scripting and Functions</li><li>Complexity: Depends on the script that is executed.</li><li>ACL: @scripting @slow</li></ul>
+
+<div class="syntax"><b>EVALSHA</b> sha1 numkeys [key [key ...]] [arg [arg ...]]</div>
+
+
+Evaluate a script from the server's cache by its SHA1 digest.
+
+The server caches scripts by using the [`SCRIPT LOAD`](/commands/script-load/) command.
+The command is otherwise identical to [`EVAL`](/commands/eval/).
+
+Please refer to the [Valkey Programmability](/topics/programmability/) and [Introduction to Eval Scripts](/topics/eval-intro/) for more information about Lua scripts.
+
+## Reply
+
+The return value depends on the script that was executed.
+
+---
+
+<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/evalsha.md">valkey-doc/commands/evalsha.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>

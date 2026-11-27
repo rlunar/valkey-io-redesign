@@ -1,38 +1,47 @@
 ---
 import Page from '../../layouts/Page.astro';
-import { topicGroups } from '../../data/site';
+import data from '../../data/generated/topics.json';
+import manifest from '../../data/generated/manifest.json';
+
+type Topic = { slug: string; title: string; description: string };
+const topics = data.topics as Record<string, Topic>;
+const icons = ['▶', '◆', '✦', '⚙', '⚡', '▦', '☰'];
+const total = Object.keys(topics).length;
 ---
-<Page title="Topics | Valkey" current="/topics/">
+<Page title="Topics | Valkey" current="/topics/" description="Valkey documentation topics: concepts, tutorials, administration, performance and internals.">
   <section class="hero compact">
     <div class="wrap">
       <div>
         <p class="eyebrow">Documentation</p>
         <h1>Topics</h1>
-        <p class="lead">Guides and concepts, grouped by what you are trying to do. New here? Start with “Get started”.</p>
+        <p class="lead">{total} guides and concepts, grouped the same way as the Valkey documentation index. New here? Start with the Introduction.</p>
       </div>
     </div>
   </section>
   <section class="block">
     <div class="wrap">
-      <div class="grid g2">
-        {topicGroups.map((g) => (
-          <div class="card">
-            <div class="icon" aria-hidden="true">{g.icon}</div>
-            <h3>{g.title}</h3>
-            <p>{g.blurb}</p>
-            <ul style="margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px">
-              {g.topics.map((t, i) => (
-                <li>
-                  {g.slug && i === 0
-                    ? <a href={`/topics/${g.slug}/`}><strong>{t.t}</strong> <span style="color:var(--muted)">· {t.d}</span></a>
-                    : <span><strong>{t.t}</strong> <span style="color:var(--muted)">· {t.d}</span></span>}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <nav class="chips" aria-label="Topic groups">
+        {data.groups.map((g, i) => <a class="chip" href={`#g${i}`}>{g.title}</a>)}
+      </nav>
+      <div class="topic-groups">
+        {data.groups.map((g, i) => (
+          <section class="card topic-group" id={`g${i}`}>
+            <div class="icon" aria-hidden="true">{icons[i % icons.length]}</div>
+            <h2>{g.title}</h2>
+            {g.sections.map((s) => (
+              <div class="topic-section">
+                {s.title && <h3>{s.title}</h3>}
+                <ul>
+                  {s.topics.map((slug) => (
+                    <li><a href={`/topics/${slug}/`}><strong>{topics[slug].title}</strong>{topics[slug].description && <span> · {topics[slug].description}</span>}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
         ))}
       </div>
-      <p class="mockflag">Mockup: only Persistence and Replication have sample pages.</p>
+      <p class="mockflag">Imported from valkey-doc {manifest.sources['valkey-doc']}. Content licensed CC BY-SA 4.0.</p>
     </div>
   </section>
 </Page>

@@ -19,6 +19,7 @@ STACK_LOOKUP_ERROR=""
 PUBLISHER_PRINCIPAL_PATTERN='^arn:aws:iam::[0-9]{12}:(role|user)/.+$'
 
 cd "${INFRASTRUCTURE_DIR}"
+NODE_VERSION_FILE="${PROJECT_ROOT}/.nvmrc"
 
 missing_commands=()
 for command_name in aws gum npm pnpm node; do
@@ -31,6 +32,38 @@ if (( ${#missing_commands[@]} > 0 )); then
   printf 'Required command(s) not found: %s\n' "${missing_commands[*]}" >&2
   exit 1
 fi
+
+
+# Load the Node version from .nvmrc through nvm when the active Node is too old.
+ensure_node() {
+  local ok='const [a,b,c]=process.versions.node.split(".").map(Number); (a>22||(a===22&&(b>23||(b===23&&c>=4)))).toString()'
+  if command -v node >/dev/null 2>&1 && [[ "$(node -p "${ok}")" == "true" ]]; then
+    return 0
+  fi
+  export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+  if [[ ! -s "${NVM_DIR}/nvm.sh" ]]; then
+    gum style --bold --foreground 196 "Node >= 22.23.4 is required and nvm was not found at ${NVM_DIR}." >&2
+    return 1
+  fi
+  set +u
+  # shellcheck disable=SC1091
+  . "${NVM_DIR}/nvm.sh" --no-use
+  if ! nvm use "$(cat "${NODE_VERSION_FILE}")" >/dev/null 2>&1; then
+    gum spin --spinner dot --title "Installing Node $(cat "${NODE_VERSION_FILE}") with nvm" --show-output -- \
+      bash -c ". '${NVM_DIR}/nvm.sh' --no-use && nvm install \"\$(cat '${NODE_VERSION_FILE}')\""
+    nvm use "$(cat "${NODE_VERSION_FILE}")" >/dev/null
+  fi
+  # nvm leaves an earlier tool-manager Node (mise, etc.) first on PATH; put nvm's Node first.
+  local node_path
+  node_path="$(nvm which "$(cat "${NODE_VERSION_FILE}")" 2>/dev/null || true)"
+  [[ -x "${node_path}" ]] && export PATH="$(dirname "${node_path}"):${PATH}"
+  hash -r
+  set -u
+  [[ "$(node -p "${ok}")" == "true" ]] || { gum style --bold --foreground 196 "Node $(node -v) at $(command -v node) is still too old (nvm which: ${node_path:-none}, NVM_DIR=${NVM_DIR})." >&2; return 1; }
+  gum style --foreground 245 "Using Node $(node -v) via nvm."
+}
+
+ensure_node
 
 if [[ "${AWS_REGION}" != "us-east-1" ]]; then
   gum style --bold --foreground 196 \

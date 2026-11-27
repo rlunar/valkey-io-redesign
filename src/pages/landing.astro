@@ -1,0 +1,128 @@
+---
+// Index of every page in the mockup, for reviewers.
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import { categories, categorySlug, getPosts } from '../lib/blog';
+import manifest from '../data/generated/manifest.json';
+
+type Row = { title: string; url: string; section: string; source: string; status: 'Real content' | 'Mockup' | 'Port' };
+
+const rows: Row[] = [
+  { title: 'Landing', url: '/', section: 'Site', source: 'Hand-written', status: 'Mockup' },
+  { title: 'Page index (this page)', url: '/landing/', section: 'Site', source: 'Generated', status: 'Real content' },
+  { title: 'Commands index', url: '/commands/', section: 'Commands', source: 'valkey-doc + command JSON', status: 'Real content' },
+  { title: 'Topics index', url: '/topics/', section: 'Topics', source: 'valkey-doc topics/index.md', status: 'Real content' },
+  { title: 'Blog index', url: '/blog/', section: 'Blog', source: 'valkey-io.github.io', status: 'Real content' },
+  ...categories.map((c) => ({ title: `Blog category: ${c}`, url: `/blog/category/${categorySlug(c)}/`, section: 'Blog', source: 'valkey-io.github.io', status: 'Real content' as const })),
+  { title: 'Community', url: '/community/', section: 'Community', source: 'Port of valkey.io/community', status: 'Port' },
+  { title: 'Planet Valkey', url: '/planet/', section: 'Community', source: 'planet.valkey.io Atom feed', status: 'Real content' },
+  { title: 'Projects hub', url: '/projects/', section: 'Projects', source: 'Hand-written', status: 'Mockup' },
+  { title: 'Valkey GLIDE', url: '/glide/', section: 'Projects', source: 'GLIDE README and docs', status: 'Mockup' },
+  { title: 'Valkey Admin', url: '/valkey-admin/', section: 'Projects', source: 'valkey-admin README', status: 'Mockup' },
+  { title: 'Spring Data Valkey', url: '/spring/', section: 'Projects', source: 'spring-data-valkey README', status: 'Mockup' },
+  { title: 'Search index (JSON)', url: '/search-index.json', section: 'Site', source: 'Generated at build', status: 'Real content' },
+  { title: '404', url: '/404.html', section: 'Site', source: 'Starlight', status: 'Mockup' },
+];
+
+const docs = (await getCollection('docs')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+for (const d of docs) {
+  const section = d.id.startsWith('commands/') ? 'Commands' : 'Topics';
+  rows.push({ title: d.data.title, url: `/${d.id}/`, section, source: `valkey-doc/${d.id}.md`, status: 'Real content' });
+}
+for (const p of await getPosts()) {
+  rows.push({ title: p.data.title, url: `/blog/${p.id}/`, section: 'Blog', source: p.data.source ? 'valkey-io.github.io' : 'Mockup post', status: p.data.source ? 'Real content' : 'Mockup' });
+}
+
+const sections = ['Site', 'Commands', 'Topics', 'Blog', 'Community', 'Projects'];
+const summary = sections.map((s) => ({ s, n: rows.filter((r) => r.section === s).length }));
+const statusCount = (st: Row['status']) => rows.filter((r) => r.status === st).length;
+---
+<Page title="All pages | Valkey mockup" current="" description="Every page in the valkey.io Astro mockup, with its source and status.">
+  <section class="hero compact">
+    <div class="wrap"><div>
+      <p class="eyebrow">Mockup map</p>
+      <h1>All pages</h1>
+      <p class="lead">{rows.length} pages in the valkey.io Astro mockup: {statusCount('Real content')} with real content, {statusCount('Port')} ported, {statusCount('Mockup')} mockups.</p>
+    </div></div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="stats" aria-label="Pages per section">
+        {summary.slice(0, 4).map(({ s, n }) => <div><strong>{n}</strong><span>{s}</span></div>)}
+      </div>
+      <p class="mockflag">Content imported {new Date(manifest.importedAt).toISOString().slice(0, 10)} from {Object.entries(manifest.sources).map(([r, c]) => `${r}@${c}`).join(', ')}.</p>
+
+      <div class="landing-tools">
+        <div class="searchbox"><input id="lf" type="search" placeholder="Filter by title, URL or source" aria-label="Filter pages" /></div>
+        <div class="chips" role="group" aria-label="Sections">
+          <button class="chip" aria-pressed="true" data-s="All">All <span>{rows.length}</span></button>
+          {summary.map(({ s, n }) => <button class="chip" aria-pressed="false" data-s={s}>{s} <span>{n}</span></button>)}
+        </div>
+        <p class="cmd-count" id="lc" aria-live="polite">{rows.length} pages</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="page-table">
+          <thead><tr><th scope="col">Page</th><th scope="col">URL</th><th scope="col">Section</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr data-s={r.section} data-t={`${r.title} ${r.url} ${r.source}`.toLowerCase()}>
+                <td><a href={r.url}>{r.title}</a></td>
+                <td><code>{r.url}</code></td>
+                <td>{r.section}</td>
+                <td>{r.source}</td>
+                <td><span class:list={['status', r.status === 'Real content' ? 'real' : r.status === 'Port' ? 'port' : 'mock']}>{r.status}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#lf')!;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.landing-tools .chip')];
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('.page-table tbody tr')];
+  const count = document.querySelector('#lc')!;
+  let section = 'All';
+  const apply = () => {
+    const q = input.value.trim().toLowerCase();
+    let n = 0;
+    for (const r of rows) {
+      const ok = (section === 'All' || r.dataset.s === section) && (!q || r.dataset.t!.includes(q));
+      r.hidden = !ok;
+      if (ok) n++;
+    }
+    count.textContent = `${n} page${n === 1 ? '' : 's'}`;
+  };
+  chips.forEach((c) => c.addEventListener('click', () => {
+    section = c.dataset.s!;
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    apply();
+  }));
+  input.addEventListener('input', apply);
+</script>
+
+<style>
+  .landing-tools { margin-top: 36px; display: grid; gap: 16px; }
+  .landing-tools .chips { margin: 0; }
+  .landing-tools .cmd-count { margin: 0; }
+  .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .page-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .page-table th { position: sticky; top: 0; padding: 12px 16px; text-align: left; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: var(--card); border-bottom: 1px solid var(--line); }
+  .page-table td { padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
+  .page-table tr:last-child td { border-bottom: 0; }
+  .page-table tbody tr:hover { background: var(--hover-bg); }
+  .page-table a { font-weight: 700; color: var(--ink); text-decoration: none; }
+  .page-table a:hover { color: var(--purple); }
+  .page-table code { font: .8rem var(--mono); color: var(--muted); }
+  .status { display: inline-block; padding: 2px 9px; font-size: .7rem; font-weight: 700; border-radius: 999px; white-space: nowrap; }
+  .status.real { color: #166534; background: #dcfce7; }
+  .status.port { color: var(--accent-ink); background: var(--tag-bg); }
+  .status.mock { color: #9a3412; background: #ffedd5; }
+  :global([data-theme='dark']) .status.real { color: #86efac; background: #14532d; }
+  :global([data-theme='dark']) .status.mock { color: #fdba74; background: #431407; }
+</style>

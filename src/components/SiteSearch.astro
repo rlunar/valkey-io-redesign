@@ -1,0 +1,201 @@
+---
+// Search-ahead for commands, topics, blog posts and pages.
+//   variant="button": header button that opens a dialog (also "/" and Ctrl/Cmd+K)
+//   variant="inline": a search box with a dropdown, for the landing page
+// Accessible combobox pattern: input[role=combobox] + listbox + aria-activedescendant.
+interface Props { variant?: 'button' | 'inline'; placeholder?: string }
+const { variant = 'button', placeholder = 'Search commands, topics, posts' } = Astro.props;
+---
+{variant === 'button' ? (
+  <>
+    <button type="button" class="ss-trigger" data-ss-open aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      <span class="ss-trigger-label">Search</span>
+      <kbd class="ss-kbd" data-ss-kbd>Ctrl K</kbd>
+    </button>
+    <dialog class="ss-dialog" aria-label="Search the site">
+      <div class="ss-root" data-ss-root>
+        <div class="ss-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <input type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder={placeholder} aria-label="Search" />
+          <button type="button" class="ss-close" data-ss-close>Esc</button>
+        </div>
+        <ul class="ss-list" role="listbox" aria-label="Suggestions"></ul>
+        <p class="ss-hint" aria-live="polite"></p>
+      </div>
+    </dialog>
+  </>
+) : (
+  <div class="ss-root ss-inline" data-ss-root>
+    <div class="ss-anchor">
+      <div class="ss-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        <input type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder={placeholder} aria-label="Search" />
+      </div>
+      <ul class="ss-list" role="listbox" aria-label="Suggestions" hidden></ul>
+    </div>
+    <p class="ss-hint" aria-live="polite"></p>
+  </div>
+)}
+
+<script>
+  import { prepare, search, type SearchHit } from '../lib/search-core';
+
+  type Index = ReturnType<typeof prepare>;
+  let indexPromise: Promise<Index> | undefined;
+  const loadIndex = () =>
+    (indexPromise ??= fetch('/search-index.json')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then(prepare));
+
+  const LABEL = { command: 'Command', topic: 'Topic', blog: 'Blog', page: 'Page' } as const;
+  const SUGGEST = ['SET', 'expire', 'replication', 'cluster', 'GLIDE', 'bloom'];
+  let uid = 0;
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  function marked(title: string, marks: [number, number][]) {
+    let out = '';
+    let at = 0;
+    for (const [s, e] of marks) { out += esc(title.slice(at, s)) + '<mark>' + esc(title.slice(s, e)) + '</mark>'; at = e; }
+    return out + esc(title.slice(at));
+  }
+
+  function setup(root: HTMLElement) {
+    const input = root.querySelector<HTMLInputElement>('input')!;
+    const list = root.querySelector<HTMLUListElement>('.ss-list')!;
+    const hint = root.querySelector<HTMLElement>('.ss-hint')!;
+    const inline = root.classList.contains('ss-inline');
+    const id = `ss-${uid++}`;
+    list.id = `${id}-list`;
+    input.setAttribute('aria-controls', list.id);
+    let hits: SearchHit[] = [];
+    let active = -1;
+    let seq = 0;
+
+    const open = (on: boolean) => {
+      input.setAttribute('aria-expanded', String(on));
+      if (inline) list.hidden = !on;
+    };
+    const setActive = (i: number) => {
+      active = i;
+      list.querySelectorAll('[role="option"]').forEach((el, j) => el.setAttribute('aria-selected', String(j === i)));
+      const el = i >= 0 ? list.children[i] as HTMLElement : null;
+      if (el) { input.setAttribute('aria-activedescendant', el.id); el.scrollIntoView({ block: 'nearest' }); }
+      else input.removeAttribute('aria-activedescendant');
+    };
+    const go = (i: number) => { const h = hits[i]; if (h) location.href = h.doc.url; };
+
+    function renderSuggestions() {
+      hits = [];
+      list.innerHTML = '';
+      hint.innerHTML = `Try ${SUGGEST.map((s) => `<button type="button" class="ss-chip">${s}</button>`).join(' ')}`;
+      hint.querySelectorAll<HTMLButtonElement>('.ss-chip').forEach((b) =>
+        b.addEventListener('click', () => { input.value = b.textContent!; input.focus(); update(); }));
+      open(!inline);
+      setActive(-1);
+    }
+
+    async function update() {
+      const q = input.value;
+      if (!q.trim()) return renderSuggestions();
+      const mine = ++seq;
+      let index: Index;
+      try { index = await loadIndex(); } catch {
+        hint.textContent = 'Search is unavailable right now.';
+        return;
+      }
+      if (mine !== seq) return; // a newer keystroke won
+      hits = search(index, q, 8);
+      list.innerHTML = hits.map((h, i) => `
+        <li role="option" id="${id}-o${i}" aria-selected="false" data-i="${i}">
+          <span class="ss-kind ss-${h.doc.kind}">${LABEL[h.doc.kind]}</span>
+          <span class="ss-text"><span class="ss-title">${marked(h.doc.title, h.marks)}</span>${h.doc.description ? `<span class="ss-desc">${esc(h.doc.description)}</span>` : ''}</span>
+        </li>`).join('');
+      hint.textContent = hits.length ? `${hits.length} result${hits.length > 1 ? 's' : ''}. Use ↑ ↓ and Enter.` : `No results for "${q}".`;
+      open(hits.length > 0 || !inline);
+      setActive(hits.length ? 0 : -1);
+    }
+
+    input.addEventListener('input', update);
+    input.addEventListener('focus', () => { loadIndex().catch(() => {}); if (!input.value) renderSuggestions(); else update(); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' && hits.length) { e.preventDefault(); setActive((active + 1) % hits.length); }
+      else if (e.key === 'ArrowUp' && hits.length) { e.preventDefault(); setActive((active - 1 + hits.length) % hits.length); }
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); go(active); }
+      else if (e.key === 'Escape' && inline) { open(false); hint.textContent = ''; }
+    });
+    list.addEventListener('mousemove', (e) => {
+      const li = (e.target as HTMLElement).closest<HTMLElement>('[role="option"]');
+      if (li && Number(li.dataset.i) !== active) setActive(Number(li.dataset.i));
+    });
+    list.addEventListener('mousedown', (e) => e.preventDefault()); // keep focus in the input
+    list.addEventListener('click', (e) => {
+      const li = (e.target as HTMLElement).closest<HTMLElement>('[role="option"]');
+      if (li) go(Number(li.dataset.i));
+    });
+    if (inline) root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) { open(false); hint.textContent = ''; } });
+    return { input, reset: () => { input.value = ''; renderSuggestions(); } };
+  }
+
+  // Inline boxes
+  document.querySelectorAll<HTMLElement>('.ss-inline[data-ss-root]').forEach(setup);
+
+  // Dialog (one per page; the header renders it)
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.ss-dialog');
+  if (dialog && !dialog.dataset.ready) {
+    dialog.dataset.ready = '1';
+    const ctl = setup(dialog.querySelector<HTMLElement>('[data-ss-root]')!);
+    const show = () => { if (!dialog.open) { dialog.showModal(); ctl.reset(); ctl.input.focus(); } };
+    document.querySelectorAll('[data-ss-open]').forEach((b) => b.addEventListener('click', show));
+    dialog.querySelector('[data-ss-close]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+    document.querySelectorAll('[data-ss-kbd]').forEach((k) => (k.textContent = mac ? '⌘K' : 'Ctrl K'));
+    document.addEventListener('keydown', (e) => {
+      const typing = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]');
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); show(); }
+    });
+  }
+</script>
+
+<style>
+  .ss-trigger { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px 0 12px; font: inherit; font-size: .86rem; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+  .ss-trigger:hover { border-color: var(--purple); color: var(--ink); }
+  .ss-trigger svg, .ss-field svg { width: 17px; height: 17px; flex: none; }
+  .ss-kbd { padding: 2px 6px; font: 600 .7rem var(--font); color: var(--muted); background: var(--code-bg); border-radius: 5px; }
+
+  .ss-dialog { width: min(640px, calc(100vw - 32px)); max-height: min(560px, calc(100vh - 96px)); margin: 72px auto auto; padding: 0; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 30px 80px rgba(10, 5, 40, .35); }
+  .ss-dialog::backdrop { background: rgba(16, 19, 27, .55); backdrop-filter: blur(2px); }
+  .ss-dialog .ss-field { border-bottom: 1px solid var(--line); }
+  .ss-dialog .ss-list { max-height: 400px; }
+
+  .ss-field { display: flex; align-items: center; gap: 12px; padding: 0 16px; color: var(--muted); }
+  .ss-field input { flex: 1; min-width: 0; padding: 16px 0; font: inherit; font-size: 1.02rem; color: var(--ink); background: none; border: 0; outline: none; }
+  .ss-field input::-webkit-search-cancel-button { display: none; }
+  .ss-close { padding: 3px 8px; font: 600 .72rem var(--font); color: var(--muted); background: var(--code-bg); border: 0; border-radius: 5px; cursor: pointer; }
+
+  .ss-inline { max-width: 640px; }
+  .ss-anchor { position: relative; }
+  .ss-inline .ss-field { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px var(--shadow); }
+  .ss-inline .ss-field:focus-within { border-color: var(--purple); }
+  .ss-inline .ss-list { position: absolute; z-index: 15; left: 0; right: 0; top: calc(100% + 8px); max-height: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 40px var(--shadow); }
+  .ss-inline .ss-hint { min-height: 1.4em; }
+
+  .ss-list { margin: 0; padding: 6px; list-style: none; overflow-y: auto; }
+  .ss-list:empty { display: none; }
+  .ss-list :global([role='option']) { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; cursor: pointer; }
+  .ss-list :global([aria-selected='true']) { background: var(--hover-bg); }
+  .ss-list :global(.ss-kind) { flex: none; width: 72px; margin-top: 2px; font-size: .64rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .ss-list :global(.ss-command) { color: var(--purple); }
+  .ss-list :global(.ss-text) { display: grid; gap: 2px; min-width: 0; }
+  .ss-list :global(.ss-title) { font-weight: 700; color: var(--ink); }
+  .ss-list :global(.ss-command + .ss-text .ss-title) { font-family: var(--mono); }
+  .ss-list :global(.ss-desc) { overflow: hidden; font-size: .84rem; color: var(--muted); white-space: nowrap; text-overflow: ellipsis; }
+  .ss-list :global(mark) { color: inherit; background: none; text-decoration: underline; text-decoration-color: var(--purple); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  .ss-hint { margin: 0; padding: 8px 16px 12px; font-size: .76rem; color: var(--muted); }
+  .ss-hint :global(.ss-chip) { margin: 2px; padding: 3px 9px; font: 600 .76rem var(--font); color: var(--ink); background: var(--code-bg); border: 0; border-radius: 999px; cursor: pointer; }
+  .ss-hint :global(.ss-chip:hover) { color: #fff; background: var(--purple); }
+
+  @media (max-width: 900px) { .ss-trigger-label, .ss-kbd { display: none; } }
+</style>

@@ -1,0 +1,23 @@
+---
+import Page from '../../../layouts/Page.astro';
+import BlogIndex from '../../../components/BlogIndex.astro';
+import { categories, categorySlug, getPosts } from '../../../lib/blog';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { category: categorySlug(c) }, props: { category: c } }));
+}
+const { category } = Astro.props;
+const all = await getPosts();
+const posts = all.filter((p) => p.data.category === category);
+const n = Object.fromEntries(categories.map((c) => [c, all.filter((p) => p.data.category === c).length]));
+const leads: Record<string, string> = {
+  Announcements: 'Releases, new projects and major news.',
+  'Technical Deep Dive': 'How Valkey works inside: data structures, performance and design.',
+  'How-to': 'Step-by-step guides for running and building with Valkey.',
+  'Community Highlight': 'Stories from users, contributors and partners.',
+  Events: 'Conferences, meetups and Keyspace.',
+};
+---
+<Page title={`${category} | Valkey blog`} current="/blog/" description={leads[category]}>
+  <BlogIndex posts={posts} active={category} heading={category} lead={leads[category]} counts={n} total={all.length} />
+</Page>

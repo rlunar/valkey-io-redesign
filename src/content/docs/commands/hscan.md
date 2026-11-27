@@ -1,0 +1,24 @@
+---
+title: HSCAN
+slug: commands/hscan
+description: Iterates over fields and values of a hash.
+sidebar:
+  hidden: true
+---
+<ul class="meta-strip"><li>Since 2.8.0</li><li>Hash</li><li>Complexity: O(1) for every call. O(N) for a complete iteration, including enough command calls for the cursor to return back to 0. N is the number of elements inside the collection.</li><li>ACL: @hash @read @slow</li></ul>
+
+<div class="syntax"><b>HSCAN</b> key cursor [MATCH pattern] [COUNT count] [NOVALUES]</div>
+
+
+See [`SCAN`](/commands/scan/) for `HSCAN` documentation.
+
+## Reply
+
+Two-element array.
+
+* The first element is a string that represents an unsigned 64-bit number, the cursor.
+* The second element is an array of field/value pairs that were scanned. When `NOVALUES` option is on, a list of keys from the hash.
+
+---
+
+<p class="doc-source">Source: <a href="https://github.com/valkey-io/valkey-doc/blob/main/commands/hscan.md">valkey-doc/commands/hscan.md</a> and <code>valkey</code> command metadata. CC BY-SA 4.0.</p>

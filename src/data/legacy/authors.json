@@ -1,0 +1,361 @@
+{
+  "kyledvs": {
+    "id": "kyledvs",
+    "name": "Kyle Davis",
+    "github": "stockholmux",
+    "photo": "/assets/media/authors/kyledvs.jpg"
+  },
+  "dmitrypol": {
+    "id": "dmitrypol",
+    "name": "Dmitry Polyakovsky",
+    "github": "dmitrypol",
+    "photo": "/assets/media/authors/dmitrypol.jpeg"
+  },
+  "rafariossaa": {
+    "id": "rafariossaa",
+    "name": "Rafael Ríos Saavedra",
+    "github": "rafariossaa",
+    "photo": "/assets/media/authors/rafariossaa.jpeg"
+  },
+  "dantouitou": {
+    "id": "dantouitou",
+    "name": "Dan Touitou",
+    "github": "touitou-dan",
+    "photo": "/assets/media/authors/dantouitou.jpeg"
+  },
+  "uriyagelnik": {
+    "id": "uriyagelnik",
+    "name": "Uri Yagelnik",
+    "github": "uriyage",
+    "photo": "/assets/media/authors/uriyagelnik.png"
+  },
+  "pingxie": {
+    "id": "pingxie",
+    "name": "Ping Xie",
+    "github": "pingxie",
+    "photo": "/assets/media/authors/pingxie.jpeg"
+  },
+  "madolson": {
+    "id": "madolson",
+    "name": "Madelyn Olson",
+    "github": "madolson",
+    "photo": "/assets/media/authors/madolson.jpeg"
+  },
+  "hpatro": {
+    "id": "hpatro",
+    "name": "Harkrishn Patro",
+    "github": "hpatro",
+    "photo": "/assets/media/authors/hpatro.jpeg"
+  },
+  "dtaivpp": {
+    "id": "dtaivpp",
+    "name": "David Tippett",
+    "github": "dtaivpp",
+    "photo": "/assets/media/authors/dtaivpp.jpeg"
+  },
+  "asafporatstoler": {
+    "id": "asafporatstoler",
+    "name": "Asaf Porat Stoler",
+    "github": "asafpamzn",
+    "photo": "/assets/media/authors/asafport.png"
+  },
+  "adarovadya": {
+    "id": "adarovadya",
+    "name": "Adar Guma Ovadya",
+    "github": "adarovadya",
+    "photo": "/assets/media/authors/adarovadya.jpeg"
+  },
+  "muhammadawawdi": {
+    "id": "muhammadawawdi",
+    "name": "Muhammad Awawdi",
+    "github": "muhammad-awawdi-amazon",
+    "photo": "/assets/media/authors/muhammadawawdi.jpeg"
+  },
+  "zuiderkwast": {
+    "id": "zuiderkwast",
+    "name": "Viktor Söderqvist",
+    "github": "zuiderkwast",
+    "photo": "/assets/media/authors/zuiderkwast.jpeg"
+  },
+  "niharikabhavaraju": {
+    "id": "niharikabhavaraju",
+    "name": "Niharika Bhavaraju",
+    "github": "niharikabhavaraju",
+    "photo": "/assets/media/authors/niharikab.jpg"
+  },
+  "rdias": {
+    "id": "rdias",
+    "name": "Ricardo J. Dias",
+    "github": "rjd15372",
+    "photo": "/assets/media/authors/rdias.jpeg"
+  },
+  "mvisser": {
+    "id": "mvisser",
+    "name": "Martin Visser",
+    "github": "martinrvisser",
+    "photo": "/assets/media/authors/mvisser.jpeg"
+  },
+  "karthiksubbarao": {
+    "id": "karthiksubbarao",
+    "name": "Karthik Subbarao",
+    "github": "karthiksubbarao",
+    "photo": "/assets/media/authors/karthiksubbarao.jpg"
+  },
+  "nigel": {
+    "id": "nigel",
+    "name": "Nigel Brown",
+    "github": "pnbrown",
+    "photo": "/assets/media/authors/nigel.jpg"
+  },
+  "zhulipeng": {
+    "id": "zhulipeng",
+    "name": "Lipeng Zhu",
+    "github": "zhulipeng",
+    "photo": "/assets/media/authors/zhulipeng.jpg"
+  },
+  "guowangy": {
+    "id": "guowangy",
+    "name": "Wangyang Guo",
+    "github": "guowangy",
+    "photo": "/assets/media/authors/guowangy.jpg"
+  },
+  "yairgott": {
+    "id": "yairgott",
+    "name": "Yair Gottdenker",
+    "github": "yairgott",
+    "photo": "/assets/media/authors/yairgott.jpg"
+  },
+  "allenss": {
+    "id": "allenss",
+    "name": "Allen Samuels",
+    "github": "allenss-amazon",
+    "photo": "/assets/media/authors/allenss.png"
+  },
+  "rlunar": {
+    "id": "rlunar",
+    "name": "Roberto Luna-Rojas",
+    "github": "rlunar",
+    "photo": "/assets/media/authors/rlunar.jpg"
+  },
+  "roshkhatri": {
+    "id": "roshkhatri",
+    "name": "Roshan Khatri",
+    "github": "roshkhatri",
+    "photo": "/assets/media/authors/roshkhatri.jpeg"
+  },
+  "s3rj1k": {
+    "id": "s3rj1k",
+    "name": "Serhii Ivanov",
+    "github": "s3rj1k",
+    "photo": "/assets/media/authors/s3rj1k.jpg"
+  },
+  "adamfowler": {
+    "id": "adamfowler",
+    "name": "Adam Fowler",
+    "github": "adam-fowler",
+    "photo": "/assets/media/authors/adamfowler.png"
+  },
+  "lorilorusso": {
+    "id": "lorilorusso",
+    "name": "Lori Lorusso",
+    "github": "LoriLorusso",
+    "photo": "/assets/media/authors/lorilorusso.jpeg"
+  },
+  "ranshid": {
+    "id": "ranshid",
+    "name": "Ran Shidlansik",
+    "github": "ranshid",
+    "photo": "/assets/media/authors/ranshid.png"
+  },
+  "khawaja": {
+    "id": "khawaja",
+    "name": "Khawaja Shams",
+    "photo": "/assets/media/authors/khawaja.png"
+  },
+  "allenhelton": {
+    "id": "allenhelton",
+    "name": "Allen Helton",
+    "github": "allenheltondev",
+    "photo": "/assets/media/authors/allenhelton.png"
+  },
+  "maheshcherukumilli": {
+    "id": "maheshcherukumilli",
+    "name": "Mahesh Cherukumilli",
+    "github": "cherukum-Amazon",
+    "photo": "/assets/media/authors/maheshcherukumilli.jpg"
+  },
+  "sarthakaggarwal97": {
+    "id": "sarthakaggarwal97",
+    "name": "Sarthak Aggarwal",
+    "github": "sarthakaggarwal97",
+    "photo": "/assets/media/authors/sarthakaggarwal97.png"
+  },
+  "sungming2": {
+    "id": "sungming2",
+    "name": "Seungmin Lee",
+    "github": "sungming2",
+    "photo": "/assets/media/authors/sungming2.jpg"
+  },
+  "murphyjacob4": {
+    "id": "murphyjacob4",
+    "name": "Jacob Murphy",
+    "github": "murphyjacob4",
+    "photo": "/assets/media/authors/murphyjacob4.png"
+  },
+  "sgissi": {
+    "id": "sgissi",
+    "name": "Silvio Gissi",
+    "github": "sgissi",
+    "photo": "/assets/media/authors/sgissi.jpg"
+  },
+  "crystalpham": {
+    "id": "crystalpham",
+    "name": "Crystal Pham",
+    "photo": "/assets/media/authors/crystalpham.jpeg"
+  },
+  "mikecallahan": {
+    "id": "mikecallahan",
+    "name": "Mike Callahan",
+    "github": "mikec-momento",
+    "photo": "/assets/media/authors/mikecallahan.jpeg"
+  },
+  "arsenykostenko": {
+    "id": "arsenykostenko",
+    "name": "Arseny Kostenko",
+    "photo": "/assets/media/authors/arsenykostenko.png"
+  },
+  "bcathcart": {
+    "id": "bcathcart",
+    "name": "Brennan Cathcart",
+    "github": "bcathcart",
+    "photo": "/assets/media/authors/bcathcart.jpeg"
+  },
+  "cnuthalapati": {
+    "id": "cnuthalapati",
+    "name": "Chaitanya Nuthalapati",
+    "github": "cnuthalapati",
+    "photo": "/assets/media/authors/cnuthalapati.jpg"
+  },
+  "makubo-aws": {
+    "id": "makubo-aws",
+    "name": "Masataka Kubo",
+    "github": "makubo-aws",
+    "photo": "/assets/media/authors/makubo-aws.jpeg"
+  },
+  "ikolomi": {
+    "id": "ikolomi",
+    "name": "Ilia Kolominsky",
+    "github": "ikolomi",
+    "photo": "/assets/media/authors/ikolomi.jpeg"
+  },
+  "kivanow": {
+    "id": "kivanow",
+    "name": "Kristiyan Ivanov",
+    "github": "KIvanow",
+    "photo": "/assets/media/authors/kivanow.png"
+  },
+  "ahassan": {
+    "id": "ahassan",
+    "name": "Ahmed Hassan",
+    "github": "AhmedOHassan",
+    "photo": "/assets/media/authors/ahassan.png"
+  },
+  "nwitt": {
+    "id": "nwitt",
+    "name": "Nolan Witt",
+    "github": "nolanwitt",
+    "photo": "/assets/media/authors/nwitt.png"
+  },
+  "rmalik": {
+    "id": "rmalik",
+    "name": "Rameez Malik",
+    "github": "RameezMilk",
+    "photo": "/assets/media/authors/rmalik.jpeg"
+  },
+  "tristancurtis": {
+    "id": "tristancurtis",
+    "name": "Tristan Curtis",
+    "github": "tmc3221",
+    "photo": "/assets/media/authors/tristancurtis.png"
+  },
+  "nilanshusharma": {
+    "id": "nilanshusharma",
+    "name": "Nilanshu Sharma",
+    "github": "nilanshu-sharma",
+    "photo": "/assets/media/authors/nilanshusharma.jpg"
+  },
+  "Shirkulk007": {
+    "id": "Shirkulk007",
+    "name": "Shirish Kulkarni",
+    "github": "Shirkulk007",
+    "photo": "/assets/media/authors/Shirkulk007.jpeg"
+  },
+  "mbhagdev": {
+    "id": "mbhagdev",
+    "name": "Meet Bhagdev",
+    "github": "meet-bhagdev",
+    "photo": "/assets/media/authors/mbhagdev.jpeg"
+  },
+  "bblan0803": {
+    "id": "bblan0803",
+    "name": "Rong Zhang",
+    "photo": "/assets/media/authors/bblan0803.png"
+  },
+  "jaduffy": {
+    "id": "jaduffy",
+    "name": "Jeff Duffy",
+    "github": "jaduffy",
+    "photo": "/assets/media/authors/jaduffy.png"
+  },
+  "dmiao": {
+    "id": "dmiao",
+    "name": "Daniela Miao",
+    "photo": "/assets/media/authors/dmiao.jpeg"
+  },
+  "edithpuclla": {
+    "id": "edithpuclla",
+    "name": "Edith Puclla",
+    "github": "edithturn",
+    "photo": "/assets/media/authors/edithpuclla.png"
+  },
+  "orlinvasilev": {
+    "id": "orlinvasilev",
+    "name": "Orlin Vasilev",
+    "github": "orlinvasilev",
+    "photo": "/assets/media/authors/orlinvasilev.png"
+  },
+  "dragosandriciuc": {
+    "id": "dragosandriciuc",
+    "name": "Dragos Andriciuc",
+    "github": "Andriciuc",
+    "photo": "/assets/media/authors/dragosandriciuc.jpg"
+  },
+  "rainvalentine": {
+    "id": "rainvalentine",
+    "name": "Rain Valentine",
+    "github": "rainsupreme",
+    "photo": "/assets/media/authors/rainvalentine.png"
+  },
+  "kaya-abdullah": {
+    "id": "kaya-abdullah",
+    "name": "Abdullah Kaya",
+    "github": "kaya-abdullah",
+    "photo": "/assets/media/authors/kaya-abdullah.png"
+  },
+  "nassery318": {
+    "id": "nassery318",
+    "name": "Nas Nassery",
+    "github": "nassery318",
+    "photo": "/assets/media/authors/nassery318.jpeg"
+  },
+  "hieun": {
+    "id": "hieun",
+    "name": "Hieu Nguyen",
+    "github": "hieu2102",
+    "photo": "/assets/media/authors/hieun.jpg"
+  },
+  "mockup": {
+    "id": "mockup",
+    "name": "Valkey docs team (mockup)"
+  }
+}

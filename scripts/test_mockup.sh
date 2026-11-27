@@ -14,6 +14,36 @@ FAILS=0
 
 command -v gum >/dev/null || { echo "gum is required: brew install gum" >&2; exit 1; }
 cd "${ROOT}"
+NODE_VERSION_FILE="${ROOT}/.nvmrc"
+
+# Load the Node version from .nvmrc through nvm when the active Node is too old.
+ensure_node() {
+  local ok='const [a,b,c]=process.versions.node.split(".").map(Number); (a>22||(a===22&&(b>23||(b===23&&c>=4)))).toString()'
+  if command -v node >/dev/null 2>&1 && [[ "$(node -p "${ok}")" == "true" ]]; then
+    return 0
+  fi
+  export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+  if [[ ! -s "${NVM_DIR}/nvm.sh" ]]; then
+    gum style --bold --foreground 196 "Node >= 22.23.4 is required and nvm was not found at ${NVM_DIR}." >&2
+    return 1
+  fi
+  set +u
+  # shellcheck disable=SC1091
+  . "${NVM_DIR}/nvm.sh" --no-use
+  if ! nvm use "$(cat "${NODE_VERSION_FILE}")" >/dev/null 2>&1; then
+    gum spin --spinner dot --title "Installing Node $(cat "${NODE_VERSION_FILE}") with nvm" --show-output -- \
+      bash -c ". '${NVM_DIR}/nvm.sh' --no-use && nvm install \"\$(cat '${NODE_VERSION_FILE}')\""
+    nvm use "$(cat "${NODE_VERSION_FILE}")" >/dev/null
+  fi
+  # nvm leaves an earlier tool-manager Node (mise, etc.) first on PATH; put nvm's Node first.
+  local node_path
+  node_path="$(nvm which "$(cat "${NODE_VERSION_FILE}")" 2>/dev/null || true)"
+  [[ -x "${node_path}" ]] && export PATH="$(dirname "${node_path}"):${PATH}"
+  hash -r
+  set -u
+  [[ "$(node -p "${ok}")" == "true" ]] || { gum style --bold --foreground 196 "Node $(node -v) at $(command -v node) is still too old (nvm which: ${node_path:-none}, NVM_DIR=${NVM_DIR})." >&2; return 1; }
+  gum style --foreground 245 "Using Node $(node -v) via nvm."
+}
 
 cleanup() { [[ -n "${PREVIEW_PID}" ]] && kill "${PREVIEW_PID}" 2>/dev/null || true; }
 trap cleanup EXIT
@@ -27,6 +57,7 @@ gum style --border rounded --border-foreground 212 --bold --foreground 212 \
   --padding "0 2" --margin "1 0" "valkey.io mockup test"
 
 step "1. Tooling"
+ensure_node
 for c in node pnpm curl; do
   command -v "$c" >/dev/null && ok "$c found" || { bad "$c missing"; exit 1; }
 done
@@ -36,7 +67,10 @@ else
   bad "node $(node -v) is too old. Try: nvm use 24"; exit 1
 fi
 
-step "2. Install and build"
+step "2. Unit tests"
+if node --test scripts/search.test.ts >/tmp/valkey-io-unit.log 2>&1; then ok "search ranking tests ($(grep -c "^✔" /tmp/valkey-io-unit.log) passed)"; else bad "search tests failed (see /tmp/valkey-io-unit.log)"; fi
+
+step "2b. Install and build"
 gum spin --spinner dot --title "pnpm install" --show-output -- pnpm install --frozen-lockfile
 gum spin --spinner dot --title "pnpm build" --show-output -- pnpm build
 [[ -f dist/index.html ]] && ok "dist/index.html exists" || { bad "build produced no index.html"; exit 1; }
@@ -46,7 +80,7 @@ for f in index.html commands/index.html commands/set/index.html topics/index.htm
          topics/persistence/index.html community/index.html 404.html sitemap-index.xml; do
   [[ -f "dist/${f}" ]] && ok "${f}" || bad "missing dist/${f}"
 done
-[[ -d dist/pagefind ]] && ok "search index (pagefind)" || bad "pagefind index missing"
+[[ -s dist/search-index.json ]] && ok "search-index.json ($(node -p "require('./dist/search-index.json').length") docs)" || bad "search-index.json missing"
 
 step "4. Internal links in built pages"
 missing=0
@@ -54,10 +88,10 @@ while IFS= read -r href; do
   path="${href%%[#?]*}"
   [[ -z "${path}" || "${path}" == "/" ]] && continue
   if [[ -e "dist${path}" || -e "dist${path%/}/index.html" ]]; then continue; fi
-  warn "dangling (expected for unbuilt pages): ${path}"
+  (( missing < 15 )) && warn "dangling: ${path}"
   missing=$((missing + 1))
 done < <(grep -rhoE 'href="/[^"]*"' dist --include=*.html | sed -E 's/href="//;s/"$//' | grep -vE '^/(_astro|pagefind)' | sort -u)
-(( missing == 0 )) && ok "no dangling internal links" || warn "${missing} dangling link(s). Mockup stubs, not failures."
+(( missing == 0 )) && ok "no dangling internal links" || warn "${missing} dangling link target(s) (first 15 shown). Not failures yet."
 
 step "5. Serve locally (${BASE})"
 if (echo > "/dev/tcp/${HOST}/${PORT}") 2>/dev/null; then
@@ -82,18 +116,33 @@ check() { # path, expected substring
 }
 check /                      "The datastore"
 check /commands/             "Filter commands"
-check /commands/set/         "Arguments"
-check /commands/get/         "Returns the value"
+check /commands/set/         "IFEQ"
+check /commands/get/         "History"
 check /commands/hset/        "HSET"
 check /topics/               "Persistence"
-check /topics/persistence/   "append-only"
+check /topics/persistence/   "Append Only"
 check /topics/replication/   "replica"
-check /community/            "Pick what fits your time"
+check /community/            "Ways to contribute"
+check /blog/                  "Technical Deep Dive"
+check /blog/category/how-to/  "How-to"
+check /blog/connect-to-valkey-with-glide/ "code-tabs"
+check /glide/                 "Valkey GLIDE"
+check /valkey-admin/          "Valkey Admin"
+check /spring/                "Spring Data Valkey"
+check /planet/                "Planet Valkey"
+check /commands/bf.add/       "Valkey Bloom"
+check /commands/cluster-info/ "CLUSTER INFO"
+check "/commands/?group=Stream" "XADD"
+check /topics/cluster-tutorial/ "Cluster"
+check /blog/new-hash-table/   "hashtable-structure.png"
+check /projects/              "Projects"
+check /landing/               "page-table"
+check /search-index.json      "\"kind\":\"command\""
 code="$(curl -s -o /dev/null -w '%{http_code}' "${BASE}/does-not-exist/")"
 [[ "${code}" == "404" ]] && ok "unknown URL returns 404" || bad "unknown URL returned ${code}"
 
 step "7. Accessibility basics"
-for p in / /commands/ /topics/ /community/; do
+for p in / /commands/ /topics/ /community/ /blog/ /blog/connect-to-valkey-with-glide/ /glide/ /valkey-admin/ /spring/ /planet/ /projects/; do
   curl -s "${BASE}${p}" >/tmp/valkey-io-body
   grep -q '<html lang=' /tmp/valkey-io-body && grep -q 'name="description"' /tmp/valkey-io-body \
     && ok "${p} has lang and description" || bad "${p} lacks lang or description"
@@ -105,10 +154,10 @@ if ${SHOTS}; then
   chrome="$(command -v google-chrome || command -v chromium || true)"
   if [[ -z "${chrome}" ]]; then warn "no Chrome/Chromium found; skipped"; else
     mkdir -p shots
-    for p in "" commands/ commands/set/ topics/ community/; do
+    for p in "" commands/ commands/set/ topics/ community/ blog/ blog/connect-to-valkey-with-glide/ glide/ valkey-admin/ spring/ planet/ projects/; do
       name="$(echo "home/${p}" | tr '/' '_')"
       "${chrome}" --headless --no-sandbox --disable-gpu --screenshot="shots/${name}.png" \
-        --window-size=1280,2200 "${BASE}/${p}" >/dev/null 2>&1 && ok "shots/${name}.png"
+        --virtual-time-budget=4000 --window-size=1280,2200 "${BASE}/${p}" >/dev/null 2>&1 && ok "shots/${name}.png"
     done
   fi
 fi

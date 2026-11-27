@@ -1,0 +1,73 @@
+---
+import Page from '../layouts/Page.astro';
+import ProjectHero from '../components/project/ProjectHero.astro';
+import planet from '../data/generated/planet.json';
+
+// Feed titles from valkey-io/planet planet.ini. "fi" = filtered to Valkey posts.
+const sources = {
+  'Project and foundations': [['Valkey Blog'], ['Linux Foundation Press', 'fi'], ['One-Time Valkey Posts']],
+  Companies: [['Aiven Blog (Valkey)'], ['AWS Database Blog', 'fi'], ['AWS Open Source Blog', 'fi'], ['BetterDB Blog (Valkey)'], ['Instaclustr', 'fi'], ['Momento Blog', 'fi'], ['Oracle Cloud Infra. Blog', 'fi'], ['Percona Database Blog', 'fi'], ["Severalnines' Blog", 'fi'], ['Ubuntu blog', 'fi']],
+  People: [['D@rio on Medium', 'fi'], ['Fabricio Pedroso Jorge', 'fi'], ["JFG's MySQL Blog", 'fi'], ["Melroy's Blog", 'fi']],
+  Press: [['InfoQ', 'fi'], ['InfoWorld', 'fi'], ['LWN.net', 'fi'], ['Phoronix', 'fi'], ['The New Stack', 'fi']],
+};
+
+const fmtDay = (d: string) => new Date(d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const days = Object.entries(Object.groupBy(planet.items, (i) => i.date.slice(0, 10)));
+const counts = Object.entries(Object.groupBy(planet.items, (i) => i.source))
+  .map(([s, l]) => [s, l!.length] as const).sort((a, b) => b[1] - a[1]).slice(0, 8);
+const fetched = new Date(planet.fetched).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' });
+---
+<Page title="Planet Valkey | Valkey" current="/community/" description="Planet Valkey collects Valkey posts from project, company, personal and press feeds.">
+  <ProjectHero
+    eyebrow="Community"
+    title="Planet Valkey"
+    accent="Valkey, from everywhere."
+    lead="Posts about Valkey from the project, companies, contributors and the press, collected in one stream."
+    badges={[`${planet.items.length} latest posts`, '39 feeds', 'Filtered for Valkey', 'Atom feed']}
+    primary={{ label: 'Subscribe (Atom)', href: planet.feed }}
+    secondary={{ label: 'Add your feed', href: 'https://github.com/valkey-io/planet/blob/main/aggregation_and_content_policy.md' }}
+    domain="planet.valkey.io"
+    repo="valkey-io/planet"
+  />
+
+  <section class="block">
+    <div class="wrap feed">
+      <div>
+        <div class="section-head"><p class="kicker">Latest</p><h2>From around the community</h2><p>Snapshot of the Planet Valkey feed taken {fetched} UTC. Links open the original posts.</p></div>
+        {days.map(([day, items]) => (
+          <section class="feed-day" aria-label={fmtDay(day)}>
+            <h3 class="feed-date">{fmtDay(day)}</h3>
+            {items!.map((i) => (
+              <article class="feed-item">
+                <span class="src">{i.sourceUrl ? <a href={i.sourceUrl} target="_blank" rel="noopener">{i.source}</a> : i.source}</span>
+                <h3><a href={i.url} target="_blank" rel="noopener">{i.title}</a></h3>
+                {i.summary && <p>{i.summary}</p>}
+              </article>
+            ))}
+          </section>
+        ))}
+      </div>
+      <aside class="feed-side">
+        <div class="card">
+          <h3>Most active in this snapshot</h3>
+          <ul>{counts.map(([s, n]) => <li>{s} <span class="n">{n}</span></li>)}</ul>
+        </div>
+        {Object.entries(sources).map(([group, list]) => (
+          <div class="card">
+            <h3>{group}</h3>
+            <ul>{list.map(([n, f]) => <li class:list={{ fi: f === 'fi' }}>{n}</li>)}</ul>
+          </div>
+        ))}
+        <p class="mockflag">"Filtered" feeds only contribute posts that mention Valkey. Sample of the 39 feeds in <code>planet.ini</code>.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Write about Valkey?</h2>
+      <p>Open a pull request to add your feed. The content policy explains what qualifies.</p>
+      <div class="actions"><a class="btn btn-primary" href="https://github.com/valkey-io/planet">valkey-io/planet</a></div>
+    </div>
+  </section>
+</Page>

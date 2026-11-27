@@ -1,0 +1,186 @@
+---
+title: "Connect to Valkey from Python, Java, Node.js and Go with GLIDE"
+description: "A first program in four languages with Valkey GLIDE: connect, set and get a key, then batch reads with MSET and MGET."
+date: 2026-10-20
+authors: [mockup]
+category: How-to
+image: /assets/media/featured/random-02.webp
+featured: true
+languages: [Python, Java, Node.js, Go]
+---
+import CodeTabs from '../../components/CodeTabs.astro';
+
+Valkey GLIDE is the official Valkey client. Its core is written in Rust, and each language wraps the same core, so the API looks almost the same everywhere. This post builds the same small program in four languages. Pick your language once and every sample on the page follows it.
+
+*Mockup post. Samples come from the [GLIDE quick start](https://glide.valkey.io/getting-started/quickstart/).*
+
+## Start a local server
+
+```bash
+docker run -d --name valkey -p 127.0.0.1:6379:6379 valkey/valkey:latest
+docker exec valkey valkey-cli ping   # PONG
+```
+
+The `127.0.0.1:` prefix keeps the server reachable only from your machine.
+
+## Install the client
+
+<CodeTabs labels={['Python', 'Java', 'Node.js', 'Go']} title="Install">
+
+```bash
+pip3 install valkey-glide
+```
+
+```groovy
+dependencies {
+    implementation group: 'io.valkey', name: 'valkey-glide', version: '2.+'
+}
+```
+
+```bash
+npm install @valkey/valkey-glide
+```
+
+```bash
+go get github.com/valkey-io/valkey-glide/go/v2
+```
+
+</CodeTabs>
+
+## Connect, set and get
+
+Each client takes a list of addresses. Use `GlideClient` for a standalone server and `GlideClusterClient` for a cluster.
+
+<CodeTabs labels={['Python', 'Java', 'Node.js', 'Go']} title="Set and get a key">
+
+```python
+import asyncio
+from glide import GlideClient, GlideClientConfiguration, NodeAddress
+
+async def main():
+    config = GlideClientConfiguration(addresses=[NodeAddress("localhost", 6379)])
+    client = await GlideClient.create(config)
+    try:
+        await client.set("user:1000", "john_doe")
+        value = await client.get("user:1000")
+        print(value.decode())  # john_doe
+    finally:
+        await client.close()
+
+asyncio.run(main())
+```
+
+```java
+import glide.api.GlideClient;
+import glide.api.models.configuration.GlideClientConfiguration;
+import glide.api.models.configuration.NodeAddress;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        GlideClientConfiguration config = GlideClientConfiguration.builder()
+            .address(NodeAddress.builder().host("localhost").port(6379).build())
+            .build();
+
+        try (GlideClient client = GlideClient.createClient(config).get()) {
+            client.set("user:1000", "john_doe").get();
+            System.out.println(client.get("user:1000").get()); // john_doe
+        }
+    }
+}
+```
+
+```javascript
+import { GlideClient } from '@valkey/valkey-glide';
+
+const client = await GlideClient.createClient({
+  addresses: [{ host: 'localhost', port: 6379 }],
+});
+try {
+  await client.set('user:1000', 'john_doe');
+  console.log(await client.get('user:1000')); // john_doe
+} finally {
+  client.close();
+}
+```
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
+)
+
+func main() {
+    cfg := config.NewClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "localhost", Port: 6379})
+    client, err := glide.NewClient(cfg)
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer client.Close()
+
+    ctx := context.Background()
+    if _, err := client.Set(ctx, "user:1000", "john_doe"); err != nil {
+        log.Fatal(err)
+    }
+    value, err := client.Get(ctx, "user:1000")
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Println(value.Value()) // john_doe
+}
+```
+
+</CodeTabs>
+
+## Read and write several keys at once
+
+`MSET` and `MGET` move many keys in one round trip. In cluster mode GLIDE splits the request by slot for you.
+
+<CodeTabs labels={['Python', 'Java', 'Node.js', 'Go']} title="MSET and MGET">
+
+```python
+await client.mset({"user:1001": "alice", "user:1002": "bob"})
+values = await client.mget(["user:1001", "user:1002"])
+print([v.decode() for v in values])  # ['alice', 'bob']
+```
+
+```java
+client.mset(Map.of("user:1001", "alice", "user:1002", "bob")).get();
+String[] values = client.mget(new String[] {"user:1001", "user:1002"}).get();
+System.out.println(Arrays.toString(values)); // [alice, bob]
+```
+
+```javascript
+await client.mset({ 'user:1001': 'alice', 'user:1002': 'bob' });
+console.log(await client.mget(['user:1001', 'user:1002'])); // [ 'alice', 'bob' ]
+```
+
+```go
+_, err = client.MSet(ctx, map[string]string{"user:1001": "alice", "user:1002": "bob"})
+values, err := client.MGet(ctx, []string{"user:1001", "user:1002"})
+fmt.Println(values)
+```
+
+</CodeTabs>
+
+## The same thing in valkey-cli
+
+```text
+127.0.0.1:6379> SET user:1000 john_doe
+OK
+127.0.0.1:6379> MGET user:1001 user:1002
+1) "alice"
+2) "bob"
+```
+
+## Next steps
+
+- Read the [SET](/commands/set/) and [GET](/commands/get/) reference pages.
+- Learn about [persistence](/topics/persistence/) before you store anything you care about.
+- See the [GLIDE project page](/glide/) for cluster mode, AZ affinity and OpenTelemetry.

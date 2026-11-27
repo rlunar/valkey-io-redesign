@@ -1,0 +1,33 @@
+---
+// Shared hero for sub-project pages mounted under valkey.io.
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  lead: string;
+  badges?: string[];
+  primary: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  domain?: string;
+  repo: string;
+}
+const { eyebrow, title, accent, lead, badges = [], primary, secondary, domain, repo } = Astro.props;
+const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+---
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}{accent && <><br /><em>{accent}</em></>}</h1>
+      <p class="lead">{lead}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={primary.href} {...ext(primary.href)}>{primary.label}</a>
+        {secondary && <a class="btn btn-ghost" href={secondary.href} {...ext(secondary.href)}>{secondary.label}</a>}
+        <a class="btn btn-ghost" href={`https://github.com/${repo}`} target="_blank" rel="noopener">GitHub</a>
+      </div>
+      {badges.length > 0 && <div class="proj-badges">{badges.map((b) => <span>{b}</span>)}</div>}
+      {domain && <p class="proj-domain">Today at <code>{domain}</code>. Planned mount: this page, with docs from <code>{repo}</code>.</p>}
+    </div>
+    <slot />
+  </div>
+</section>

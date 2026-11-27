@@ -8,6 +8,14 @@ const { title, description = 'Valkey: open source, high-performance key/value da
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      // Same rule as Starlight: saved choice, else the OS preference.
+      (() => {
+        const saved = localStorage.getItem('starlight-theme');
+        const theme = saved === 'light' || saved === 'dark' ? saved : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#30186e" />

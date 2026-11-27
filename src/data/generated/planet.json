@@ -1,0 +1,806 @@
+{
+ "fetched": "2026-11-26T23:45:01.996Z",
+ "feed": "https://planet.valkey.io/atom.xml",
+ "items": [
+  {
+   "title": "GooshCloud Builds Sovereign DBaaS on ClusterControl and FishOS",
+   "url": "https://severalnines.com/blog/gooshcloud-builds-sovereign-dbaas-on-clustercontrol-and-fishos/",
+   "date": "2026-11-25T08:00:00+00:00",
+   "source": "Severalnines' Blog",
+   "sourceUrl": "https://severalnines.com/blog/",
+   "summary": "Dutch cloud provider extends its existing Ansible and WHMCS automation with Severalnines’ ClusterControl, running on Sardina Systems’ FishOS, to deliver managed MySQL, PostgreSQL and Valkey from European data centers. AMSTERDAM and STOCKHOLM, 25 November 2026 — GooshCloud has…"
+  },
+  {
+   "title": "Security updates for Monday",
+   "url": "https://lwn.net/Articles/1109268/",
+   "date": "2026-11-23T14:10:48+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by AlmaLinux (buildah, cifs-utils, cockpit-files, cockpit-machines, container-tools:rhel8, curl, expat, fence-agents, flatpak, fltk, gfs2-utils, gimp:2.8, gnome-remote-desktop, grafana, gstreamer1-plugins-bad-free, java-1.8.0-openjdk, kernel,…"
+  },
+  {
+   "title": "How to Monitor Readyset with Percona Monitoring and Management",
+   "url": "https://www.percona.com/blog/how-to-monitor-readyset-with-percona-monitoring-and-management/",
+   "date": "2026-11-23T14:05:47+00:00",
+   "source": "Percona Database Blog",
+   "sourceUrl": "https://www.percona.com/blog/",
+   "summary": "In a previous blog post, I showed how to add external exporters to Percona Monitoring and Management (PMM) and monitor Valkey/Redis. This time, let’s do the same with Readyset. Readyset is a caching layer that sits between your application and your MySQL or PostgreSQL…"
+  },
+  {
+   "title": "FalkorDB 6.2 Brings Graph Queries to Valkey",
+   "url": "https://valkey.io/blog/falkordb-6-2-graph-queries/",
+   "date": "2026-11-23T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "When an AI agent retrieves context or an application traces service dependencies, piecing together relationships through repeated lookups can slow down a response. FalkorDB 6.2 runs directly in Valkey as a module, so developers can model those relationships in a property…"
+  },
+  {
+   "title": "Aiven Operator for Kubernetes version 0.51.0 now available",
+   "url": "https://aiven.io/changelog/92b40a07-2789-4036-898c-e9a1cfd72776",
+   "date": "2026-11-20T12:00:00+00:00",
+   "source": "Aiven Product updates",
+   "sourceUrl": "https://aiven.io/changelog",
+   "summary": "This release makes the operator revert out-of-band changes to your services and adds new configuration options. Important updates include: Breaking change: Grafana, Valkey, Flink, OpenSearch, ClickHouse, Kafka Connect, MySQL, Kafka, and PostgreSQL resources now revert…"
+  },
+  {
+   "title": "Fast, Shared Context Memory for Inference with Valkey",
+   "url": "https://www.gomomento.com/blog/fast-shared-memory-context-valkey/",
+   "date": "2026-11-19T19:00:00+00:00",
+   "source": "Momento Blog",
+   "sourceUrl": "https://gomomento.com/blog",
+   "summary": "Momento unveils the Large Object Module for Valkey, with zero-copy RDMA and tiered NVMe storage to deliver a fast, shared KV cache for vLLM and SGLang via LMCache. [...]"
+  },
+  {
+   "title": "Monitor Valkey clusters with OpenTelemetry metrics in Amazon ElastiCache",
+   "url": "https://aws.amazon.com/blogs/database/monitor-valkey-clusters-with-opentelemetry-metrics-in-amazon-elasticache/",
+   "date": "2026-11-19T18:39:15+00:00",
+   "source": "AWS Database Blog",
+   "sourceUrl": "https://aws.amazon.com/blogs/database/",
+   "summary": "Amazon ElastiCache for Valkey now offers OpenTelemetry metrics, detailed monitoring, ElastiCache Insights, and PromQL. This post walks through one troubleshooting path: turn on detailed monitoring, find a hot shard, query with PromQL, catch a short latency spike, and create…"
+  },
+  {
+   "title": "Amazon ElastiCache Serverless turns three",
+   "url": "https://aws.amazon.com/blogs/database/amazon-elasticache-serverless-turns-three/",
+   "date": "2026-11-19T18:35:55+00:00",
+   "source": "AWS Database Blog",
+   "sourceUrl": "https://aws.amazon.com/blogs/database/",
+   "summary": "In this post, we look back at three years of Amazon ElastiCache Serverless, show how customers use it, cover what we launched this year and how we patch your cache with minimal disruption, show how to estimate what it costs, and help you decide whether it fits your workload.…"
+  },
+  {
+   "title": "Valkey 9.2 Cuts Backup Memory Overhead and Gives GPU Fleets a Shared Cache",
+   "url": "https://techstrong.it/ai/valkey-9-2-cuts-backup-memory-overhead-and-gives-gpu-fleets-a-shared-cache/",
+   "date": "2026-11-19T18:00:58+00:00",
+   "source": "Techstrong.IT",
+   "sourceUrl": "https://techstrong.it/",
+   "summary": "Valkey 9.2 promises significant improvements in memory efficiency, replication and AI inference performance. With forkless snapshots, compressed replication and distributed KV caching, the open-source datastore aims to help enterprises squeeze more value from existing…"
+  },
+  {
+   "title": "Valkey 9.2 Lowers Cost of AI Workloads On Existing Infrastructure Alongside New Distributed KV Caching Capability",
+   "url": "https://www.linuxfoundation.org/press/valkey-9.2-lowers-cost-of-ai-workloads-on-existing-infrastructure-alongside-new-distributed-kv-caching-capability",
+   "date": "2026-11-19T18:00:00+00:00",
+   "source": "Linux Foundation Press",
+   "sourceUrl": "https://www.linuxfoundation.org/press",
+   "summary": "♦ The latest release targets three of the largest costs of running at scale: extra memory held in reserve for backups, cross-region network traffic, and memory overhead for large datasets. [...]"
+  },
+  {
+   "title": "Valkey shipping forecast - 9.2 arrives, the CVE tsunami gets a drill, and AI inference bills take a hit",
+   "url": "https://diginomica.com/valkey-shipping-forecast-92-arrives-cve-tsunami-gets-drill-and-ai-inference-bills-take-hit",
+   "date": "2026-11-19T15:47:16+00:00",
+   "source": "Diginomica",
+   "sourceUrl": "https://diginomica.com/",
+   "summary": "Valkey 9.2 is generally available today, bundled with open-source distributed key-value caching that reuses computed work across GPU fleets. Multiverse Computing reports a 95% peak-time cut in time-to-first-token, cloud.gov is migrating off Redis, and the release has a new…"
+  },
+  {
+   "title": "Valkey 9.2 Delivers More Performance, Zstd Compression & Lower Memory Overhead",
+   "url": "https://www.phoronix.com/news/Valkey-9.2",
+   "date": "2026-11-19T10:41:47+00:00",
+   "source": "Phoronix",
+   "sourceUrl": "https://www.phoronix.com/",
+   "summary": "Valkey 9.2 is out today as the latest feature update to this leading fork of the Redis in-memory, key-value database... [...]"
+  },
+  {
+   "title": "Valkey 9.2 offers forkless snapshots, compressed replication, ACL roles, and more",
+   "url": "https://valkey.io/blog/valkey-9.2-release/",
+   "date": "2026-11-19T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "Valkey 9.2 is now out, and it does more with the same hardware you already run. Large sorted sets use 36% to 43% less memory overhead per member, replication traffic can be compressed, and background saves and full syncs can run without forking the server. When load spikes,…"
+  },
+  {
+   "title": "Announcing distributed KV caching for self-hosted LLMs with Amazon ElastiCache",
+   "url": "https://aws.amazon.com/blogs/database/announcing-distributed-kv-caching-for-self-hosted-llms-with-amazon-elasticache/",
+   "date": "2026-11-18T23:45:25+00:00",
+   "source": "AWS Database Blog",
+   "sourceUrl": "https://aws.amazon.com/blogs/database/",
+   "summary": "Today, we are announcing the general availability of distributed KV caching with Amazon ElastiCache for Valkey, a capability that cuts self-hosted LLM inference costs by up to 40% and time to first token by up to 80%. Learn how it works, review benchmark results across…"
+  },
+  {
+   "title": "Which AWS Database should you use?",
+   "url": "https://aws.amazon.com/blogs/database/which-aws-database-should-you-use/",
+   "date": "2026-11-18T17:10:51+00:00",
+   "source": "AWS Database Blog",
+   "sourceUrl": "https://aws.amazon.com/blogs/database/",
+   "summary": "Database selection is a foundational decision when building an application. Choosing the right database enables you to focus effort on building customer value while the database scales with demand. AWS offers several fully managed database services. That breadth serves the…"
+  },
+  {
+   "title": "Amazon ElastiCache now supports distributed KV caching for self-hosted LLM inference",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/announcing-distributed-kv-caching-for-self-hosted-llms-with-amazon-elasticache/",
+   "date": "2026-11-18T08:00:00+00:00",
+   "source": "AWS What's New",
+   "sourceUrl": "https://aws.amazon.com/new/",
+   "summary": "Amazon ElastiCache for Valkey now offers fully managed distributed KV caching, a new capability that reduces self-hosted large language model (LLM) inference costs by up to 40% and time to first token (TTFT) by up to 80%. Customers who self-host LLMs pay for redundant GPU…"
+  },
+  {
+   "title": "Accelerate your DynamoDB workloads with DynamoDB caching with Amazon ElastiCache Serverless for Valkey",
+   "url": "https://aws.amazon.com/blogs/database/accelerate-your-dynamodb-workloads-with-dynamodb-caching-with-amazon-elasticache-serverless-for-valkey/",
+   "date": "2026-11-17T23:39:18+00:00",
+   "source": "AWS Database Blog",
+   "sourceUrl": "https://aws.amazon.com/blogs/database/",
+   "summary": "DynamoDB caching with Amazon ElastiCache Serverless for Valkey brings write-through caching to Amazon DynamoDB with sub-millisecond reads and minimal application changes. Serve hot keys from cache, reduce read throttling, and lower read costs while your application keeps…"
+  },
+  {
+   "title": "Amazon DynamoDB caching is now available with Amazon ElastiCache Serverless for Valkey",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/dynamodb-caching-elasticache/",
+   "date": "2026-11-17T18:54:00+00:00",
+   "source": "AWS What's New",
+   "sourceUrl": "https://aws.amazon.com/new/",
+   "summary": "Today, AWS announces the general availability of DynamoDB caching with Amazon ElastiCache Serverless for Valkey, a serverless alternative to Amazon DynamoDB Accelerator (DAX) that delivers sub-millisecond read latency for frequently accessed DynamoDB data. Previously, if you…"
+  },
+  {
+   "title": "Redict deprecated in favor of Valkey",
+   "url": "https://lwn.net/Articles/1108155/",
+   "date": "2026-11-17T16:20:44+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Drew DeVault has announced that Redict, a fork of Redis that was created in response to Redis's 2024 license change, has been deprecated. He recommends switching to Valkey, the permissively licensed Redis fork supported by the Linux Foundation. The two projects are mutually…"
+  },
+  {
+   "title": "Security updates for Tuesday",
+   "url": "https://lwn.net/Articles/1108140/",
+   "date": "2026-11-17T14:15:33+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by AlmaLinux (.NET 10.0, .NET 11.0, .NET 8.0, .NET 9.0, bind, bind9.18, buildah, c-ares, cjose, cockpit, cockpit-files, cockpit-machines, cockpit-podman, containernetworking-plugins, crun, delve, dhcp, dogtag-pki, dovecot, dpdk, edk2, emacs,…"
+  },
+  {
+   "title": "One Click to Cool a Hot Shard: Rebalancing Valkey Clusters with BetterDB",
+   "url": "https://www.betterdb.com/blog/one-click-hot-shard-rebalancing-valkey",
+   "date": "2026-11-17T00:00:00+00:00",
+   "source": "BetterDB Blog (Valkey)",
+   "sourceUrl": "https://www.betterdb.com/blog/tags/valkey",
+   "summary": "BetterDB now finds the hot shard in a Valkey cluster, names the keys behind it, plans the smallest slot move that fixes it, and runs it with Valkey 9's atomic slot migration. Here is how each step works. [...]"
+  },
+  {
+   "title": "Inside Kvrocks",
+   "url": "https://www.percona.com/blog/inside-kvrocks/",
+   "date": "2026-11-16T21:49:34+00:00",
+   "source": "Percona Database Blog",
+   "sourceUrl": "https://www.percona.com/blog/",
+   "summary": "How Valkey/Redis data lives on RocksDB Based on my Percona Live 2026 talk “On-disk and Redis Compatible: Evaluating Kvrocks.” I will cover benchmarking Kvrocks in a separate post. We all run Valkey or Redis for well-known reasons: all the data lives in RAM, and it’s fast.…"
+  },
+  {
+   "title": "From Skiplists to B+ Trees: Making Valkey Sorted Sets More Memory Efficient",
+   "url": "https://valkey.io/blog/from-skiplist-to-b+tree/",
+   "date": "2026-11-16T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "A sorted set can spend more memory describing how its elements are ordered than storing the elements themselves. In Valkey 9.2 that changes: the skiplist is replaced by a high-fanout B+ tree variant called fbtree. fbtree combines the high fanout and contiguous storage of a…"
+  },
+  {
+   "title": "Generally Available: Valkey Helm Chart 1.0.0",
+   "url": "https://valkey.io/blog/valkey-helm-1.0.0-ga/",
+   "date": "2026-11-12T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "The Valkey Helm chart 1.0.0 is now generally available. The chart deploys Valkey on Kubernetes. Since the first commit in July 2025, the chart has been published as a series of 0.x releases, ending with 0.12.1. The maintainers consider this the first stable release of the…"
+  },
+  {
+   "title": "Migrate from Amazon EC2 to Amazon ElastiCache Serverless with zero downtime",
+   "url": "https://aws.amazon.com/blogs/database/migrate-from-amazon-ec2-to-amazon-elasticache-serverless-with-zero-downtime/",
+   "date": "2026-11-11T18:12:18+00:00",
+   "source": "AWS Database Blog",
+   "sourceUrl": "https://aws.amazon.com/blogs/database/",
+   "summary": "On October 20, 2026, Amazon ElastiCache introduced online migration to ElastiCache Serverless for Valkey from self-managed Valkey and Redis OSS on Amazon EC2 with zero downtime. This post shows what's supported at launch, how online migration works, and how to run a migration…"
+  },
+  {
+   "title": "How Flickr modernized caching with Amazon ElastiCache for Valkey",
+   "url": "https://aws.amazon.com/blogs/database/how-flickr-modernized-caching-with-amazon-elasticache-for-valkey/",
+   "date": "2026-11-11T15:54:48+00:00",
+   "source": "AWS Database Blog",
+   "sourceUrl": "https://aws.amazon.com/blogs/database/",
+   "summary": "Flickr, part of SmugMug, serves over 100 million photographers. In this post, the Flickr team shares how they modernized their caching layer by migrating from Redis and Twemproxy to Amazon ElastiCache for Valkey, consolidating more than 40 clusters, enabling cluster mode and…"
+  },
+  {
+   "title": "Multi-tenancy with Amazon ElastiCache: Choosing the right isolation model",
+   "url": "https://aws.amazon.com/blogs/database/multi-tenancy-with-amazon-elasticache-choosing-the-right-isolation-model/",
+   "date": "2026-11-11T15:40:48+00:00",
+   "source": "AWS Database Blog",
+   "sourceUrl": "https://aws.amazon.com/blogs/database/",
+   "summary": "Choosing a multi-tenancy isolation model for Amazon ElastiCache for Valkey comes up in nearly every SaaS architecture review. This post walks through the options, from dedicated clusters to shared infrastructure with per-tenant encryption, and shows how to match each model to…"
+  },
+  {
+   "title": "Amazon ElastiCache Serverless now supports vector, full-text and hybrid searches plus aggregations",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-elasticache-serverless-search-aggregations/",
+   "date": "2026-11-10T08:00:00+00:00",
+   "source": "AWS What's New",
+   "sourceUrl": "https://aws.amazon.com/new/",
+   "summary": "Amazon ElastiCache Serverless for Valkey now supports vector, full-text, and hybrid search, along with aggregations. Applications searching live data often face a hard trade-off between latency and recall, along with delays before updates become searchable. With search on…"
+  },
+  {
+   "title": "Topstep’s migration journey: Self-managed Redis OSS to Amazon ElastiCache for Valkey",
+   "url": "https://aws.amazon.com/blogs/database/topsteps-migration-journey-self-managed-redis-oss-to-amazon-elasticache-for-valkey/",
+   "date": "2026-11-09T16:59:06+00:00",
+   "source": "AWS Database Blog",
+   "sourceUrl": "https://aws.amazon.com/blogs/database/",
+   "summary": "Topstep migrated roughly 53 million keys from self-managed Redis OSS to a fully managed, Multi-AZ Amazon ElastiCache for Valkey cluster. Using RedisShake and a single Amazon Route 53 DNS change, the team completed a blue/green cutover in seconds with no application code…"
+  },
+  {
+   "title": "Database-level access control for Aiven for Valkey™",
+   "url": "https://aiven.io/changelog/bd284504-fe14-4763-b4ad-8996d3472623",
+   "date": "2026-11-09T15:50:00+00:00",
+   "source": "Aiven Product updates",
+   "sourceUrl": "https://aiven.io/changelog",
+   "summary": "You can now restrict service users to specific logical databases in Aiven for Valkey™ 9.1 and later, giving you more control over data access. Configure database restrictions when creating a user or editing ACL rules in the Aiven Console, or use the Aiven API. Database…"
+  },
+  {
+   "title": "Runtime: Honeycomb tackles the code-review problem",
+   "url": "https://www.thestack.technology/runtime-honeycomb-tackles-the-code-review-problem/",
+   "date": "2026-11-07T16:00:00+00:00",
+   "source": "The Stack",
+   "sourceUrl": "https://www.thestack.technology/",
+   "summary": "+ correcting quantum errors with classical computers, Snowflake stands on business, MariaDB gets agentic. [...]"
+  },
+  {
+   "title": "One Year From the Hallway: The State of the Valkey Operator",
+   "url": "https://valkey.io/blog/valkeyconf-valkey-operator/",
+   "date": "2026-11-06T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "TL;DR: Valkey can run on Kubernetes, but managing distributed clusters takes more than keeping pods alive. One year after a hallway conversation sparked the effort, Valkey Operator maintainers Joe Heyburn and Björn Svensson returned to ValkeyConf 2026 to discuss cluster…"
+  },
+  {
+   "title": "Security updates for Thursday",
+   "url": "https://lwn.net/Articles/1105639/",
+   "date": "2026-11-05T14:11:50+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by AlmaLinux (dpdk, httpd:2.4, kernel, kernel-rt, mysql:8.0, php:7.4, php:8.0, qt5, ruby:2.7, ruby:3.0, tesseract, webkit2gtk3, and xorg-x11-server-Xwayland), Debian (imagemagick, puppet-agent, symfony, trapperkeeper-authorization-clojure,…"
+  },
+  {
+   "title": "Aiven for Valkey™ clustering now generally available",
+   "url": "https://aiven.io/changelog/097fd3cc-35b1-4666-9bb8-e9bd5e9051cb",
+   "date": "2026-11-04T13:07:00+00:00",
+   "source": "Aiven Product updates",
+   "sourceUrl": "https://aiven.io/changelog",
+   "summary": "Aiven for Valkey™ clustering is now generally available (GA). Clustering distributes your data across multiple shards so your service can handle larger datasets and higher throughput than a single node can support. It includes high availability with automatic failover,…"
+  },
+  {
+   "title": "How Valkey 9.0 reduces the large object noisy neighbor problem",
+   "url": "https://valkey.io/blog/large-object-caching/",
+   "date": "2026-11-03T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "Imagine you have a Valkey cluster handling 100K requests per second, each serving 1 KB objects. Latency is tight. Then a new workload begins fetching a few 10 MB blobs at ten requests per second. Suddenly, the small-object workload experiences a sharp increase in tail…"
+  },
+  {
+   "title": "What five P99 CONF talks reveal about database trade-offs",
+   "url": "https://thenewstack.io/p99-conf-database-tradeoffs/",
+   "date": "2026-10-30T13:00:00+00:00",
+   "source": "The New Stack",
+   "sourceUrl": "https://thenewstack.io/",
+   "summary": "♦ P99 CONF is a virtual conference on high-performance, low-latency applications. Its 2026 event ran October 21–22. Here, we cover five The post What five P99 CONF talks reveal about database trade-offs appeared first on The New Stack. [...]"
+  },
+  {
+   "title": "Valkey's Next Chapter: Durability and Beyond",
+   "url": "https://valkey.io/blog/Valkeyconf-closing-keynote/",
+   "date": "2026-10-29T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "TL;DR: Closing keynote recap: Valkey's next chapter focuses on four interconnected areas: durability, Cluster V2, data tiering, and active-active replication. Together, these efforts aim to deliver stronger consistency guarantees, more efficient storage, and geographically…"
+  },
+  {
+   "title": "Two ways to move a live Valkey cache: proxy cutover vs operator cutover",
+   "url": "https://www.betterdb.com/blog/proxy-cutover-vs-operator-cutover-valkey-migration",
+   "date": "2026-10-29T00:00:00+00:00",
+   "source": "BetterDB Blog (Valkey)",
+   "sourceUrl": "https://www.betterdb.com/blog/tags/valkey",
+   "summary": "AWS shipped zero-downtime migration into ElastiCache Serverless for Valkey. Under the hood it is PSYNC plus a proxy that flips per shard. We ship PSYNC without the proxy. Here is what each one gives up, and the two things I'm fixing in ours because their docs made me notice.…"
+  },
+  {
+   "title": "Public endpoints for Amazon ElastiCache Serverless now in AWS GovCloud (US)",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-elasticache-serverless-public-endpoints-govcloud/",
+   "date": "2026-10-28T19:00:00+00:00",
+   "source": "AWS What's New",
+   "sourceUrl": "https://aws.amazon.com/new/",
+   "summary": "Amazon ElastiCache Serverless for Valkey now supports public endpoints in the AWS GovCloud (US) Regions. A public endpoint lets you connect to your cache from a serverless function or any application running outside a VPC, without setting up a VPN, a bastion host, or an SSH…"
+  },
+  {
+   "title": "When will my Valkey or Redis cache run out of memory? Sizing it with the Cache Size Simulator",
+   "url": "https://www.betterdb.com/blog/when-will-my-valkey-cache-run-out-of-memory",
+   "date": "2026-10-28T00:00:00+00:00",
+   "source": "BetterDB Blog (Valkey)",
+   "sourceUrl": "https://www.betterdb.com/blog/tags/valkey",
+   "summary": "used_memory tells you where you are, not where you're going. The Cache Size Simulator samples what your keys actually weigh, projects growth and TTLs forward, tells you when you hit maxmemory and what your eviction policy will do about it, and picks the smallest ElastiCache,…"
+  },
+  {
+   "title": "Amazon ElastiCache expands data tiering to R8gd and R7gd nodes in Europe (Spain) and Asia Pacific (Hyderabad)",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/09/elasticache-data-tiering-spain/",
+   "date": "2026-10-27T15:25:00+00:00",
+   "source": "AWS What's New",
+   "sourceUrl": "https://aws.amazon.com/new/",
+   "summary": "Amazon ElastiCache for Valkey data tiering is now available on Graviton4-based R8gd nodes in the AWS Europe (Spain) Region, and on Graviton3-based R7gd nodes in the Europe (Spain) and Asia Pacific (Hyderabad) Regions. Data tiering is a lower-cost way to scale your Valkey…"
+  },
+  {
+   "title": "Amazon ElastiCache for Valkey now supports changing durability on existing clusters",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/elasticache-changing-durability/",
+   "date": "2026-10-27T15:21:00+00:00",
+   "source": "AWS What's New",
+   "sourceUrl": "https://aws.amazon.com/new/",
+   "summary": "Amazon ElastiCache for Valkey now lets you enable or disable durability on your existing node-based clusters. Previously, you couldn't change the durability configuration of an existing cluster in place. This made it harder to move from caching to persistent data store use…"
+  },
+  {
+   "title": "Security updates for Tuesday",
+   "url": "https://lwn.net/Articles/1103188/",
+   "date": "2026-10-27T13:37:48+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by AlmaLinux (bind, bind9.18, brotli, buildah, container-tools:4.0, container-tools:rhel8, firefox, flatpak, freeipmi, gcc, golang, grafana, httpd, kernel, kernel-rt, libreswan, libX11, lrzsz, nodejs:14, nodejs:18, oci-seccomp-bpf-hook,…"
+  },
+  {
+   "title": "Aiven Operator for Kubernetes version 0.49.0 now available",
+   "url": "https://aiven.io/changelog/ff5101de-af7d-4e58-9997-f7796d8e5280",
+   "date": "2026-10-26T12:00:00+00:00",
+   "source": "Aiven Product updates",
+   "sourceUrl": "https://aiven.io/changelog",
+   "summary": "This release adds connection Secret routing for PrivateLink, new service configuration options, and several reliability fixes. Important updates include: Choose which service endpoint is published to your connection Secret with the new connInfoSecretRoute field on ServiceUser…"
+  },
+  {
+   "title": "Testing without a server: using FakeValkey, the in-memory test double for Valkey",
+   "url": "https://valkey.io/blog/testing-without-a-server-fakevalkey/",
+   "date": "2026-10-26T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "Every application that talks to Valkey has to answer the same question in its test suite: where does the server come from? You can start a real valkey-server in continuous integration (CI), which is accurate but adds a container, a port, and startup time to every run. You can…"
+  },
+  {
+   "title": "AI jobs are waiting while GPUs sit idle. Kubernetes has a new plan.",
+   "url": "https://thenewstack.io/kubernetes-agentic-ai-inference/",
+   "date": "2026-10-23T19:08:53+00:00",
+   "source": "The New Stack",
+   "sourceUrl": "https://thenewstack.io/",
+   "summary": "♦ Welcome to another edition of Road to KubeCon! We’re tracking movements in the Kubernetes and cloud-native ecosystem as we count The post AI jobs are waiting while GPUs sit idle. Kubernetes has a new plan. appeared first on The New Stack. [...]"
+  },
+  {
+   "title": "PHP’s security scramble is just a preview: AI is digging up flaws faster than maintainers can fix them",
+   "url": "https://thenewstack.io/php2shell-ai-vulnerabilities-maintainers/",
+   "date": "2026-10-22T14:35:13+00:00",
+   "source": "The New Stack",
+   "sourceUrl": "https://thenewstack.io/",
+   "summary": "♦ One of the biggest security scares to hit the web is causing widespread disruption, prompting businesses, hospitals, schools, and government The post PHP’s security scramble is just a preview: AI is digging up flaws faster than maintainers can fix them appeared first on The…"
+  },
+  {
+   "title": "Introducing the Valkey GLIDE Ruby Client: Now Generally Available!",
+   "url": "https://valkey.io/blog/introducing-valkey-glide-ruby-client/",
+   "date": "2026-10-22T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "The GLIDE team is pleased to announce the general availability (GA) of the Ruby client for Valkey GLIDE, valkey-glide-rb. This release brings the shared Rust core that powers GLIDE's Java, Python, Node.js, and Go clients to the Ruby community — with an API (application…"
+  },
+  {
+   "title": "Valkey 9.2 Targets Memory Overhead With AI Used to Improve Its Code",
+   "url": "https://www.linuxtoday.com/blog/valkey-9-2-targets-memory-overhead-with-ai-used-to-improve-its-code/",
+   "date": "2026-10-20T07:28:17+00:00",
+   "source": "Linux Today",
+   "sourceUrl": "https://www.linuxtoday.com/",
+   "summary": "Valkey 9.2 aims to reduce memory overhead, improve replication efficiency, and accelerate open-source database development with AI-assisted coding. The post Valkey 9.2 Targets Memory Overhead With AI Used to Improve Its Code appeared first on Linux Today. [...]"
+  },
+  {
+   "title": "Amazon ElastiCache Serverless for Valkey now supports online migration with zero downtime",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-elasticache-serverless-valkey-online-migration/",
+   "date": "2026-10-20T07:00:00+00:00",
+   "source": "AWS What's New",
+   "sourceUrl": "https://aws.amazon.com/new/",
+   "summary": "Amazon ElastiCache Serverless for Valkey now supports online migration from self-managed Valkey and Redis OSS on Amazon EC2 with zero downtime. Zero downtime means zero Errors returned to the client during migration, measured the same way the ElastiCache SLA measures…"
+  },
+  {
+   "title": "KV caching on Valkey: 2× faster responses and 25% more requests",
+   "url": "https://valkey.io/blog/kv-caching-on-valkey/",
+   "date": "2026-10-20T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "Open-weight large language models (LLMs) now approach frontier quality at a fraction of the per-token cost. You can self-host open-weight LLMs on GPUs for better cost economics, accuracy, control, or data privacy. Unlike traditional applications that benefit from scaling…"
+  },
+  {
+   "title": "ValkeyConf 2026: Nobody Owns Valkey. That's Why It's Working.",
+   "url": "https://valkey.io/blog/ValkeyConf2026/",
+   "date": "2026-10-15T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "TL;DR: ValkeyConf 2026 brought the community to Prague for a look at Valkey 9.2, from replication and memory improvements to a new general-purpose data type. The bigger story was how a Linux Foundation-hosted project with no single vendor in charge is managing to ship faster…"
+  },
+  {
+   "title": "Reactive Infrastructure for Live Events with Momento and Valkey",
+   "url": "https://www.gomomento.com/use-cases/reactive-infrastructure/",
+   "date": "2026-10-14T18:00:00+00:00",
+   "source": "Momento Blog",
+   "sourceUrl": "https://gomomento.com/blog",
+   "summary": "Reactive infrastructure powered by Momento and Valkey turns a CDN-scale event stream into user-facing changes in seconds. [...]"
+  },
+  {
+   "title": "Announcing Planet Valkey",
+   "url": "https://valkey.io/blog/announcing-planet-valkey/",
+   "date": "2026-10-14T01:01:01+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "TL;DR: Planet Valkey replaces Planet for the Valkey Community. If you were following the old site, update your bookmarks because Planet for the Valkey Community will be retired. Also, if you enjoy Planet Valkey, please consider starring the GitHub repository and following us…"
+  },
+  {
+   "title": "Aiven Provider for Terraform version 4.64.0 now available",
+   "url": "https://aiven.io/changelog/bd60c327-8c15-4a1a-8743-0b80b397495e",
+   "date": "2026-10-12T09:02:00+00:00",
+   "source": "Aiven Product updates",
+   "sourceUrl": "https://aiven.io/changelog",
+   "summary": "This release adds new configuration options for Kafka, OpenSearch, Valkey, MySQL, and Datadog integrations. Highlights for this release: Aiven for Kafka: Adds support for Kafka version 4.3 and Karapace 6.2.4. New group_consumer_* settings in Kafka for the consumer rebalance…"
+  },
+  {
+   "title": "Amazon ElastiCache for Valkey introduces ElastiCache Insights",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-elasticache-valkey-elasticache-insights/",
+   "date": "2026-10-12T07:00:00+00:00",
+   "source": "AWS What's New",
+   "sourceUrl": "https://aws.amazon.com/new/",
+   "summary": "Amazon ElastiCache for Valkey now features ElastiCache Insights, a pre-built dashboard in Amazon CloudWatch for your node-based clusters. ElastiCache Insights brings cluster health, memory, compute, network, command throughput, latency, keyspace, and errors into a single view…"
+  },
+  {
+   "title": "Runtime: Anthropic throws open source a token gesture",
+   "url": "https://www.thestack.technology/runtime-anthropic-throws-open-source-a-token-gesture/",
+   "date": "2026-10-10T15:00:00+00:00",
+   "source": "The Stack",
+   "sourceUrl": "https://www.thestack.technology/",
+   "summary": "+ Mistral's Big Boy model, and Atlassian centers its services around a new hub. [...]"
+  },
+  {
+   "title": "Two years of Valkey: The road to 10.0",
+   "url": "https://www.thestack.technology/two-years-of-valkey-the-road-to-10-0/",
+   "date": "2026-10-09T17:45:00+00:00",
+   "source": "The Stack",
+   "sourceUrl": "https://www.thestack.technology/",
+   "summary": "Maintainers and contributors discuss Valkey's progress since it forked from Redis, and adding data tiering, durability, and more for 10.0. [...]"
+  },
+  {
+   "title": "Olson and Söderqvist Discuss Valkey’s Evolution and Future Past Caching Use Cases at OSS EU",
+   "url": "https://www.infoq.com/news/2026/10/valkey-evolution/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global",
+   "date": "2026-10-09T09:09:00+00:00",
+   "source": "InfoQ",
+   "sourceUrl": "https://www.infoq.com/",
+   "summary": "♦ Valkey is a growing project, launched as a fork of Redis over two years ago, supported by twelve maintainers and nine committee members from various companies. Recent developments include enhanced throughput, improved cluster functionality, and plans for features like…"
+  },
+  {
+   "title": "Runtime: Open source isn't Europe's sovereign computing answer — yet",
+   "url": "https://www.thestack.technology/runtime-open-source-isnt-europes-sovereign-computing-answer-yet/",
+   "date": "2026-10-08T15:12:45+00:00",
+   "source": "The Stack",
+   "sourceUrl": "https://www.thestack.technology/",
+   "summary": "+ Nutanix makes a big open model bet, and SAP adds a context graph to SuccessFactors. [...]"
+  },
+  {
+   "title": "Redis by proxy: Percona targets the last major hurdle to Valkey adoption",
+   "url": "https://thenewstack.io/valkey-proxy-redis-percona/",
+   "date": "2026-10-08T06:54:15+00:00",
+   "source": "The New Stack",
+   "sourceUrl": "https://thenewstack.io/",
+   "summary": "♦ When Redis changed its licensing in 2024, replacing its permissive BSD license with proprietary, source-available alternatives, it prompted a major The post Redis by proxy: Percona targets the last major hurdle to Valkey adoption appeared first on The New Stack. [...]"
+  },
+  {
+   "title": "Why migrate to Valkey if Redis is open source again?",
+   "url": "https://www.betterdb.com/blog/why-migrate-to-valkey-if-redis-is-open-source-again",
+   "date": "2026-10-08T00:00:00+00:00",
+   "source": "BetterDB Blog (Valkey)",
+   "sourceUrl": "https://www.betterdb.com/blog/tags/valkey",
+   "summary": "Redis re-added an OSI-approved license in May 2025, so why move off KeyDB to Valkey instead of Redis? Because 'open source again' is a license one company added and can route around next time, Valkey's structure has no mechanism to re-close, your RESP clients already work…"
+  },
+  {
+   "title": "Security updates for Wednesday",
+   "url": "https://lwn.net/Articles/1099202/",
+   "date": "2026-10-07T13:08:53+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by AlmaLinux (bind, dovecot, freerdp, kernel, mariadb-connector-c, mod_auth_openidc, nodejs22, nodejs:22, sudo, and vim), Debian (node-shell-quote, puma, rails, ruby-jwt, and suricata-update), Fedora (chromium, cockpit, flocq, freerdp,…"
+  },
+  {
+   "title": "An easier route to Valkey clusters?",
+   "url": "https://www.thestack.technology/an-easier-route-to-valkey-clusters/",
+   "date": "2026-10-07T12:08:11+00:00",
+   "source": "The Stack",
+   "sourceUrl": "https://www.thestack.technology/",
+   "summary": "Big migrations from Redis have typically still meant rewriting parts of the application. [...]"
+  },
+  {
+   "title": "Valkey 9.2 Targets Memory Overhead With AI Used to Improve Its Code",
+   "url": "https://techstrong.it/featured/valkey-9-2-targets-memory-overhead-with-ai-used-to-improve-its-code/",
+   "date": "2026-10-06T18:04:48+00:00",
+   "source": "Techstrong.IT",
+   "sourceUrl": "https://techstrong.it/",
+   "summary": "Some open-source projects are hesitant to talk about how they use AI to improve their code. Not Valkey. Its developers are proud AI users. Prague — Valkey, in case you don't know, is an open-source, high-performance, in-memory key-value data store used as a database, cache,…"
+  },
+  {
+   "title": "Beacon ingestion with Valkey Router and Momento Cache",
+   "url": "https://www.gomomento.com/use-cases/beacon-ingestion-with-valkey-router/",
+   "date": "2026-10-06T18:00:00+00:00",
+   "source": "Momento Blog",
+   "sourceUrl": "https://gomomento.com/blog",
+   "summary": "Protect live-event telemetry ingestion with Valkey Router: batch small beacons, group related events and buffer bursts before downstream processing. [...]"
+  },
+  {
+   "title": "Security updates for Tuesday",
+   "url": "https://lwn.net/Articles/1098979/",
+   "date": "2026-10-06T13:12:24+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by AlmaLinux (gd, gimp, kernel, kernel-rt, libpcap, librabbitmq, mariadb-connector-c, osbuild-composer, ruby:2.5, and sudo), Debian (libmodule-cpants-analyse-perl, libpng1.6, libreoffice, roundcube, ruby-oauth2, and sabnzbdplus), Fedora…"
+  },
+  {
+   "title": "Valkey embraces evolution beyond its Redis roots",
+   "url": "https://www.techzine.eu/blogs/devops/144782/valkey-embraces-evolution-beyond-its-redis-roots/",
+   "date": "2026-10-06T12:05:43+00:00",
+   "source": "Techzine",
+   "sourceUrl": "https://www.techzine.eu/",
+   "summary": "While in-memory caching engines may be alien to many, their functionality sits at the core of applications and enterprise processes. A Darwinian tale of sorts has taken place across two and a half years, featuring Valkey, a fork backed by some of the largest companies around,…"
+  },
+  {
+   "title": "Security updates for Monday",
+   "url": "https://lwn.net/Articles/1098599/",
+   "date": "2026-10-05T13:11:21+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by AlmaLinux (ghostscript, libvirt, and osbuild-composer), Debian (freecad, linux-6.12, node-lodash, pcre2, perl, php8.2, ruby-rack-session, wireshark, and xen), Fedora (assimp, budgie-control-center, budgie-desktop, budgie-desktop-services,…"
+  },
+  {
+   "title": "Security updates for Friday",
+   "url": "https://lwn.net/Articles/1098312/",
+   "date": "2026-10-02T13:21:27+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by AlmaLinux (dogtag-pki, expat, freerdp, gawk, gdb, ghostscript, gvfs, kernel, kernel-rt, libpcap, openssh, pki-core, rsync, thunderbird, and webkit2gtk3), Debian (chromium, firefox-esr, libio-compress-perl, libpng1.6, nodejs, open-iscsi,…"
+  },
+  {
+   "title": "Automated Database Failover: Why Homegrown High Availability Struggles At Scale",
+   "url": "https://severalnines.com/blog/automated-database-failover-why-homegrown-high-availability-struggles-at-scale/",
+   "date": "2026-10-02T07:49:19+00:00",
+   "source": "Severalnines' Blog",
+   "sourceUrl": "https://severalnines.com/blog/",
+   "summary": "I’ve encountered DBAs and ops engineers who shared war stories of running production long before automation and modern tooling went mainstream. Experiencing sudden primary faults during sleeping hours, getting paged, logging in to squint over trace logs that show replication…"
+  },
+  {
+   "title": "Amazon ElastiCache for Valkey now supports OpenTelemetry metrics and detailed monitoring",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-elasticache-valkey-opentelemetry-metrics-detailed-monitoring",
+   "date": "2026-10-02T07:00:00+00:00",
+   "source": "AWS What's New",
+   "sourceUrl": "https://aws.amazon.com/new/",
+   "summary": "Amazon ElastiCache for Valkey now publishes OpenTelemetry metrics to Amazon CloudWatch for your node-based clusters, and each metric carries attributes you can filter and aggregate on with Prometheus Query Language (PromQL) expressions. ElastiCache now offers two monitoring…"
+  },
+  {
+   "title": "A practical architecture for remote KV caching with Valkey",
+   "url": "https://www.gomomento.com/use-cases/remote-kv-caching-with-valkey/",
+   "date": "2026-10-01T18:00:00+00:00",
+   "source": "Momento Blog",
+   "sourceUrl": "https://gomomento.com/blog",
+   "summary": "Reuse KV blocks across inference workers with Valkey Large Object, RDMA, and DRAM/NVMe tiering. Extend retention with Momento’s Object Connector. [...]"
+  },
+  {
+   "title": "Runtime: The Polycurious CISO; enter Gemini 4; JPMorgan punches holes in NetScaler",
+   "url": "https://www.thestack.technology/runtime-the-polycurious-ciso-enter-gemini-4-jpmorgan-punches-holes-in-netscaler/",
+   "date": "2026-10-01T13:21:26+00:00",
+   "source": "The Stack",
+   "sourceUrl": "https://www.thestack.technology/",
+   "summary": "\"Type of guy in the discourse\" [...]"
+  },
+  {
+   "title": "Upgrading Signals to Valkey 9.1: 10% less memory, 28% less write time",
+   "url": "https://signals.snowplow.io/blog/valkey-9",
+   "date": "2026-09-30T00:00:00+00:00",
+   "source": "One-Time Valkey Posts",
+   "sourceUrl": "https://github.com/valkey-io/one-time-for-planet",
+   "summary": "We replayed one Signals workload on Valkey 8.0 through 9.1. Memory per stored attribute fell 10% and server time per write fell 28%. [...]"
+  },
+  {
+   "title": "Valkey Memory Optimization, Version by Version and Encoding: How Many Bytes Did Each Release Actually Save?",
+   "url": "https://www.percona.com/blog/valkey-memory-optimization/",
+   "date": "2026-09-29T15:33:33+00:00",
+   "source": "Percona Database Blog",
+   "sourceUrl": "https://www.percona.com/blog/",
+   "summary": "Introduction This RAM/Memory reduction is most useful for Valkey 9.1 environments that are key string heavy. They are used extensively in caching, sessions/authentication, real-time apps, ecomm, Ad tech/martech, and gaming. These scenarios see a reduction of 37.5%, which has…"
+  },
+  {
+   "title": "Amazon ElastiCache Serverless for Valkey now supports public endpoints",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-elasticache-serverless-public-endpoints/",
+   "date": "2026-09-29T07:00:00+00:00",
+   "source": "AWS What's New",
+   "sourceUrl": "https://aws.amazon.com/new/",
+   "summary": "Amazon ElastiCache Serverless for Valkey now supports public endpoints, letting you connect to your cache directly from a laptop, a serverless function, or any application running outside AWS, without setting up a VPN, a bastion host, or an SSH tunnel. With a public endpoint,…"
+  },
+  {
+   "title": "Monitoring Valkey with Prometheus",
+   "url": "https://valkey.io/blog/monitoring-valkey-with-prometheus/",
+   "date": "2026-09-28T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "Imagine this: your application is running fine, until one day, out of the blue, requests start timing out. The only thing you know for certain is that you implemented Valkey to be somewhere in the request path. Is it memory pressure? A lagging replica? A burst of slow…"
+  },
+  {
+   "title": "50 Million Sorted Sets, Round Three: Redis Still Chasing Valkey",
+   "url": "https://www.gomomento.com/blog/50-million-sorted-sets-round-three-redis-and-valkey-compared/",
+   "date": "2026-09-27T18:00:00+00:00",
+   "source": "Momento Blog",
+   "sourceUrl": "https://gomomento.com/blog",
+   "summary": "A 50-million-member sorted set benchmark compares memory use and insert throughput across six Redis releases and five Valkey releases. [...]"
+  },
+  {
+   "title": "Scaling OCI Cache to Terabytes of Data at High Request Volumes",
+   "url": "https://blogs.oracle.com/cloud-infrastructure/scaling-ocicache-to-terabytes-at-high-volumes",
+   "date": "2026-09-25T00:00:00+00:00",
+   "source": "One-Time Valkey Posts",
+   "sourceUrl": "https://github.com/valkey-io/one-time-for-planet",
+   "summary": "What changes when a Valkey cache grows to hundreds of gigabytes or terabytes and becomes a shared data layer for multiple applications: hot keys, large values, costly commands, pipelining, and monitoring. [...]"
+  },
+  {
+   "title": "How Slow DNS Puts Valkey Sentinel Into TILT",
+   "url": "https://www.betterdb.com/blog/valkey-sentinel-tilt-slow-dns",
+   "date": "2026-09-25T00:00:00+00:00",
+   "source": "BetterDB Blog (Valkey)",
+   "sourceUrl": "https://www.betterdb.com/blog/tags/valkey",
+   "summary": "A team running BetterDB reported a Valkey Sentinel deployment that kept logging +tilt and flagging +sdown on healthy nodes, with raw IPs and plaintext as the only known workaround. This is the reproduction and the isolation matrix: a blocking getaddrinfo on Sentinel's…"
+  },
+  {
+   "title": "Browsing a Valkey keyspace safely: SCAN, INFO, and a read-only ACL user",
+   "url": "https://valkey.io/blog/browsing-a-valkey-keyspace-safely/",
+   "date": "2026-09-24T01:01:01+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "Valkey rarely runs on its own. It often sits in front of a database, and when a page gets slow the answer is either a cache that is not being hit or a query that got worse. Checking both usually means one terminal on valkey-cli and another on the database, and holding the two…"
+  },
+  {
+   "title": "Aiven Runtime now generally available",
+   "url": "https://aiven.io/changelog/895c60e5-8ac9-4da5-b3ff-88544e7bef0e",
+   "date": "2026-09-23T10:36:00+00:00",
+   "source": "Aiven Product updates",
+   "sourceUrl": "https://aiven.io/changelog",
+   "summary": "With Aiven Runtime you can deploy and run applications from source code in a GitHub repository directly in your Aiven projects. Host your applications right where you data is, and seamlessly integrate with Aiven for Apache Kafka®, Aiven for PostgreSQL®, Aiven for OpenSearch®,…"
+  },
+  {
+   "title": "OpenAI runs Valkey for a billion users. Here's how to run yours better.",
+   "url": "https://www.betterdb.com/blog/openai-valkey-billion-users-monitoring",
+   "date": "2026-09-23T00:00:00+00:00",
+   "source": "BetterDB Blog (Valkey)",
+   "sourceUrl": "https://www.betterdb.com/blog/tags/valkey",
+   "summary": "OpenAI runs Valkey as the cache behind a billion ChatGPT users. You won't build Habitat with two engineers and Codex - but if you run the same cache, here's how BetterDB makes operating it better: persisted slowlog and latency, hot-key and connection-storm detection, ACL…"
+  },
+  {
+   "title": "Aiven Provider for Terraform version 4.63.0 now available",
+   "url": "https://aiven.io/changelog/b0292650-6d0b-49a7-b35f-1e979b6501a4",
+   "date": "2026-09-22T13:27:00+00:00",
+   "source": "Aiven Product updates",
+   "sourceUrl": "https://aiven.io/changelog",
+   "summary": "This release brings MySQL-style grants to more service user resources, and expands OpenTelemetry and Valkey configuration options. Highlights for this release: Aiven for Kafka, MySQL, OpenSearch, PostgreSQL, and Valkey user resources and data sources now expose a mysql_grants…"
+  },
+  {
+   "title": "Valkey Metrics in Prometheus: redis_exporter and BetterDB",
+   "url": "https://valkey.io/blog/valkey-prometheus-exporters/",
+   "date": "2026-09-22T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "Everything you need to monitor Valkey is already in the Prometheus ecosystem. This post is about how kube-prometheus, redis_exporter, and BetterDB Monitor come together to give you a complete picture of a running Valkey cluster, one tool per observability dimension. Here's…"
+  },
+  {
+   "title": "Aiven Operator for Kubernetes version 0.47.0 now available",
+   "url": "https://aiven.io/changelog/137832cb-8a42-4891-a8e7-53ceafb2c52d",
+   "date": "2026-09-21T12:33:00+00:00",
+   "source": "Aiven Product updates",
+   "sourceUrl": "https://aiven.io/changelog",
+   "summary": "This release adds automated credential rotation, along with several smaller reliability and configuration improvements. You no longer need to rotate service user passwords manually. With the new ServiceUserRotation kind, you can manage a rotating pool of service users behind…"
+  },
+  {
+   "title": "Semantic response caching with Valkey in Momento Cache",
+   "url": "https://www.gomomento.com/use-cases/semantic-response-cache/",
+   "date": "2026-09-18T18:00:00+00:00",
+   "source": "Momento Blog",
+   "sourceUrl": "https://gomomento.com/blog",
+   "summary": "When two questions need the same answer, generating it twice adds cost and delay. A semantic response cache lets an AI assistant reuse an earlier answer even when the next person phrases the question differently. [...]"
+  },
+  {
+   "title": "Implement a correctness-safe Bloom filter lookup with Amazon ElastiCache for Valkey and Amazon Aurora PostgreSQL",
+   "url": "https://aws.amazon.com/blogs/database/implement-a-correctness-safe-bloom-filter-lookup-with-amazon-elasticache-for-valkey-and-amazon-aurora-postgresql/",
+   "date": "2026-09-17T16:01:43+00:00",
+   "source": "AWS Database Blog",
+   "sourceUrl": "https://aws.amazon.com/blogs/database/",
+   "summary": "This post shows how to compose a Bloom filter with an exact-match cache and a relational source of truth into a three-tier, correctness-safe membership lookup using Amazon ElastiCache for Valkey and Amazon Aurora PostgreSQL, serving sub-millisecond decisions at peak…"
+  },
+  {
+   "title": "How Intuit and AWS systematically improved resiliency on ElastiCache using AWS Fault Injection Service",
+   "url": "https://aws.amazon.com/blogs/database/how-intuit-and-aws-systematically-improved-resiliency-on-elasticache-using-aws-fault-injection-service/",
+   "date": "2026-09-17T15:59:44+00:00",
+   "source": "AWS Database Blog",
+   "sourceUrl": "https://aws.amazon.com/blogs/database/",
+   "summary": "Learn how Intuit and AWS validated Amazon ElastiCache resilience under a real Availability Zone impairment using AWS Fault Injection Service, cutting recovery from over 50 minutes to under 2 minutes with no manual intervention and reducing customer impact to effectively zero.…"
+  },
+  {
+   "title": "Security updates for Thursday",
+   "url": "https://lwn.net/Articles/1094962/",
+   "date": "2026-09-17T12:48:01+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by AlmaLinux (.NET 10.0, .NET 8.0, .NET 9.0, corosync, firewalld, kernel, kernel-rt, libevent, libsoup, microcode_ctl, nginx:1.26, python-lxml, rsyslog, tesseract, and unbound), Debian (firefox-esr, mkvtoolnix, thunderbird, and tor), Fedora…"
+  },
+  {
+   "title": "Keeping up with AI: Valkey security in 2026",
+   "url": "https://valkey.io/blog/keeping-up-with-ai-valkey-security/",
+   "date": "2026-09-17T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "We published five security advisories in Valkey's first 21 months, from the March 2024 fork through the end of 2025. We published seven advisories in the first eight months of 2026 and shipped almost three dozen security-adjacent fixes. In one two-week stretch, three…"
+  },
+  {
+   "title": "Your KV cache belongs on the network",
+   "url": "https://www.gomomento.com/blog/your-kv-cache-belongs-on-the-network/",
+   "date": "2026-09-14T18:00:00+00:00",
+   "source": "Momento Blog",
+   "sourceUrl": "https://gomomento.com/blog",
+   "summary": "The KV cache is huge, so shipping it over a network should be a non-starter. I benchmarked DRAM, local NVMe, and remote Valkey to find out what the hop really costs, and the answer wasn't what I expected. [...]"
+  },
+  {
+   "title": "Security updates for Monday",
+   "url": "https://lwn.net/Articles/1094211/",
+   "date": "2026-09-14T13:18:14+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by AlmaLinux (389-ds-base, apr-util, coreutils, freerdp, git-lfs, glib2, gstreamer1-plugins-base, kernel, libkcapi, nginx, nodejs:22, nodejs:24, osbuild-composer, perl-YAML-Syck, postgresql16-postgis, ruby, ruby4.0, ruby:3.3, and vim), Debian…"
+  },
+  {
+   "title": "Rapidly scaling online storage to serve over 1 billion ChatGPT users",
+   "url": "https://openai.com/index/scaling-storage-one-billion-users-part-one/",
+   "date": "2026-09-11T00:00:00+00:00",
+   "source": "One-Time Valkey Posts",
+   "sourceUrl": "https://github.com/valkey-io/one-time-for-planet",
+   "summary": "Buried in OpenAI's engineering blog: Valkey is running in the cache layer behind ChatGPT. [...]"
+  },
+  {
+   "title": "Security updates for Thursday",
+   "url": "https://lwn.net/Articles/1093566/",
+   "date": "2026-09-10T13:14:35+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by AlmaLinux (389-ds-base, ansible-core, buildah, expat, glib2, gpsd, gpsd-minimal, gzip, kernel, kernel-rt, opentelemetry-collector, osbuild-composer, perl-DBI, python-lxml, python3.12-lxml, qt5-qtbase, thunderbird, valkey, vim, and xz),…"
+  },
+  {
+   "title": "Finding big keys in a running Valkey cluster with Valkey Admin",
+   "url": "https://valkey.io/blog/finding-big-keys-in-a-running-valkey-cluster/",
+   "date": "2026-09-10T00:00:00+00:00",
+   "source": "Valkey Blog",
+   "sourceUrl": "https://valkey.io/blog/",
+   "summary": "Nobody goes looking for a big key until something else breaks. One shard hits its memory limit while the others sit half idle, or p99 climbs with no change in traffic, and somewhere in the keyspace is a multi-megabyte hash nobody remembers creating. Valkey Admin 1.1 adds big…"
+  },
+  {
+   "title": "Security updates for Wednesday",
+   "url": "https://lwn.net/Articles/1093342/",
+   "date": "2026-09-09T13:04:46+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by AlmaLinux (expat, glib2, microcode_ctl, mrtg, pam, redis, thunderbird, and valkey), Debian (fort-validator, gst-plugins-base1.0, kernel, and slurm-wlm), Fedora (complyctl, libevent, openvpn, and tar), Mageia (dovecot and spice-vdagent),…"
+  },
+  {
+   "title": "I benchmarked Dragonfly vs Redis vs Valkey. First, let me show you how I kept it honest.",
+   "url": "https://dev.to/sunnysahijwani/i-benchmarked-dragonfly-vs-redis-vs-valkey-first-let-me-show-you-how-i-kept-it-honest-15oo",
+   "date": "2026-09-07T00:00:00+00:00",
+   "source": "One-Time Valkey Posts",
+   "sourceUrl": "https://github.com/valkey-io/one-time-for-planet",
+   "summary": "Part 1 of a series. This post has no throughput charts — on purpose. Before I show you a single number, I want to show you the traps that make most in-memory benchmarks lie, and exactly how I disarmed each one. If the method isn't fair, the numbers aren't worth reading. [...]"
+  },
+  {
+   "title": "Security updates for Friday",
+   "url": "https://lwn.net/Articles/1092659/",
+   "date": "2026-09-04T13:18:27+00:00",
+   "source": "LWN.net",
+   "sourceUrl": "https://lwn.net/",
+   "summary": "Security updates have been issued by Debian (chromium, firefox-esr, and pcre2), Fedora (cockpit, expat, freeipa, kbd, kernel, mrtg, python-pip, and valkey), Mageia (libopenmpt and python-gitpython), Oracle (dbus-broker, freerdp, gegl, gegl04, gimp:2.8, go-fdo-client,…"
+  }
+ ]
+}

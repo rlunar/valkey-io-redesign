@@ -1,0 +1,97 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import Page from '../layouts/Page.astro';
+import CodeTabs from '../components/CodeTabs.astro';
+import ProjectHero from '../components/project/ProjectHero.astro';
+import DocsMap from '../components/project/DocsMap.astro';
+
+const R = 'https://github.com/valkey-io/spring-data-valkey';
+const D = 'https://spring.valkey.io';
+const features = [
+  ['ValkeyTemplate', 'High-level operations with serialization and Spring exception translation.'],
+  ['Repositories', '@EnableValkeyRepositories with derived finder methods.'],
+  ['Cache abstraction', 'Use Valkey behind @Cacheable, with reset strategies.'],
+  ['Pub/Sub', 'Message listener containers and @ValkeyListener.'],
+  ['GLIDE, Lettuce or Jedis', 'GLIDE by default, with OpenTelemetry and AWS IAM auth.'],
+  ['Boot starter', 'Auto-configuration, Actuator health, @DataValkeyTest and Testcontainers.'],
+];
+---
+<Page title="Spring Data Valkey | Valkey" current="/projects/" description="Spring Data Valkey and the Spring Boot starter: first-class Valkey support for Spring applications.">
+  <ProjectHero
+    eyebrow="Framework integration"
+    title="Spring Data Valkey"
+    accent="Valkey for Spring."
+    lead="A Spring Data module and Spring Boot starter for Valkey. It keeps the Spring Data Redis API, so most apps migrate by changing dependencies and names."
+    badges={['Spring Boot starter', 'Synced with Spring Data Redis 4.1', 'GLIDE · Lettuce · Jedis']}
+    primary={{ label: 'Get started', href: `${R}#getting-started` }}
+    secondary={{ label: 'Migration guide', href: `${R}/blob/main/MIGRATION.md` }}
+    domain="spring.valkey.io"
+    repo="valkey-io/spring-data-valkey"
+  >
+    <div class="terminal">
+      <div class="terminal-bar"><i></i><i></i><i></i></div>
+<pre><span class="c">// application.properties</span>
+spring.data.valkey.host=localhost
+spring.data.valkey.port=6379
+<span class="c">// that's it: a StringValkeyTemplate</span>
+<span class="c">// is ready to inject</span>
+<span class="o">Started Application in 1.2 s</span></pre>
+    </div>
+  </ProjectHero>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Quick start</p><h2>Add the dependency, inject the template</h2></div>
+      <CodeTabs labels={['Maven', 'Gradle']} title="Spring Boot starter">
+        <Code lang="xml" code={`<dependency>
+    <groupId>io.valkey.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-valkey</artifactId>
+    <version>\${version}</version>
+</dependency>`} />
+        <Code lang="groovy" code={`implementation "io.valkey.springframework.boot:spring-boot-starter-data-valkey:\${version}"`} />
+      </CodeTabs>
+      <CodeTabs labels={['Spring Boot', 'Plain Spring']} title="Use it">
+        <Code lang="java" code={`@Service
+public class Example {
+
+    @Autowired
+    private StringValkeyTemplate valkeyTemplate;
+
+    public void addLink(String userId, URL url) {
+        valkeyTemplate.opsForList().leftPush(userId, url.toExternalForm());
+    }
+}`} />
+        <Code lang="java" code={`@Configuration
+class ApplicationConfig {
+
+    @Bean
+    public ValkeyConnectionFactory valkeyConnectionFactory() {
+        return new ValkeyGlideConnectionFactory();
+    }
+
+    @Bean
+    public StringValkeyTemplate valkeyTemplate(ValkeyConnectionFactory factory) {
+        return new StringValkeyTemplate(factory);
+    }
+}`} />
+      </CodeTabs>
+      <p class="mockflag">Snippets from the spring-data-valkey README. The property names in the hero are illustrative.</p>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Features</p><h2>The Spring Data you know</h2></div>
+      <div class="grid g3">{features.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <DocsMap
+    sections={[
+      { title: 'Get started', blurb: 'Boot or plain Spring.', links: [{ label: 'README', href: R }, { label: 'Examples', href: `${R}/tree/main/examples` }] },
+      { title: 'Migrate', blurb: 'From Spring Data Redis.', links: [{ label: 'Migration guide', href: `${R}/blob/main/MIGRATION.md` }] },
+      { title: 'Reference', blurb: 'Module docs.', links: [{ label: 'Documentation', href: D }] },
+      { title: 'Contribute', blurb: 'Build and test locally.', links: [{ label: 'Developer guide', href: `${R}/blob/main/DEVELOPER.md` }] },
+    ]}
+  />
+</Page>

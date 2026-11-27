@@ -1,0 +1,115 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import Page from '../layouts/Page.astro';
+import CodeTabs from '../components/CodeTabs.astro';
+import ProjectHero from '../components/project/ProjectHero.astro';
+import DocsMap from '../components/project/DocsMap.astro';
+
+const D = 'https://glide.valkey.io';
+const langs = ['Python', 'Java', 'Node.js', 'Go', 'C#', 'PHP'];
+const install = [
+  ['bash', 'pip3 install valkey-glide'],
+  ['groovy', "implementation group: 'io.valkey', name: 'valkey-glide', version: '2.+'"],
+  ['bash', 'npm install @valkey/valkey-glide'],
+  ['bash', 'go get github.com/valkey-io/valkey-glide/go/v2'],
+  ['bash', 'dotnet add package Valkey.Glide'],
+  ['bash', 'composer require valkey-io/valkey-glide-php'],
+];
+const connect = [
+  ['python', `config = GlideClusterClientConfiguration(
+    addresses=[NodeAddress("localhost", 7000)],
+    read_from=ReadFrom.AZ_AFFINITY,
+    client_az="us-east-1a",
+)
+client = await GlideClusterClient.create(config)
+await client.set("greeting", "hello")`],
+  ['java', `GlideClusterClientConfiguration config = GlideClusterClientConfiguration.builder()
+    .address(NodeAddress.builder().host("localhost").port(7000).build())
+    .readFrom(ReadFrom.AZ_AFFINITY)
+    .clientAZ("us-east-1a")
+    .build();
+GlideClusterClient client = GlideClusterClient.createClient(config).get();
+client.set("greeting", "hello").get();`],
+  ['javascript', `const client = await GlideClusterClient.createClient({
+  addresses: [{ host: 'localhost', port: 7000 }],
+  readFrom: 'AZAffinity',
+  clientAz: 'us-east-1a',
+});
+await client.set('greeting', 'hello');`],
+  ['go', `cfg := config.NewClusterClientConfiguration().
+    WithAddress(&config.NodeAddress{Host: "localhost", Port: 7000}).
+    WithReadFrom(config.AzAffinity).
+    WithClientAZ("us-east-1a")
+client, err := glide.NewClusterClient(cfg)
+_, err = client.Set(ctx, "greeting", "hello")`],
+  ['csharp', `var config = new ClusterClientConfigurationBuilder()
+    .WithAddress("localhost", 7000)
+    .Build();
+await using var client = await GlideClusterClient.CreateClient(config);
+await client.StringSetAsync("greeting", "hello");`],
+  ['php', `$client = new ValkeyGlideCluster(
+    addresses: [['host' => 'localhost', 'port' => 7000]],
+);
+$client->set('greeting', 'hello');`],
+];
+const features = [
+  ['AZ affinity', 'Route reads to replicas in your availability zone for lower latency and cross-zone cost. Valkey 8.0+.'],
+  ['Cluster-aware multi-key', 'MGET, MSET, DEL and FLUSHALL across slots without grouping keys yourself.'],
+  ['Cluster scan', 'One iterator over every shard in the cluster.'],
+  ['PubSub auto-reconnect', 'Resubscribes in the background after topology changes. Sharded PubSub too.'],
+  ['Batching', 'Pipelines and transactions in one round trip.'],
+  ['OpenTelemetry', 'Built-in traces and metrics for every command.'],
+];
+---
+<Page title="Valkey GLIDE | Valkey" current="/projects/" description="Valkey GLIDE: the official multi-language Valkey client with a shared Rust core.">
+  <ProjectHero
+    eyebrow="Official client"
+    title="Valkey GLIDE"
+    accent="One core. Every language."
+    lead="GLIDE is the official Valkey client. A Rust core does the connection and cluster work; thin bindings give Python, Java, Node.js, Go, C# and PHP the same behaviour."
+    badges={['Python', 'Java', 'Node.js', 'Go', 'C# (preview)', 'PHP (preview)', 'Valkey 7.2 to 9.1']}
+    primary={{ label: 'Quick start', href: `${D}/getting-started/quickstart/` }}
+    secondary={{ label: 'Read the blog post', href: '/blog/connect-to-valkey-with-glide/' }}
+    domain="glide.valkey.io"
+    repo="valkey-io/valkey-glide"
+  >
+    <div class="terminal">
+      <div class="terminal-bar"><i></i><i></i><i></i></div>
+<pre><span class="c"># same API, any language</span>
+<span class="p">python</span>  await client.set("k", "v")
+<span class="p">java</span>    client.set("k", "v").get()
+<span class="p">node</span>    await client.set("k", "v")
+<span class="p">go</span>      client.Set(ctx, "k", "v")
+<span class="o">OK</span></pre>
+    </div>
+  </ProjectHero>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Quick start</p><h2>Install and connect to a cluster</h2><p>Your language choice is remembered across the site.</p></div>
+      <CodeTabs labels={langs} title="Install">
+        {install.map(([lang, code]) => <Code code={code} lang={lang} />)}
+      </CodeTabs>
+      <CodeTabs labels={langs} title="Cluster client with AZ affinity">
+        {connect.map(([lang, code]) => <Code code={code} lang={lang} />)}
+      </CodeTabs>
+      <p class="mockflag">Mockup: snippets abbreviated from the GLIDE docs; check imports and option names against the reference before use.</p>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Why GLIDE</p><h2>Built for production clusters</h2></div>
+      <div class="grid g3">{features.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <DocsMap
+    sections={[
+      { title: 'Get started', blurb: 'Install and run your first commands.', links: [{ label: 'Quick start', href: `${D}/getting-started/quickstart/` }, { label: 'Basic operations', href: `${D}/getting-started/basic-operations/` }] },
+      { title: 'How-to', blurb: 'Task guides.', links: [{ label: 'Installation', href: `${D}/how-to/installation/` }, { label: 'Migration', href: `${D}/migration/` }] },
+      { title: 'Concepts', blurb: 'How the client behaves.', links: [{ label: 'PubSub model', href: `${D}/concepts/client-features/pubsub-model/` }, { label: 'Batching', href: `${D}/concepts/client-features/batch-commands/` }] },
+      { title: 'Reference', blurb: 'Options and APIs.', links: [{ label: 'Connection options', href: `${D}/reference/connection-options/` }, { label: 'Known issues', href: `${D}/reference/known-issues/` }] },
+    ]}
+  />
+</Page>

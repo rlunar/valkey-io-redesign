@@ -1,0 +1,11 @@
+---
+import Page from '../../layouts/Page.astro';
+import BlogIndex from '../../components/BlogIndex.astro';
+import { getPosts } from '../../lib/blog';
+const posts = await getPosts();
+const counts = Object.groupBy(posts, (p) => p.data.category);
+const n = Object.fromEntries(Object.entries(counts).map(([k, v]) => [k, v!.length]));
+---
+<Page title="Blog | Valkey" current="/blog/" description="News, deep dives and how-tos from the Valkey project.">
+  <BlogIndex posts={posts} heading="Blog" lead="Releases, engineering deep dives, how-tos and stories from the Valkey community." counts={n} total={posts.length} />
+</Page>

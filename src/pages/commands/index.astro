@@ -1,36 +1,39 @@
 ---
 import Page from '../../layouts/Page.astro';
-import { commands, commandGroups } from '../../data/site';
-const slug = (n: string) => n.toLowerCase().replace(/[ .]/g, '-');
+import data from '../../data/generated/commands.json';
+import manifest from '../../data/generated/manifest.json';
+
+const { groups, commands } = data;
 ---
-<Page title="Commands | Valkey" current="/commands/">
+<Page title="Commands | Valkey" current="/commands/" description="Every Valkey command, including module commands, with syntax, complexity, replies and history.">
   <section class="hero compact">
     <div class="wrap">
       <div>
         <p class="eyebrow">Reference</p>
         <h1>Commands</h1>
-        <p class="lead">Every Valkey command with syntax, arguments, replies and history. Filter by group or type to narrow the list.</p>
-        <div class="searchbox" style="margin-top:28px"><input id="q" type="search" placeholder="Filter commands, for example SET" aria-label="Filter commands" /></div>
+        <p class="lead">All {commands.length} Valkey commands, including Search, JSON, Bloom and Large Object module commands. Filter by group or name.</p>
+        <div class="searchbox" style="margin-top:28px"><input id="q" type="search" placeholder="Filter by name or summary, for example expire" aria-label="Filter commands" /></div>
       </div>
     </div>
   </section>
   <section class="block">
     <div class="wrap">
       <div class="chips" role="group" aria-label="Command groups">
-        <button class="chip" aria-pressed="true" data-group="All">All</button>
-        {commandGroups.map((g) => <button class="chip" aria-pressed="false" data-group={g}>{g}</button>)}
+        <button class="chip" aria-pressed="true" data-group="All">All <span>{commands.length}</span></button>
+        {groups.map((g) => <button class="chip" aria-pressed="false" data-group={g.name} title={g.description}>{g.name} <span>{g.count}</span></button>)}
       </div>
-      <div class="grid g3" id="list">
+      <p class="cmd-count" id="count" aria-live="polite">{commands.length} commands</p>
+      <div class="cmd-list" id="list">
         {commands.map((c) => (
-          <a class="cmd" href={`/commands/${slug(c.name)}/`} data-group={c.group} data-name={c.name.toLowerCase()}>
-            <small>{c.group} · since {c.since}</small>
-            <code>{c.name}</code>
+          <a class="cmd" href={`/commands/${c.slug}/`} data-group={c.group} data-name={c.name.toLowerCase()} data-text={`${c.name} ${c.summary}`.toLowerCase()}>
+            <code>{c.name}{c.deprecated && <small class="dep">deprecated</small>}</code>
             <span>{c.summary}</span>
+            <small>{c.group}{c.module ? ` · ${c.module}` : ''}{c.since ? ` · ${c.since}` : ''}</small>
           </a>
         ))}
       </div>
       <p id="empty" class="hidden mockflag">No commands match.</p>
-      <p class="mockflag">Mockup lists 20 sample commands. Only GET, SET and HSET have detail pages.</p>
+      <p class="mockflag">Imported from valkey-doc {manifest.sources['valkey-doc']} and valkey {manifest.sources.valkey} command metadata.</p>
     </div>
   </section>
 </Page>
@@ -39,21 +42,34 @@ const slug = (n: string) => n.toLowerCase().replace(/[ .]/g, '-');
   const items = [...document.querySelectorAll<HTMLElement>('#list .cmd')];
   const q = document.querySelector<HTMLInputElement>('#q')!;
   const empty = document.querySelector('#empty')!;
+  const count = document.querySelector('#count')!;
   let group = 'All';
-  function apply() {
+  function apply(push = true) {
     const term = q.value.trim().toLowerCase();
     let n = 0;
     for (const el of items) {
-      const ok = (group === 'All' || el.dataset.group === group) && (!term || el.dataset.name!.includes(term));
+      const ok = (group === 'All' || el.dataset.group === group) && (!term || el.dataset.text!.includes(term));
       el.classList.toggle('hidden', !ok);
       if (ok) n++;
     }
     empty.classList.toggle('hidden', n > 0);
+    count.textContent = `${n} command${n === 1 ? '' : 's'}${group !== 'All' ? ` in ${group}` : ''}`;
+    if (push) {
+      const u = new URL(location.href);
+      group === 'All' ? u.searchParams.delete('group') : u.searchParams.set('group', group);
+      term ? u.searchParams.set('q', term) : u.searchParams.delete('q');
+      history.replaceState(null, '', u);
+    }
   }
-  chips.forEach((c) => c.addEventListener('click', () => {
-    group = c.dataset.group!;
-    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
-    apply();
-  }));
-  q.addEventListener('input', apply);
+  const pick = (g: string) => {
+    group = chips.some((c) => c.dataset.group === g) ? g : 'All';
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.group === group)));
+  };
+  chips.forEach((c) => c.addEventListener('click', () => { pick(c.dataset.group!); apply(); }));
+  q.addEventListener('input', () => apply());
+  // Deep links: /commands/?group=Stream&q=x
+  const params = new URLSearchParams(location.search);
+  pick(params.get('group') ?? 'All');
+  q.value = params.get('q') ?? '';
+  apply(false);
 </script>

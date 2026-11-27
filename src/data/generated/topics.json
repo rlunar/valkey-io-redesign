@@ -1,0 +1,611 @@
+{
+ "groups": [
+  {
+   "title": "Introduction",
+   "sections": [
+    {
+     "title": "",
+     "topics": [
+      "introduction",
+      "quickstart",
+      "valkey-bundle",
+      "faq"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Developer Guide",
+   "sections": [
+    {
+     "title": "Core Concepts",
+     "topics": [
+      "data-types",
+      "pipelining",
+      "transactions",
+      "pubsub",
+      "notifications",
+      "keyspace"
+     ]
+    },
+    {
+     "title": "Application Patterns & Tutorials",
+     "topics": [
+      "lru-cache",
+      "client-side-caching",
+      "distlock",
+      "indexing",
+      "twitter-clone"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Extending Valkey",
+   "sections": [
+    {
+     "title": "Server-side scripting in Valkey",
+     "topics": [
+      "programmability",
+      "eval-intro",
+      "functions-intro",
+      "lua-api",
+      "ldb"
+     ]
+    },
+    {
+     "title": "Valkey modules API",
+     "topics": [
+      "modules-intro",
+      "modules-native-types",
+      "modules-blocking-ops",
+      "modules-api-ref"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Administration",
+   "sections": [
+    {
+     "title": "Core Management",
+     "topics": [
+      "installation",
+      "cli",
+      "server",
+      "valkey.conf",
+      "persistence",
+      "signals",
+      "clients",
+      "migration",
+      "releases",
+      "admin"
+     ]
+    },
+    {
+     "title": "Deployment Topology",
+     "topics": [
+      "replication",
+      "sentinel",
+      "sentinel-clients",
+      "cluster-tutorial",
+      "cluster-spec",
+      "atomic-slot-migration",
+      "forkless"
+     ]
+    },
+    {
+     "title": "Security",
+     "topics": [
+      "security",
+      "acl",
+      "tls"
+     ]
+    },
+    {
+     "title": "Platform Specific",
+     "topics": [
+      "arm",
+      "rdma"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Performance & Troubleshooting",
+   "sections": [
+    {
+     "title": "",
+     "topics": [
+      "problems",
+      "memory-optimization",
+      "hotkeys",
+      "latency-monitor",
+      "benchmark",
+      "performance-on-cpu",
+      "debugging",
+      "latency",
+      "mass-insertion"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Low-Level Internals",
+   "sections": [
+    {
+     "title": "",
+     "topics": [
+      "protocol",
+      "key-specs",
+      "command-tips",
+      "command-arguments"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "More topics",
+   "sections": [
+    {
+     "title": "",
+     "topics": [
+      "bitfields",
+      "bitmaps",
+      "bloomfilters",
+      "geospatial",
+      "hashes",
+      "history",
+      "hyperloglogs",
+      "large-object",
+      "large-object-configuration",
+      "large-object-getting-started",
+      "large-object-rdma",
+      "large-object-use-cases",
+      "ldap",
+      "lists",
+      "search",
+      "search-configurables",
+      "search-data-formats",
+      "search-expressions",
+      "search-monitoring",
+      "search-observables",
+      "search-query",
+      "sets",
+      "sorted-sets",
+      "streams-intro",
+      "strings",
+      "valkey-json"
+     ]
+    }
+   ]
+  }
+ ],
+ "topics": {
+  "arm": {
+   "slug": "arm",
+   "title": "ARM support",
+   "description": "Exploring Valkey on the ARM CPU Architecture"
+  },
+  "rdma": {
+   "slug": "rdma",
+   "title": "RDMA experimental support",
+   "description": "Valkey Over RDMA experimental support"
+  },
+  "acl": {
+   "slug": "acl",
+   "title": "ACL",
+   "description": "Valkey Access Control List"
+  },
+  "admin": {
+   "slug": "admin",
+   "title": "Administration",
+   "description": "Advice for configuring and managing Valkey in production"
+  },
+  "atomic-slot-migration": {
+   "slug": "atomic-slot-migration",
+   "title": "Atomic slot migration",
+   "description": "Overview of atomic slot migration"
+  },
+  "benchmark": {
+   "slug": "benchmark",
+   "title": "Benchmarking tool",
+   "description": "Using the valkey-benchmark utility on a Valkey server"
+  },
+  "bitfields": {
+   "slug": "bitfields",
+   "title": "Bitfields",
+   "description": "Introduction to Bitfields"
+  },
+  "bitmaps": {
+   "slug": "bitmaps",
+   "title": "Bitmaps",
+   "description": "Introduction to Bitmaps"
+  },
+  "bloomfilters": {
+   "slug": "bloomfilters",
+   "title": "Bloom Filters",
+   "description": "Introduction to Bloom Filters"
+  },
+  "cli": {
+   "slug": "cli",
+   "title": "CLI",
+   "description": "Valkey command line interface"
+  },
+  "client-side-caching": {
+   "slug": "client-side-caching",
+   "title": "Client-side caching",
+   "description": "Server-assisted, client-side caching in Valkey"
+  },
+  "clients": {
+   "slug": "clients",
+   "title": "Client handling",
+   "description": "How the Valkey server manages client connections"
+  },
+  "cluster-spec": {
+   "slug": "cluster-spec",
+   "title": "Cluster specification",
+   "description": "Detailed specification for Valkey cluster"
+  },
+  "cluster-tutorial": {
+   "slug": "cluster-tutorial",
+   "title": "Cluster tutorial",
+   "description": "Horizontal scaling with Valkey Cluster"
+  },
+  "command-arguments": {
+   "slug": "command-arguments",
+   "title": "Command arguments",
+   "description": "How Valkey commands expose their documentation programmatically"
+  },
+  "command-tips": {
+   "slug": "command-tips",
+   "title": "Command tips",
+   "description": "Get additional information about a command"
+  },
+  "data-types": {
+   "slug": "data-types",
+   "title": "Data types",
+   "description": "Overview of data types supported by Valkey"
+  },
+  "debugging": {
+   "slug": "debugging",
+   "title": "Debugging",
+   "description": "A guide to debugging Valkey server processes"
+  },
+  "distlock": {
+   "slug": "distlock",
+   "title": "Distributed Locks",
+   "description": "A distributed lock pattern with Valkey"
+  },
+  "eval-intro": {
+   "slug": "eval-intro",
+   "title": "Scripting with Lua",
+   "description": "Executing Lua in Valkey"
+  },
+  "faq": {
+   "slug": "faq",
+   "title": "FAQ",
+   "description": "Commonly asked questions when getting started with Valkey"
+  },
+  "forkless": {
+   "slug": "forkless",
+   "title": "Forkless operations",
+   "description": "Overview of forkless operations"
+  },
+  "functions-intro": {
+   "slug": "functions-intro",
+   "title": "Functions",
+   "description": "Scripting with functions stored on the server"
+  },
+  "geospatial": {
+   "slug": "geospatial",
+   "title": "Geospatial",
+   "description": "Introduction to the Valkey Geospatial data type"
+  },
+  "hashes": {
+   "slug": "hashes",
+   "title": "Hashes",
+   "description": "Introduction to Hashes"
+  },
+  "history": {
+   "slug": "history",
+   "title": "History",
+   "description": "How the Valkey project started"
+  },
+  "hotkeys": {
+   "slug": "hotkeys",
+   "title": "Hot key tracking",
+   "description": "Finding the most frequently accessed keys on a Valkey server"
+  },
+  "hyperloglogs": {
+   "slug": "hyperloglogs",
+   "title": "HyperLogLog",
+   "description": "HyperLogLog is a probabilistic data structure that estimates the cardinality of a set."
+  },
+  "indexing": {
+   "slug": "indexing",
+   "title": "Secondary indexing",
+   "description": "Building secondary indexes in Valkey"
+  },
+  "installation": {
+   "slug": "installation",
+   "title": "Installation",
+   "description": "Install Valkey on Linux, macOS, and Windows"
+  },
+  "introduction": {
+   "slug": "introduction",
+   "title": "Introduction",
+   "description": "Learn about the Valkey open source project"
+  },
+  "key-specs": {
+   "slug": "key-specs",
+   "title": "Command key specifications",
+   "description": "What are command key specification and how to use them in your client"
+  },
+  "keyspace": {
+   "slug": "keyspace",
+   "title": "Keyspace",
+   "description": "Managing keys in Valkey: Key expiration, scanning, altering and querying the key space"
+  },
+  "large-object-configuration": {
+   "slug": "large-object-configuration",
+   "title": "Valkey Large Object - Configuration and Monitoring",
+   "description": "Configuration parameters, ACL category, and INFO fields of the Valkey Large Object module"
+  },
+  "large-object-getting-started": {
+   "slug": "large-object-getting-started",
+   "title": "Valkey Large Object - Getting Started",
+   "description": "How to build, load, and try the Valkey Large Object module"
+  },
+  "large-object-rdma": {
+   "slug": "large-object-rdma",
+   "title": "Valkey Large Object - RDMA Transfers",
+   "description": "How RDMA transfers work in the Valkey Large Object module"
+  },
+  "large-object-use-cases": {
+   "slug": "large-object-use-cases",
+   "title": "Valkey Large Object - Use Cases and Examples",
+   "description": "Common use cases and worked examples for the Valkey Large Object module"
+  },
+  "large-object": {
+   "slug": "large-object",
+   "title": "Valkey Large Object - Overview",
+   "description": "Valkey Large Object Module Overview"
+  },
+  "latency-monitor": {
+   "slug": "latency-monitor",
+   "title": "Latency monitoring",
+   "description": "Discovering slow server events in Valkey"
+  },
+  "latency": {
+   "slug": "latency",
+   "title": "Diagnosing latency issues",
+   "description": "Finding the causes of slow responses"
+  },
+  "ldap": {
+   "slug": "ldap",
+   "title": "LDAP Authentication",
+   "description": "Introduction to LDAP / Active Directory Authentication"
+  },
+  "ldb": {
+   "slug": "ldb",
+   "title": "Debugging Lua scripts",
+   "description": "How to use the built-in Lua debugger"
+  },
+  "lists": {
+   "slug": "lists",
+   "title": "Lists",
+   "description": "Introduction to Lists"
+  },
+  "lru-cache": {
+   "slug": "lru-cache",
+   "title": "Key eviction",
+   "description": "Overview of Valkey key eviction policies (LRU, LFU, etc.)"
+  },
+  "lua-api": {
+   "slug": "lua-api",
+   "title": "Lua API reference",
+   "description": "Executing Lua in Valkey"
+  },
+  "mass-insertion": {
+   "slug": "mass-insertion",
+   "title": "Bulk loading",
+   "description": "Writing data in bulk using the RESP protocol"
+  },
+  "memory-optimization": {
+   "slug": "memory-optimization",
+   "title": "Memory optimization",
+   "description": "Strategies for optimizing memory usage in Valkey"
+  },
+  "migration": {
+   "slug": "migration",
+   "title": "Migration from Redis to Valkey",
+   "description": "How to migrate from Redis to Valkey and check Redis compatibility"
+  },
+  "modules-api-ref": {
+   "slug": "modules-api-ref",
+   "title": "Modules API reference",
+   "description": "Reference for the Valkey Modules API"
+  },
+  "modules-blocking-ops": {
+   "slug": "modules-blocking-ops",
+   "title": "Modules and blocking commands",
+   "description": "How to implement blocking commands in a Valkey module"
+  },
+  "modules-intro": {
+   "slug": "modules-intro",
+   "title": "Modules Introduction",
+   "description": "Introduction to writing Valkey modules"
+  },
+  "modules-native-types": {
+   "slug": "modules-native-types",
+   "title": "Modules API for native types",
+   "description": "How to use native types in a Valkey module"
+  },
+  "notifications": {
+   "slug": "notifications",
+   "title": "Keyspace notifications",
+   "description": "Monitor changes to Valkey keys and values in real time"
+  },
+  "performance-on-cpu": {
+   "slug": "performance-on-cpu",
+   "title": "CPU profiling",
+   "description": "Performance engineering guide for on-CPU profiling and tracing"
+  },
+  "persistence": {
+   "slug": "persistence",
+   "title": "Persistence",
+   "description": "How Valkey writes data to disk"
+  },
+  "pipelining": {
+   "slug": "pipelining",
+   "title": "Pipelining",
+   "description": "How to optimize round-trip times by batching Valkey commands"
+  },
+  "problems": {
+   "slug": "problems",
+   "title": "Troubleshooting Valkey",
+   "description": "Problems with Valkey? Start here."
+  },
+  "programmability": {
+   "slug": "programmability",
+   "title": "Programmability",
+   "description": "Extending Valkey with Lua and Valkey Functions"
+  },
+  "protocol": {
+   "slug": "protocol",
+   "title": "Serialization protocol specification",
+   "description": "Valkey's serialization protocol (RESP) is the wire protocol that clients implement"
+  },
+  "pubsub": {
+   "slug": "pubsub",
+   "title": "Pub/Sub",
+   "description": "How to use pub/sub channels in Valkey"
+  },
+  "quickstart": {
+   "slug": "quickstart",
+   "title": "Quick start guide",
+   "description": "Understand how to use basic Valkey data types"
+  },
+  "releases": {
+   "slug": "releases",
+   "title": "Releases and versioning schema",
+   "description": "How new versions of Valkey are released and supported"
+  },
+  "replication": {
+   "slug": "replication",
+   "title": "Replication",
+   "description": "How Valkey supports high availability and failover with replication"
+  },
+  "search-configurables": {
+   "slug": "search-configurables",
+   "title": "Valkey Search - Configuration",
+   "description": "Valkey Search Module Configurable Settings"
+  },
+  "search-data-formats": {
+   "slug": "search-data-formats",
+   "title": "Valkey Search - Data Formats",
+   "description": "Valkey Search Module Formats for Input Field Data"
+  },
+  "search-expressions": {
+   "slug": "search-expressions",
+   "title": "Valkey Search - Aggregation Expressions",
+   "description": "Valkey Search Module Aggregation Expression Language"
+  },
+  "search-monitoring": {
+   "slug": "search-monitoring",
+   "title": "Valkey Search - Metrics and configurations",
+   "description": "Valkey Search Module INFO SEARCH"
+  },
+  "search-observables": {
+   "slug": "search-observables",
+   "title": "Valkey Search - INFO SEARCH Metrics",
+   "description": "Valkey Search Module INFO SEARCH Metrics"
+  },
+  "search-query": {
+   "slug": "search-query",
+   "title": "Valkey Search - Queries",
+   "description": "Valkey Search Module Query Language Syntax, Semantics and Examples"
+  },
+  "search": {
+   "slug": "search",
+   "title": "Valkey Search - Overview",
+   "description": "Valkey Search Module Overview"
+  },
+  "security": {
+   "slug": "security",
+   "title": "Security",
+   "description": "Security model and features in Valkey"
+  },
+  "sentinel-clients": {
+   "slug": "sentinel-clients",
+   "title": "Sentinel client spec",
+   "description": "How to build clients for Valkey Sentinel"
+  },
+  "sentinel": {
+   "slug": "sentinel",
+   "title": "High availability with Valkey Sentinel",
+   "description": "High availability for non-clustered Valkey"
+  },
+  "server": {
+   "slug": "server",
+   "title": "The Valkey server",
+   "description": "Manual for valkey-server, the Valkey server program"
+  },
+  "sets": {
+   "slug": "sets",
+   "title": "Sets",
+   "description": "Introduction to Sets"
+  },
+  "signals": {
+   "slug": "signals",
+   "title": "Signal handling",
+   "description": "How Valkey handles common Unix signals"
+  },
+  "sorted-sets": {
+   "slug": "sorted-sets",
+   "title": "Sorted Sets",
+   "description": "Introduction to Sorted Sets"
+  },
+  "streams-intro": {
+   "slug": "streams-intro",
+   "title": "Streams",
+   "description": "Introduction to Streams"
+  },
+  "strings": {
+   "slug": "strings",
+   "title": "Strings",
+   "description": "Introduction to Strings"
+  },
+  "tls": {
+   "slug": "tls",
+   "title": "TLS",
+   "description": "Valkey TLS support"
+  },
+  "transactions": {
+   "slug": "transactions",
+   "title": "Transactions",
+   "description": "How transactions work in Valkey"
+  },
+  "twitter-clone": {
+   "slug": "twitter-clone",
+   "title": "Patterns example",
+   "description": "Learn several Valkey patterns by building a Twitter clone"
+  },
+  "valkey-bundle": {
+   "slug": "valkey-bundle",
+   "title": "Valkey Bundle Getting Started Guide",
+   "description": "How to get started with Valkey Bundle"
+  },
+  "valkey-json": {
+   "slug": "valkey-json",
+   "title": "Valkey JSON",
+   "description": "Introduction to Valkey JSON"
+  },
+  "valkey.conf": {
+   "slug": "valkey.conf",
+   "title": "Configuration",
+   "description": "Overview of valkey.conf, the Valkey configuration file"
+  }
+ }
+}

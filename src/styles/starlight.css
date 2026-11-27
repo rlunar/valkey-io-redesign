@@ -11,9 +11,19 @@
   --sl-color-accent-low: #1d1550;
   --sl-color-accent: #6983ff;
   --sl-color-accent-high: #c9d2ff;
+  /* Match the marketing pages' dark surfaces. */
+  --sl-color-black: #0e1117;
+  --sl-color-gray-6: #161b24;
+  --sl-color-gray-7: #12161e;
+  --sl-color-bg-nav: #161b24;
+  --sl-color-bg-sidebar: #12161e;
+  --sl-color-hairline: #273041;
 }
 .sl-markdown-content :is(h1, h2, h3) { letter-spacing: -0.02em; }
 .meta-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.5rem; padding: 0; list-style: none; }
 .meta-strip li { padding: 4px 10px; font-size: 0.78rem; font-weight: 600; border: 1px solid var(--sl-color-hairline); border-radius: 999px; color: var(--sl-color-gray-2); }
 .syntax { padding: 14px 18px; font-family: var(--mono); font-size: 1rem; color: #fff; background: #1a2026; border-radius: 10px; }
 .syntax b { color: #9fb0ff; }
+.doc-source { font-size: .8rem; color: var(--sl-color-gray-3); }
+.syntax { white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
+.sl-markdown-content img { max-width: 100%; height: auto; }

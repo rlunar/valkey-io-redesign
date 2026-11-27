@@ -1,0 +1,20 @@
+---
+// "Where to go next" grid following the docs page pattern from the unified-site plan:
+// overview, quick start, how-to, reference, concepts.
+interface Section { title: string; blurb: string; links: { label: string; href: string }[] }
+const { sections, heading = 'Documentation' } = Astro.props as { sections: Section[]; heading?: string };
+---
+<section class="block alt">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Docs</p><h2>{heading}</h2><p>Links go to the current docs site until the content is mounted here.</p></div>
+    <div class="docs-map">
+      {sections.map((s) => (
+        <div class="card">
+          <h3>{s.title}</h3>
+          <p>{s.blurb}</p>
+          <ul>{s.links.map((l) => <li><a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label} →</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import { authorOf, categorySlug, formatDate, type Post } from '../lib/blog';
+const { post, large = false } = Astro.props as { post: Post; large?: boolean };
+const { title, description, date, category, image, authors } = post.data;
+---
+<article class:list={['post-card', { large }]}>
+  <a href={`/blog/${post.id}/`} class="post-card-media" tabindex="-1" aria-hidden="true">
+    <img src={image ?? '/assets/media/featured/default.webp'} alt="" loading={large ? 'eager' : 'lazy'} />
+  </a>
+  <div class="post-card-body">
+    <a class="tag" href={`/blog/category/${categorySlug(category)}/`}>{category}</a>
+    <h3><a href={`/blog/${post.id}/`}>{title}</a></h3>
+    {description && <p>{description}</p>}
+    <p class="post-meta">{formatDate(date)} · {authors.map((a) => authorOf(a).name).join(', ')}</p>
+  </div>
+</article>

@@ -1,0 +1,24 @@
+# valkey.io mockup: S3 + CloudFront
+
+Private S3 bucket behind CloudFront. The site is public marketing content, so viewers are anonymous. The bucket is not public.
+
+## Security
+- Block Public Access (all four), TLS-only bucket policy, S3-managed encryption, versioning, 30-day noncurrent expiry, bucket retained on stack delete.
+- CloudFront reads S3 through origin access control. Methods: GET and HEAD. HTTP is rejected (HTTPS only).
+- AWS managed security headers policy. 403/404 map to `/404.html`.
+- A CloudFront Function maps `/dir/` to `/dir/index.html` (Astro directory output).
+- The publisher role can only write this bucket and invalidate this distribution. It is assumed with temporary credentials. No access keys.
+- Default `*.cloudfront.net` certificate means TLS 1.0 is accepted. Add a custom domain and ACM certificate, then set `minimum_protocol_version=TLS_V1_2_2021`.
+- Not included (add for production): access logs, WAF, alarms.
+
+## Use
+```sh
+cd .. && scripts/test_mockup.sh          # local test first
+cd infrastructure
+./scripts/publish_website.sh             # first run creates the stack, later runs publish
+```
+Needs `aws`, `gum`, `pnpm`, Node >= 22.23.4, Python 3.10+. Use non-production credentials. First deploy asks for confirmation; `AUTO_DEPLOY=true` and `PUBLISHER_PRINCIPAL_ARN=arn:aws:iam::<acct>:role/<role>` skip it. Region is fixed to us-east-1.
+
+Dry run without AWS: `PATH=$PWD/.venv/bin:$PATH CDK_DEFAULT_ACCOUNT=123456789012 npx cdk synth --strict`
+
+Adapted from `valkey.tv/infrastructure`.

@@ -1,0 +1,78 @@
+---
+// Multi-language code samples. Put one fenced code block per language in the
+// slot, in the same order as `labels`. Tabs sync across the page and remember
+// the reader's choice. Without JavaScript every block is shown, labelled.
+interface Props { labels: string[]; title?: string }
+const { labels, title } = Astro.props;
+---
+<div class="code-tabs" data-labels={labels.join('|')}>
+  {title && <p class="code-tabs-title">{title}</p>}
+  <div class="code-tabs-list" role="tablist" aria-label={title ?? 'Code samples'} hidden></div>
+  <div class="code-tabs-panels"><slot /></div>
+</div>
+
+<script>
+  const KEY = 'valkey-code-lang';
+  const groups = [...document.querySelectorAll<HTMLElement>('.code-tabs')];
+  const select = (label: string) => {
+    for (const g of groups) {
+      const buttons = [...g.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+      const match = buttons.find((b) => b.dataset.label === label);
+      if (!match) continue;
+      for (const b of buttons) {
+        const on = b === match;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !on;
+      }
+    }
+  };
+  groups.forEach((g, gi) => {
+    const labels = g.dataset.labels!.split('|');
+    const panels = [...g.querySelector('.code-tabs-panels')!.children] as HTMLElement[];
+    const list = g.querySelector<HTMLElement>('.code-tabs-list')!;
+    panels.forEach((panel, i) => {
+      const label = labels[i] ?? `Sample ${i + 1}`;
+      const id = `ct-${gi}-${i}`;
+      panel.id = id;
+      panel.setAttribute('role', 'tabpanel');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.role = 'tab';
+      b.textContent = label;
+      b.dataset.label = label;
+      b.setAttribute('aria-controls', id);
+      b.addEventListener('click', () => { select(label); localStorage.setItem(KEY, label); });
+      b.addEventListener('keydown', (e) => {
+        const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+        const n = tabs.indexOf(b) + (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0);
+        if (n !== tabs.indexOf(b) && tabs[(n + tabs.length) % tabs.length]) {
+          const t = tabs[(n + tabs.length) % tabs.length];
+          t.click(); t.focus();
+        }
+      });
+      list.append(b);
+    });
+    list.hidden = false;
+    g.classList.add('is-ready');
+  });
+  const first = groups[0]?.dataset.labels?.split('|')[0];
+  const saved = localStorage.getItem(KEY);
+  groups.forEach((g) => {
+    const labels = g.dataset.labels!.split('|');
+    const pick = saved && labels.includes(saved) ? saved : labels[0];
+    select(pick);
+  });
+  void first;
+</script>
+
+<style>
+  .code-tabs { margin: 1.75rem 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
+  .code-tabs-title { margin: 0; padding: 12px 18px 0; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .code-tabs-list { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px 0; border-bottom: 1px solid var(--line); }
+  .code-tabs-list :global(button) { padding: 8px 14px; font: inherit; font-size: .84rem; font-weight: 700; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+  .code-tabs-list :global(button[aria-selected='true']) { color: var(--accent-ink); border-bottom-color: var(--purple); }
+  .code-tabs-panels { padding: 0; }
+  .code-tabs-panels > :global(*) { margin: 0 !important; }
+  .code-tabs:not(.is-ready) .code-tabs-panels > :global(* + *) { border-top: 1px solid var(--line); }
+</style>

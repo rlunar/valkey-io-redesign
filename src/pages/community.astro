@@ -1,95 +1,124 @@
 ---
+// Port of https://valkey.io/community/ (templates/community-home.html in
+// valkey-io.github.io). Same content, markup and styles; new site header/footer.
+import fs from 'node:fs';
+import path from 'node:path';
+import { parse } from 'yaml';
+import { imageSize } from 'image-size';
 import Page from '../layouts/Page.astro';
-import { events } from '../data/site';
-const people = ['AB', 'CD', 'EF', 'GH', 'IJ', 'KL', 'MN', 'OP', 'QR', 'ST'];
+import community from '../data/legacy/community.json';
+import '../styles/community.scss';
+import '../styles/community-dark.scss';
+
+type Participant = { name?: string; image?: { path?: string; strip?: string; alt?: string } };
+const participantsFile = path.resolve('src/data/legacy/participants.yml');
+const participants = (parse(fs.readFileSync(participantsFile, 'utf8')) as Participant[])
+  .filter((p) => p.name && p.image?.path)
+  .sort((a, b) => a.name!.localeCompare(b.name!));
+
+// Same rule as macros/community.html: height = 210 / aspect ratio, clamped 22-44px.
+function logoHeight(src: string): number {
+  try {
+    const { width, height } = imageSize(fs.readFileSync(path.resolve('public' + src)));
+    if (!width || !height) return 24;
+    return Math.min(44, Math.max(22, Math.round(210 / (width / height))));
+  } catch {
+    return 24;
+  }
+}
+const logos = participants.map((p) => {
+  const src = p.image!.strip ?? p.image!.path!;
+  return { name: p.name!, src, alt: p.image!.alt ?? `${p.name} logo`, height: logoHeight(src) };
+});
+
+const { hero, connect, photos, cards } = community;
+const external = (url: string) => url.startsWith('http');
 ---
-<Page title="Community | Valkey" current="/community/">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Community</p>
-        <h1>Built in the open,<br /><em>by people like you.</em></h1>
-        <p class="lead">Valkey is community-governed. Ask a question, fix a typo, review a PR or give a talk. Every contribution counts.</p>
-        <div class="actions"><a class="btn btn-primary" href="#ways">Find your way in</a><a class="btn btn-ghost" href="https://github.com/valkey-io/valkey">GitHub</a></div>
+<Page title="Community | Valkey" current="/community/" description="Join the Valkey community: contribute code, docs, and content, speak at events, and connect with other Valkey users.">
+  <div class="legacy-community">
+    <section class="community-logo-band">
+      <div class="community-logo-band-inner">
+        <div class="community-logo-band-head">
+          <a class="community-home-kicker" href="/participants/">Valkey participants</a>
+          <button class="community-logo-pause" type="button" id="communityLogoPause" aria-pressed="false" aria-label="Pause the scrolling participant logos">Pause</button>
+        </div>
+        <div class="community-logo-row" role="group" aria-label="Valkey participant organizations">
+          <div class="community-logo-track" id="communityLogoTrack">
+            {[false, true].map((duplicate) => (
+              <div class="community-logo-set" aria-hidden={duplicate ? 'true' : undefined}>
+                {logos.map((l) => (
+                  <span class="community-logo-cell" title={l.name} style={`--logo-height: ${l.height}px`}>
+                    <img src={l.src} alt={duplicate ? '' : l.alt} loading="eager" decoding="async" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-      <div class="terminal">
-        <div class="terminal-bar"><i></i><i></i><i></i></div>
-<pre><span class="c"># your first contribution</span>
-<span class="p">$</span> git clone valkey-io/valkey
-<span class="p">$</span> git checkout -b my-first-pr
-<span class="p">$</span> git commit -s -m "docs: fix typo"
-<span class="o">Signed-off-by: you</span></pre>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="block">
-    <div class="wrap">
-      <div class="stats" aria-label="Community numbers (placeholders)">
-        <div><strong>000+</strong><span>contributors</span></div>
-        <div><strong>00</strong><span>companies</span></div>
-        <div><strong>00k</strong><span>GitHub stars</span></div>
-        <div><strong>000+</strong><span>repositories and clients</span></div>
+    <section class="community-home-hero" style={`background-image: linear-gradient(90deg, rgba(42, 29, 116, 0.78), rgba(71, 70, 183, 0.66), rgba(83, 105, 255, 0.58)), url('${hero.image}');`}>
+      <div class="community-home-hero-copy">
+        <h1>{hero.title}</h1>
+        <p>{hero.subtitle}</p>
       </div>
-      <span class="mockflag">Placeholder numbers. Wire to the GitHub API at build time.</span>
-    </div>
-  </section>
+    </section>
 
-  <section class="block alt" id="ways">
-    <div class="wrap">
-      <div class="section-head"><p class="kicker">Get involved</p><h2>Pick what fits your time</h2></div>
-      <div class="grid g3">
-        <a class="card" href="https://github.com/valkey-io/valkey/issues"><div class="icon">☺</div><h3>Ask and answer</h3><p>Join GitHub Discussions and Slack. Help someone get unstuck.</p><span class="more">Join the conversation →</span></a>
-        <a class="card" href="https://github.com/valkey-io/valkey/labels/good%20first%20issue"><div class="icon">⌥</div><h3>Good first issues</h3><p>Small, well-scoped tasks across the core, clients and docs.</p><span class="more">Browse issues →</span></a>
-        <a class="card" href="/topics/"><div class="icon">✎</div><h3>Improve the docs</h3><p>Docs live next to the code. Edit any page from the “Edit” link.</p><span class="more">Contributing guide →</span></a>
-        <a class="card" href="/blog/"><div class="icon">✍</div><h3>Write a post</h3><p>Share how you run Valkey. Posts are reviewed in the open.</p><span class="more">Submit a post →</span></a>
-        <a class="card" href="#events"><div class="icon">☆</div><h3>Speak or host</h3><p>Give a talk, run a meetup, or join the monthly call.</p><span class="more">See events →</span></a>
-        <a class="card" href="#governance"><div class="icon">⚖</div><h3>Help govern</h3><p>Follow the Technical Steering Committee and the RFC process.</p><span class="more">How decisions are made →</span></a>
+    <div class="community-home-canvas">
+      <section class="community-home-connect">
+        <div>
+          <h2>{connect.title}</h2>
+          <p>{connect.description}</p>
+        </div>
+        <div class="community-home-connect-actions">
+          {connect.links.map((link) => (
+            <a href={link.url} class="community-home-btn" target={external(link.url) ? '_blank' : undefined} rel={external(link.url) ? 'noopener' : undefined}>{link.text}</a>
+          ))}
+        </div>
+      </section>
+
+      <section class="community-home-photos" aria-label="Community in action">
+        <div class="community-home-section-head">
+          <h2 class="community-home-kicker">Community in action</h2>
+          <div class="community-home-carousel-controls">
+            <button class="community-home-carousel-button" id="communityPhotoPrev" type="button" aria-label="Previous community photos">&lsaquo;</button>
+            <span class="community-home-carousel-status" id="communityPhotoStatus" aria-live="polite"></span>
+            <button class="community-home-carousel-button" id="communityPhotoNext" type="button" aria-label="Next community photos">&rsaquo;</button>
+          </div>
+        </div>
+        <div class="community-home-photo-viewport">
+          <div class="community-home-photo-track" id="communityPhotoTrack">
+            {photos.map((photo, i) => (
+              <figure>
+                <img src={photo.src} alt={photo.alt} decoding="async" loading={i > 2 ? 'lazy' : undefined} style={'position' in photo ? `object-position: ${photo.position};` : undefined} />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="community-section community-section-home">
+      <div class="community-header">
+        <h2 id="ways-to-contribute">Ways to contribute</h2>
+        <p>Pick the path that matches how you want to help.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="events">
-    <div class="wrap">
-      <div class="section-head"><p class="kicker">Events</p><h2>Upcoming</h2></div>
-      <ul class="rows">
-        {events.map((e) => (
-          <li><div class="date">{e.m}<b>{e.d}</b></div><div><h3>{e.t}</h3><p>{e.p}</p></div><a class="end" href="#events">Details →</a></li>
+      <div class="community-card-grid community-card-grid-centered">
+        {cards.map((card) => (
+          <div class="community-card">
+            <img src={`/img/${card.icon}`} alt="" class="community-card-icon" />
+            <h3>{card.title}</h3>
+            <p>{card.description}</p>
+            <div class="community-card-actions">
+              {card.links.map((link) => (
+                <a href={link.url} class="btn" target={external(link.url) ? '_blank' : undefined} rel={external(link.url) ? 'noopener' : undefined}>{link.text}</a>
+              ))}
+            </div>
+          </div>
         ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="block alt">
-    <div class="wrap">
-      <div class="section-head"><p class="kicker">Contributors</p><h2>Thank you</h2><p>Avatars would come from the GitHub contributors API.</p></div>
-      <div class="avatars">{people.map((p) => <span class="avatar">{p}</span>)}</div>
-    </div>
-  </section>
-
-  <section class="block" id="governance">
-    <div class="wrap">
-      <div class="section-head"><p class="kicker">Governance</p><h2>Open and vendor-neutral</h2></div>
-      <div class="grid g3">
-        <div class="card"><h3>Technical Steering Committee</h3><p>Maintainers from several organizations set technical direction.</p></div>
-        <div class="card"><h3>RFC process</h3><p>Large changes start as a public design document.</p></div>
-        <div class="card"><h3>Code of Conduct</h3><p>Be kind and constructive. Reports go to a private contact.</p></div>
       </div>
     </div>
-  </section>
-
-  <section class="block alt">
-    <div class="wrap">
-      <div class="section-head"><p class="kicker">Planet Valkey</p><h2>From around the community</h2><p>Aggregated posts from <a href="https://planet.valkey.io">planet.valkey.io</a> (rendered from its Atom feed).</p></div>
-      <ul class="rows">
-        <li><div><h3>Example community post title</h3><p>Author · placeholder</p></div><a class="end" href="https://planet.valkey.io">Read →</a></li>
-        <li><div><h3>Another example community post</h3><p>Author · placeholder</p></div><a class="end" href="https://planet.valkey.io">Read →</a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div class="wrap"><h2>Say hello</h2><p>Introduce yourself on Slack or open a discussion. We reply.</p>
-      <div class="actions"><a class="btn btn-primary" href="https://github.com/valkey-io/valkey/discussions">Start a discussion</a></div></div>
-  </section>
+  </div>
+  <script is:inline src="/assets/js/community.js" defer></script>
 </Page>

@@ -1,0 +1,71 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import Page from '../layouts/Page.astro';
+import CodeTabs from '../components/CodeTabs.astro';
+import ProjectHero from '../components/project/ProjectHero.astro';
+import DocsMap from '../components/project/DocsMap.astro';
+
+const D = 'https://valkey-admin.valkey.io';
+const features = [
+  ['Dashboard', 'Live memory, CPU, clients, hit ratio and command throughput.', `${D}/features/dashboard/`],
+  ['Key browser', 'Search, inspect and edit keys of every type, including Streams and JSON.', `${D}/features/key-browser/`],
+  ['Send command', 'Run commands with formatted replies and history.', `${D}/features/send-command/`],
+  ['Cluster topology', 'Shards, primaries and replicas on one map, with per-node metrics.', `${D}/features/cluster-topology/`],
+  ['Activity', 'Hot keys and command logs (slow commands, large requests and replies) across the cluster.', `${D}/features/activity/`],
+];
+---
+<Page title="Valkey Admin | Valkey" current="/projects/" description="Valkey Admin: a web and desktop UI to monitor and manage Valkey clusters and standalone servers.">
+  <ProjectHero
+    eyebrow="Tooling"
+    title="Valkey Admin"
+    accent="See your cluster."
+    lead="A web and desktop tool to monitor, browse and manage Valkey clusters and standalone servers."
+    badges={['v1.3.0', 'macOS', 'Linux', 'Docker', 'Kubernetes', 'ElastiCache']}
+    primary={{ label: 'Get started', href: `${D}/introduction/` }}
+    secondary={{ label: 'Releases', href: 'https://github.com/valkey-io/valkey-admin/releases' }}
+    domain="valkey-admin.valkey.io"
+    repo="valkey-io/valkey-admin"
+  >
+    <div class="mock-screen" aria-label="Illustration of the Valkey Admin dashboard">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="body">
+        <nav><b>Dashboard</b><span>Key browser</span><span>Send command</span><span>Topology</span><span>Activity</span></nav>
+        <div class="tiles">
+          <div class="tile"><strong>412k</strong>ops/sec</div>
+          <div class="tile"><strong>98.7%</strong>hit ratio</div>
+          <div class="tile"><strong>6.2 GB</strong>used memory</div>
+          <div class="tile"><strong>1,284</strong>clients</div>
+          <div class="spark"></div>
+        </div>
+      </div>
+    </div>
+  </ProjectHero>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Install</p><h2>Run it where your servers are</h2></div>
+      <CodeTabs labels={['macOS', 'Docker', 'Kubernetes']} title="Install">
+        <Code lang="bash" code="brew install --cask valkey-admin" />
+        <Code lang="bash" code={`# Bind to localhost; Valkey Admin can run commands on your servers.\ndocker run -d --name valkey-admin -p 127.0.0.1:8080:8080 ghcr.io/valkey-io/valkey-admin:1.3.0`} />
+        <Code lang="bash" code={`# Sidecar deployment for cluster-scale collection\n# See the Kubernetes guide for the manifest\nkubectl apply -f valkey-admin.yaml`} />
+      </CodeTabs>
+      <p class="mockflag">Docker image from the Valkey Admin docs; the 127.0.0.1 prefix keeps the UI local. The Kubernetes manifest name is a placeholder.</p>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Features</p><h2>Everything in one window</h2><p>Command logs need Valkey 8.1+. Hot slots need Valkey 8.0+ with <code>cluster-slot-stats-enabled yes</code>.</p></div>
+      <div class="grid g3">{features.map(([t, d, h]) => <a class="card" href={h} target="_blank" rel="noopener"><h3>{t}</h3><p>{d}</p><span class="more">Learn more →</span></a>)}</div>
+    </div>
+  </section>
+
+  <DocsMap
+    sections={[
+      { title: 'Get started', blurb: 'What it is and how to connect.', links: [{ label: 'Introduction', href: `${D}/introduction/` }, { label: 'Connections', href: `${D}/configuration/shared/` }] },
+      { title: 'Deploy', blurb: 'Pick a runtime.', links: [{ label: 'Desktop', href: `${D}/deployment/desktop/` }, { label: 'Docker', href: `${D}/deployment/docker/` }, { label: 'Kubernetes', href: `${D}/deployment/kubernetes/` }] },
+      { title: 'Use', blurb: 'Feature guides.', links: [{ label: 'Dashboard', href: `${D}/features/dashboard/` }, { label: 'Key browser', href: `${D}/features/key-browser/` }] },
+      { title: 'Cloud', blurb: 'Managed Valkey.', links: [{ label: 'AWS ElastiCache', href: `${D}/deployment/aws-elasticache/` }] },
+    ]}
+  />
+</Page>

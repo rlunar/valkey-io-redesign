@@ -1,2 +1,6 @@
 minimumReleaseAgeExclude:
   - '@astrojs/starlight@0.43.2'
+
+# @parcel/watcher is an optional native dep of sass, used only by `sass --watch`.
+allowBuilds:
+  '@parcel/watcher': false

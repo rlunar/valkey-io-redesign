@@ -1,0 +1,50 @@
+---
+import Page from '../layouts/Page.astro';
+
+const groups = [
+  { kicker: 'Clients', items: [
+    ['Valkey GLIDE', 'Official multi-language client with a Rust core.', '/glide/', 'glide.valkey.io'],
+    ['Spring Data Valkey', 'Spring Data module and Boot starter.', '/spring/', 'spring.valkey.io'],
+    ['valkey-py, valkey-go, valkey-java, iovalkey, valkey-swift, libvalkey', 'Language-native clients.', '/#clients', ''],
+  ] },
+  { kicker: 'Tools', items: [
+    ['Valkey Admin', 'Web and desktop UI for clusters and standalone servers.', '/valkey-admin/', 'valkey-admin.valkey.io'],
+    ['Valkey Operator and Helm', 'Run Valkey on Kubernetes.', '/projects/', ''],
+    ['Valkey Bundle', 'Valkey with Search, JSON, Bloom and LDAP in one image.', '/projects/', ''],
+  ] },
+  { kicker: 'Modules', items: [
+    ['Valkey Search', 'Vector and full-text search.', '/topics/', ''],
+    ['Valkey JSON', 'Native JSON documents.', '/topics/', ''],
+    ['Valkey Bloom', 'Bloom filters.', '/topics/', ''],
+  ] },
+  { kicker: 'Community', items: [
+    ['Planet Valkey', 'Valkey posts from 39 feeds.', '/planet/', 'planet.valkey.io'],
+    ['Valkey RFCs', 'Design proposals for large changes.', 'https://github.com/valkey-io/valkey-rfc', ''],
+    ['Blog', 'Releases, deep dives and how-tos.', '/blog/', ''],
+  ] },
+];
+---
+<Page title="Projects | Valkey" current="/projects/" description="Every Valkey project in one place: clients, tools, modules and community sites.">
+  <section class="hero compact">
+    <div class="wrap"><div>
+      <p class="eyebrow">Ecosystem</p>
+      <h1>Projects</h1>
+      <p class="lead">Clients, tools, modules and community sites, under one roof. Sites that live on their own subdomain today are marked.</p>
+    </div></div>
+  </section>
+  {groups.map((g, i) => (
+    <section class:list={['block', { alt: i % 2 === 1 }]}>
+      <div class="wrap">
+        <div class="section-head"><p class="kicker">{g.kicker}</p></div>
+        <div class="grid g3">
+          {g.items.map(([t, d, h, dom]) => (
+            <a class="card" href={h}>
+              {dom && <span class="tag">{dom}</span>}
+              <h3>{t}</h3><p>{d}</p><span class="more">Open →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</Page>

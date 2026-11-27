@@ -1,6 +1,10 @@
 ---
 import Page from '../layouts/Page.astro';
-import { clients, posts } from '../data/site';
+import { clients } from '../data/site';
+import PostCard from '../components/PostCard.astro';
+import SiteSearch from '../components/SiteSearch.astro';
+import { getPosts } from '../lib/blog';
+const posts = (await getPosts()).slice(0, 3);
 ---
 <Page title="Valkey: open source, high-performance key/value datastore">
   <section class="hero">
@@ -33,15 +37,10 @@ import { clients, posts } from '../data/site';
       <div class="section-head">
         <p class="kicker">Find anything</p>
         <h2>Search commands, topics and posts as you type</h2>
-        <p>One search across the site. Planned: Valkey Search behind a Rust API for search-ahead.</p>
+        <p>One search across commands, topics, blog posts and project pages. Later the same box will query Valkey Search through a Rust API.</p>
       </div>
-      <div class="searchbox"><input type="search" placeholder="Try “expire a key”, “SET”, “cluster failover”" aria-label="Search (mockup)" /></div>
-      <ul class="suggest" aria-label="Example suggestions" style="max-width:640px">
-        <li><code>SET</code><span>Set a string value, with optional expiry</span><small>Command</small></li>
-        <li><code>EXPIRE</code><span>Set a timeout on a key</span><small>Command</small></li>
-        <li><span><strong>Keys and expiry</strong> · how TTLs and eviction work</span><small>Topic</small></li>
-      </ul>
-      <span class="mockflag">Static mockup: typing does nothing yet.</span>
+      <SiteSearch variant="inline" placeholder="Try “expire”, “SET”, “cluster failover”, “bloom”" />
+      <span class="mockflag">Runs in your browser on a build-time index. Press <kbd>/</kbd> or <kbd>Ctrl K</kbd> on any page.</span>
     </div>
   </section>
 
@@ -92,7 +91,7 @@ src/valkey-server</pre></div>
         <p>Official and community clients, with one guide per language.</p>
       </div>
       <div class="grid g4">
-        {clients.map((c) => <a class="card" href="/topics/"><h3>{c}</h3><span class="more">Guide →</span></a>)}
+        {clients.map((c) => <a class="card" href={c.startsWith('Valkey GLIDE') ? '/glide/' : c.startsWith('Spring') ? '/spring/' : '/projects/'}><h3>{c}</h3><span class="more">Guide →</span></a>)}
       </div>
     </div>
   </section>
@@ -118,9 +117,9 @@ GET /api/index.json
 
   <section class="block alt">
     <div class="wrap">
-      <div class="section-head"><p class="kicker">Latest</p><h2>From the blog</h2></div>
+      <div class="section-head"><p class="kicker">Latest</p><h2>From the blog</h2><p><a href="/blog/">All posts →</a></p></div>
       <div class="grid g3">
-        {posts.map((p) => <a class="card" href="/blog/"><span class="tag">{p.d}</span><h3>{p.t}</h3><p>{p.p}</p></a>)}
+        {posts.map((p) => <PostCard post={p} />)}
       </div>
     </div>
   </section>
