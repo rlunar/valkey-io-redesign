@@ -12,7 +12,7 @@ import path from 'node:path';
 const [base = 'http://127.0.0.1:4399', ...argPaths] = process.argv.slice(2);
 const PAGES = argPaths.length ? argPaths : [
   '/', '/get-started/', '/get-started/run-valkey/', '/get-started/connect/', '/tutorials/', '/tutorials/job-queue/', '/cli/', '/glossary/', '/use-cases/', '/use-cases/queues/', '/es/', '/zh-cn/', '/de/get-started/', '/commands/', '/commands/set/',
-  '/topics/', '/topics/persistence/', '/blog/', '/blog/connect-to-valkey-with-glide/', '/community/', '/clients/', '/integrations/',
+  '/topics/', '/topics/persistence/', '/commands/get/', '/404.html', '/blog/', '/blog/connect-to-valkey-with-glide/', '/community/', '/clients/', '/integrations/',
   '/download/', '/download/releases/v9-0-1/', '/events/', '/glide/', '/planet/', '/landing/', '/participants/',
   '/leadership/', '/performance/', '/try-valkey/', '/code_of_conduct/', '/brand/', '/tldr/', '/authors/kyledvs/',
 ];

@@ -1,0 +1,19 @@
+---
+// Served by CloudFront for unknown URLs (infrastructure/website_stack.py). A normal site page,
+// so it has the same chrome as every other page.
+import Page from '../layouts/Page.astro';
+import SimpleHero from '../components/site/SimpleHero.astro';
+---
+<Page title="Page not found | Valkey" description="This page does not exist.">
+  <SimpleHero eyebrow="404" title="Page not found" lead="Check the URL, or use the search bar above (press / or Ctrl K)." />
+  <section class="block">
+    <div class="wrap">
+      <div class="grid g3">
+        <a class="card" href="/get-started/"><h3>Get started</h3><p>Run Valkey and try your first commands.</p></a>
+        <a class="card" href="/commands/"><h3>Commands</h3><p>Every command, with syntax and examples.</p></a>
+        <a class="card" href="/topics/"><h3>Topics</h3><p>Concepts, data types and administration.</p></a>
+      </div>
+      <p class="mockflag"><a href="/landing/">Browse every page</a></p>
+    </div>
+  </section>
+</Page>

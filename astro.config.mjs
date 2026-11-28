@@ -52,15 +52,17 @@ export default defineConfig({
       title: 'Valkey',
       favicon: '/img/favicon/favicon-32x32.png',
       description: 'Valkey documentation: commands and topics.',
-      disable404Route: false,
+      // /404.html is a normal site page (src/pages/404.astro), not Starlight's.
+      disable404Route: true,
       // Site-wide search-ahead (src/components/SiteSearch.astro) replaces Pagefind.
       pagefind: false,
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/valkey-io/valkey' }],
       customCss: ['./src/styles/tokens.css', './src/styles/starlight.css'],
+      // Docs pages share the site chrome (banner, header, hero, footer): see StarPageFrame.astro.
       components: {
-        Header: './src/components/StarHeader.astro',
+        PageFrame: './src/components/StarPageFrame.astro',
+        TwoColumnContent: './src/components/StarTwoColumn.astro',
         PageTitle: './src/components/StarPageTitle.astro',
-        Sidebar: './src/components/StarSidebar.astro',
       },
       sidebar: [topicSidebar, commandSidebar],
       routeMiddleware: './src/routeData.ts',

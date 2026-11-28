@@ -1,11 +1,9 @@
 ---
 // "The Linux Foundation Projects" bar above the header, as on opensearch.org
 // and other LF project sites. Artwork: public/img/lf/ (see its README).
-// `fixed`: inside Starlight's fixed header (docs pages); otherwise a normal
-// block above the sticky site header that scrolls away.
-const { fixed = false } = Astro.props as { fixed?: boolean };
+// A normal block above the sticky site header; it scrolls away.
 ---
-<div class:list={['lf-banner', { 'lf-banner-fixed': fixed }]}>
+<div class="lf-banner">
   <div class="lf-banner-inner">
     <a href="https://www.linuxfoundation.org/projects" rel="noopener" target="_blank">
       <img src="/img/lf/lfprojects-banner.svg" alt="The Linux Foundation Projects" width="256" height="14" />
@@ -19,7 +17,5 @@ const { fixed = false } = Astro.props as { fixed?: boolean };
   .lf-banner a { display: inline-flex; align-items: center; height: 100%; border-radius: 2px; }
   .lf-banner a:focus-visible { outline: 2px solid #0094ff; outline-offset: 2px; }
   .lf-banner img { display: block; width: auto; height: 13px; }
-  .lf-banner-fixed { position: absolute; inset: 0 0 auto 0; }
-  .lf-banner-fixed .lf-banner-inner { max-width: none; padding: 0 var(--sl-nav-pad-x, 1rem); }
   @media (max-width: 560px) { :root { --lf-banner-h: 24px; } .lf-banner img { height: 11px; } .lf-banner-inner { padding: 0 16px; } }
 </style>

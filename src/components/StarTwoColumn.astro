@@ -1,0 +1,8 @@
+---
+// Article column plus "On this page" on wide screens (replaces Starlight's fixed right sidebar).
+const hasToc = Boolean(Astro.locals.starlightRoute.toc);
+---
+<div class:list={['doc-cols', { 'has-toc': hasToc }]}>
+  <div class="doc-article"><slot /></div>
+  {hasToc && <aside class="doc-toc print:hidden"><div class="doc-toc-inner"><slot name="right-sidebar" /></div></aside>}
+</div>

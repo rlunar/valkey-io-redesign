@@ -1,0 +1,48 @@
+---
+// Page shell for every Starlight docs page (commands and topics). It replaces Starlight's fixed
+// header/sidebar frame with the same chrome as every other page on the site: LF banner, site
+// header, purple hero band, centred column, footer. The docs index sits in a left column.
+import '../styles/site.css';
+import LfBanner from './LfBanner.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import commandData from '../data/generated/commands.json';
+
+const route = Astro.locals.starlightRoute;
+const { id, data } = route.entry;
+const isCommand = id.startsWith('commands/');
+const isTopic = id.startsWith('topics/');
+const section = isCommand ? { label: 'Commands', href: '/commands/' } : isTopic ? { label: 'Topics', href: '/topics/' } : { label: 'Docs', href: '/' };
+const group = isCommand ? commandData.commands.find((c) => c.slug === id.slice('commands/'.length))?.group : undefined;
+---
+<LfBanner />
+<SiteHeader current={section.href} />
+<section class="hero compact doc-hero">
+  <div class="wrap"><div>
+    <p class="eyebrow"><a href={section.href}>{section.label}</a>{group && <span class="crumb-group"> › {group}</span>}</p>
+    <h1 id="_top">{data.title}</h1>
+    {data.description && <p class="lead">{data.description}</p>}
+  </div></div>
+</section>
+<div class="wrap doc-layout">
+  {route.hasSidebar && (
+    <nav class="doc-index" aria-label={`${section.label} index`}>
+      <details open>
+        <summary>Browse {section.label.toLowerCase()}</summary>
+        <div class="doc-index-body"><slot name="sidebar" /></div>
+      </details>
+    </nav>
+  )}
+  <div class="doc-main"><slot /></div>
+</div>
+<SiteFooter />
+<script>
+  // Index is always open on wide screens; on phones it is a collapsed "Browse" disclosure.
+  const details = document.querySelector<HTMLDetailsElement>('.doc-index details');
+  if (details) {
+    const wide = matchMedia('(min-width: 901px)');
+    const sync = () => { details.open = wide.matches; };
+    sync();
+    wide.addEventListener('change', sync);
+  }
+</script>

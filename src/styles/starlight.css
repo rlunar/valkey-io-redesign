@@ -34,12 +34,50 @@
 .since-badge .since-version { font-weight: 700; color: var(--sl-color-white); }
 .since-badge .since-new { padding: 1px 8px; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--sl-color-accent); border-radius: 999px; }
 
-/* Linux Foundation Projects bar (src/components/LfBanner.astro) inside the
-   fixed Starlight header: grow the nav height by the bar so the sidebar,
-   table of contents and content offsets still line up. */
-:root { --sl-nav-height: calc(3.5rem + var(--lf-banner-h, 28px)); }
-@media (min-width: 50em) { :root { --sl-nav-height: calc(4rem + var(--lf-banner-h, 28px)); } }
-.page > header.header { padding-top: calc(var(--sl-nav-pad-y) + var(--lf-banner-h, 28px)); }
-/* Starlight's mobile menu button centres itself on --sl-nav-height; centre it
-   on the header row below the banner instead. */
-.sl-menu-button { top: calc(var(--lf-banner-h, 28px) + (var(--sl-nav-height) - var(--lf-banner-h, 28px) - var(--sl-menu-button-size)) / 2) !important; }
+/* ---- Docs pages use the same chrome as every other page (see StarPageFrame.astro) ----
+   The site header is sticky and 72px (60px on phones), so Starlight's offsets follow that. */
+:root { --sl-nav-height: 4.5rem; --sl-mobile-toc-height: 0rem; --sl-content-width: 100%; --sl-content-pad-x: 0rem; }
+@media (max-width: 900px) { :root { --sl-nav-height: 3.75rem; } }
+/* Starlight's phone TOC bar is fixed under its own header; "On this page" shows on wide screens only. */
+mobile-starlight-toc { display: none; }
+
+.doc-hero .eyebrow a { color: inherit; text-decoration: none; }
+.doc-hero .eyebrow a:hover { text-decoration: underline; }
+.doc-hero h1 { overflow-wrap: anywhere; }
+.doc-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; padding-block: 40px 80px; }
+.doc-main { min-width: 0; }
+
+/* index (left column) */
+.doc-index { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; padding: 10px 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); scrollbar-width: thin; }
+.doc-index > details > summary { display: none; padding: 8px 10px; font-weight: 700; color: var(--ink); cursor: pointer; list-style: none; }
+.doc-index > details > summary::-webkit-details-marker { display: none; }
+.doc-index-body { padding: 4px 6px; }
+
+/* article card + "On this page" */
+.doc-cols { display: block; }
+.doc-layout .doc-article > main { padding: 32px 36px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.doc-article .content-panel:first-child { padding: 0; border: 0; }
+.doc-article .content-panel:first-child .sl-container > * + * { margin-top: 0; }
+.doc-article .content-panel + .content-panel { border-top: 0; padding-top: 0; }
+.doc-article .content-panel { padding-inline: 0; }
+.doc-article .sl-container { max-width: none; }
+.vk-cli-tip { margin: 0 0 1.25rem; padding: .75rem 1rem; font-size: .9rem; border: 1px solid var(--line); border-left: 4px solid var(--purple); border-radius: .5rem; }
+.vk-cli-tip a { color: var(--link); font-weight: 600; }
+.sl-markdown-content a:not([class]) { color: var(--link); }
+.doc-toc { display: none; }
+@media (min-width: 1100px) {
+  .doc-cols.has-toc { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 28px; align-items: start; }
+  .doc-toc { display: block; }
+  .doc-toc-inner { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; padding-left: 4px; scrollbar-width: none; }
+}
+@media (max-width: 900px) {
+  .doc-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 24px 56px; }
+  .doc-index { position: static; max-height: none; }
+  .doc-index > details > summary { display: block; }
+  .doc-index > details[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  .doc-index-body { max-height: 60vh; overflow-y: auto; }
+  .doc-layout .doc-article > main { padding: 22px 18px; }
+}
+
+/* Starlight sets body line-height 1.75 for reading text; the shared chrome keeps the site's own metrics. */
+.lf-banner, .site-header, .hero, .site-footer { line-height: normal; }
