@@ -1,0 +1,49 @@
+{
+  "data-structures": [
+    "string",
+    "hash",
+    "list",
+    "set",
+    "sorted-set",
+    "stream",
+    "bitmap",
+    "hyperloglog",
+    "geo",
+    "json",
+    "bloom-filter",
+    "vector",
+    "expiry"
+  ],
+  "use-cases": [
+    "cache",
+    "session-store",
+    "leaderboard",
+    "rate-limiter",
+    "queue",
+    "pub-sub",
+    "search",
+    "ai-cache"
+  ],
+  "infrastructure": [
+    "cluster",
+    "replica",
+    "shard",
+    "failover",
+    "persistence",
+    "tls",
+    "acl",
+    "latency",
+    "throughput",
+    "memory",
+    "monitoring"
+  ],
+  "community": [
+    "contributor",
+    "tsc",
+    "release",
+    "rfc",
+    "security",
+    "docs",
+    "client-library"
+  ]
+}

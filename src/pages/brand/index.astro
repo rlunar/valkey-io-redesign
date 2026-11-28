@@ -1,0 +1,386 @@
+---
+// /brand/: the Valkey Brand Guidelines v2.0 as a page, plus every logo, font, gradient and
+// icon, and how to ask LF Projects for permission to use the marks. English only.
+import Page from '../../layouts/Page.astro';
+import SimpleHero from '../../components/site/SimpleHero.astro';
+import '../../styles/brand.css';
+import gradientCss from '../../../public/brand/valkey-gradients.css?raw';
+import manifest from '../../../public/brand/icons/manifest.json';
+import * as b from '../../data/brand';
+
+const outline = import.meta.glob('../../../public/brand/icons/outline/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const duotone = import.meta.glob('../../../public/brand/icons/duotone/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const svgOf = (set: Record<string, string>, name: string) => Object.entries(set).find(([p]) => p.endsWith(`/${name}.svg`))?.[1] ?? '';
+const iconCount = Object.values(manifest as Record<string, string[]>).flat().length;
+const logo = (f: string, ext: 'svg' | 'png' = 'svg') => `/brand/logos/${ext}/${f}.${ext}`;
+const pretty = (s: string) => s.replace(/-/g, ' ');
+
+const toc = [
+  ['logo', 'Logo'], ['usage', 'Accepted and forbidden uses'], ['color', 'Color'], ['typography', 'Typography'], ['design', 'Design language'],
+  ['icons', 'Icons'], ['code', 'Code samples'], ['voice', 'Voice and accessibility'], ['trademark', 'Using the Valkey marks'], ['downloads', 'Downloads'],
+];
+---
+<Page title="Brand | Valkey" current="/community/" description="Valkey brand guidelines: logos, colors, fonts, icons, accepted and forbidden uses, and how to request trademark permission from LF Projects.">
+  <style is:inline set:html={gradientCss}></style>
+  <SimpleHero eyebrow="Brand" title="Valkey brand guidelines" lead="Logos, colors, type, icons and the rules for using them. Version 2.0, September 2026.">
+    <p class="brand-hero-actions">
+      <a class="btn btn-primary" href="/brand/docs/valkey_brand_guidelines.pdf">Guidelines PDF</a>
+      <a class="btn btn-ghost" href="#trademark">Request permission</a>
+    </p>
+  </SimpleHero>
+
+  <nav class="brand-toc" aria-label="On this page">
+    <div class="wrap"><ul class="chips">{toc.map(([id, label]) => <li><a class="chip" href={`#${id}`}>{label}</a></li>)}</ul></div>
+  </nav>
+
+  <section class="block" id="glance">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">At a glance</p><h2>The brand system</h2><p>Clear technical layouts, generous spacing, rounded cards, and ValkeyPurpleIndigo-to-ValkeyBlueAura depth.</p></div>
+      <div class="table-scroll"><table class="brand-table">
+        <tbody>
+          <tr><th scope="row">Primary logo</th><td>Full-color horizontal Valkey logo</td></tr>
+          <tr><th scope="row">Compact logo</th><td>Full-color stacked Valkey logo</td></tr>
+          <tr><th scope="row">Symbol</th><td>Valkey keyhole icon</td></tr>
+          <tr><th scope="row">Logo typeface</th><td>Inter; use the supplied logo artwork rather than retyping the wordmark</td></tr>
+          <tr><th scope="row">Titles and display</th><td>Play</td></tr>
+          <tr><th scope="row">Body and interface</th><td>Open Sans</td></tr>
+          <tr><th scope="row">Code and terminal</th><td>Cascadia Code</td></tr>
+          <tr><th scope="row">Primary colors</th><td>ValkeyBlueAura <code>#6983FF</code>, ValkeyBlackDenim <code>#1A2026</code></td></tr>
+          <tr><th scope="row">Supporting colors</th><td>ValkeyPurpleIndigo <code>#30176E</code>, ValkeyPalaceBurgundy <code>#642637</code>, ValkeyCandy <code>#E0A2AF</code>, ValkeySummerLavender <code>#BCB5E7</code></td></tr>
+          <tr><th scope="row">Gradients</th><td>Five light and five dark named gradients</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- 1. LOGO -->
+  <section class="block alt" id="logo">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">1 · Logo</p><h2>Logo</h2><p>The primary, stacked and icon forms. Use the supplied artwork; do not rebuild or retype the wordmark.</p></div>
+
+      <div class="grid g3">
+        <figure class="logo-card"><div class="stage" style="background:#FFFDFA"><img src={logo('valkey-horizontal-color')} alt="Valkey horizontal logo" width="240" /></div>
+          <figcaption><h3>Primary: horizontal</h3><p>Default for website headers, documentation, event materials, presentations and co-branded layouts.</p></figcaption></figure>
+        <figure class="logo-card"><div class="stage" style="background:#FFFDFA"><img src={logo('valkey-stacked-color')} alt="Valkey stacked logo" width="170" /></div>
+          <figcaption><h3>Stacked</h3><p>When a horizontal mark would be too small or the area is near square: booth panel, social card, sticker, title page.</p></figcaption></figure>
+        <figure class="logo-card"><div class="stage" style="background:#FFFDFA"><img src={logo('valkey-icon-periwinkle')} alt="Valkey icon" width="110" /></div>
+          <figcaption><h3>Icon (keyhole symbol)</h3><p>Favicons, app icons, avatars and small badges, where the wordmark is already established nearby. Not a replacement for the full logo on first encounter.</p></figcaption></figure>
+      </div>
+
+      <h3 class="sub">Approved variants</h3>
+      <p class="muted">Use the variant designed for the background. Do not recolor an SVG or apply a CSS filter when an approved asset is available. SVG is preferred; use PNG only where SVG is not supported.</p>
+      <div class="variant-grid">
+        {b.logoVariants.map((v) => (
+          <div class="variant">
+            <div class="variant-head"><strong>{v.bg}</strong><span>{v.note}</span></div>
+            <div class="variant-stage" style={`background:${v.surface}`}>
+              {v.items.map((i) => <img src={logo(i.file)} alt={`${i.kind} logo, ${i.label}`} class={`vk-${i.kind.toLowerCase()}`} />)}
+            </div>
+            <ul class="variant-files">
+              {v.items.map((i) => <li><span>{i.kind}</span> <a href={logo(i.file)} download>SVG</a> · <a href={logo(i.file, 'png')} download>PNG</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid g2 spaced">
+        <div class="card static">
+          <h3>Clear space</h3>
+          <p>Define <strong>X</strong> as the diameter of the circular opening at the head of the keyhole. Keep at least <strong>1X</strong> clear on every side of the horizontal, stacked or icon logo. No text, partner mark, border, illustration or edge of a composition may enter this area.</p>
+          <div class="clear-demo" aria-hidden="true">
+            <div class="clear-box"><div class="clear-logo"><img src={logo('valkey-icon-periwinkle')} alt="" /><span class="clear-ring"></span></div></div>
+            <span class="clear-x">X</span>
+          </div>
+        </div>
+        <div class="card static">
+          <h3>Minimum size</h3>
+          <p>These minimums preserve the keyhole detail and wordmark. Below them, switch to the icon.</p>
+          <div class="table-scroll"><table class="brand-table">
+            <thead><tr><th>Logo</th><th>Digital</th><th>Print</th></tr></thead>
+            <tbody>{b.minimumSizes.map((m) => <tr><td>{m.logo}</td><td>{m.digital}</td><td>{m.print}</td></tr>)}</tbody>
+          </table></div>
+          <div class="min-demo" aria-hidden="true">
+            <img src={logo('valkey-horizontal-color')} alt="" style="width:120px" />
+            <img src={logo('valkey-stacked-color')} alt="" style="width:96px" />
+            <img src={logo('valkey-icon-periwinkle')} alt="" style="width:16px" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ACCEPTED / FORBIDDEN -->
+  <section class="block" id="usage">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">1.7 – 1.9 · Usage</p><h2>Accepted and forbidden uses</h2></div>
+
+      <h3 class="sub ok">Accepted uses</h3>
+      <div class="grid g3">
+        <figure class="use ok">
+          <div class="stage" style="background:#FFFDFA"><img src={logo('valkey-horizontal-color')} alt="" width="190" /></div>
+          <figcaption><h4>Solid field</h4><p>Prefer a solid ValkeyBestWhite, ValkeyColdCream3, ValkeyBlackDenim or ValkeyPurpleIndigo field behind the logo.</p></figcaption>
+        </figure>
+        <figure class="use ok">
+          <div class="stage" style="background:linear-gradient(to bottom, rgb(48 23 110 / 15%), rgb(48 23 110 / 80%)), linear-gradient(135deg,#8aa0c8,#3a4a6a)"><img src={logo('valkey-horizontal-white')} alt="" width="190" /></div>
+          <figcaption><h4>Photograph with overlay</h4><p>Quiet area, strong contrast. If the photo is busy, add a solid or sufficiently opaque brand-color field instead of an outline or shadow.</p></figcaption>
+        </figure>
+        <figure class="use ok">
+          <div class="stage" style="background:#FFFDFA"><div class="cobrand"><img src={logo('valkey-horizontal-color')} alt="" width="130" /><span class="cobrand-rule"></span><img src="/img/aws.svg" alt="" width="70" /></div></div>
+          <figcaption><h4>Co-branding</h4><p>Optically balanced, separated by at least 1X, with a thin neutral divider only when needed to clarify ownership.</p></figcaption>
+        </figure>
+      </div>
+      <ul class="check-list ok">{b.logoDos.map((d) => <li>{d}</li>)}</ul>
+
+      <h3 class="sub bad">Forbidden uses</h3>
+      <p class="muted">Each tile shows the mistake. These are examples of what not to do; never copy them.</p>
+      <div class="grid g4 donts">
+        {b.logoDonts.map((d) => (
+          <figure class="use bad">
+            <div class={`stage dont-${d.id}`} aria-hidden="true">
+              {d.id === 'recolor' && <img src={logo('valkey-horizontal-color')} alt="" width="150" style="filter:hue-rotate(150deg) saturate(2)" />}
+              {d.id === 'retype' && <span class="fake-wordmark"><img src={logo('valkey-icon-periwinkle')} alt="" width="34" /> Valkey</span>}
+              {d.id === 'rearrange' && <span class="stack-parts"><img src={logo('valkey-icon-periwinkle')} alt="" width="44" /><span class="fake-wordmark small">Valkey</span></span>}
+              {d.id === 'distort' && <img src={logo('valkey-horizontal-color')} alt="" width="150" style="transform:scaleX(1.35) scaleY(.7) rotate(-8deg)" />}
+              {d.id === 'effects' && <img src={logo('valkey-horizontal-color')} alt="" width="150" style="filter:drop-shadow(0 0 6px #6983ff) drop-shadow(3px 3px 3px rgba(0,0,0,.6))" />}
+              {d.id === 'container' && <span class="tight-box"><img src={logo('valkey-horizontal-color')} alt="" width="150" /></span>}
+              {d.id === 'contrast' && <img src={logo('valkey-icon-periwinkle')} alt="" width="70" />}
+              {d.id === 'inside' && <span class="inside"><img src={logo('valkey-icon-periwinkle')} alt="" width="80" /><b>V</b></span>}
+              {d.id === 'animate' && <span class="ghosted"><img src={logo('valkey-icon-periwinkle')} alt="" width="64" /><img src={logo('valkey-icon-periwinkle')} alt="" width="64" /><img src={logo('valkey-icon-periwinkle')} alt="" width="64" /></span>}
+              {d.id === 'pattern' && <span class="pattern">{Array.from({ length: 12 }).map(() => <img src={logo('valkey-icon-periwinkle')} alt="" width="26" />)}</span>}
+            </div>
+            <figcaption><p><span class="mark" aria-hidden="true">✕</span><span class="sr-only">Don't: </span>{d.text}</p></figcaption>
+          </figure>
+        ))}
+      </div>
+      <ul class="check-list bad">{b.logoDontExtras.map((d) => <li>{d}</li>)}</ul>
+    </div>
+  </section>
+
+  <!-- 2. COLOR -->
+  <section class="block alt" id="color">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">2 · Color</p><h2>Color</h2><p>Hex values are authoritative for screen. Write color names without spaces and keep their capitalization in tokens, styles and exported assets.</p></div>
+
+      <h3 class="sub">Core palette</h3>
+      <div class="swatches">{b.coreColors.map((c) => <div class="swatch"><span class="chip-color" style={`background:${c.hex}`}></span><strong>{c.name}</strong><code>{c.hex}</code><small>RGB {c.rgb}</small><small>{c.use}</small></div>)}</div>
+      <h3 class="sub">Supporting palette</h3>
+      <div class="swatches">{b.supportingColors.map((c) => <div class="swatch"><span class="chip-color" style={`background:${c.hex}`}></span><strong>{c.name}</strong><code>{c.hex}</code><small>RGB {c.rgb}</small><small>{c.use}</small></div>)}</div>
+      <h3 class="sub">Neutral and logo tints</h3>
+      <div class="swatches">{b.neutralColors.map((c) => <div class="swatch"><span class="chip-color" style={`background:${c.hex}`}></span><strong>{c.name}</strong><code>{c.hex}</code><small>RGB {c.rgb}</small><small>{c.use}</small></div>)}</div>
+      <p class="muted">Do not replace Logo Light with ValkeyBestWhite inside a logo file; the artwork contains the approved color.</p>
+
+      <h3 class="sub">Print references</h3>
+      <p class="muted">Retained from the original 2024 guideline. Always request a physical proof; paper, coating and printer profiles change the result.</p>
+      <div class="table-scroll"><table class="brand-table">
+        <thead><tr><th>Color</th><th>CMYK</th><th>Pantone</th></tr></thead>
+        <tbody>{[...b.coreColors, ...b.supportingColors].filter((c) => c.cmyk).map((c) => <tr><td><span class="dot" style={`background:${c.hex}`}></span>{c.name}</td><td>{c.cmyk}</td><td>{c.pantone}</td></tr>)}</tbody>
+      </table></div>
+
+      <h3 class="sub">Proportions</h3>
+      <ul class="plain">
+        <li>Use ValkeyBestWhite, ValkeyColdCream3 or ValkeyBlackDenim for most of the canvas.</li>
+        <li>Use ValkeyPurpleIndigo to establish depth and hierarchy, and ValkeyBlueAura as the primary accent.</li>
+        <li>Use ValkeyCandy, ValkeySummerLavender and ValkeyPalaceBurgundy sparingly. Avoid giving every supporting color equal weight.</li>
+      </ul>
+
+      <h3 class="sub">Gradients</h3>
+      <p class="muted">Use the named tokens from <a href="/brand/valkey-gradients.css">valkey-gradients.css</a>. Do not change a named token's angle or stops; a new gradient needs a new approved token name. Defaults: <strong>Midnight Aura</strong> (dark), <strong>Ice Aura</strong> (light), <strong>Misty Lavender</strong> for quieter content, <strong>Candy Bloom</strong> or <strong>Candy Frost</strong> for community and events, vertical descents for tall layouts.</p>
+      {(['light', 'dark'] as const).map((kind) => (
+        <>
+          <h4 class="sub2">{kind === 'light' ? 'Light gradients' : 'Dark gradients'}</h4>
+          <div class="gradients">
+            {b.gradients[kind].map((g) => (
+              <div class="gradient">
+                <div class={`gradient-sample ${kind}`} style={`background:var(${g.token})`}><span>Aa</span></div>
+                <strong>{g.name}</strong><code>{g.token}</code><small>{g.seq}</small><small>{g.use}</small>
+              </div>
+            ))}
+          </div>
+        </>
+      ))}
+      <ul class="plain">
+        <li>Avoid normal-size text over the ValkeyBlueAura, ValkeyCandy or ValkeySummerLavender end of a gradient without testing the placement.</li>
+        <li>For long text, use a solid or translucent surface rather than a multi-stop gradient.</li>
+        <li>Do not introduce unrelated rainbow gradients. For photography, use a ValkeyPurpleIndigo overlay:</li>
+      </ul>
+      <pre class="brand-code"><code>{`background:
+  linear-gradient(to bottom, rgb(48 23 110 / 15%), rgb(48 23 110 / 80%)),
+  url("image.webp") center / cover;`}</code></pre>
+
+      <h3 class="sub">Accessible pairings</h3>
+      <div class="table-scroll"><table class="brand-table">
+        <thead><tr><th>Background</th><th>Normal text</th><th>Accent or large text</th></tr></thead>
+        <tbody>{b.pairings.map((p) => <tr><td>{p.bg}</td><td>{p.normal}</td><td>{p.accent}</td></tr>)}</tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- 3. TYPOGRAPHY -->
+  <section class="block" id="typography">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">3 · Typography</p><h2>Typography</h2><p>Play for titles, Open Sans for reading, Cascadia Code for code. Inter is only for logo-adjacent work. Source Code Pro stays in older materials; Cascadia Code is the standard for new code samples.</p></div>
+      <div class="grid g2">
+        {b.fonts.map((f) => (
+          <div class="card static font-card">
+            <span class="tag">{f.role}</span>
+            <p class={`specimen sp-${f.name.toLowerCase().replace(/ /g, '-')}`}>{f.name === 'Cascadia Code' ? 'valkey-cli SET key value' : f.name === 'Inter' ? 'Valkey' : 'Built to move.'}</p>
+            <p class={`alphabet sp-${f.name.toLowerCase().replace(/ /g, '-')}`}>ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p>
+            <h3>{f.name}</h3>
+            <p>{f.use}</p>
+            <p class="files">{f.files.map((x) => <a class="btn btn-line sm" href={x.href} download>{x.label}</a>)}<a class="btn btn-line sm" href={f.license}>License (OFL)</a></p>
+          </div>
+        ))}
+      </div>
+
+      <h3 class="sub">Type scale</h3>
+      <div class="table-scroll"><table class="brand-table">
+        <thead><tr><th>Style</th><th>Mobile</th><th>Desktop</th><th>Typeface and weight</th><th>Line height</th></tr></thead>
+        <tbody>{b.typeScale.map((r) => <tr><td>{r.style}</td><td>{r.mobile}</td><td>{r.desktop}</td><td>{r.face}</td><td>{r.lh}</td></tr>)}</tbody>
+      </table></div>
+      <ul class="plain">
+        <li>Play: keep tracking near default; a small positive letter spacing is fine for uppercase display text. Uppercase suits short hero statements and event signage.</li>
+        <li>Cascadia Code: minimum 14px in dense interfaces, prefer 16px in documentation and presentations. Keep code left-aligned and preserve whitespace.</li>
+        <li>Use WOFF2 on the web. Keep the license files when redistributing the fonts.</li>
+      </ul>
+      <h3 class="sub">Web font setup</h3>
+      <pre class="brand-code"><code>{b.fontFaceCss}</code></pre>
+    </div>
+  </section>
+
+  <!-- 4. DESIGN LANGUAGE -->
+  <section class="block alt" id="design">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">4 · Digital design language</p><h2>Layout, shape and components</h2></div>
+      <div class="grid g3">
+        {b.designRules.map((r) => <div class="card static"><h3>{r.h}</h3><ul class="plain tight">{r.items.map((i) => <li>{i}</li>)}</ul></div>)}
+        <div class="card static"><h3>Shape</h3><div class="table-scroll"><table class="brand-table compact"><tbody>{b.shapes.map((s) => <tr><td>{s.el}</td><td>{s.r}</td></tr>)}</tbody></table></div><p class="muted">Use square corners for technical diagrams, data tables, terminals and third-party interfaces. Do not round every nested element.</p></div>
+      </div>
+      <h3 class="sub">Semantic tokens</h3>
+      <pre class="brand-code"><code>{b.tokensCss}</code></pre>
+    </div>
+  </section>
+
+  <!-- ICONS -->
+  <section class="block" id="icons">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">4.6 · Icons</p><h2>Icon library</h2><p>{iconCount} icons in two styles on a 24×24 grid with a 1.5px rounded stroke. Outline follows <code>currentColor</code>; duotone adds a ValkeyBlueAura tint at 28% opacity and works on light and dark backgrounds.</p></div>
+
+      <div class="grid g2">
+        <div class="card static"><h3>Do</h3><ul class="check-list ok tight">{b.iconRules.dos.map((d) => <li>{d}</li>)}</ul></div>
+        <div class="card static"><h3>Don't</h3><ul class="check-list bad tight">{b.iconRules.donts.map((d) => <li>{d}</li>)}</ul></div>
+      </div>
+
+      <div class="icon-size-demo" aria-hidden="true">
+        <span class="sz s16" set:html={svgOf(outline, 'cache')}></span><span class="sz s24" set:html={svgOf(outline, 'cache')}></span><span class="sz s40" set:html={svgOf(duotone, 'cache')}></span><span class="sz s48" set:html={svgOf(duotone, 'cache')}></span>
+        <small>16 · 24 · 40 · 48 px</small>
+      </div>
+
+      {Object.entries(manifest as Record<string, string[]>).map(([cat, names]) => (
+        <>
+          <h3 class="sub">{pretty(cat)}</h3>
+          <div class="icon-grid">
+            {names.map((n) => (
+              <figure class="icon-tile">
+                <div class="pair"><span set:html={svgOf(outline, n)}></span><span set:html={svgOf(duotone, n)}></span></div>
+                <figcaption>{n}</figcaption>
+                <p><a href={`/brand/icons/outline/${n}.svg`} download aria-label={`Download ${n} outline SVG`}>outline</a> · <a href={`/brand/icons/duotone/${n}.svg`} download aria-label={`Download ${n} duotone SVG`}>duotone</a></p>
+              </figure>
+            ))}
+          </div>
+        </>
+      ))}
+    </div>
+  </section>
+
+  <!-- 5. CODE -->
+  <section class="block alt" id="code">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">5 · Code samples</p><h2>Code themes</h2><p>Cascadia Code for all code, commands and terminal output. Do not use ValkeyPalaceBurgundy as small text on ValkeyBlackDenim, or ValkeyCandy as small text on a light background.</p></div>
+      <div class="grid g2">
+        <div>
+          <pre class="brand-code theme-dark"><code><span class="c"># cache with a 60 second TTL</span>
+<span class="p">127.0.0.1:6379&gt;</span> <span class="k">SET</span> <span class="s">"session:42"</span> <span class="n">1</span> <span class="k">EX</span> <span class="n">60</span>
+OK
+<span class="p">127.0.0.1:6379&gt;</span> <span class="k">GET</span> <span class="s">"session:42"</span>
+<span class="s">"1"</span></code></pre>
+          <div class="table-scroll"><table class="brand-table compact"><caption>Dark theme</caption><tbody>{b.codeThemes.dark.map(([t, n, h]) => <tr><td>{t}</td><td><span class="dot" style={`background:${h}`}></span>{n} <code>{h}</code></td></tr>)}</tbody></table></div>
+        </div>
+        <div>
+          <pre class="brand-code theme-light"><code><span class="c"># cache with a 60 second TTL</span>
+<span class="p">127.0.0.1:6379&gt;</span> <span class="k">SET</span> <span class="s">"session:42"</span> <span class="s">1</span> <span class="k">EX</span> <span class="s">60</span>
+OK
+<span class="p">127.0.0.1:6379&gt;</span> <span class="k">GET</span> <span class="s">"session:42"</span>
+<span class="s">"1"</span></code></pre>
+          <div class="table-scroll"><table class="brand-table compact"><caption>Light theme</caption><tbody>{b.codeThemes.light.map(([t, n, h]) => <tr><td>{t}</td><td><span class="dot" style={`background:${h}`}></span>{n} <code>{h}</code></td></tr>)}</tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6/7. VOICE + ACCESSIBILITY -->
+  <section class="block" id="voice">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">6 · 7 · Voice and accessibility</p><h2>How Valkey writes and includes</h2></div>
+      <div class="grid g3">
+        <div class="card static"><h3>Voice</h3><ul class="plain tight">{b.voice.map(([h, p]) => <li><strong>{h}:</strong> {p}</li>)}</ul></div>
+        <div class="card static"><h3>Writing conventions</h3><ul class="plain tight">{b.writing.map((w) => <li>{w}</li>)}</ul></div>
+        <div class="card static"><h3>Accessibility</h3><ul class="plain tight">{b.accessibility.map((a) => <li>{a}</li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADEMARK -->
+  <section class="block alt" id="trademark">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">10 · Trademark and attribution</p><h2>Using the Valkey marks, and how to ask the Linux Foundation</h2>
+        <p>Valkey and the Valkey logo are trademarks of LF Projects, LLC, the Linux Foundation entity that hosts the project. The rules come from the <a href={b.LF_POLICY}>LF Projects Trademark Policy</a>. Logo design by <a href="https://github.com/dizys">Ziyang</a>. Open source licensing of the code does not grant any right to the marks.</p></div>
+
+      <div class="grid g3">
+        <div class="card static ok-card"><h3>No permission needed</h3><ul class="check-list ok tight">{b.noPermission.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="card static warn-card"><h3>Written permission required</h3><ul class="check-list warn tight">{b.needPermission.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="card static bad-card"><h3>Not allowed, even with good intentions</h3><ul class="check-list bad tight">{b.neverAllowed.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+
+      <h3 class="sub">Naming your product next to Valkey</h3>
+      <div class="grid g2">
+        <div class="card static"><h4 class="ok-h">Correct</h4><ul class="plain tight">{b.naming.correct.map((x) => <li><code>{x}</code></li>)}</ul></div>
+        <div class="card static"><h4 class="bad-h">Incorrect</h4><ul class="plain tight">{b.naming.incorrect.map((x) => <li><code>{x}</code></li>)}</ul></div>
+      </div>
+      <p class="muted">Use the full form on first reference and set the mark apart from surrounding text. Put <strong>®</strong> right after the first use of <em>Valkey</em> in a document, and do not change the symbol. Suggested notice: <em>{b.trademarkNotice}</em></p>
+
+      <h3 class="sub">How to request permission</h3>
+      <ol class="steps">{b.requestSteps.map((s, i) => <li><span class="num">{i + 1}</span><div><strong>{s.h}</strong><p>{s.p}</p></div></li>)}</ol>
+
+      <div class="grid g2 spaced">
+        <div class="card static">
+          <h3>What to include in your email</h3>
+          <ul class="plain tight">{b.requestChecklist.map((x) => <li>{x}</li>)}</ul>
+          <p class="files"><a class="btn btn-solid" href={b.requestMailto()}>Open a pre-filled email</a></p>
+          <p class="muted">To: <a href={`mailto:${b.LF_EMAIL}`}>{b.LF_EMAIL}</a>. This is the contact named in the policy for questions, reports of misuse and written permission. The checklist is our suggestion; the policy does not prescribe a form.</p>
+        </div>
+        <div class="card static">
+          <h3>Seen misuse?</h3>
+          <p>Report concerns about the use or misuse of a Valkey or LF Projects mark to the same address: <a href={`mailto:${b.LF_EMAIL}`}>{b.LF_EMAIL}</a>.</p>
+          <h3 class="mt">Not sure which rule applies?</h3>
+          <p>Ask first. The policy names the same address for questions about the guidelines. Official logo files and fonts are in the downloads below.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section class="block" id="downloads">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">9 · Asset directory</p><h2>Downloads</h2></div>
+      <div class="grid g3">
+        <div class="card static"><h3>Logos</h3><ul class="plain tight">
+          {[...new Set(b.logoVariants.flatMap((v) => v.items.map((i) => i.file)))].map((f) => <li><code>{f}</code> <a href={logo(f)} download>SVG</a> · <a href={logo(f, 'png')} download>PNG</a></li>)}
+        </ul></div>
+        <div class="card static"><h3>Fonts</h3><ul class="plain tight">
+          {b.fonts.flatMap((f) => f.files.map((x) => <li><a href={x.href} download>{x.label}</a></li>))}
+        </ul></div>
+        {b.downloads.map((d) => <div class="card static"><h3>{d.h}</h3><ul class="plain tight">{d.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>{d.h === 'Tokens' && <p class="muted">Icons: {iconCount} SVGs in <code>/brand/icons/outline/</code> and <code>/brand/icons/duotone/</code>.</p>}</div>)}
+      </div>
+    </div>
+  </section>
+</Page>
