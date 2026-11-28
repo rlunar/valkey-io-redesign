@@ -14,10 +14,10 @@ if (!known.includes(name)) throw new Error(`BrandIcon: unknown icon "${name}". S
 const raw = Object.entries(sets[style]).find(([p]) => p.endsWith(`/${name}.svg`))?.[1];
 if (!raw) throw new Error(`BrandIcon: missing ${style}/${name}.svg`);
 const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
-// Size and accessibility are set on the root <svg>; the icon's own role/aria-label are replaced.
+// The files are 256x256 px; here the root <svg> gets the requested size and accessibility attributes.
 const svg = raw
   .replace(/ role="img" aria-label="[^"]*"/, '')
-  .replace(/ width="24" height="24"/, ` width="${size}" height="${size}" ${a11y}`);
+  .replace(/ width="\d+" height="\d+"/, ` width="${size}" height="${size}" ${a11y}`);
 ---
 <span class="brand-icon" set:html={svg}></span>
 <style is:global>
