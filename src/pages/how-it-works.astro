@@ -1,0 +1,163 @@
+---
+// /how-it-works/: how this site is assembled from many repositories. Everything numeric is read
+// from the build (collections and src/data/generated/manifest.json), so it cannot drift.
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import SimpleHero from '../components/site/SimpleHero.astro';
+import BrandIcon from '../components/BrandIcon.astro';
+import { getPosts } from '../lib/blog';
+import { releases } from '../lib/releases';
+import manifest from '../data/generated/manifest.json';
+
+const docs = await getCollection('docs');
+const commands = docs.filter((d) => d.id.startsWith('commands/')).length;
+const topics = docs.length - commands;
+const posts = (await getPosts()).length;
+const events = (await getCollection('events')).length;
+const { clients, integrations, participants } = manifest.counts.site;
+const importedAt = new Date(manifest.importedAt).toISOString().slice(0, 10);
+
+const steps = [
+  { icon: 'cluster', title: 'Source repos', text: 'Markdown, MDX, TOML, YAML, JSON and an Atom feed stay where their owners edit them.' },
+  { icon: 'memory', title: 'Import script', text: 'scripts/import-content.mjs reads each repo at a recorded commit and normalizes it.' },
+  { icon: 'docs', title: 'Plain files in git', text: 'The output is committed Markdown and JSON, so a build needs no checkouts.' },
+  { icon: 'cache', title: 'Astro build', text: 'Content collections and Starlight turn the files into static HTML.' },
+  { icon: 'replica', title: 'S3 + CloudFront', text: 'A private bucket behind CloudFront serves the result. No server runs.' },
+] as const;
+
+type Row = { what: string; href: string; size: string; from: string; format: string; becomes: string };
+const rows: Row[] = [
+  { what: 'Commands', href: '/commands/', size: `${commands} pages`, from: 'valkey-doc/commands, plus src/commands/*.json in valkey, valkey-bloom, valkey-json, valkey-search, valkey-large-object', format: 'Markdown + JSON', becomes: 'One page per command. The JSON supplies syntax, complexity, ACL categories, version history and group. A command without a doc page still gets a page built from its JSON alone.' },
+  { what: 'Topics', href: '/topics/', size: `${topics} pages`, from: 'valkey-doc/topics and topics/index.md', format: 'Markdown', becomes: 'Docs pages grouped like valkey-doc\'s own index, with "available since" badges and glossary hovers.' },
+  { what: 'Blog and authors', href: '/blog/', size: `${posts} posts`, from: 'valkey-io.github.io content/blog and content/authors', format: 'Markdown with TOML or YAML front matter', becomes: 'Posts, categories, author pages and the Atom feed at the live URLs.' },
+  { what: 'Download and releases', href: '/download/', size: `${releases.length} releases`, from: 'valkey-io.github.io content/download', format: 'Markdown + YAML', becomes: 'The download page and one page per release with its support status.' },
+  { what: 'Clients and integrations', href: '/clients/', size: `${clients} + ${integrations} entries`, from: 'valkey-io.github.io _data/libraries', format: 'JSON', becomes: 'A filterable catalog; the filters come from the same JSON.' },
+  { what: 'Events', href: '/events/', size: `${events} events`, from: 'valkey-io.github.io content/events', format: 'Markdown with TOML front matter', becomes: 'A calendar, an event page each, and redirects for external events.' },
+  { what: 'Community and governance', href: '/community/', size: `${participants} participants`, from: 'valkey-io.github.io _data/participants.yml, content/community, connect, CODE_OF_CONDUCT.md; authors marked as TSC', format: 'YAML + Markdown', becomes: 'Community, participants, leadership, connect and Code of Conduct pages.' },
+  { what: 'Performance', href: '/performance/', size: '1 page', from: 'valkey-io.github.io _data/perf.toml', format: 'TOML', becomes: 'Dashboard links and sections.' },
+  { what: 'Planet Valkey', href: '/planet/', size: 'latest 100 entries', from: 'planet.valkey.io/atom.xml', format: 'Atom (XML)', becomes: 'A feed page. The feed holds 100 entries, so the last snapshot is kept in git.' },
+  { what: 'Tutorials, use cases, get started, CLI reference', href: '/tutorials/', size: 'hand-written', from: 'This repo: src/content/tutorials, src/data, examples/', format: 'MDX + TypeScript data + shell/Python/Node.js samples', becomes: 'Guided pages whose code samples are imported from files that CI runs against a real server.' },
+  { what: 'Projects: GLIDE, Admin, Spring', href: '/projects/', size: '4 pages', from: 'Project READMEs (summarized by hand)', format: 'Markdown', becomes: 'Mock pages linking to each project\'s current docs. Their docs are not ingested yet.' },
+];
+
+const sources = Object.entries(manifest.sources as Record<string, string>);
+
+const stages = [
+  { h: 'Build and test', p: 'scripts/test_mockup.sh installs, runs unit tests, builds, serves the result and checks routes, content, links, accessibility basics, SVG sizes and the layout at 360, 390 and 768 px.' },
+  { h: 'Source drift check', p: 'CI checks out the recorded source commits, re-runs the command import and fails if the committed pages differ. A change upstream cannot silently diverge from what is deployed.' },
+  { h: 'Tutorial code', p: 'The code shown on tutorial and use-case pages is imported from files that CI runs against a Valkey container and compares with the expected output.' },
+  { h: 'Infrastructure', p: 'A CDK stack (Python) defines the private S3 bucket, CloudFront with origin access control, security headers and a function that maps /dir/ to /dir/index.html. CI runs cdk synth.' },
+  { h: 'Deploy', p: 'A push to main syncs the build to S3 and invalidates CloudFront, using GitHub OIDC with no stored AWS keys, then smoke-tests the result.' },
+];
+
+const notYet = ['A Rust and Valkey Search API for typeahead over commands, topics and blog posts (search today is a build-time index)', 'llms.txt, index.json and .md copies of each page', 'Ingestion of the GLIDE and Valkey Admin documentation'];
+---
+<Page title="How it works | Valkey mockup" current="" description="How the valkey.io mockup is built from Markdown, MDX, TOML, YAML, JSON and Atom files in many Valkey repositories.">
+  <SimpleHero eyebrow="Behind the mockup" title="How this site is built" lead="One Astro site, assembled at build time from files that already live in many Valkey repositories." />
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Pipeline</p><h2>From source repos to static pages</h2><p>Nothing is copied by hand. Each step is a script or a build, and each can be re-run.</p></div>
+      <ol class="hiw-steps">
+        {steps.map((s, i) => (
+          <li>
+            <span class="hiw-icon"><BrandIcon name={s.icon} style="duotone" size={44} /></span>
+            <span class="hiw-n">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="block alt" id="sources">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Sources</p><h2>Which files become which pages</h2><p>Counts are read from the build. Follow the link to see the result.</p></div>
+      <div class="table-wrap">
+        <table class="page-table hiw-table">
+          <thead><tr><th scope="col">Content</th><th scope="col">Comes from</th><th scope="col">Format</th><th scope="col">Becomes</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <td><a href={r.href}>{r.what}</a><br /><small>{r.size}</small></td>
+                <td>{r.from}</td>
+                <td>{r.format}</td>
+                <td>{r.becomes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="provenance">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Provenance</p><h2>Exactly which commits this build used</h2><p>Imported {importedAt}. The importer records the commit it read from every repository, and the page you are looking at was built from these.</p></div>
+      <div class="table-wrap">
+        <table class="page-table">
+          <thead><tr><th scope="col">Repository</th><th scope="col">Commit</th></tr></thead>
+          <tbody>
+            {sources.map(([repo, sha]) => <tr><td><a href={`https://github.com/valkey-io/${repo}`}>valkey-io/{repo}</a></td><td><a href={`https://github.com/valkey-io/${repo}/commit/${sha}`}><code>{sha}</code></a></td></tr>)}
+            <tr><td><a href="https://planet.valkey.io/atom.xml">planet.valkey.io</a></td><td>Atom feed, snapshot kept in git</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mockflag">Every command and topic page links to its source file ("Edit page"), so a fix goes to the repository that owns the text.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="build">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Build, test and deploy</p><h2>What runs on every change</h2><p>The site is Astro 7 with Starlight for the docs, built to static files. The workflow is <code>.github/workflows/valkey-io-mockup.yml</code>.</p></div>
+      <ol class="hiw-stages">
+        {stages.map((s) => <li><strong>{s.h}</strong><p>{s.p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Try it</p><h2>Re-import and rebuild</h2></div>
+      <pre class="hiw-code"><code>{`# read the sibling checkouts and rewrite src/content and src/data/generated
+node scripts/import-content.mjs --repos ../.. [--only commands,topics,blog,site,planet] [--offline]
+
+pnpm test                  # unit tests
+scripts/test_mockup.sh     # build, serve and check every route
+pnpm dev                   # live preview`}</code></pre>
+      <div class="grid g2 hiw-notes">
+        <div class="card static-card"><h3>Not built yet</h3><ul>{notYet.map((n) => <li>{n}</li>)}</ul></div>
+        <div class="card static-card"><h3>Where to look</h3><ul>
+          <li><a href="/landing/">/landing/</a>: every page, with its source and status</li>
+          <li><a href="/tldr/">/tldr/</a>: the content types in one table</li>
+          <li><a href="/brand/">/brand/</a>: logos, fonts, icons and trademark rules</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .hiw-steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 0; padding: 0; counter-reset: s; }
+  .hiw-steps li { position: relative; padding: 22px 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .hiw-steps li:not(:last-child)::after { content: '→'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); z-index: 1; width: 14px; text-align: center; color: var(--muted); font-weight: 700; }
+  .hiw-icon { display: block; margin-bottom: 12px; color: var(--accent-ink); }
+  .hiw-n { position: absolute; top: 16px; right: 16px; font-size: .72rem; font-weight: 800; letter-spacing: .1em; color: var(--muted); }
+  .hiw-steps h3 { margin: 0 0 6px; font-size: 1.02rem; color: var(--ink); }
+  .hiw-steps p { margin: 0; font-size: .86rem; line-height: 1.55; color: var(--muted); }
+  .hiw-table td { vertical-align: top; }
+  .hiw-table small { color: var(--muted); }
+  .hiw-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .hiw-stages li { padding: 16px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+  .hiw-stages strong { color: var(--ink); }
+  .hiw-stages p { margin: 4px 0 0; color: var(--muted); line-height: 1.6; }
+  .hiw-code { margin: 0 0 28px; padding: 20px 24px; overflow-x: auto; color: #f7fbfe; background: #1a2026; border-radius: 10px; font: .88rem/1.65 var(--mono); }
+  .hiw-code code { font: inherit; }
+  .hiw-notes ul { margin: 10px 0 0; padding-left: 1.1rem; color: var(--ink-2); line-height: 1.7; }
+  .hiw-notes a { color: var(--link); }
+  .static-card { cursor: auto; }
+  .static-card:hover { transform: none; border-color: var(--line); }
+  @media (max-width: 1000px) { .hiw-steps { grid-template-columns: repeat(2, 1fr); } .hiw-steps li::after { display: none; } }
+  @media (max-width: 560px) { .hiw-steps { grid-template-columns: 1fr; } }
+</style>

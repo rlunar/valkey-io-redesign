@@ -14,6 +14,7 @@ const undocumented = new Set(commandData.commands.filter((c) => c.undocumented).
 
 const rows: Row[] = [
   { title: 'Landing', url: '/', section: 'Site', source: 'Hand-written', status: 'Mockup' },
+  { title: 'How it works', url: '/how-it-works/', section: 'Site', source: 'Hand-written; counts and commits from the build', status: 'Real content' },
   { title: 'Page index (this page)', url: '/landing/', section: 'Site', source: 'Generated', status: 'Real content' },
   ...(['es', 'zh-cn', 'pt-br', 'de'] as const).flatMap((l) => [
     { title: `Home (${l})`, url: `/${l}/`, section: 'Site', source: `src/i18n/${l}.ts (draft translation)`, status: 'Mockup' as const },
