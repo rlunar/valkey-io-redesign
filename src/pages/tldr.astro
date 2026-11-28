@@ -1,6 +1,6 @@
 ---
-// /tldr/: one-screen summary of the mockup. Counts come from the same collections as /landing/
-// (the full filterable page index), so they cannot drift from the build.
+// /tldr/: one table, one row per type of content in the mockup. Counts are read from the build.
+// The full filterable list of every page is /landing/.
 import { getCollection } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import SimpleHero from '../components/site/SimpleHero.astro';
@@ -13,89 +13,48 @@ const commands = docs.filter((d) => d.id.startsWith('commands/')).length;
 const topics = docs.length - commands;
 const posts = (await getPosts()).length;
 const events = (await getCollection('events')).length;
+const communityPages = (await getCollection('community')).length;
 const tutorials = (await getCollection('tutorials')).length;
-const authors = (await getCollection('authors')).length;
-const tsc = (await getCollection('authors')).filter((a) => a.data.tsc).length;
-const useCases = 7;
-const getStartedSteps = 4;
+const { clients, integrations } = manifest.counts.site;
 
-type Family = { title: string; href: string; n: string; what: string; source: string; links?: [string, string][] };
-const families: Family[] = [
-  { title: 'Learn', href: '/get-started/', n: `${1 + getStartedSteps + 1 + useCases + 1 + tutorials + 2} pages`,
-    what: 'Guided four-step start, use cases, hands-on tutorials, a valkey-cli quick reference and a glossary. Code samples are run in CI.',
-    source: 'Hand-written, tested against a real server',
-    links: [['Get started', '/get-started/'], ['Use cases', '/use-cases/'], ['Tutorials', '/tutorials/'], ['CLI reference', '/cli/'], ['Glossary', '/glossary/']] },
-  { title: 'Commands', href: '/commands/', n: `${commands} pages`, what: 'Every command, core and modules (Search, JSON, Bloom, Large Object), one page each. Commands without a doc yet get a page built from their JSON metadata.', source: 'valkey-doc + command JSON from valkey and module repos' },
-  { title: 'Topics', href: '/topics/', n: `${topics} pages`, what: 'The valkey-doc topics, grouped like the docs index, with "available since" badges.', source: 'valkey-doc' },
-  { title: 'Blog', href: '/blog/', n: `${posts} posts · ${authors} authors`, what: 'All posts, categories, author pages and the Atom feed, kept at the live URLs.', source: 'valkey-io.github.io' },
-  { title: 'Download', href: '/download/', n: `${releases.length} releases`, what: 'Download page plus one page per release, with support status.', source: 'valkey-io.github.io' },
-  { title: 'Clients and integrations', href: '/clients/', n: `${manifest.counts.site.clients} clients · ${manifest.counts.site.integrations} integrations`, what: 'Filterable catalog of client libraries and ecosystem integrations.', source: 'valkey-io.github.io _data/libraries',
-    links: [['Clients', '/clients/'], ['Integrations', '/integrations/']] },
-  { title: 'Community', href: '/community/', n: `${events} events`, what: 'Community home, events and event pages, participants, leadership (TSC), connect, Code of Conduct, meetup groups and the Planet Valkey feed.', source: 'valkey-io.github.io + planet.valkey.io',
-    links: [['Events', '/events/'], ['Participants', '/participants/'], [`Leadership (${tsc})`, '/leadership/'], ['Planet', '/planet/'], ['Code of Conduct', '/code_of_conduct/']] },
-  { title: 'Projects', href: '/projects/', n: '4 pages', what: 'Hub plus mockups for Valkey GLIDE, Valkey Admin and Spring Data Valkey, linking to their current docs.', source: 'Project READMEs',
-    links: [['GLIDE', '/glide/'], ['Admin', '/valkey-admin/'], ['Spring', '/spring/']] },
-  { title: 'Performance and Try Valkey', href: '/performance/', n: '3 pages', what: 'Performance dashboards and the in-browser Try Valkey emulator.', source: 'valkey-io.github.io',
-    links: [['Performance', '/performance/'], ['Try Valkey', '/try-valkey/']] },
-  { title: 'Brand', href: '/brand/', n: '1 page', what: 'Guidelines, logos, fonts, 39 icons, accepted and forbidden uses, and how to request trademark permission from LF Projects.', source: 'valkey-shareable-content' },
-  { title: 'Languages', href: '/es/', n: '4 languages', what: 'Home and Get started in Spanish, Simplified Chinese, Brazilian Portuguese and German (draft translations). Everything else is English.', source: 'src/i18n',
-    links: [['es', '/es/'], ['zh-cn', '/zh-cn/'], ['pt-br', '/pt-br/'], ['de', '/de/']] },
-  { title: 'Search', href: '/search-index.json', n: 'every page', what: 'Site-wide search (press / or Ctrl K) over commands, topics, blog and pages, from a build-time index.', source: 'Generated at build' },
+const rows: { type: string; href: string; count: string; source: string }[] = [
+  { type: 'Get started', href: '/get-started/', count: '5 pages', source: 'Hand-written' },
+  { type: 'Use cases', href: '/use-cases/', count: '8 pages', source: 'Hand-written' },
+  { type: 'Tutorials', href: '/tutorials/', count: `${tutorials + 1} pages`, source: 'Hand-written, tested in CI' },
+  { type: 'valkey-cli reference', href: '/cli/', count: '1 page', source: 'Hand-written, tested in CI' },
+  { type: 'Glossary', href: '/glossary/', count: '1 page', source: 'Hand-written' },
+  { type: 'Commands', href: '/commands/', count: `${commands} pages`, source: 'valkey-doc + command JSON' },
+  { type: 'Topics', href: '/topics/', count: `${topics} pages`, source: 'valkey-doc' },
+  { type: 'Blog', href: '/blog/', count: `${posts} posts`, source: 'valkey-io.github.io' },
+  { type: 'Download and releases', href: '/download/', count: `${releases.length} releases`, source: 'valkey-io.github.io' },
+  { type: 'Clients', href: '/clients/', count: `${clients} entries`, source: 'valkey-io.github.io' },
+  { type: 'Integrations', href: '/integrations/', count: `${integrations} entries`, source: 'valkey-io.github.io' },
+  { type: 'Events', href: '/events/', count: `${events} events`, source: 'valkey-io.github.io' },
+  { type: 'Community', href: '/community/', count: `${communityPages + 2} pages`, source: 'valkey-io.github.io' },
+  { type: 'Participants', href: '/participants/', count: '1 page', source: 'valkey-io.github.io' },
+  { type: 'Leadership (TSC)', href: '/leadership/', count: '1 page', source: 'valkey-io.github.io' },
+  { type: 'Planet Valkey', href: '/planet/', count: 'feed', source: 'planet.valkey.io' },
+  { type: 'Performance', href: '/performance/', count: '1 page', source: 'valkey-io.github.io' },
+  { type: 'Try Valkey', href: '/try-valkey/', count: '2 pages', source: 'valkey-io.github.io' },
+  { type: 'Projects: GLIDE, Admin, Spring', href: '/projects/', count: '4 pages', source: 'Project READMEs' },
+  { type: 'Brand', href: '/brand/', count: '1 page', source: 'valkey-shareable-content' },
+  { type: 'Languages', href: '/es/', count: '4 languages', source: 'Draft translations' },
+  { type: 'All pages (full list)', href: '/landing/', count: 'every page', source: 'Generated' },
 ];
-const flow = ['valkey-doc', 'valkey-io.github.io', 'valkey + module repos', 'planet.valkey.io', 'project READMEs'];
 ---
-<Page title="TL;DR | Valkey mockup" current="" description="The valkey.io Astro mockup in one screen: why one site, and every page family it covers.">
-  <SimpleHero eyebrow="TL;DR" title="One Valkey website, built from the repos that already hold the content" />
-
+<Page title="TL;DR | Valkey mockup" current="" description="Every type of content in the valkey.io Astro mockup, with a link to each.">
+  <SimpleHero eyebrow="TL;DR" title="What the mockup covers" lead="One Astro site built from the Markdown, TOML and JSON in the existing Valkey repos." />
   <section class="block">
-    <div class="wrap tldr">
-      <p class="tldr-para">
-        Valkey's web content is spread over several sites and repositories: the website in <code>valkey-io.github.io</code> (Zola), the docs and command pages in <code>valkey-doc</code>, command metadata in <code>valkey</code> and the module repos, the Planet feed, and separate pages for GLIDE, Valkey Admin and Spring. This mockup shows that one site can replace the split. An import step reads the Markdown, TOML and JSON that already live in those repos and writes plain files that Astro (with Starlight for the docs) builds into static pages, so authors keep editing where they do today (every docs page links back to its source file) while readers get one navigation, one search, one theme, one language picker and one deploy to S3 and CloudFront. Astro fits because it is a widely used, actively maintained static site generator: it outputs plain HTML, treats Markdown and MDX as first-class content, and the docs framework Starlight is already used by <code>valkey-glide-docs</code>. CI re-runs the import to catch drift, replays every code sample against a real Valkey server, and checks the layout on phone widths.
-      </p>
-
-      <ol class="flow" aria-label="How the site is built">
-        {flow.map((f) => <li>{f}</li>)}
-        <li class="arrow" aria-hidden="true">→</li>
-        <li class="step">import script</li>
-        <li class="arrow" aria-hidden="true">→</li>
-        <li class="step">Astro + Starlight</li>
-        <li class="arrow" aria-hidden="true">→</li>
-        <li class="step">S3 + CloudFront</li>
-      </ol>
-      <p class="mockflag">Content imported {new Date(manifest.importedAt).toISOString().slice(0, 10)}. Content marked "mockup" or "placeholder" is not real.</p>
-    </div>
-  </section>
-
-  <section class="block alt">
     <div class="wrap">
-      <div class="section-head"><p class="kicker">What the mockup covers</p><h2>Page families</h2><p>Counts are read from the build. The filterable list of every page, with its source and status, is <a href="/landing/">/landing/</a>.</p></div>
-      <div class="grid g3">
-        {families.map((f) => (
-          <article class="card static-card">
-            <span class="tag">{f.n}</span>
-            <h3><a href={f.href}>{f.title}</a></h3>
-            <p>{f.what}</p>
-            <p class="src"><strong>Source:</strong> {f.source}</p>
-            {f.links && <p class="links">{f.links.map(([l, h], i) => <>{i > 0 && ' · '}<a href={h}>{l}</a></>)}</p>}
-          </article>
-        ))}
+      <div class="table-wrap">
+        <table class="page-table">
+          <thead><tr><th scope="col">Content</th><th scope="col">Size</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            {rows.map((r) => <tr><td><a href={r.href}>{r.type}</a></td><td>{r.count}</td><td>{r.source}</td></tr>)}
+          </tbody>
+        </table>
       </div>
+      <p class="mockflag">Counts imported {new Date(manifest.importedAt).toISOString().slice(0, 10)}. Content marked "mockup" or "placeholder" is not real.</p>
     </div>
   </section>
 </Page>
-
-<style>
-  .tldr { max-width: 62rem; }
-  .tldr-para { margin: 0; font-size: 1.12rem; line-height: 1.75; color: var(--ink-2); }
-  .tldr-para code { font-size: .92em; }
-  .flow { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 32px 0 0; padding: 0; }
-  .flow li { padding: 6px 12px; font-size: .82rem; font-weight: 600; color: var(--accent-ink); background: var(--tag-bg); border-radius: 999px; }
-  .flow li.step { color: #fff; background: var(--purple-deep); }
-  .flow li.arrow { padding: 0; background: none; color: var(--muted); font-size: 1.1rem; }
-  .static-card { cursor: auto; }
-  .static-card:hover { transform: none; border-color: var(--line); }
-  .static-card h3 a { text-decoration: none; }
-  .static-card .src { margin-top: 10px; font-size: .84rem; }
-  .static-card .links { margin-top: 12px; font-size: .86rem; line-height: 1.8; }
-  .static-card .links a { color: var(--link); }
-</style>
