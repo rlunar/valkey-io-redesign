@@ -1,4 +1,6 @@
 ---
+import BrandIcon from '../../components/BrandIcon.astro';
+import { tutorialGoalIcon } from '../../lib/brand-icons.mjs';
 // Task-based tutorials (proposal 04): hands-on tutorials with tested code, plus
 // existing valkey-doc guides, grouped by goal.
 import { getCollection } from 'astro:content';
@@ -37,7 +39,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       <div class="tut-filters" role="group" aria-label="Filter tutorials">
         <div class="chips" data-filter="goal">
           <button class="chip" aria-pressed="true" data-v="">All goals</button>
-          {byGoal.map(({ goal }) => <button class="chip" aria-pressed="false" data-v={goal}>{goal}</button>)}
+          {byGoal.map(({ goal }) => <button class="chip" aria-pressed="false" data-v={goal}>{tutorialGoalIcon[goal] && <BrandIcon name={tutorialGoalIcon[goal]} size={16} />}{goal}</button>)}
         </div>
         <div class="chips" data-filter="level">
           <button class="chip" aria-pressed="true" data-v="">Any level</button>
@@ -48,7 +50,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       <p class="cmd-count" id="tut-count" aria-live="polite">{items.length} tutorials and guides</p>
       {byGoal.map(({ goal, list }) => (
         <section class="tut-goal" id={slug(goal)} data-goal={goal}>
-          <h2>{goal}</h2>
+          <h2>{tutorialGoalIcon[goal] && <BrandIcon name={tutorialGoalIcon[goal]} style="duotone" size={28} />}{goal}</h2>
           <div class="grid g3">
             {list.map((i) => (
               <a class="card tut-card" href={i.href} data-level={i.level} data-kind={i.kind}>

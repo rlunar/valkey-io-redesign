@@ -1,0 +1,26 @@
+---
+// A Valkey brand icon (public/brand/icons), inlined so it follows the text color (currentColor).
+// style: "outline" for inline use (chips, buttons, tables); "duotone" for feature cards (40-48px).
+// Decorative by default (aria-hidden); pass `label` when the icon is the only content.
+import manifest from '../../public/brand/icons/manifest.json';
+
+const sets = {
+  outline: import.meta.glob('../../public/brand/icons/outline/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>,
+  duotone: import.meta.glob('../../public/brand/icons/duotone/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>,
+};
+const { name, style = 'outline', size = 20, label } = Astro.props as { name: string; style?: 'outline' | 'duotone'; size?: number; label?: string };
+const known = Object.values(manifest as Record<string, string[]>).flat();
+if (!known.includes(name)) throw new Error(`BrandIcon: unknown icon "${name}". See public/brand/icons/manifest.json`);
+const raw = Object.entries(sets[style]).find(([p]) => p.endsWith(`/${name}.svg`))?.[1];
+if (!raw) throw new Error(`BrandIcon: missing ${style}/${name}.svg`);
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
+// Size and accessibility are set on the root <svg>; the icon's own role/aria-label are replaced.
+const svg = raw
+  .replace(/ role="img" aria-label="[^"]*"/, '')
+  .replace(/ width="24" height="24"/, ` width="${size}" height="${size}" ${a11y}`);
+---
+<span class="brand-icon" set:html={svg}></span>
+<style is:global>
+  .brand-icon { display: inline-flex; flex: none; line-height: 0; vertical-align: -0.2em; }
+  .chip .brand-icon { margin-right: 6px; }
+</style>

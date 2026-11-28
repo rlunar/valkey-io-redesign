@@ -1,4 +1,6 @@
 ---
+import BrandIcon from '../../components/BrandIcon.astro';
+import { useCaseIcon } from '../../lib/brand-icons.mjs';
 // Use-case hub, after docs.opensearch.org's "Use cases".
 import Page from '../../layouts/Page.astro';
 import SimpleHero from '../../components/site/SimpleHero.astro';
@@ -11,6 +13,7 @@ import { useCases } from '../../lib/use-cases';
       <div class="grid g3 uc-grid">
         {useCases.map((u) => (
           <a class="card uc-card" href={`/use-cases/${u.slug}/`}>
+            {useCaseIcon[u.slug] && <span class="uc-icon"><BrandIcon name={useCaseIcon[u.slug]} style="duotone" size={44} /></span>}
             <h2>{u.title}</h2>
             <p>{u.pitch}</p>
             <p class="uc-card-meta">{[u.tutorials.length && `${u.tutorials.length} tutorial${u.tutorials.length > 1 ? 's' : ''}`, `${u.guides.length} guides`, `${u.commands.length} commands`].filter(Boolean).join(' · ')}</p>

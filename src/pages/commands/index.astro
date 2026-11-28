@@ -1,4 +1,6 @@
 ---
+import BrandIcon from '../../components/BrandIcon.astro';
+import { commandGroupIcon } from '../../lib/brand-icons.mjs';
 import Page from '../../layouts/Page.astro';
 import data from '../../data/generated/commands.json';
 import manifest from '../../data/generated/manifest.json';
@@ -20,7 +22,7 @@ const { groups, commands } = data;
     <div class="wrap">
       <div class="chips" role="group" aria-label="Command groups">
         <button class="chip" aria-pressed="true" data-group="All">All <span>{commands.length}</span></button>
-        {groups.map((g) => <button class="chip" aria-pressed="false" data-group={g.name} title={g.description}>{g.name} <span>{g.count}</span></button>)}
+        {groups.map((g) => <button class="chip" aria-pressed="false" data-group={g.name} title={g.description}>{commandGroupIcon[g.name] && <BrandIcon name={commandGroupIcon[g.name]} size={16} />}{g.name} <span>{g.count}</span></button>)}
       </div>
       <p class="cmd-count" id="count" aria-live="polite">{commands.length} commands</p>
       <div class="cmd-list" id="list">

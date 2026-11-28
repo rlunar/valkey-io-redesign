@@ -499,6 +499,10 @@ pre, .codeblock, .terminal pre { max-width: 100%; overflow-x: auto; }
 .glossary-note { margin: 32px 0 0; color: var(--muted); }
 
 /* Use cases (/use-cases/) */
+.uc-icon { display: block; margin-bottom: 14px; color: var(--accent-ink); }
+.hero-icon { display: block; margin: 20px 0 12px; color: #fff; }
+.tut-goal h2 { display: flex; align-items: center; gap: 12px; }
+.tut-goal h2 .brand-icon { color: var(--accent-ink); }
 .uc-card h2 { margin: 0 0 8px; font-size: 1.25rem; }
 .uc-card p { margin: 0 0 10px; color: var(--muted); }
 .uc-card-meta { font-size: .8rem; font-weight: 700; color: var(--muted); }

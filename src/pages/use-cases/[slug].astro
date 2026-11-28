@@ -1,4 +1,6 @@
 ---
+import BrandIcon from '../../components/BrandIcon.astro';
+import { useCaseIcon } from '../../lib/brand-icons.mjs';
 // One use case: pattern, tested snippet, and links to everything on the site
 // for that job. Data: src/data/use-cases.ts (links checked in src/lib/use-cases.ts).
 import { Code } from '@astrojs/starlight/components';
@@ -18,6 +20,7 @@ const others = useCases.filter((x) => x.slug !== u.slug);
   <section class="hero compact">
     <div class="wrap"><div>
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/use-cases/">Use cases</a> / {u.title}</nav>
+      {useCaseIcon[u.slug] && <span class="hero-icon"><BrandIcon name={useCaseIcon[u.slug]} size={44} /></span>}
       <h1>{u.title}</h1>
       <p class="lead">{u.pitch}</p>
     </div></div>

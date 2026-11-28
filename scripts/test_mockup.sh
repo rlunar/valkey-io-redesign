@@ -95,7 +95,7 @@ fi
 step "2. Install"
 gum spin --spinner dot --title "pnpm install" --show-output -- pnpm install --frozen-lockfile
 step "3. Unit tests"
-if node --test scripts/search.test.ts scripts/import-content.test.mjs scripts/svg-size.test.mjs >/tmp/valkey-io-unit.log 2>&1; then
+if node --test scripts/search.test.ts scripts/import-content.test.mjs scripts/svg-size.test.mjs scripts/brand-icons.test.mjs >/tmp/valkey-io-unit.log 2>&1; then
   ok "unit tests: search ranking + command page generator ($(sed -n 's/^ℹ pass //p' /tmp/valkey-io-unit.log) passed)"
 else
   bad "unit tests failed (see /tmp/valkey-io-unit.log)"
