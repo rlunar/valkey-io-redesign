@@ -23,12 +23,24 @@ const chrome = process.env.CHROME || ['google-chrome', 'google-chrome-stable', '
 if (!chrome) { console.log('SKIP no Chrome/Chromium found'); process.exit(0); }
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'valkey-io-mobile-'));
-const proc = spawn(chrome, ['--headless', '--no-sandbox', '--disable-gpu', '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+// --disable-dev-shm-usage: CI runners and containers have a small /dev/shm.
+const proc = spawn(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--no-first-run', '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+let chromeErr = '';
+proc.stderr.on('data', (d) => { chromeErr = (chromeErr + d).slice(-4000); });
+let chromeExit = null;
+proc.on('exit', (code, signal) => { chromeExit = signal || code; });
 const cleanup = () => { try { proc.kill(); } catch {} try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); } catch { /* Chrome may still be writing its profile; /tmp is cleaned later */ } };
 process.on('exit', cleanup);
 
+// A cold Chrome start on a CI runner can take well over 10 s.
 const portFile = path.join(profile, 'DevToolsActivePort');
-for (let i = 0; i < 100 && !fs.existsSync(portFile); i++) await new Promise((r) => setTimeout(r, 100));
+const START_TIMEOUT_MS = Number(process.env.CHROME_START_TIMEOUT_MS || 60000);
+for (let t = 0; t < START_TIMEOUT_MS && chromeExit === null && !fs.existsSync(portFile); t += 100) await new Promise((r) => setTimeout(r, 100));
+if (!fs.existsSync(portFile)) {
+  const why = chromeExit !== null ? `Chrome exited (${chromeExit})` : `Chrome did not open a DevTools port within ${START_TIMEOUT_MS / 1000} s`;
+  console.error(`Error: ${why}: ${chrome}\n${chromeErr.trim().split('\n').slice(-15).join('\n')}`);
+  process.exit(1);
+}
 const port = fs.readFileSync(portFile, 'utf8').split('\n')[0];
 const targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
 const ws = new WebSocket(targets.find((t) => t.type === 'page').webSocketDebuggerUrl);
