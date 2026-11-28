@@ -1,16 +1,16 @@
 ---
-title: "Connect to Valkey from Python, Java, Node.js and Go with GLIDE"
-description: "A first program in four languages with Valkey GLIDE: connect, set and get a key, then batch reads with MSET and MGET."
-date: 2026-10-20
-authors: [mockup]
+title: "Connect to Valkey from Python, Java, Node.js, Go and PHP with GLIDE"
+description: "A first program in five languages with Valkey GLIDE: connect, set and get a key, then batch reads with MSET and MGET."
+date: 2026-11-28
+authors: [rlunar]
 category: How-to
 image: /assets/media/featured/random-02.webp
 featured: true
-languages: [Python, Java, Node.js, Go]
+languages: [Python, Java, Node.js, Go, PHP]
 ---
 import CodeTabs from '../../components/CodeTabs.astro';
 
-Valkey GLIDE is the official Valkey client. Its core is written in Rust, and each language wraps the same core, so the API looks almost the same everywhere. This post builds the same small program in four languages. Pick your language once and every sample on the page follows it.
+Valkey GLIDE is the official Valkey client. Its core is written in Rust, and each language wraps the same core, so the API looks almost the same everywhere. This post builds the same small program in five languages. Pick your language once and every sample on the page follows it.
 
 *Mockup post. Samples come from the [GLIDE quick start](https://glide.valkey.io/getting-started/quickstart/).*
 
@@ -25,7 +25,7 @@ The `127.0.0.1:` prefix keeps the server reachable only from your machine.
 
 ## Install the client
 
-<CodeTabs labels={['Python', 'Java', 'Node.js', 'Go']} title="Install">
+<CodeTabs labels={['Python', 'Java', 'Node.js', 'Go', 'PHP']} title="Install">
 
 ```bash
 pip3 install valkey-glide
@@ -45,13 +45,20 @@ npm install @valkey/valkey-glide
 go get github.com/valkey-io/valkey-glide/go/v2
 ```
 
+```bash
+# The PHP client is a native extension. Install the build dependencies from the
+# valkey-glide-php README first, then install it with PIE:
+pie install valkey-io/valkey-glide-php
+# and enable it in php.ini:  extension=valkey_glide
+```
+
 </CodeTabs>
 
 ## Connect, set and get
 
-Each client takes a list of addresses. Use `GlideClient` for a standalone server and `GlideClusterClient` for a cluster.
+Each client takes a list of addresses. Use `GlideClient` for a standalone server and `GlideClusterClient` for a cluster. In PHP the classes are `ValkeyGlide` and `ValkeyGlideCluster`.
 
-<CodeTabs labels={['Python', 'Java', 'Node.js', 'Go']} title="Set and get a key">
+<CodeTabs labels={['Python', 'Java', 'Node.js', 'Go', 'PHP']} title="Set and get a key">
 
 ```python
 import asyncio
@@ -136,13 +143,25 @@ func main() {
 }
 ```
 
+```php
+<?php
+$client = new ValkeyGlide();
+$client->connect(addresses: [['host' => 'localhost', 'port' => 6379]]);
+try {
+    $client->set('user:1000', 'john_doe');
+    echo $client->get('user:1000'), "\n"; // john_doe
+} finally {
+    $client->close();
+}
+```
+
 </CodeTabs>
 
 ## Read and write several keys at once
 
 `MSET` and `MGET` move many keys in one round trip. In cluster mode GLIDE splits the request by slot for you.
 
-<CodeTabs labels={['Python', 'Java', 'Node.js', 'Go']} title="MSET and MGET">
+<CodeTabs labels={['Python', 'Java', 'Node.js', 'Go', 'PHP']} title="MSET and MGET">
 
 ```python
 await client.mset({"user:1001": "alice", "user:1002": "bob"})
@@ -165,6 +184,11 @@ console.log(await client.mget(['user:1001', 'user:1002'])); // [ 'alice', 'bob' 
 _, err = client.MSet(ctx, map[string]string{"user:1001": "alice", "user:1002": "bob"})
 values, err := client.MGet(ctx, []string{"user:1001", "user:1002"})
 fmt.Println(values)
+```
+
+```php
+$client->mset(['user:1001' => 'alice', 'user:1002' => 'bob']);
+echo json_encode($client->mget(['user:1001', 'user:1002'])), "\n"; // ["alice","bob"]
 ```
 
 </CodeTabs>
