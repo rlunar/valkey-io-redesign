@@ -21,6 +21,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parse as parseYaml } from 'yaml';
 import { parse as parseToml } from 'smol-toml';
+import { findOversizeSvgs, kb, HINT } from './lib/svg-size.mjs';
 import { buildCommandPage, fixFences, frontmatter, normalizeSource, rewriteDocLinks, splitYamlFrontmatter, summarizeGroups } from './lib/commands.mjs';
 
 const args = process.argv.slice(2);
@@ -414,4 +415,7 @@ const manifestPath = path.join(GEN, 'manifest.json');
 const prev = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
 writeJson('manifest.json', { importedAt: new Date().toISOString(), sources: { ...prev.sources, ...sources }, commits: { ...prev.commits, ...commits }, counts: { ...prev.counts, ...report } });
 console.log(JSON.stringify(report));
+// Upstream sources may contain SVGs over the 500 KB project limit. Re-importing copies them back,
+// so say so here; `pnpm check:svg` (run by test_mockup.sh and CI) fails until they are shrunk.
+for (const { file, bytes } of findOversizeSvgs(path.join(ROOT, 'public'))) warn(`${path.relative(ROOT, file)} is ${kb(bytes)}: ${HINT}`);
 if (warnings.length) console.log(`${warnings.length} warning(s):\n  ${warnings.slice(0, 40).join('\n  ')}${warnings.length > 40 ? '\n  ...' : ''}`);

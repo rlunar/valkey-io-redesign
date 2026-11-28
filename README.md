@@ -29,6 +29,10 @@ pnpm install
 pnpm dev            # or: pnpm build && pnpm preview
 ```
 
+## Rules
+
+- No SVG may be larger than 500 KB (checked by `pnpm check:svg`, `scripts/test_mockup.sh` and CI). A big SVG is almost always a base64 JPEG/PNG inside an SVG wrapper: downscale and recompress the raster, or use a WebP/AVIF. `node scripts/import-content.mjs` warns when an upstream SVG breaks the rule, because a re-import copies it back.
+
 ## Scripts
 
 - `pnpm test`: unit tests for search ranking (`scripts/search.test.ts`) and the command page generator (`scripts/import-content.test.mjs`, fixtures in `scripts/fixtures/`).

@@ -95,11 +95,14 @@ fi
 step "2. Install"
 gum spin --spinner dot --title "pnpm install" --show-output -- pnpm install --frozen-lockfile
 step "3. Unit tests"
-if node --test scripts/search.test.ts scripts/import-content.test.mjs >/tmp/valkey-io-unit.log 2>&1; then
+if node --test scripts/search.test.ts scripts/import-content.test.mjs scripts/svg-size.test.mjs >/tmp/valkey-io-unit.log 2>&1; then
   ok "unit tests: search ranking + command page generator ($(sed -n 's/^ℹ pass //p' /tmp/valkey-io-unit.log) passed)"
 else
   bad "unit tests failed (see /tmp/valkey-io-unit.log)"
 fi
+
+step "3b. SVG size limit (500 KB)"
+if svg_out="$(node scripts/check-svg-size.mjs 2>&1)"; then ok "${svg_out}"; else bad "SVG over the limit"; printf '%s\n' "${svg_out}" >&2; exit 1; fi
 
 step "4. Build"
 gum spin --spinner dot --title "pnpm build" --show-output -- pnpm build
