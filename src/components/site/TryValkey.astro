@@ -10,7 +10,7 @@ const entry = (await getEntry('pages', id))!;
 const { stateFile, fsBaseUrl, fsBaseFs } = entry.data;
 const VOS = 'https://download.valkey.io/try-me-valkey/vos';
 ---
-<Page title={`${entry.data.title} | Valkey`} current="/" description="Run a Valkey server and valkey-cli in your browser, with no install.">
+<Page title={`${entry.data.title} | Valkey`} current="/try-valkey/" description="Run a Valkey server and valkey-cli in your browser, with no install.">
   <SimpleHero eyebrow="Try it" title={entry.data.title} lead="An in-browser Valkey server and CLI, running in a V86 emulator. Nothing to install." />
   <section class="block">
     <div class="wrap">

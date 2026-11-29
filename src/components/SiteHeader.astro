@@ -3,18 +3,35 @@ import BrandMark from './BrandMark.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import SiteSearch from './SiteSearch.astro';
 import LanguagePicker from './LanguagePicker.astro';
-import { nav } from '../data/site';
-import { localizePath, navKey, useT, type Locale } from '../i18n';
+import { nav, type NavLink } from '../data/site';
+import { localizePath, useT, type Locale } from '../i18n';
 const { current = '', locale = 'en' } = Astro.props as { current?: string; locale?: Locale };
 const t = useT(locale);
-const isCurrent = (href: string) => (current && current.startsWith(href) ? 'page' : undefined);
-const items = nav.map((n) => ({ href: localizePath(n.href, locale), label: navKey[n.href] ? t(navKey[n.href]) : n.label, active: isCurrent(n.href) }));
+const matches = (href: string) => Boolean(current) && current.startsWith(href);
+const link = (n: NavLink) => ({ href: localizePath(n.href, locale), label: n.key ? t(n.key) : n.label ?? n.href, active: matches(n.href) ? 'page' as const : undefined });
+const items = nav.map((n, i) => {
+  const children = n.children?.map(link);
+  const own = link(n);
+  // A group is highlighted when the page is the group's own link or one of its children.
+  const inGroup = Boolean(own.active || children?.some((c) => c.active));
+  return { ...own, id: `nav-group-${i}`, children, inGroup, active: children ? undefined : own.active };
+});
 ---
 <header class="site-header">
   <div class="wrap">
     <a class="logo-link" href={localizePath('/', locale)} aria-label={t('header.home')}><BrandMark size={30} /></a>
     <nav class="site-nav" aria-label="Primary">
-      {items.map((n) => <a href={n.href} aria-current={n.active}>{n.label}</a>)}
+      {items.map((n) => n.children ? (
+        <div class="nav-group" data-nav-group>
+          <a class="nav-parent" href={n.href} data-in-group={n.inGroup ? '' : undefined}>{n.label}</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls={n.id} aria-label={t('header.submenu', { label: n.label })}>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg>
+          </button>
+          <div class="nav-submenu" id={n.id}>
+            {n.children.map((c) => <a href={c.href} aria-current={c.active}>{c.label}</a>)}
+          </div>
+        </div>
+      ) : <a href={n.href} aria-current={n.active}>{n.label}</a>)}
     </nav>
     <div class="site-tools">
       <SiteSearch label={t('search.button')} placeholder={t('search.placeholder')} />
@@ -27,7 +44,12 @@ const items = nav.map((n) => ({ href: localizePath(n.href, locale), label: navKe
     </div>
   </div>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Primary" hidden>
-    {items.map((n) => <a href={n.href} aria-current={n.active}>{n.label}</a>)}
+    {items.map((n) => n.children ? (
+      <details class="mm-group" open={n.inGroup}>
+        <summary>{n.label}</summary>
+        {n.children.map((c) => <a href={c.href} aria-current={c.active}>{c.label}</a>)}
+      </details>
+    ) : <a href={n.href} aria-current={n.active}>{n.label}</a>)}
     <a href="/projects/">{t('nav.projects')}</a>
     <a href="https://github.com/valkey-io/valkey">GitHub</a>
   </nav>
@@ -45,6 +67,29 @@ const items = nav.map((n) => ({ href: localizePath(n.href, locale), label: navKe
     };
     toggle.addEventListener('click', () => set(menu.hidden));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); toggle.focus(); } });
-    matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+    matchMedia('(min-width: 1200px)').addEventListener('change', (e) => { if (e.matches) set(false); });
   }
+
+  // Desktop dropdowns: open on hover (CSS) or with the caret button (keyboard,
+  // touch). Escape, a click outside, or tabbing out of the group closes it.
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-nav-group]')];
+  const setGroup = (g: HTMLElement, open: boolean) => {
+    g.toggleAttribute('data-open', open);
+    g.querySelector('.nav-caret')?.setAttribute('aria-expanded', String(open));
+  };
+  for (const g of groups) {
+    const caret = g.querySelector<HTMLButtonElement>('.nav-caret');
+    caret?.addEventListener('click', () => {
+      const open = !g.hasAttribute('data-open');
+      groups.forEach((o) => setGroup(o, false));
+      setGroup(g, open);
+    });
+    g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget as Node | null)) setGroup(g, false); });
+    g.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && g.hasAttribute('data-open')) { setGroup(g, false); caret?.focus(); }
+    });
+  }
+  document.addEventListener('click', (e) => {
+    for (const g of groups) if (!g.contains(e.target as Node)) setGroup(g, false);
+  });
 </script>

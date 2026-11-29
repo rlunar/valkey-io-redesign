@@ -19,14 +19,3 @@ export function useT(locale: Locale) {
     (dict[key] ?? en[key]).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 
-/** Dictionary key for each primary navigation link (src/data/site.ts). */
-export const navKey: Record<string, MessageKey> = {
-  '/get-started/': 'nav.getStarted',
-  '/tutorials/': 'nav.tutorials',
-  '/commands/': 'nav.commands',
-  '/topics/': 'nav.topics',
-  '/clients/': 'nav.clients',
-  '/blog/': 'nav.blog',
-  '/community/': 'nav.community',
-  '/download/': 'nav.download',
-};

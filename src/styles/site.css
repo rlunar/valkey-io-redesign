@@ -16,6 +16,24 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .site-tools { display: flex; align-items: center; gap: 12px; }
 .site-nav a, .mobile-menu a { font-size: 0.86rem; font-weight: 600; color: var(--ink-2); text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current='page'], .mobile-menu a[aria-current='page'] { color: var(--purple); }
+/* Dropdown groups (matches .lang-menu in LanguagePicker.astro). */
+.nav-group { position: relative; display: flex; align-items: center; gap: 2px; }
+.site-nav .nav-parent[data-in-group] { color: var(--purple); }
+.nav-caret { display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; color: var(--ink-2); background: transparent; border: 0; border-radius: 5px; cursor: pointer; }
+.nav-caret:hover, .nav-caret:focus-visible { color: var(--purple); }
+.nav-caret svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
+.nav-submenu { position: absolute; z-index: 60; top: calc(100% + 10px); left: -12px; display: none; min-width: 220px; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(15, 23, 42, .18); }
+/* Bridges the gap so the menu stays open while the pointer moves down to it. */
+.nav-submenu::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.nav-group:hover .nav-submenu, .nav-group[data-open] .nav-submenu { display: grid; }
+.nav-group:hover .nav-caret svg, .nav-group[data-open] .nav-caret svg { transform: rotate(180deg); }
+.site-nav .nav-submenu a { display: block; padding: 8px 10px; font-size: .9rem; color: var(--ink); white-space: nowrap; border-radius: 8px; }
+.site-nav .nav-submenu a:hover, .site-nav .nav-submenu a:focus-visible { color: var(--purple); background: var(--hover-bg, var(--line)); }
+.site-nav .nav-submenu a[aria-current='page'] { color: var(--purple); }
+.mm-group { border-bottom: 1px solid var(--line); }
+.mm-group > summary { padding: 12px 8px; font-size: 1rem; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.mobile-menu .mm-group a { display: block; padding: 10px 8px 10px 24px; font-size: .95rem; border-bottom: 0; }
+.mobile-menu .mm-group a:last-child { padding-bottom: 14px; }
 .menu-toggle { display: none; place-items: center; width: 38px; height: 38px; padding: 0; color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
 .menu-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .menu-toggle .cross, .menu-toggle[aria-expanded='true'] .bars { display: none; }
@@ -134,9 +152,13 @@ a.card:hover { border-color: var(--purple); transform: translateY(-2px); box-sha
 @media (max-width: 900px) {
   .hero .wrap, .agents { grid-template-columns: 1fr; }
   .g3, .g4, .stats, .site-footer .cols { grid-template-columns: repeat(2, 1fr); }
+  .site-header .wrap { height: 60px; }
+}
+/* Six nav items plus the tools need about 1170px in Portuguese, so the header
+   switches to the menu button below 1200px (keep SiteHeader.astro's matchMedia in sync). */
+@media (max-width: 1199px) {
   .site-nav, .github-btn { display: none; }
   .menu-toggle { display: inline-grid; }
-  .site-header .wrap { height: 60px; }
 }
 @media (max-width: 560px) { .g2, .g3, .g4, .stats { grid-template-columns: 1fr; } }
 
