@@ -5,7 +5,7 @@ Private S3 bucket behind CloudFront. The site is public marketing content, so vi
 ## Security
 - Block Public Access (all four), TLS-only bucket policy, S3-managed encryption, versioning, 30-day noncurrent expiry, bucket retained on stack delete.
 - CloudFront reads S3 through origin access control. Methods: GET and HEAD. HTTP is rejected (HTTPS only).
-- AWS managed security headers policy. 403/404 map to `/404.html`.
+- Security headers: the same values as the AWS managed SecurityHeadersPolicy, plus `X-Robots-Tag: noindex, nofollow` while the mockup is closed to crawlers. `-c allow_crawlers=true` switches to the managed policy itself (no `X-Robots-Tag`); also build the site with `ALLOW_CRAWLERS=true`. 403/404 map to `/404.html`.
 - A CloudFront Function maps `/dir/` to `/dir/index.html` (Astro directory output).
 - The publisher role can only write this bucket and invalidate this distribution. It is assumed with temporary credentials. No access keys.
 - Default `*.cloudfront.net` certificate means TLS 1.0 is accepted. Add a custom domain and ACM certificate, then set `minimum_protocol_version=TLS_V1_2_2021`.

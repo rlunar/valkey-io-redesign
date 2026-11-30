@@ -78,6 +78,38 @@ class WebsiteStack(Stack):
             comment="Maps directory URLs to index.html.",
         )
 
+        # Closed to crawlers and AI training unless `-c allow_crawlers=true`:
+        # X-Robots-Tag covers every response, including .md, .json and .txt files
+        # that cannot carry a <meta name="robots"> tag. The security headers match
+        # the managed SecurityHeadersPolicy used when crawlers are allowed.
+        allow_crawlers = str(self.node.try_get_context("allow_crawlers") or "false").lower() == "true"
+        if allow_crawlers:
+            headers_policy = cloudfront.ResponseHeadersPolicy.SECURITY_HEADERS
+        else:
+            headers_policy = cloudfront.ResponseHeadersPolicy(
+                self,
+                "NoIndexSecurityHeaders",
+                comment="Managed security headers plus X-Robots-Tag noindex (valkey.io mockup)",
+                security_headers_behavior=cloudfront.ResponseSecurityHeadersBehavior(
+                    content_type_options=cloudfront.ResponseHeadersContentTypeOptions(override=True),
+                    frame_options=cloudfront.ResponseHeadersFrameOptions(
+                        frame_option=cloudfront.HeadersFrameOption.SAMEORIGIN, override=False
+                    ),
+                    referrer_policy=cloudfront.ResponseHeadersReferrerPolicy(
+                        referrer_policy=cloudfront.HeadersReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN, override=False
+                    ),
+                    strict_transport_security=cloudfront.ResponseHeadersStrictTransportSecurity(
+                        access_control_max_age=Duration.seconds(31536000), override=False
+                    ),
+                    xss_protection=cloudfront.ResponseHeadersXSSProtection(protection=True, mode_block=True, override=False),
+                ),
+                custom_headers_behavior=cloudfront.ResponseCustomHeadersBehavior(
+                    custom_headers=[
+                        cloudfront.ResponseCustomHeader(header="X-Robots-Tag", value="noindex, nofollow", override=True)
+                    ]
+                ),
+            )
+
         distribution = cloudfront.Distribution(
             self,
             "Distribution",
@@ -88,7 +120,7 @@ class WebsiteStack(Stack):
                 cached_methods=cloudfront.CachedMethods.CACHE_GET_HEAD,
                 cache_policy=cloudfront.CachePolicy.CACHING_OPTIMIZED,
                 compress=True,
-                response_headers_policy=cloudfront.ResponseHeadersPolicy.SECURITY_HEADERS,
+                response_headers_policy=headers_policy,
                 viewer_protocol_policy=cloudfront.ViewerProtocolPolicy.HTTPS_ONLY,
                 function_associations=[
                     cloudfront.FunctionAssociation(

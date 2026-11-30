@@ -3,6 +3,7 @@
 import { getCollection, render } from 'astro:content';
 import Page from '../../layouts/Page.astro';
 import SimpleHero from '../../components/site/SimpleHero.astro';
+import { crawlersAllowed, NOINDEX } from '../../lib/agent-core';
 export async function getStaticPaths() {
   return (await getCollection('events')).map((e) => ({ params: { slug: e.id }, props: { event: e } }));
 }
@@ -12,7 +13,7 @@ const date = event.data.date.toLocaleDateString('en-US', { month: 'long', day: '
 const ext = event.data.externalUrl;
 ---
 {ext ? (
-  <html lang="en"><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0; url=${ext}`} /><link rel="canonical" href={ext} /><title>{event.data.title}</title></head>
+  <html lang="en"><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0; url=${ext}`} /><link rel="canonical" href={ext} />{!crawlersAllowed() && <meta name="robots" content={NOINDEX} />}<title>{event.data.title}</title></head>
   <body><p>Redirecting to <a href={ext}>{event.data.title}</a>.</p></body></html>
 ) : (
   <Page title={`${event.data.title} | Valkey events`} current="/community/" description={`${event.data.title}, ${date}${event.data.location ? `, ${event.data.location}` : ''}.`}>

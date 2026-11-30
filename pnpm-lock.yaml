@@ -169,6 +169,9 @@ importers:
       '@astrojs/markdown-satteri':
         specifier: 0.4.10
         version: 0.4.10
+      '@astrojs/sitemap':
+        specifier: 3.7.6
+        version: 3.7.6
       '@astrojs/starlight':
         specifier: 0.43.2
         version: 0.43.2(astro@7.4.13(@types/node@26.6.10)(sass@1.108.2)(yaml@2.9.1))

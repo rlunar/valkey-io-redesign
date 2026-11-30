@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import { satteri } from '@astrojs/markdown-satteri';
 import { satteriGlossary } from './src/lib/rehype-glossary.mjs';
@@ -32,6 +33,18 @@ const topicSidebar = {
   ],
 };
 
+// Sitemap <lastmod>: only for pages with a real date (blog posts, releases).
+// Docs pages have none until the importer records per-file commit dates.
+const lastmod = new Map();
+const blogDir = new URL('./src/content/blog/', import.meta.url);
+for (const f of fs.readdirSync(blogDir, { recursive: true })) {
+  const m = /^(.*?)(\/index)?\.mdx?$/.exec(String(f));
+  if (!m) continue;
+  const date = /^date:\s*['"]?(\d{4}-\d{2}-\d{2})/m.exec(fs.readFileSync(new URL(String(f), blogDir), 'utf8'))?.[1];
+  if (date) lastmod.set(`/blog/${m[1]}/`, date);
+}
+for (const r of readJson('./src/data/generated/releases.json').releases) if (r.date) lastmod.set(`/download/releases/${r.slug}/`, r.date);
+
 // Mockup config. Landing (/), /commands/, /topics/ and /community/ are custom
 // Astro pages. Individual commands and topics are Starlight docs pages.
 export default defineConfig({
@@ -48,6 +61,13 @@ export default defineConfig({
   // hover definitions on topic and tutorial pages (src/data/glossary.mjs).
   markdown: { processor: satteri({ hastPlugins: [satteriSinceBadges(), satteriGlossary()] }) },
   integrations: [
+    // Listed here so Starlight does not add its own copy; adds <lastmod> where known.
+    sitemap({
+      serialize(item) {
+        const date = lastmod.get(new URL(item.url).pathname);
+        return date ? { ...item, lastmod: date } : item;
+      },
+    }),
     starlight({
       title: 'Valkey',
       favicon: '/img/favicon/favicon-32x32.png',

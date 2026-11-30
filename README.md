@@ -19,6 +19,18 @@ Design mockup for the new valkey.io. The visual language comes from `../valkey.t
 - Site pages from valkey-io.github.io: `/download/` (+ `/download/releases/<slug>/`, 47 releases), `/events/` (calendar + 36 event pages), `/clients/` and `/integrations/` (catalog from `_data/libraries/`, filtered by upstream `libraries.js`), `/participants/`, `/leadership/` (TSC), `/performance/`, `/try-valkey/` (V86 emulator), `/connect/`, `/code_of_conduct/`, `/community/meetup-groups/`, `/community/<conference>/`, `/authors/`, `/atom.xml`, `/slack/` (redirect).
 - `/projects/` hub and sub-project mockups: `/glide/`, `/valkey-admin/`, `/spring/`, `/planet/` (latest 100 entries from the Planet Valkey Atom feed).
 
+## Crawlers and agents
+
+Closed to crawlers and AI training for now: `robots.txt` disallows everything, every page has `<meta name="robots" content="noindex, nofollow">`, and CloudFront adds `X-Robots-Tag: noindex, nofollow` to every response (including the `.md`, `.json` and `.txt` files). To open it, build with `ALLOW_CRAWLERS=true` and deploy the stack with `-c allow_crawlers=true`; both are needed.
+
+For agents (logic in `src/lib/agent-core.ts`, tests in `scripts/agent-core.test.ts`):
+
+- `/llms.txt` ([llmstxt.org](https://llmstxt.org/) layout): summary, licence note and links to the Markdown copies.
+- Markdown copy of every command, topic and blog post: the page path plus `.md` (`/commands/set.md`, `/topics/persistence.md`, `/blog/<slug>.md`), with indexes `/commands.md`, `/topics.md`, `/blog.md`. Importer HTML (meta strip, syntax box, licence note) becomes Markdown; MDX `<CodeTabs>` become one labelled code block per language. Pages link their copy with `<link rel="alternate" type="text/markdown">`.
+- `/api/index.json` lists the data files: `/api/commands.json`, `/api/topics.json`, `/api/blog.json`, plus `/search-index.json`, `/atom.xml` and the sitemap.
+- JSON-LD: `WebSite` on the home page, `TechArticle` (CC BY-SA 4.0) on command and topic pages, `BlogPosting` on posts.
+- Sitemap `<lastmod>` for blog posts and release pages. Docs pages have none until the importer records per-file commit dates.
+
 ## Run
 
 Needs Node 22.23.4+ (`.nvmrc` pins 24).
@@ -49,4 +61,4 @@ pnpm dev            # or: pnpm build && pnpm preview
 
 ## Not built yet
 
-Rust/Valkey Search API, `llms.txt`, `index.json`, `.md` twins, GLIDE/Admin docs ingestion.
+Rust/Valkey Search API, `llms-full.txt`, Markdown copies of get-started and tutorial pages, GLIDE/Admin docs ingestion.

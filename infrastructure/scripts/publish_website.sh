@@ -462,6 +462,31 @@ gum spin \
     --cache-control "public, max-age=31536000, immutable" \
     --only-show-errors
 
+# Agent-facing files: the CLI's MIME guess has no charset (and may not know .md).
+gum spin \
+  --spinner dot \
+  --title "Setting content types on Markdown and text files" \
+  --show-output \
+  -- aws "${AWS_TARGET_ARGS[@]}" s3 cp \
+    "${WEBSITE_DIR}/dist/" \
+    "s3://${SITE_BUCKET_NAME}/" \
+    --recursive --exclude "*" --include "*.md" \
+    --content-type "text/markdown; charset=utf-8" \
+    --cache-control "public, max-age=300" \
+    --only-show-errors
+
+gum spin \
+  --spinner dot \
+  --title "Setting content types on text files" \
+  --show-output \
+  -- aws "${AWS_TARGET_ARGS[@]}" s3 cp \
+    "${WEBSITE_DIR}/dist/" \
+    "s3://${SITE_BUCKET_NAME}/" \
+    --recursive --exclude "*" --include "*.txt" \
+    --content-type "text/plain; charset=utf-8" \
+    --cache-control "public, max-age=300" \
+    --only-show-errors
+
 gum style --foreground 245 "Creating a CloudFront invalidation..."
 INVALIDATION_ID="$(
   aws "${AWS_TARGET_ARGS[@]}" cloudfront create-invalidation \

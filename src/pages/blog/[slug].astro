@@ -4,6 +4,7 @@ import Page from '../../layouts/Page.astro';
 import PostCard from '../../components/PostCard.astro';
 import AuthorPanel from '../../components/AuthorPanel.astro';
 import { authorHref, authorOf, categorySlug, formatDate, getPosts, readingMinutes } from '../../lib/blog';
+import { blogPostingLd } from '../../lib/agent-core';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -15,8 +16,13 @@ const { title, description, date, category, image, authors, languages } = post.d
 const toc = headings.filter((h) => h.depth === 2);
 const related = posts.filter((p) => p.id !== post.id && p.data.category === category).slice(0, 3);
 const url = new URL(`/blog/${post.id}/`, Astro.site).href;
+const site = String(Astro.site);
+const jsonLd = blogPostingLd({
+  site, path: `/blog/${post.id}/`, title, description, date, image, section: category,
+  authors: authors.map((a) => ({ name: authorOf(a).name, url: authorHref(a) ? new URL(authorHref(a)!, site).href : undefined })),
+});
 ---
-<Page title={`${title} | Valkey blog`} current="/blog/" description={description} image={image} type="article">
+<Page title={`${title} | Valkey blog`} current="/blog/" description={description} image={image} type="article" jsonLd={jsonLd} markdown={`/blog/${post.id}.md`}>
   <section class="post-hero" style={`--post-image: url('${image ?? '/assets/media/featured/default.webp'}')`}>
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/">Blog</a> / <a href={`/blog/category/${categorySlug(category)}/`}>{category}</a></nav>

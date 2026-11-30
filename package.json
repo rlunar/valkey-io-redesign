@@ -7,13 +7,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test scripts/search.test.ts scripts/support.test.ts scripts/cli-reference.test.ts scripts/glossary.test.mjs scripts/since.test.mjs scripts/i18n.test.ts scripts/import-content.test.mjs scripts/svg-size.test.mjs scripts/brand-icons.test.mjs",
+    "test": "node --test scripts/search.test.ts scripts/support.test.ts scripts/cli-reference.test.ts scripts/glossary.test.mjs scripts/since.test.mjs scripts/i18n.test.ts scripts/import-content.test.mjs scripts/svg-size.test.mjs scripts/brand-icons.test.mjs scripts/agent-core.test.ts",
     "check:svg": "node scripts/check-svg-size.mjs",
     "test:tutorials": "node scripts/test-tutorials.mjs",
     "import": "node scripts/import-content.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.10",
+    "@astrojs/sitemap": "3.7.6",
     "@astrojs/starlight": "0.43.2",
     "astro": "7.4.13",
     "image-size": "2.1.0",

@@ -4,9 +4,17 @@ import LfBanner from '../components/LfBanner.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/site.css';
 import { alternates, localeInfo, splitPath, useT, type Locale } from '../i18n';
+import { crawlersAllowed, jsonLdScript, NOINDEX } from '../lib/agent-core';
 
-interface Props { title: string; description?: string; current?: string; image?: string; type?: 'website' | 'article'; locale?: Locale }
-const { title, description = 'Valkey: open source, high-performance key/value datastore.', current = '', image, type = 'website' } = Astro.props;
+interface Props {
+  title: string; description?: string; current?: string; image?: string; type?: 'website' | 'article'; locale?: Locale;
+  /** Structured data (schema.org) for this page, emitted as JSON-LD. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Path of this page's Markdown copy for agents, e.g. /blog/<slug>.md. */
+  markdown?: string;
+}
+const { title, description = 'Valkey: open source, high-performance key/value datastore.', current = '', image, type = 'website', jsonLd, markdown } = Astro.props;
+const allowCrawlers = crawlersAllowed();
 // Language: from the URL (/es/..., /zh-cn/...) unless a page passes it.
 const { locale: urlLocale, path: enPath } = splitPath(Astro.url.pathname);
 const locale: Locale = Astro.props.locale ?? urlLocale;
@@ -33,6 +41,8 @@ const ogImage = new URL(image ?? '/img/valkey-logo-og.png', Astro.site);
     <meta name="description" content={description} />
     <meta name="theme-color" content="#30186e" />
     <link rel="canonical" href={canonical} />
+    {!allowCrawlers && <meta name="robots" content={NOINDEX} />}
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     {langAlternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={new URL(a.href, Astro.site)} />)}
     <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png" />
@@ -46,6 +56,7 @@ const ogImage = new URL(image ?? '/img/valkey-logo-og.png', Astro.site);
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
+    {jsonLd && <script type="application/ld+json" set:html={jsonLdScript(jsonLd)} />}
   </head>
   <body>
     <a class="skip-link" href="#main">{t('skip')}</a>

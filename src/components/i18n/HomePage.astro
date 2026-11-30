@@ -22,11 +22,12 @@ const langs = [...new Set(clientList.map((c) => c.language))];
 const langSlug = (l: string) => l.toLowerCase().replace(/#/g, '-sharp').replace(/\./g, '-').replace(/ /g, '-');
 import UntranslatedNotice from './UntranslatedNotice.astro';
 import { localizePath, useT, type Locale } from '../../i18n';
+import { websiteLd } from '../../lib/agent-core';
 const { locale = 'en' } = Astro.props as { locale?: Locale };
 const t = useT(locale);
 const L = (p: string) => localizePath(p, locale);
 ---
-<Page title={t('home.title')} description={t('home.description')} locale={locale}>
+<Page title={t('home.title')} description={t('home.description')} locale={locale} jsonLd={locale === 'en' ? websiteLd(String(Astro.site)) : undefined}>
   <UntranslatedNotice locale={locale} />
   <section class="hero">
     <div class="wrap">

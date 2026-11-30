@@ -145,7 +145,7 @@ check() { # path, expected substring
   local code body
   code="$(curl -s -o /tmp/valkey-io-body -w '%{http_code}' "${BASE}$1")"
   if [[ "${code}" != "200" ]]; then bad "$1 returned ${code}"; return; fi
-  if grep -q "$2" /tmp/valkey-io-body; then ok "$1 has \"$2\""; else bad "$1 missing \"$2\""; fi
+  if grep -qF -- "$2" /tmp/valkey-io-body; then ok "$1 has \"$2\""; else bad "$1 missing \"$2\""; fi
 }
 check /                      "The datastore"
 check /commands/             "Filter commands"
@@ -249,6 +249,34 @@ check /tutorials/rate-limiting/ "EXPIRE"
 check /tutorials/sessions/     "HSET"
 check /tutorials/job-queue/    "XREADGROUP"
 check /search-index.json      "\"kind\":\"command\""
+# Crawler and agent files (src/lib/agent-core.ts). Closed to crawlers unless ALLOW_CRAWLERS=true.
+check /robots.txt             "Disallow: /"
+check /                       'name="robots" content="noindex, nofollow"'
+check /commands/set/          'name="robots" content="noindex, nofollow"'
+check /llms.txt               "# Valkey"
+check /llms.txt               "/commands.md"
+check /commands.md            "[SET](/commands/set.md)"
+check /commands/set.md        "Canonical: https://valkey.io/commands/set/"
+check /commands/set.md        "CC BY-SA 4.0"
+check /commands/bf.add.md     "# BF.ADD"
+check /topics.md              "/topics/persistence.md"
+check /topics/persistence.md  "# Persistence"
+check /blog.md                "/blog/connect-to-valkey-with-glide.md"
+check /blog/connect-to-valkey-with-glide.md "pip3 install valkey-glide"
+check /blog/connect-to-valkey-with-glide.md "Python:"
+check /api/index.json         "/api/commands.json"
+check /api/commands.json      "\"markdown\": \"/commands/set.md\""
+check /api/topics.json        "/topics/persistence.md"
+check /api/blog.json          "\"category\""
+check /commands/set/          'type="text/markdown" href="/commands/set.md"'
+check /commands/set/          '"@type":"TechArticle"'
+check /blog/connect-to-valkey-with-glide/ '"@type":"BlogPosting"'
+check /                       '"@type":"WebSite"'
+check /sitemap-0.xml          "<lastmod>"
+for f in /commands/set.md /topics/persistence.md /blog/connect-to-valkey-with-glide.md; do
+  curl -s "${BASE}${f}" >/tmp/valkey-io-body
+  grep -qE '<(ul class|div class|p class|/?CodeTabs)' /tmp/valkey-io-body && bad "${f} still has page HTML or MDX" || ok "${f} is plain Markdown"
+done
 code="$(curl -s -o /dev/null -w '%{http_code}' "${BASE}/does-not-exist/")"
 [[ "${code}" == "404" ]] && ok "unknown URL returns 404" || bad "unknown URL returned ${code}"
 
