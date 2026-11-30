@@ -9,6 +9,8 @@ import PostCard from '../../components/PostCard.astro';
 import Tested from '../../components/tutorials/Tested.astro';
 import Feedback from '../../components/learn/Feedback.astro';
 import { resolveUseCase, useCases, type UseCase } from '../../lib/use-cases';
+import Topology from '../../components/Topology.astro';
+import { isUseCaseKind } from '../../lib/topology-core';
 
 export function getStaticPaths() {
   return useCases.map((u) => ({ params: { slug: u.slug }, props: { useCase: u } }));
@@ -29,6 +31,7 @@ const others = useCases.filter((x) => x.slug !== u.slug);
   <section class="block">
     <div class="wrap uc">
       <p class="uc-intro">{u.intro}</p>
+      {isUseCaseKind(u.slug) && <Topology kind={u.slug} />}
       <div class="grid g3 uc-why">
         {u.why.map((w) => <div class="card"><h3>{w.title}</h3><p>{w.text}</p></div>)}
       </div>

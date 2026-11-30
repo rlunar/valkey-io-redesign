@@ -1,8 +1,15 @@
 ---
 // Article column plus "On this page" on wide screens (replaces Starlight's fixed right sidebar).
+// Topics with a topology diagram (TOPIC_TOPOLOGY) show it above the article.
+import Topology from './Topology.astro';
+import { TOPIC_TOPOLOGY } from '../lib/topology-core';
 const hasToc = Boolean(Astro.locals.starlightRoute.toc);
+const topology = TOPIC_TOPOLOGY[Astro.locals.starlightRoute.entry.id];
 ---
 <div class:list={['doc-cols', { 'has-toc': hasToc }]}>
-  <div class="doc-article"><slot /></div>
+  <div class="doc-article">
+    {topology && <Topology kind={topology} />}
+    <slot />
+  </div>
   {hasToc && <aside class="doc-toc print:hidden"><div class="doc-toc-inner"><slot name="right-sidebar" /></div></aside>}
 </div>

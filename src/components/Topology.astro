@@ -1,0 +1,114 @@
+---
+// Minimal animated diagram of a Valkey topology. The layout is drawn here as
+// static SVG (works without JavaScript and for prefers-reduced-motion); the
+// script below uses d3 to move requests along the links while the figure is
+// on screen. Nodes are the brand "persistence" cylinder with the Valkey icon.
+import persistenceSvg from '../../public/brand/icons/outline/persistence.svg?raw';
+import clientSvg from '../../public/brand/icons/outline/client-library.svg?raw';
+import sentinelSvg from '../../public/brand/icons/outline/monitoring.svg?raw';
+import modelSvg from '../../public/brand/icons/outline/ai-cache.svg?raw';
+import valkeyIconSvg from '../../public/brand/logos/svg/valkey-icon-periwinkle.svg?raw';
+import { edgePoint, layout, NODE_SIZE, type TopologyKind } from '../lib/topology-core';
+
+interface Props { kind: TopologyKind; caption?: string; href?: string; compact?: boolean }
+const { kind, caption, href, compact = false } = Astro.props;
+const l = layout(kind);
+const byId = new Map(l.nodes.map((n) => [n.id, n]));
+
+// Ids are per kind: a page shows each kind at most once (the /use-cases/ strip
+// has one of each, topic pages one), so they stay unique and the HTML stable.
+const uid = `topo-${kind}`;
+const inner = (svg: string) => svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+const valkeyPath = /<path d="([^"]+)"/.exec(valkeyIconSvg)?.[1];
+if (!valkeyPath) throw new Error('Topology: no path in valkey-icon-periwinkle.svg');
+// The Valkey icon path spans about x 5.8-51.1, y 6-58.2; fit it in the cylinder's lower band (24x24 box).
+const valkeyInCylinder = 'translate(9.62 15.7) scale(0.105) translate(-5.8 -6)';
+// Valkey nodes carry the Valkey mark; another datastore is the bare cylinder.
+const iconFor = { client: 'client', primary: 'db', replica: 'db', sentinel: 'sentinel', database: 'store', model: 'model' } as const;
+---
+<figure class:list={['topo', { 'topo-compact': compact }]} data-topology={kind} data-uid={uid}>
+  <svg viewBox={`0 0 ${l.width} ${l.height}`} role="img" aria-labelledby={`${uid}-title`}>
+    <title id={`${uid}-title`}>{l.title}</title>
+    <defs>
+      <symbol id={`${uid}-db`} viewBox="0 0 24 24" overflow="visible">
+        <g class="topo-cyl" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={inner(persistenceSvg)} />
+        <path class="topo-mark" d={valkeyPath} transform={valkeyInCylinder} />
+      </symbol>
+      <symbol id={`${uid}-client`} viewBox="0 0 24 24" overflow="visible"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={inner(clientSvg)} /></symbol>
+      <symbol id={`${uid}-store`} viewBox="0 0 24 24" overflow="visible"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={inner(persistenceSvg)} /></symbol>
+      <symbol id={`${uid}-model`} viewBox="0 0 24 24" overflow="visible"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={inner(modelSvg)} /></symbol>
+      <symbol id={`${uid}-sentinel`} viewBox="0 0 24 24" overflow="visible"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={inner(sentinelSvg)} /></symbol>
+    </defs>
+    <text class="topo-status" x="16" y="24" aria-hidden="true"></text>
+    <g class="topo-links">
+      {l.links.map((k) => {
+        const a = edgePoint(byId.get(k.from)!, byId.get(k.to)!);
+        const b = edgePoint(byId.get(k.to)!, byId.get(k.from)!);
+        return <line class:list={['topo-link', k.kind === 'watch' && 'is-watch', k.hidden && 'is-hidden']} data-link={k.id} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
+      })}
+    </g>
+    <g class="topo-packets"></g>
+    <g class="topo-nodes">
+      {l.nodes.map((n) => {
+        const s = NODE_SIZE[n.role];
+        return (
+          <g class:list={['topo-node', `role-${n.role}`]} data-node={n.id} transform={`translate(${n.x} ${n.y})`}>
+            <use href={`#${uid}-${iconFor[n.role]}`} x={-s / 2} y={-s / 2} width={s} height={s} />
+            <text class="topo-label" y={s / 2 + 16} data-label={n.label}>{n.label}</text>
+            {n.sub && <text class="topo-sub" y={s / 2 + 30}>{n.sub}</text>}
+          </g>
+        );
+      })}
+    </g>
+    {l.panel && (
+      <g class="topo-panel" transform={`translate(${l.panel.x} ${l.panel.y})`}>
+        <line class="topo-panel-rule" x1="-10" y1="-13" x2="-10" y2={22 + (l.panel.lines.length - 1) * 16} />
+        <text class="topo-panel-title">{l.panel.title}</text>
+        <g class="topo-panel-lines">{l.panel.lines.map((t, i) => <text y={18 + i * 16}>{t}</text>)}</g>
+      </g>
+    )}
+  </svg>
+  {caption && <figcaption>{href ? <a href={href}>{caption}</a> : caption}</figcaption>}
+</figure>
+
+<script>
+  import { initTopologies } from '../lib/topology-anim';
+  initTopologies();
+</script>
+
+<style is:global>
+  .topo { margin: 0 0 24px; padding: 12px 12px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: var(--ink-2); }
+  .topo svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .topo figcaption { margin-top: 6px; font-size: .88rem; color: var(--muted); text-align: center; }
+  .topo figcaption a { color: var(--purple); font-weight: 600; text-decoration: none; }
+  .topo figcaption a:hover { text-decoration: underline; }
+  .topo-mark { fill: var(--purple); }
+  .topo-link { stroke: var(--line); stroke-width: 2; transition: opacity .4s, stroke .4s; }
+  .topo-link.is-watch { stroke-dasharray: 3 5; }
+  .topo-link.is-hidden { opacity: 0; }
+  .topo-link.is-active { stroke: var(--purple); }
+  .topo-label { font: 600 13px/1 var(--font, system-ui, sans-serif); fill: var(--ink-2); text-anchor: middle; }
+  .topo-sub { font: 500 11px/1 var(--font, system-ui, sans-serif); fill: var(--muted); text-anchor: middle; transition: fill .3s; }
+  .topo-sub.is-hit { fill: var(--purple); }
+  .topo-status { font: 600 13px/1 var(--mono, ui-monospace, monospace); fill: var(--muted); }
+  .topo-node { transition: opacity .4s; }
+  .topo-node.is-down { opacity: .3; }
+  .topo-node.is-down .topo-label { fill: #e5484d; }
+  .topo-node.is-promoted .topo-label { fill: var(--purple); }
+  .topo-packet { fill: var(--purple); }
+  .topo-packet.is-reply { fill: var(--accent-ink); }
+  .topo-packet.is-watch { fill: var(--muted); }
+  .topo-packet.is-deny { fill: #e5484d; }
+  .topo-node.role-database { color: var(--muted); }
+  .topo-panel-rule { stroke: var(--purple); stroke-width: 2; }
+  .topo-panel-title { font: 700 12px/1 var(--mono, ui-monospace, monospace); fill: var(--purple); }
+  .topo-panel-lines text { font: 500 12px/1 var(--mono, ui-monospace, monospace); fill: var(--ink-2); }
+  .topo-panel-lines text.is-new { fill: var(--purple); }
+  .topo-compact .topo-panel-title, .topo-compact .topo-panel-lines text { font-size: 14px; }
+  .topo-ring { fill: none; stroke: var(--purple); stroke-width: 2; }
+  .topo-compact { margin: 0; }
+  .topo-grid > .topo { min-width: 0; }
+  .topo-compact .topo-status { font-size: 15px; }
+  .topo-compact .topo-label { font-size: 15px; }
+  .topo-compact .topo-sub { font-size: 13px; }
+</style>

@@ -5,6 +5,7 @@ import { useCaseIcon } from '../../lib/brand-icons.mjs';
 import Page from '../../layouts/Page.astro';
 import SimpleHero from '../../components/site/SimpleHero.astro';
 import { useCases } from '../../lib/use-cases';
+import Topology from '../../components/Topology.astro';
 ---
 <Page title="Use cases | Valkey" current="/use-cases/" description="What people build with Valkey: caching, sessions, queues, rate limiting, leaderboards, real-time messaging and vector search.">
   <SimpleHero eyebrow="Use cases" title="What you can build with Valkey" lead="Each page explains the pattern, shows it working, and collects the tutorials, guides, commands, libraries and posts for that job." />
@@ -20,6 +21,21 @@ import { useCases } from '../../lib/use-cases';
             <span class="more">Read →</span>
           </a>
         ))}
+      </div>
+    </div>
+  </section>
+  <section class="block alt" aria-labelledby="how-valkey-runs">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Topologies</p>
+        <h2 id="how-valkey-runs">How Valkey runs</h2>
+        <p>Start with one server, add replicas for copies of the data, Sentinel for automatic failover, or a cluster to spread keys over several primaries.</p>
+      </div>
+      <div class="grid g2 topo-grid">
+        <Topology kind="standalone" compact caption="Standalone: one server" href="/topics/quickstart/" />
+        <Topology kind="replication" compact caption="Replication: a primary and its replicas" href="/topics/replication/" />
+        <Topology kind="sentinel" compact caption="Sentinel: automatic failover" href="/topics/sentinel/" />
+        <Topology kind="cluster" compact caption="Cluster: keys spread by hash slot" href="/topics/cluster-tutorial/" />
       </div>
     </div>
   </section>

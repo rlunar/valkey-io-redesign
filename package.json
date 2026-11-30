@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test scripts/search.test.ts scripts/support.test.ts scripts/cli-reference.test.ts scripts/glossary.test.mjs scripts/since.test.mjs scripts/i18n.test.ts scripts/import-content.test.mjs scripts/svg-size.test.mjs scripts/brand-icons.test.mjs scripts/agent-core.test.ts",
+    "test": "node --test scripts/search.test.ts scripts/support.test.ts scripts/cli-reference.test.ts scripts/glossary.test.mjs scripts/since.test.mjs scripts/i18n.test.ts scripts/import-content.test.mjs scripts/svg-size.test.mjs scripts/brand-icons.test.mjs scripts/agent-core.test.ts scripts/topology-core.test.ts",
     "check:svg": "node scripts/check-svg-size.mjs",
     "test:tutorials": "node scripts/test-tutorials.mjs",
     "import": "node scripts/import-content.mjs"
@@ -17,11 +17,17 @@
     "@astrojs/sitemap": "3.7.6",
     "@astrojs/starlight": "0.43.2",
     "astro": "7.4.13",
+    "d3-ease": "3.0.2",
+    "d3-selection": "3.0.1",
+    "d3-transition": "3.0.2",
     "image-size": "2.1.0",
     "sass": "1.108.2",
     "yaml": "2.9.1"
   },
   "devDependencies": {
+    "@types/d3-ease": "3.0.2",
+    "@types/d3-selection": "3.0.13",
+    "@types/d3-transition": "3.0.9",
     "smol-toml": "1.9.1"
   },
   "packageManager": "pnpm@12.18.0"

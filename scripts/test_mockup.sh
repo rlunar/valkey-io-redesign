@@ -273,6 +273,15 @@ check /commands/set/          '"@type":"TechArticle"'
 check /blog/connect-to-valkey-with-glide/ '"@type":"BlogPosting"'
 check /                       '"@type":"WebSite"'
 check /sitemap-0.xml          "<lastmod>"
+# Topology diagrams (src/components/Topology.astro)
+check /topics/replication/     'data-topology="replication"'
+check /topics/sentinel/        'data-topology="sentinel"'
+check /topics/cluster-tutorial/ 'slots 10923–16383'
+check /use-cases/              'data-topology="standalone"'
+check /use-cases/              'data-topology="cluster"'
+for uc in caching sessions queues rate-limiting leaderboards messaging vector-search; do
+  check "/use-cases/${uc}/" "data-topology=\"${uc}\""
+done
 for f in /commands/set.md /topics/persistence.md /blog/connect-to-valkey-with-glide.md; do
   curl -s "${BASE}${f}" >/tmp/valkey-io-body
   grep -qE '<(ul class|div class|p class|/?CodeTabs)' /tmp/valkey-io-body && bad "${f} still has page HTML or MDX" || ok "${f} is plain Markdown"
