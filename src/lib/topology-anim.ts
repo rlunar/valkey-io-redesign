@@ -75,7 +75,7 @@ function reset(f: Fig) {
   for (const k of f.layout.links) linkEl(f, k.id).classed('is-hidden', Boolean(k.hidden));
   if (f.layout.panel) {
     f.svg.select('.topo-panel-lines').selectAll('text').interrupt().remove();
-    panel(f, rows(f.layout.panel.lines));
+    panel(f, rows(f.layout.panel.start ?? f.layout.panel.lines));
   }
   status(f, '');
 }

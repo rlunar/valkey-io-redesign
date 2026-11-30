@@ -53,6 +53,7 @@ pnpm dev            # or: pnpm build && pnpm preview
 - `node scripts/check-mobile.mjs http://127.0.0.1:4399`: loads 34 pages at 360/390/768 px in headless Chrome; fails on horizontal overflow or a missing menu button (also run by `test_mockup.sh`).
 - `scripts/test_mockup.sh [--shots]`: build, serve on 127.0.0.1, check routes and basics, optional screenshots in `shots/`.
 - `node scripts/import-content.mjs [--repos ../..] [--only commands,topics,blog,planet] [--offline]`: re-import content from the sibling checkouts and the Planet feed. Output (`src/content/`, `src/data/generated/`, `public/`) is committed so deploys don't need the checkouts. `src/data/generated/manifest.json` records the source commits.
+- `node scripts/export-diagrams.mjs <base-url> <out-dir>`: export the diagrams as standalone light and dark SVGs plus the Valkey node glyph, for `valkey-shareable-content/valkey-brand/valkey-diagrams/` (needs `pnpm preview` running and Chrome).
 - `infrastructure/scripts/publish_website.sh`: deploy or update the S3 + CloudFront stack from your machine.
 - `infrastructure/scripts/enable_github_deploy.sh`: one-time setup so GitHub Actions can deploy.
 

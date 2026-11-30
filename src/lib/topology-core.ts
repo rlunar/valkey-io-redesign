@@ -11,8 +11,12 @@ export type TopologyKind = DeploymentKind | UseCaseKind;
 export type NodeRole = 'client' | 'primary' | 'replica' | 'sentinel' | 'database' | 'model';
 export type TopoNode = { id: string; role: NodeRole; x: number; y: number; label: string; sub?: string };
 export type TopoLink = { id: string; from: string; to: string; hidden?: boolean; kind?: 'data' | 'watch' };
-/** A small text box showing the data Valkey holds; the animation rewrites its lines. */
-export type TopoPanel = { x: number; y: number; title: string; lines: string[] };
+/**
+ * A small text box showing the data Valkey holds. `lines` is the state drawn
+ * without animation (no JavaScript, reduced motion, static exports); the
+ * animation starts from `start` and rewrites the lines as it goes.
+ */
+export type TopoPanel = { x: number; y: number; title: string; lines: string[]; start?: string[] };
 export type Layout = { kind: TopologyKind; width: number; height: number; nodes: TopoNode[]; links: TopoLink[]; title: string; panel?: TopoPanel };
 
 /** Drawn size (px in viewBox units) of a node icon by role. */
@@ -124,7 +128,7 @@ export function layout(kind: TopologyKind): Layout {
           { id: 'db', role: 'database', x: 360, y: 215, label: 'Database' },
         ],
         links: [{ id: 'app-vk', from: 'app', to: 'vk' }, { id: 'app-db', from: 'app', to: 'db' }],
-        panel: { x: 440, y: 62, title: 'product:42', lines: ['(not cached)'] },
+        panel: { x: 440, y: 62, title: 'product:42', lines: ['{"name":"Lamp","price":30}', 'TTL 300 s'], start: ['(not cached)'] },
       };
     case 'sessions':
       return {
@@ -135,7 +139,7 @@ export function layout(kind: TopologyKind): Layout {
           { id: 'vk', role: 'primary', x: 340, y: 150, label: 'Valkey' },
         ],
         links: [{ id: 'a1-vk', from: 'a1', to: 'vk' }, { id: 'a2-vk', from: 'a2', to: 'vk' }],
-        panel: { x: 430, y: 112, title: 'session:9f2c', lines: ['(no session)'] },
+        panel: { x: 430, y: 112, title: 'session:9f2c', lines: ['user = 42', 'csrf = t0k3n', 'TTL 1800 s'], start: ['(no session)'] },
       };
     case 'queues':
       return {
@@ -158,7 +162,7 @@ export function layout(kind: TopologyKind): Layout {
           { id: 'vk', role: 'primary', x: 520, y: 120, label: 'Valkey' },
         ],
         links: [{ id: 'client-api', from: 'client', to: 'api' }, { id: 'api-vk', from: 'api', to: 'vk' }],
-        panel: { x: 440, y: 196, title: 'rate:user:42', lines: ['0 of 3 per 60 s'] },
+        panel: { x: 440, y: 196, title: 'rate:user:42', lines: ['2 of 3 per 60 s', 'TTL 60 s'], start: ['0 of 3 per 60 s'] },
       };
     case 'leaderboards':
       return {
@@ -168,7 +172,7 @@ export function layout(kind: TopologyKind): Layout {
           { id: 'vk', role: 'primary', x: 330, y: 130, label: 'Valkey' },
         ],
         links: [{ id: 'app-vk', from: 'app', to: 'vk' }],
-        panel: { x: 430, y: 78, title: 'scores', lines: ['(empty)'] },
+        panel: { x: 430, y: 78, title: 'scores', lines: ['1. cy 150', '2. bob 125', '3. ann 120'], start: ['(empty)'] },
       };
     case 'messaging':
       return {
@@ -191,7 +195,7 @@ export function layout(kind: TopologyKind): Layout {
           { id: 'vk', role: 'primary', x: 340, y: 232, label: 'Valkey Search' },
         ],
         links: [{ id: 'app-model', from: 'app', to: 'model' }, { id: 'app-vk', from: 'app', to: 'vk' }],
-        panel: { x: 430, y: 214, title: 'index docs', lines: ['HNSW · vector + fields'] },
+        panel: { x: 430, y: 214, title: 'index docs', lines: ['HNSW · vector + fields', '3 nearest documents'], start: ['HNSW · vector + fields'] },
       };
     case 'cluster': {
       const ranges = slotRanges(3);
