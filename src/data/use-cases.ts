@@ -149,7 +149,7 @@ export const useCases: UseCase[] = [
       { title: 'Low-latency retrieval', text: 'Queries run in memory, which suits RAG and semantic caching on the request path.' },
       { title: 'Works with your framework', text: 'LangFlow, Haystack, LiteLLM, Agno and others have Valkey integrations.' },
     ],
-    tryIt: { caption: 'valkey-bundle ships Valkey with the Search, JSON, Bloom and LDAP modules.', code: 'docker run -d --name valkey-bundle -p 6379:6379 valkey/valkey-bundle\nvalkey-cli MODULE LIST', lang: 'sh' },
+    tryIt: { caption: 'valkey-bundle ships Valkey with the Search, JSON, Bloom and LDAP modules.', code: 'docker run -d --name valkey-bundle -p 127.0.0.1:6379:6379 valkey/valkey-bundle\nvalkey-cli MODULE LIST', lang: 'sh' },
     tutorials: [],
     guides: ['search', 'search-query', 'valkey-json', 'valkey-bundle'],
     commands: ['FT.CREATE', 'FT.SEARCH', 'FT.INFO', 'JSON.SET', 'HSET'],

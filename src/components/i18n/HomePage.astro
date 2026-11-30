@@ -99,7 +99,7 @@ const L = (p: string) => localizePath(p, locale);
         <input type="radio" name="t" id="t2" /><label for="t2">{t('home.run.package')}</label>
         <input type="radio" name="t" id="t3" /><label for="t3">{t('home.run.source')}</label>
         <div class="panels">
-          <div class="panel p1"><pre class="codeblock">docker run -d --name valkey -p 6379:6379 valkey/valkey
+          <div class="panel p1"><pre class="codeblock">docker run -d --name valkey -p 127.0.0.1:6379:6379 valkey/valkey
 docker exec -it valkey valkey-cli ping</pre></div>
           <div class="panel p2"><pre class="codeblock">brew install valkey
 valkey-server &amp;
