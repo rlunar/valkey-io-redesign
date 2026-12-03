@@ -11,6 +11,8 @@ export const zhCn: Dictionary = {
   'nav.community': '社区',
   'nav.download': '下载',
   'nav.docs': '文档',
+  'nav.deepDives': '深入解析',
+  'nav.meetups': 'Meetup 小组',
   'nav.projects': '项目',
   'header.home': 'Valkey 首页',
   'header.openMenu': '打开菜单',

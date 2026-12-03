@@ -1,4 +1,25 @@
 ---
-import MarkdownPage from '../../components/site/MarkdownPage.astro';
+// /community/meetup-groups/: the groups that exist today (imported from Open
+// Community Groups), then the charter (valkey-io.github.io content).
+import { getEntry } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import SimpleHero from '../../components/site/SimpleHero.astro';
+import PageBody from '../../components/site/PageBody.astro';
+import MeetupGroups from '../../components/MeetupGroups.astro';
+import data from '../../data/generated/meetup-groups.json';
+
+const charter = (await getEntry('pages', 'meetup-groups'))!;
 ---
-<MarkdownPage id="meetup-groups" eyebrow="Community" />
+<Page title="Meetup Groups | Valkey" current="/community/" description={`Find one of ${data.totals.groups} Valkey meetup groups, and read the charter for starting one.`}>
+  <SimpleHero eyebrow="Community" title="Meetup Groups" lead={`Find a Valkey meetup group near you, or start one. ${charter.data.description}`} />
+  <section class="block">
+    <div class="wrap">
+      <MeetupGroups />
+      <div class="section-head mg-charter-head" id="charter">
+        <p class="kicker">Charter</p>
+        <h2>Charter and guidelines</h2>
+      </div>
+      <PageBody id="meetup-groups" />
+    </div>
+  </section>
+</Page>

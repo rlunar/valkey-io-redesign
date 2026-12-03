@@ -1,0 +1,6 @@
+127.0.0.1:6379> SET greeting "hello"
+OK
+127.0.0.1:6379> GET greeting
+"hello"
+127.0.0.1:6379> INCR visits
+(integer) 1

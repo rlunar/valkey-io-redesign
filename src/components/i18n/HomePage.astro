@@ -23,6 +23,9 @@ const langSlug = (l: string) => l.toLowerCase().replace(/#/g, '-sharp').replace(
 import UntranslatedNotice from './UntranslatedNotice.astro';
 import { localizePath, useT, type Locale } from '../../i18n';
 import { websiteLd } from '../../lib/agent-core';
+import HeroTerminal from '../HeroTerminal.astro';
+import Topology from '../Topology.astro';
+import MonitorTerminal from '../MonitorTerminal.astro';
 const { locale = 'en' } = Astro.props as { locale?: Locale };
 const t = useT(locale);
 const L = (p: string) => localizePath(p, locale);
@@ -40,17 +43,7 @@ const L = (p: string) => localizePath(p, locale);
           <a class="btn btn-ghost" href="/topics/">{t('home.ctaDocs')}</a>
         </div>
       </div>
-      <div class="terminal" aria-label={t('home.terminalLabel')}>
-        <div class="terminal-bar"><i></i><i></i><i></i></div>
-<pre><span class="c">{t('home.terminalComment')}</span>
-<span class="p">$</span> valkey-cli
-<span class="p">127.0.0.1:6379&gt;</span> SET greeting "hello"
-<span class="o">OK</span>
-<span class="p">127.0.0.1:6379&gt;</span> GET greeting
-<span class="o">"hello"</span>
-<span class="p">127.0.0.1:6379&gt;</span> INCR visits
-<span class="o">(integer) 1</span></pre>
-      </div>
+      <HeroTerminal label={t('home.terminalLabel')} comment={t('home.terminalComment')} />
     </div>
   </section>
 
@@ -134,6 +127,10 @@ src/valkey-server</pre></div>
         <h2>{t('home.uc.h2')}</h2>
         <p><a href="/use-cases/">{t('home.uc.all')}</a></p>
         {locale !== 'en' && <p class="mockflag">{t('home.englishContent')}</p>}
+      </div>
+      <div class="home-uc-demo" data-monitor-group>
+        <Topology kind="caching" caption="Caching: read from Valkey, fall back to the database on a miss" href="/use-cases/caching/" />
+        <MonitorTerminal />
       </div>
       <div class="grid g4 uc-home">
         {useCases.map((u) => <a class="card" href={`/use-cases/${u.slug}/`}><h3>{u.title}</h3><p>{u.pitch}</p></a>)}

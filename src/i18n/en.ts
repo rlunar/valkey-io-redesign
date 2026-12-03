@@ -11,6 +11,8 @@ export const en = {
   'nav.community': 'Community',
   'nav.download': 'Download',
   'nav.docs': 'Documentation',
+  'nav.deepDives': 'Deep dives',
+  'nav.meetups': 'Meetup groups',
   'nav.projects': 'Projects',
   'header.home': 'Valkey home',
   'header.openMenu': 'Open menu',

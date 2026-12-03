@@ -4,7 +4,7 @@
 import { select, type Selection } from 'd3-selection';
 import 'd3-transition';
 import { easeCubicInOut, easeCubicOut } from 'd3-ease';
-import { CLUSTER_KEYS, edgePoint, keySlot, layout, NODE_SIZE, ranking, shardOf, slotRanges, type Layout, type TopoNode, type TopologyKind } from './topology-core';
+import { CACHING_COMMANDS, CLUSTER_KEYS, edgePoint, keySlot, layout, NODE_SIZE, ranking, shardOf, slotRanges, type Layout, type TopoNode, type TopologyKind } from './topology-core';
 
 type Fig = {
   layout: Layout;
@@ -62,6 +62,11 @@ function panel(f: Fig, data: Row[], highlight?: string) {
     .classed('is-new', (d) => d.key === highlight);
   f.svg.select('.topo-panel-rule').transition().duration(300).attr('y2', 22 + (Math.max(1, data.length) - 1) * 16);
 }
+
+/** Tell listeners (MonitorTerminal.astro) that a Valkey command reached the server. */
+const command = (f: Fig, args: string[]) => {
+  if (f.alive()) f.svg.node()!.closest('[data-topology]')!.dispatchEvent(new CustomEvent('topo-command', { detail: { args }, bubbles: true }));
+};
 
 const status = (f: Fig, text: string) => { if (f.alive()) f.svg.select('.topo-status').text(text); };
 const nodeEl = (f: Fig, id: string) => f.svg.select(`[data-node="${id}"]`);
@@ -147,20 +152,25 @@ const scenarios: Record<TopologyKind, (f: Fig) => Promise<void>> = {
   },
 
   async caching(f) {
+    const [missGet, set, ...hits] = CACHING_COMMANDS;
     status(f, 'GET product:42  →  (nil), a miss');
     await packet(f, 'app', 'vk');
+    command(f, missGet);
     await packet(f, 'vk', 'app', { cls: 'is-reply' });
     status(f, 'Read the row from the database (slow)');
     await packet(f, 'app', 'db', { ms: 1000 });
     await packet(f, 'db', 'app', { cls: 'is-reply', ms: 1000 });
     status(f, 'SET product:42 "{…}" EX 300');
     await packet(f, 'app', 'vk');
+    command(f, set);
     await pulse(f, 'vk');
     panel(f, rows(['{"name":"Lamp","price":30}', 'TTL 300 s']), '{"name":"Lamp","price":30}');
     await wait(700);
-    for (let i = 0; i < 2 && f.alive(); i++) {
+    for (const hit of hits) {
+      if (!f.alive()) return;
       status(f, 'GET product:42  →  hit, served from memory');
       await packet(f, 'app', 'vk', { ms: 450 });
+      command(f, hit);
       await packet(f, 'vk', 'app', { cls: 'is-reply', ms: 450 });
     }
   },

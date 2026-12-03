@@ -1,0 +1,53 @@
+---
+// A `valkey-cli MONITOR` window that prints every Valkey command a diagram
+// sends, in MONITOR's real format (monitorLine in topology-core.ts, tested
+// against captured output). Put it and a <Topology> inside one element with
+// data-monitor-group; it listens for the diagram's `topo-command` events.
+// Without JavaScript or with reduced motion it shows the diagram's commands as
+// static lines.
+import { CACHING_COMMANDS, monitorLine } from '../lib/topology-core';
+
+interface Props { label?: string }
+const { label = 'valkey-cli MONITOR: every command Valkey receives' } = Astro.props;
+// Fixed, plausible timestamps for the static version.
+const t0 = Date.UTC(2026, 10, 30, 18, 0, 0);
+const staticLines = CACHING_COMMANDS.map((args, i) => monitorLine(args, t0 + [0, 2210.4, 3105.9, 4250.2][i]));
+---
+<div class="terminal monitor-terminal" role="log" aria-label={label} data-monitor-terminal>
+  <div class="terminal-bar"><i></i><i></i><i></i><span class="monitor-title">valkey-cli MONITOR</span></div>
+  <pre data-monitor-screen><span class="monitor-head"><span class="p">$</span> valkey-cli MONITOR</span><span class="monitor-head o">OK</span>{staticLines.map((l) => <span class="monitor-line">{l}</span>)}</pre>
+</div>
+
+<script>
+  import { monitorLine } from '../lib/topology-core';
+
+  const MAX_LINES = 8;
+  for (const term of document.querySelectorAll<HTMLElement>('[data-monitor-terminal]')) {
+    const group = term.closest('[data-monitor-group]');
+    const screen = term.querySelector<HTMLElement>('[data-monitor-screen]');
+    if (!group || !screen) continue;
+    let live = false;
+    group.addEventListener('topo-command', (e) => {
+      const { args } = (e as CustomEvent<{ args: string[] }>).detail;
+      // First live command replaces the static sample.
+      if (!live) { live = true; screen.querySelectorAll('.monitor-line').forEach((n) => n.remove()); }
+      const line = Object.assign(document.createElement('span'), { className: 'monitor-line is-new', textContent: monitorLine(args, performance.timeOrigin + performance.now()) }); // sub-millisecond, like MONITOR's microseconds
+      screen.append(line);
+      setTimeout(() => line.classList.remove('is-new'), 900);
+      const lines = screen.querySelectorAll('.monitor-line');
+      for (let i = 0; i < lines.length - MAX_LINES; i++) lines[i].remove();
+    });
+  }
+</script>
+
+<style is:global>
+  .monitor-terminal { display: flex; flex-direction: column; min-width: 0; }
+  .monitor-terminal .terminal-bar { align-items: center; }
+  .monitor-title { margin-left: 8px; font: 600 .78rem/1 var(--mono); color: #7d8aa8; }
+  /* Newest line at the bottom; older lines scroll off the top, so the box never grows. */
+  .monitor-terminal pre { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; max-height: 360px; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; line-height: 1.6; }
+  .monitor-head { display: block; }
+  .monitor-line { display: block; color: #d7defc; transition: color .9s; }
+  .monitor-line.is-new { color: #7ee2a8; }
+  @media (prefers-reduced-motion: reduce) { .monitor-line { transition: none; } }
+</style>

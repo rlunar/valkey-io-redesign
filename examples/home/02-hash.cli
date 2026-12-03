@@ -1,0 +1,6 @@
+127.0.0.1:6379> HSET user:1000 name "Ada" lang en
+(integer) 2
+127.0.0.1:6379> HGET user:1000 name
+"Ada"
+127.0.0.1:6379> EXPIRE user:1000 300
+(integer) 1

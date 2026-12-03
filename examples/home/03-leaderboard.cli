@@ -1,0 +1,9 @@
+127.0.0.1:6379> ZADD scores 120 ann 95 bob 150 cy
+(integer) 3
+127.0.0.1:6379> ZRANGE scores 0 1 REV WITHSCORES
+1) "cy"
+2) "150"
+3) "ann"
+4) "120"
+127.0.0.1:6379> ZREVRANK scores bob
+(integer) 2

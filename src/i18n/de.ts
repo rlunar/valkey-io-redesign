@@ -11,6 +11,8 @@ export const de: Dictionary = {
   'nav.community': 'Community',
   'nav.download': 'Download',
   'nav.docs': 'Dokumentation',
+  'nav.deepDives': 'Vertiefungen',
+  'nav.meetups': 'Meetup-Gruppen',
   'nav.projects': 'Projekte',
   'header.home': 'Valkey-Startseite',
   'header.openMenu': 'Menü öffnen',

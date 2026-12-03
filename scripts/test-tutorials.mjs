@@ -2,7 +2,8 @@
 // Runs every tutorial example against a real Valkey server, so the code on the
 // site is the code that was tested.
 //
-// Also replays the use-case snippets, examples/use-cases/*.cli (same transcript
+// Also replays the use-case snippets, examples/use-cases/*.cli, and the home page
+// terminal scenes, examples/home/*.cli (same transcript
 // format as session.cli), and runs the valkey-cli quick reference, examples/cli-reference/*.sh (format in
 // src/lib/cli-reference-core.ts): every line in order, output checked, and every
 // valkey-cli option checked against `valkey-cli --help`.
@@ -179,6 +180,24 @@ if (!only.size || only.has('use-cases')) {
     cli(['CONFIG', 'SET', 'notify-keyspace-events', '']);
     if (errors.length) { failed++; console.log(`✗ use-cases/${f}\n    ${errors.join('\n    ')}`); }
     else { passed++; console.log(`✓ use-cases/${f}`); }
+  }
+}
+// Deep dives (src/pages/learn/deep-dives/): the "Try it" transcripts.
+if (!only.size || only.has('deep-dives')) {
+  const dir = path.join(ROOT, 'examples/deep-dives');
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.cli')).sort()) {
+    const errors = runTranscript(path.join(dir, f));
+    if (errors.length) { failed++; console.log(`✗ deep-dives/${f}\n    ${errors.join('\n    ')}`); }
+    else { passed++; console.log(`✓ deep-dives/${f}`); }
+  }
+}
+// Hero terminal on the home page (src/components/HeroTerminal.astro): each file is one scene.
+if (!only.size || only.has('home')) {
+  const dir = path.join(ROOT, 'examples/home');
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.cli')).sort()) {
+    const errors = runTranscript(path.join(dir, f));
+    if (errors.length) { failed++; console.log(`✗ home/${f}\n    ${errors.join('\n    ')}`); }
+    else { passed++; console.log(`✓ home/${f}`); }
   }
 }
 if (!only.size || only.has('cli-reference')) {

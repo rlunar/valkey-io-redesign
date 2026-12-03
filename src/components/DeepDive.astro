@@ -1,0 +1,247 @@
+---
+// Step-by-step animated diagram for the Deep dives pages. The scene
+// (src/lib/deepdive-core.ts) is drawn here as static SVG with the final data
+// and every step written out as a list, so nothing depends on JavaScript.
+// The script adds Play, Back, Next and a slider; d3 moves the request between
+// the parts for the current step. Nothing auto-plays, and with
+// prefers-reduced-motion steps change without moving dots.
+import persistenceSvg from '../../public/brand/icons/outline/persistence.svg?raw';
+import clientSvg from '../../public/brand/icons/outline/client-library.svg?raw';
+import valkeyIconSvg from '../../public/brand/logos/svg/valkey-icon-periwinkle.svg?raw';
+import { anchor, nodeSize, panelsAt, SCENES } from '../lib/deepdive-core';
+
+interface Props { scene: string }
+const scene = SCENES[Astro.props.scene];
+if (!scene) throw new Error(`DeepDive: unknown scene ${Astro.props.scene}`);
+const uid = `dd-${scene.id}`;
+const byId = new Map(scene.nodes.map((n) => [n.id, n]));
+const inner = (svg: string) => svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+const markPath = /<path d="([^"]+)"/.exec(valkeyIconSvg)?.[1];
+const finalPanels = panelsAt(scene, scene.steps.length - 1);
+const last = scene.steps.length - 1;
+const lineY = (title: string, i: number) => (title ? 18 : 12) + i * 16;
+---
+<figure class="dd" data-deepdive={scene.id}>
+  <div class="dd-canvas">
+  <svg viewBox={`0 0 ${scene.width} ${scene.height}`} role="img" aria-labelledby={`${uid}-title`}>
+    <title id={`${uid}-title`}>{scene.title}</title>
+    <defs>
+      <symbol id={`${uid}-valkey`} viewBox="0 0 24 24" overflow="visible">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={inner(persistenceSvg)} />
+        <path class="dd-mark" d={markPath} transform="translate(9.62 15.7) scale(0.105) translate(-5.8 -6)" />
+      </symbol>
+      <symbol id={`${uid}-file`} viewBox="0 0 24 24" overflow="visible"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={inner(persistenceSvg)} /></symbol>
+      <symbol id={`${uid}-client`} viewBox="0 0 24 24" overflow="visible"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={inner(clientSvg)} /></symbol>
+    </defs>
+    <text class="dd-status" x="16" y="28" aria-hidden="true"></text>
+    {scene.groups.map((g) => (
+      <g class="dd-group">
+        <rect x={g.x} y={g.y} width={g.w} height={g.h} rx="16" />
+        <text x={g.x + 14} y={g.y + 22}>{g.label}</text>
+      </g>
+    ))}
+    <g class="dd-links">
+      {scene.links.map((l) => {
+        const a = anchor(byId.get(l.from)!, byId.get(l.to)!);
+        const b = anchor(byId.get(l.to)!, byId.get(l.from)!);
+        return <line class:list={['dd-link', l.dashed && 'is-dashed']} data-link={l.id} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
+      })}
+    </g>
+    <g class="dd-nodes">
+      {scene.nodes.map((n) => {
+        const { w, h } = nodeSize(n);
+        const tall = h > 60;
+        return n.kind === 'box' ? (
+          <g class="dd-node dd-boxnode" data-node={n.id} transform={`translate(${n.x} ${n.y})`}>
+            <rect x={-w / 2} y={-h / 2} width={w} height={h} rx="10" />
+            <text class="dd-label" y={tall ? -h / 2 + 20 : -3}>{n.label}</text>
+            {n.sub && <text class="dd-sub" y={tall ? -h / 2 + 36 : 14}>{n.sub}</text>}
+          </g>
+        ) : (
+          <g class:list={['dd-node', `dd-${n.kind}`]} data-node={n.id} transform={`translate(${n.x} ${n.y})`}>
+            <use href={`#${uid}-${n.kind}`} x={-w / 2} y={-h / 2} width={w} height={h} />
+            <text class="dd-label" y={h / 2 + 16}>{n.label}</text>
+            {n.sub && <text class="dd-sub" y={h / 2 + 30}>{n.sub}</text>}
+          </g>
+        );
+      })}
+    </g>
+    {scene.panels.map((p) => (
+      <g class="dd-panel" data-panel={p.id} data-title={p.title ? '1' : ''} transform={`translate(${p.x} ${p.y})`}>
+        {p.title && <text class="dd-panel-title">{p.title}</text>}
+        <g class="dd-panel-lines">{finalPanels[p.id].map((t, i) => <text y={lineY(p.title, i)}>{t}</text>)}</g>
+      </g>
+    ))}
+    <g class="dd-packets"></g>
+  </svg>
+  </div>
+
+  <div class="dd-controls" hidden>
+    <button type="button" class="dd-btn dd-back" aria-label="Previous step">← Back</button>
+    <button type="button" class="dd-btn dd-btn-primary dd-play" aria-pressed="false">Play</button>
+    <button type="button" class="dd-btn dd-next" aria-label="Next step">Next →</button>
+    <label class="dd-slider"><span class="sr-only">Step</span><input type="range" min="0" max={last} value="0" step="1" /></label>
+    <span class="dd-count" aria-hidden="true">Step 1 of {scene.steps.length}</span>
+  </div>
+  <p class="dd-caption" aria-live="polite" hidden></p>
+
+  <figcaption class="dd-words">
+    <p class="dd-words-intro">Every step in words:</p>
+    <ol class="dd-steps">
+      {scene.steps.map((s) => <li><strong>{s.title}.</strong> {s.text}</li>)}
+    </ol>
+  </figcaption>
+</figure>
+
+<script>
+  import { select } from 'd3-selection';
+  import 'd3-transition';
+  import { easeCubicInOut } from 'd3-ease';
+  import { anchor, panelsAt, SCENES, type DdFlow } from '../lib/deepdive-core';
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const el of document.querySelectorAll<HTMLElement>('[data-deepdive]')) {
+    const scene = SCENES[el.dataset.deepdive ?? ''];
+    if (!scene) continue;
+    const nodes = new Map(scene.nodes.map((n) => [n.id, n]));
+    const svg = select(el.querySelector('svg')!);
+    const packets = svg.select<SVGGElement>('.dd-packets');
+    const controls = el.querySelector<HTMLElement>('.dd-controls')!;
+    const caption = el.querySelector<HTMLElement>('.dd-caption')!;
+    const back = el.querySelector<HTMLButtonElement>('.dd-back')!;
+    const next = el.querySelector<HTMLButtonElement>('.dd-next')!;
+    const play = el.querySelector<HTMLButtonElement>('.dd-play')!;
+    const range = el.querySelector<HTMLInputElement>('.dd-slider input')!;
+    const count = el.querySelector<HTMLElement>('.dd-count')!;
+    const items = [...el.querySelectorAll<HTMLLIElement>('.dd-steps li')];
+    const last = scene.steps.length - 1;
+    controls.hidden = false;
+    caption.hidden = false;
+    el.classList.add('is-interactive');
+
+    let step = 0;
+    let gen = 0;
+    let playing = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const setPanels = (data: Record<string, string[]>, changed = new Set<string>()) => {
+      for (const p of scene.panels) {
+        const g = svg.select(`[data-panel="${p.id}"] .dd-panel-lines`);
+        const base = p.title ? 18 : 12;
+        g.selectAll('text').remove();
+        data[p.id].forEach((t, i) => g.append('text').attr('y', base + i * 16).classed('is-new', changed.has(p.id)).text(t));
+      }
+    };
+
+    const flow = (f: DdFlow, mine: number) => {
+      if (mine !== gen) return Promise.resolve();
+      const a = anchor(nodes.get(f.from)!, nodes.get(f.to)!);
+      const b = anchor(nodes.get(f.to)!, nodes.get(f.from)!);
+      return packets.append('circle').attr('class', f.reply ? 'dd-dot is-reply' : 'dd-dot').attr('r', 6).attr('cx', a.x).attr('cy', a.y).attr('opacity', 0)
+        .transition().duration(150).attr('opacity', 1)
+        .transition().duration(850).ease(easeCubicInOut).attr('cx', b.x).attr('cy', b.y)
+        .transition().duration(150).attr('opacity', 0).remove()
+        .end().catch(() => undefined);
+    };
+
+    const setPlaying = (on: boolean) => {
+      playing = on;
+      play.textContent = on ? 'Pause' : step === last ? 'Replay' : 'Play';
+      play.setAttribute('aria-pressed', String(on));
+      if (!on && timer) clearTimeout(timer);
+    };
+
+    const go = async (i: number, animate = true) => {
+      const mine = ++gen;
+      if (timer) clearTimeout(timer);
+      packets.selectAll('*').interrupt().remove();
+      step = Math.max(0, Math.min(last, i));
+      const s = scene.steps[step];
+      range.value = String(step);
+      count.textContent = `Step ${step + 1} of ${scene.steps.length}`;
+      caption.innerHTML = '';
+      caption.append(Object.assign(document.createElement('strong'), { textContent: `${step + 1}. ${s.title}. ` }), s.text);
+      items.forEach((li, j) => (j === step ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')));
+      back.disabled = step === 0;
+      next.disabled = step === last;
+      if (!playing) play.textContent = step === last ? 'Replay' : 'Play';
+      svg.select('.dd-status').text(s.status ?? '');
+      const focus = new Set(s.focus);
+      svg.selectAll<SVGGElement, unknown>('.dd-node').classed('is-focus', function () { return focus.has(this.dataset.node ?? ''); })
+        .classed('is-dim', function () { return focus.size > 0 && !focus.has(this.dataset.node ?? ''); });
+      const used = new Set((s.flows ?? []).flat().flatMap((f) => [`${f.from}-${f.to}`, `${f.to}-${f.from}`]));
+      svg.selectAll<SVGLineElement, unknown>('.dd-link').classed('is-active', function () { return used.has(this.dataset.link ?? ''); });
+
+      const changed = new Set(Object.keys(s.panels ?? {}));
+      if (!animate || reduce || !s.flows?.length) {
+        setPanels(panelsAt(scene, step), changed);
+      } else {
+        setPanels(panelsAt(scene, step - 1));
+        for (const group of s.flows) {
+          await Promise.all(group.map((f) => flow(f, mine)));
+          if (mine !== gen) return;
+        }
+        setPanels(panelsAt(scene, step), changed);
+      }
+      if (playing && mine === gen) {
+        if (step === last) setPlaying(false);
+        else timer = setTimeout(() => go(step + 1), reduce ? 4500 : 2600);
+      }
+    };
+
+    back.addEventListener('click', () => { setPlaying(false); go(step - 1); });
+    next.addEventListener('click', () => { setPlaying(false); go(step + 1); });
+    range.addEventListener('input', () => { setPlaying(false); go(Number(range.value), false); });
+    play.addEventListener('click', () => {
+      if (playing) { setPlaying(false); return; }
+      setPlaying(true);
+      go(step === last ? 0 : step + 1);
+    });
+    // Pause when the figure scrolls out of view.
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && playing) setPlaying(false); }, { threshold: 0.1 }).observe(el);
+    go(0, false);
+  }
+</script>
+
+<style is:global>
+  .dd { margin: 0 0 32px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: var(--ink-2); }
+  .dd svg { display: block; width: 100%; height: auto; }
+  .dd-group rect { fill: var(--paper-2); stroke: var(--line); stroke-width: 1.5; }
+  .dd-group text { font: 700 12px/1 var(--mono); fill: var(--muted); }
+  .dd-link { stroke: var(--line); stroke-width: 2; transition: stroke .3s, stroke-width .3s; }
+  .dd-link.is-dashed { stroke-dasharray: 4 5; }
+  .dd-link.is-active { stroke: var(--purple); stroke-width: 2.5; }
+  .dd-node { transition: opacity .3s; }
+  .dd-node.is-dim { opacity: .38; }
+  .dd-boxnode rect { fill: var(--card); stroke: var(--ink-2); stroke-opacity: .35; stroke-width: 1.5; transition: stroke .3s, stroke-opacity .3s; }
+  .dd-boxnode.is-focus rect { stroke: var(--purple); stroke-opacity: 1; stroke-width: 2; }
+  .dd-label { font: 700 13px/1 var(--font); fill: var(--ink); text-anchor: middle; }
+  .dd-sub { font: 500 11px/1 var(--font); fill: var(--muted); text-anchor: middle; }
+  .dd-file { color: var(--muted); }
+  .dd-mark { fill: var(--purple); }
+  .dd-status { font: 600 13px/1 var(--mono); fill: var(--purple); }
+  .dd-panel-title { font: 700 11.5px/1 var(--mono); fill: var(--purple); }
+  .dd-panel-lines text { font: 500 11.5px/1 var(--mono); fill: var(--ink-2); }
+  .dd-panel-lines text.is-new { fill: var(--purple); }
+  .dd-dot { fill: var(--purple); }
+  .dd-dot.is-reply { fill: var(--accent-ink); }
+  .dd-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  .dd-btn { min-width: 84px; padding: 8px 14px; font: 600 .9rem/1.2 var(--font); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; white-space: nowrap; }
+  .dd-btn:hover:not(:disabled), .dd-btn:focus-visible { border-color: var(--purple); color: var(--purple); }
+  .dd-btn-primary { color: #fff; background: var(--purple); border-color: var(--purple); }
+  .dd-btn-primary:hover:not(:disabled), .dd-btn-primary:focus-visible { color: #fff; background: var(--link); border-color: var(--link); }
+  .dd-btn:disabled { opacity: .4; cursor: default; }
+  /* Narrow screens: keep the scene readable and let it scroll sideways inside its box. */
+  .dd-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  @media (max-width: 700px) { .dd-canvas svg { min-width: 640px; } }
+  .dd-slider { flex: 1 1 180px; display: flex; }
+  .dd-slider input { width: 100%; accent-color: var(--purple); }
+  .dd-count { font: 600 .85rem/1 var(--mono); color: var(--muted); }
+  .dd-caption { min-height: 4.8em; margin: 12px 0 0; padding: 12px 14px; background: var(--paper-2); border-radius: 10px; line-height: 1.6; color: var(--ink); }
+  .dd-words { margin-top: 18px; }
+  .dd-words-intro { margin: 0 0 6px; font-weight: 700; color: var(--ink); }
+  .dd-steps { margin: 0; padding-left: 1.4em; line-height: 1.6; color: var(--ink-2); }
+  .dd-steps li { padding: 4px 6px; border-radius: 8px; }
+  .dd.is-interactive .dd-steps li[aria-current='step'] { background: var(--hover-bg); }
+  @media (max-width: 560px) { .dd { padding: 10px; } .dd-btn { min-width: 0; flex: 1; } .dd-slider { flex-basis: 100%; } }
+</style>

@@ -590,3 +590,16 @@ pre, .codeblock, .terminal pre { max-width: 100%; overflow-x: auto; }
 
 /* CJK: the wide letter-spacing of uppercase labels splits Chinese characters apart. */
 :lang(zh) .eyebrow, :lang(zh) .kicker, :lang(zh) .tag, :lang(zh) .section-head .kicker { letter-spacing: .04em; }
+
+/* Home: caching diagram and the MONITOR window beside it, above the use-case cards. */
+.home-uc-demo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: stretch; margin: 0 0 28px; }
+.home-uc-demo .topo { margin: 0; }
+@media (max-width: 900px) { .home-uc-demo { grid-template-columns: 1fr; } .home-uc-demo .monitor-terminal pre { flex: none; height: 240px; min-height: 0; max-height: none; } }
+
+/* Deep dives (src/pages/learn/deep-dives/, src/components/DeepDive.astro). */
+.prose.dd-page { max-width: 980px; }
+.dd-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 8px; font-size: .92rem; color: var(--muted); }
+.dd-ideas li { margin: 0 0 .7em; }
+.dd-next-links { margin-top: 2em; }
+.dd-card-meta { margin: 0 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--purple); }
+.dd-card h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--ink); }

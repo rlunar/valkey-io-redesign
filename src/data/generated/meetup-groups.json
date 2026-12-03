@@ -1,0 +1,141 @@
+{
+ "source": "https://ocgroups.dev/valkey",
+ "note": "Imported by scripts/import-meetup-groups.mjs. \"founded\" is the group creation month shown by Open Community Groups.",
+ "fetchedAt": "2026-12-02",
+ "totals": {
+  "groups": 10,
+  "members": 113
+ },
+ "groups": [
+  {
+   "slug": "valkey-india-blr",
+   "name": "Valkey Bengaluru, Karnataka, India",
+   "place": "Bengaluru, Karnataka, India",
+   "city": "Bengaluru",
+   "area": "Karnataka, India",
+   "country": "India",
+   "region": "Asia",
+   "members": 11,
+   "founded": "May 2026",
+   "upcoming": false,
+   "url": "https://ocgroups.dev/valkey/group/valkey-india-blr"
+  },
+  {
+   "slug": "valkey-india-maa",
+   "name": "Valkey Chennai, Tamil Nadu, India",
+   "place": "Chennai, Tamil Nadu, India",
+   "city": "Chennai",
+   "area": "Tamil Nadu, India",
+   "country": "India",
+   "region": "Asia",
+   "members": 34,
+   "founded": "June 2026",
+   "upcoming": false,
+   "url": "https://ocgroups.dev/valkey/group/valkey-india-maa"
+  },
+  {
+   "slug": "valkey-india-del",
+   "name": "Valkey Delhi/Gurgaon, Delhi, India",
+   "place": "Delhi/Gurgaon, Delhi, India",
+   "city": "Delhi/Gurgaon",
+   "area": "Delhi, India",
+   "country": "India",
+   "region": "Asia",
+   "members": 24,
+   "founded": "June 2026",
+   "upcoming": false,
+   "url": "https://ocgroups.dev/valkey/group/valkey-india-del"
+  },
+  {
+   "slug": "valkey-india-hyd",
+   "name": "Valkey Hyderabad, Telangana, India",
+   "place": "Hyderabad, Telangana, India",
+   "city": "Hyderabad",
+   "area": "Telangana, India",
+   "country": "India",
+   "region": "Asia",
+   "members": 7,
+   "founded": "June 2026",
+   "upcoming": false,
+   "url": "https://ocgroups.dev/valkey/group/valkey-india-hyd"
+  },
+  {
+   "slug": "valkey-india-pnq",
+   "name": "Valkey Pune, Maharashtra, India",
+   "place": "Pune, Maharashtra, India",
+   "city": "Pune",
+   "area": "Maharashtra, India",
+   "country": "India",
+   "region": "Asia",
+   "members": 4,
+   "founded": "November 2026",
+   "upcoming": false,
+   "url": "https://ocgroups.dev/valkey/group/valkey-india-pnq"
+  },
+  {
+   "slug": "valkey-uk-lhr",
+   "name": "Valkey Greater London, England, UK",
+   "place": "Greater London, England, UK",
+   "city": "Greater London",
+   "area": "England, UK",
+   "country": "UK",
+   "region": "Europe",
+   "members": 10,
+   "founded": "October 2026",
+   "upcoming": false,
+   "url": "https://ocgroups.dev/valkey/group/valkey-uk-lhr"
+  },
+  {
+   "slug": "valkey-usa-sfo",
+   "name": "Valkey Bay Area, California, USA",
+   "place": "Bay Area, California, USA",
+   "city": "Bay Area",
+   "area": "California, USA",
+   "country": "USA",
+   "region": "North America",
+   "members": 5,
+   "founded": "June 2026",
+   "upcoming": false,
+   "url": "https://ocgroups.dev/valkey/group/valkey-usa-sfo"
+  },
+  {
+   "slug": "valkey-usa-jfk",
+   "name": "Valkey New York City, New York, USA",
+   "place": "New York City, New York, USA",
+   "city": "New York City",
+   "area": "New York, USA",
+   "country": "USA",
+   "region": "North America",
+   "members": 7,
+   "founded": "June 2026",
+   "upcoming": false,
+   "url": "https://ocgroups.dev/valkey/group/valkey-usa-jfk"
+  },
+  {
+   "slug": "valkey-usa-rdu",
+   "name": "Valkey Research Triangle Park, North Carolina, USA",
+   "place": "Research Triangle Park, North Carolina, USA",
+   "city": "Research Triangle Park",
+   "area": "North Carolina, USA",
+   "country": "USA",
+   "region": "North America",
+   "members": 2,
+   "founded": "June 2026",
+   "upcoming": false,
+   "url": "https://ocgroups.dev/valkey/group/valkey-usa-rdu"
+  },
+  {
+   "slug": "valkey-usa-sea",
+   "name": "Valkey Seattle, Washington, USA",
+   "place": "Seattle, Washington, USA",
+   "city": "Seattle",
+   "area": "Washington, USA",
+   "country": "USA",
+   "region": "North America",
+   "members": 9,
+   "founded": "June 2026",
+   "upcoming": false,
+   "url": "https://ocgroups.dev/valkey/group/valkey-usa-sea"
+  }
+ ]
+}

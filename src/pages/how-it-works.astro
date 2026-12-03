@@ -8,6 +8,7 @@ import BrandIcon from '../components/BrandIcon.astro';
 import { getPosts } from '../lib/blog';
 import { releases } from '../lib/releases';
 import manifest from '../data/generated/manifest.json';
+import meetupGroups from '../data/generated/meetup-groups.json';
 
 const docs = await getCollection('docs');
 const commands = docs.filter((d) => d.id.startsWith('commands/')).length;
@@ -35,6 +36,7 @@ const rows: Row[] = [
   { what: 'Events', href: '/events/', size: `${events} events`, from: 'valkey-io.github.io content/events', format: 'Markdown with TOML front matter', becomes: 'A calendar, an event page each, and redirects for external events.' },
   { what: 'Community and governance', href: '/community/', size: `${participants} participants`, from: 'valkey-io.github.io _data/participants.yml, content/community, connect, CODE_OF_CONDUCT.md; authors marked as TSC', format: 'YAML + Markdown', becomes: 'Community, participants, leadership, connect and Code of Conduct pages.' },
   { what: 'Performance', href: '/performance/', size: '1 page', from: 'valkey-io.github.io _data/perf.toml', format: 'TOML', becomes: 'Dashboard links and sections.' },
+  { what: 'Meetup groups', href: '/community/meetup-groups/', size: `${meetupGroups.totals.groups} groups`, from: 'ocgroups.dev/valkey (CNCF Open Community Groups): the explore page and each group page', format: 'HTML, parsed by scripts/import-meetup-groups.mjs', becomes: 'A list by region with member counts and links to each group. The import fails if it finds fewer groups than ocgroups reports.' },
   { what: 'Planet Valkey', href: '/planet/', size: 'latest 100 entries', from: 'planet.valkey.io/atom.xml', format: 'Atom (XML)', becomes: 'A feed page. The feed holds 100 entries, so the last snapshot is kept in git.' },
   { what: 'Tutorials, use cases, get started, CLI reference', href: '/tutorials/', size: 'hand-written', from: 'This repo: src/content/tutorials, src/data, examples/', format: 'MDX + TypeScript data + shell/Python/Node.js samples', becomes: 'Guided pages whose code samples are imported from files that CI runs against a real server.' },
   { what: 'Projects: GLIDE, Admin, Spring', href: '/projects/', size: '4 pages', from: 'Project READMEs (summarized by hand)', format: 'Markdown', becomes: 'Mock pages linking to each project\'s current docs. Their docs are not ingested yet.' },
@@ -101,6 +103,7 @@ const notYet = ['A Rust and Valkey Search API for typeahead over commands, topic
           <tbody>
             {sources.map(([repo, sha]) => <tr><td><a href={`https://github.com/valkey-io/${repo}`}>valkey-io/{repo}</a></td><td><a href={`https://github.com/valkey-io/${repo}/commit/${sha}`}><code>{sha}</code></a></td></tr>)}
             <tr><td><a href="https://planet.valkey.io/atom.xml">planet.valkey.io</a></td><td>Atom feed, snapshot kept in git</td></tr>
+            <tr><td><a href="https://ocgroups.dev/valkey">ocgroups.dev/valkey</a></td><td>Meetup groups, fetched {meetupGroups.fetchedAt}</td></tr>
           </tbody>
         </table>
       </div>

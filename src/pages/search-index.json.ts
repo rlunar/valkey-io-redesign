@@ -1,5 +1,6 @@
 // Build-time search index for the search-ahead box. Static JSON, fetched once on
 // first use. Later this same document list feeds the Valkey Search + Rust API.
+import meetupGroups from '../data/generated/meetup-groups.json';
 import type { APIRoute } from 'astro';
 import { getCollection, render } from 'astro:content';
 import commandData from '../data/generated/commands.json';
@@ -75,7 +76,7 @@ export const GET: APIRoute = async () => {
     ['Try Valkey', '/try-valkey/', 'Run Valkey and valkey-cli in your browser.', ['browser', 'emulator', 'playground', 'demo']],
     ['Connect', '/connect/', 'Questions, bugs, feature requests, social and security contacts.', ['help', 'support', 'contact']],
     ['Code of Conduct', '/code_of_conduct/', 'Community code of conduct.', ['conduct', 'coc']],
-    ['Meetup groups', '/community/meetup-groups/', 'Charter and guidelines for Valkey meetup groups.', ['meetup', 'charter']],
+    ['Meetup groups', '/community/meetup-groups/', `${meetupGroups.totals.groups} Valkey meetup groups and the charter for starting one.`, ['meetup', 'charter', 'user group', 'local', ...meetupGroups.groups.flatMap((g) => [g.city, g.country])]],
     ['Slack', '/slack/', 'Join the Valkey Slack workspace.', ['chat', 'slack']],
     ['Authors', '/authors/', 'People who write for the Valkey blog.', ['writers']],
     ['Valkey GLIDE', '/glide/', 'Official multi-language client with a Rust core.', ['client', 'python', 'java', 'node', 'go', 'csharp', 'php', 'driver']],
@@ -88,6 +89,8 @@ export const GET: APIRoute = async () => {
     ['All commands', '/commands/', 'Command reference.', ['reference']],
     ['All topics', '/topics/', 'Guides and concepts.', ['docs', 'documentation']],
   ];
+  site.push(['Deep dives', '/learn/deep-dives/', 'How Valkey works inside, with step-by-step animated diagrams.', ['internals', 'architecture', 'threads', 'aof', 'fsync', 'replication', 'learn']]);
+  site.push(['How Valkey works: follow one command', '/learn/deep-dives/how-valkey-works/', 'One SET through I/O threads, the main thread, the keyspace, the AOF, a replica and a snapshot.', ['internals', 'event loop', 'io-threads', 'appendfsync', 'everysec', 'bgsave', 'fork', 'copy-on-write', 'wait']]);
   site.push(['Tutorials', '/tutorials/', 'Hands-on tutorials with tested code, plus guides by goal.', ['tutorial', 'how to', 'learn', 'example']]);
   for (const t of await getCollection('tutorials')) {
     out.push({ kind: 'page', title: `Tutorial: ${t.data.title}`, url: `/tutorials/${t.id}/`, description: t.data.description, keywords: ['tutorial', t.data.goal, t.data.level, ...t.data.languages] });

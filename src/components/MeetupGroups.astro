@@ -1,0 +1,53 @@
+---
+// Existing Valkey meetup groups, imported from https://ocgroups.dev/valkey by
+// scripts/import-meetup-groups.mjs (src/data/generated/meetup-groups.json).
+import data from '../data/generated/meetup-groups.json';
+import { groupByRegion, type MeetupGroup } from '../lib/meetup-groups';
+
+const groups = data.groups as MeetupGroup[];
+const regions = groupByRegion(groups);
+const when = new Date(`${data.fetchedAt}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const startUrl = 'https://github.com/valkey-io/valkey-io.github.io/issues/new?template=new-meetup-group.md';
+---
+<section class="mg" id="groups" aria-labelledby="mg-title">
+  <div class="section-head">
+    <p class="kicker">Find a group</p>
+    <h2 id="mg-title">{groups.length} Valkey meetup groups</h2>
+    <p>{data.totals.members} members across {regions.length} regions, as listed on <a href={data.source}>Open Community Groups</a> on {when}. Open a group's page there to join it and see its meetups.</p>
+  </div>
+  {regions.map((r) => (
+    <div class="mg-region">
+      <h3>{r.region} <span class="mg-count">{r.groups.length}</span></h3>
+      <ul class="mg-grid">
+        {r.groups.map((g) => (
+          <li class="card mg-card">
+            <h4><a href={g.url}>{g.city}</a></h4>
+            <p class="mg-area">{g.area}</p>
+            <p class="mg-meta">{g.members} member{g.members === 1 ? '' : 's'} · Founded {g.founded}</p>
+            <a class="more" href={g.url} aria-label={`${g.name} on Open Community Groups`}>View group →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <p class="mg-start">
+    Not in the list? There is one group per metro area (for example New York City covers the tri-state area, and Bay Area runs from San Francisco to San José).{' '}
+    <a href={startUrl}>Start a new group</a>, after reading the <a href="#charter">charter</a> below.
+  </p>
+</section>
+
+<style is:global>
+  .mg-region { margin: 0 0 28px; }
+  .mg-region h3 { margin: 0 0 14px; font-size: 1.15rem; color: var(--ink); }
+  .mg-count { margin-left: 6px; padding: 1px 8px; font: 700 .72rem/1.6 var(--font); color: var(--accent-ink); background: var(--tag-bg); border-radius: 999px; vertical-align: 2px; }
+  .mg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .mg-card { display: flex; flex-direction: column; margin: 0; }
+  .mg-card h4 { margin: 0 0 2px; font-size: 1.05rem; }
+  .mg-card h4 a { color: var(--ink); text-decoration: none; }
+  .mg-card h4 a:hover { color: var(--purple); }
+  .mg-area { margin: 0 0 10px; font-size: .9rem; color: var(--muted); }
+  .mg-meta { margin: 0 0 12px; font-size: .88rem; color: var(--ink-2); }
+  .mg-card .more { margin-top: auto; padding-top: 6px; }
+  .mg-start { max-width: 46rem; margin: 8px 0 0; line-height: 1.65; color: var(--ink-2); }
+  .mg-charter-head { margin-top: 56px; }
+</style>

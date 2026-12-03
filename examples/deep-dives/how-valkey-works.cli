@@ -1,0 +1,16 @@
+127.0.0.1:6379> SET product:42 "{\"name\":\"Lamp\",\"price\":30}" EX 300
+OK
+127.0.0.1:6379> CONFIG GET io-threads
+1) "io-threads"
+2) "1"
+127.0.0.1:6379> CONFIG GET appendonly
+1) "appendonly"
+2) "no"
+127.0.0.1:6379> CONFIG GET appendfsync
+1) "appendfsync"
+2) "everysec"
+127.0.0.1:6379> CONFIG GET save
+1) "save"
+2) "3600 1 300 100 60 10000"
+127.0.0.1:6379> WAIT 0 100
+(integer) 0

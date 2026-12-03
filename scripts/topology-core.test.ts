@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { useCases } from '../src/data/use-cases.ts';
-import { CLUSTER_KEYS, crc16, edgePoint, keySlot, labelDepth, layout, NODE_SIZE, ranking, USE_CASE_KINDS, shardOf, slotRanges, TOPIC_TOPOLOGY, type TopologyKind } from '../src/lib/topology-core.ts';
+import { CACHING_COMMANDS, CLUSTER_KEYS, crc16, monitorLine, reprArg, edgePoint, keySlot, labelDepth, layout, NODE_SIZE, ranking, USE_CASE_KINDS, shardOf, slotRanges, TOPIC_TOPOLOGY, type TopologyKind } from '../src/lib/topology-core.ts';
 
 test('crc16 is CRC16-CCITT (XMODEM)', () => {
   assert.equal(crc16('123456789'), 0x31c3); // standard XMODEM check value
@@ -83,4 +83,22 @@ test('panels stay inside the viewBox', () => {
     if (!l.panel) continue;
     assert.ok(l.panel.x + 190 <= l.width && l.panel.y + 58 <= l.height, `${kind}: panel fits`);
   }
+});
+
+// Lines captured from `valkey-cli MONITOR` on valkey/valkey:9.2.1.
+test('monitorLine matches real MONITOR output', () => {
+  assert.equal(
+    monitorLine(['SET', 'product:42', '{"name":"Lamp","price":30}', 'EX', '300'], 1796082379638.579, '127.0.0.1:51808'),
+    '1796082379.638579 [0 127.0.0.1:51808] "SET" "product:42" "{\\"name\\":\\"Lamp\\",\\"price\\":30}" "EX" "300"',
+  );
+  assert.equal(monitorLine(['GET', 'product:42'], 1796082379604.785, '127.0.0.1:51798'), '1796082379.604785 [0 127.0.0.1:51798] "GET" "product:42"');
+  // UTF-8 bytes, newline, tab and backslash.
+  assert.equal(`${reprArg('SET')} ${reprArg('café')} ${reprArg('a\nb\tc\\d')}`, '"SET" "caf\\xc3\\xa9" "a\\nb\\tc\\\\d"');
+});
+
+test('caching diagram commands are the caching transcript commands', () => {
+  const cli = fs.readFileSync(new URL('../examples/use-cases/caching.cli', import.meta.url), 'utf8');
+  assert.match(cli, /> GET product:42\n\(nil\)/);
+  assert.match(cli, /> SET product:42 "\{\\"name\\":\\"Lamp\\",\\"price\\":30\}" EX 300\nOK/);
+  assert.deepEqual(CACHING_COMMANDS.map((c) => c[0]), ['GET', 'SET', 'GET', 'GET']);
 });

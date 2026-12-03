@@ -1,0 +1,62 @@
+---
+// Deep dive: one SET through a Valkey server, after the "How PostgreSQL works"
+// lesson style (animated steps, every step in words, parts table, ideas, try it).
+// Facts: see the header of src/lib/deepdive-core.ts.
+import { Code } from '@astrojs/starlight/components';
+import Page from '../../../layouts/Page.astro';
+import SimpleHero from '../../../components/site/SimpleHero.astro';
+import DeepDive from '../../../components/DeepDive.astro';
+import Tested from '../../../components/tutorials/Tested.astro';
+import Feedback from '../../../components/learn/Feedback.astro';
+import { deepDives } from '../../../data/deep-dives';
+import transcript from '../../../../examples/deep-dives/how-valkey-works.cli?raw';
+
+const d = deepDives.find((x) => x.slug === 'how-valkey-works')!;
+const parts: [string, string][] = [
+  ['Main thread', 'Runs the event loop and every command, one at a time. Because only this thread changes the data, each command is atomic and the keyspace needs no locks.'],
+  ['I/O threads', 'Off by default (io-threads 1). When on, they read requests from sockets, parse the protocol and write replies, so the main thread spends its time running commands. They can also take the TLS handshake.'],
+  ['Keyspace', 'All keys and values live in RAM, with a separate table of expiry times. Reads never touch the disk.'],
+  ['AOF buffer and file', 'With appendonly yes, every write is appended to a buffer, written to the AOF file before replies go out, and replayed at startup to rebuild the data.'],
+  ['Background threads', 'Do slow work off the main thread: fsync of the AOF, freeing large values (UNLINK, lazy free) and closing files.'],
+  ['Replication backlog', 'A buffer of the recent write stream. Replicas receive the stream as it is produced, and a replica that briefly disconnects can catch up from the backlog instead of starting over.'],
+  ['Fork child', 'BGSAVE and save points fork a child process that writes an RDB snapshot from a copy-on-write view of memory. AOF rewrites use a child too.'],
+];
+---
+<Page title={`${d.title} | Deep dives | Valkey`} current="/learn/deep-dives/" description={d.summary} type="article">
+  <SimpleHero eyebrow="Deep dive" title={d.title} lead={d.summary} />
+  <section class="block">
+    <div class="wrap prose dd-page">
+      <p class="dd-meta"><span>Level: {d.level}</span><span>About {d.minutes} minutes</span><span>Assumes: you have run a few commands (<a href="/get-started/">Get started</a>)</span></p>
+      <h2>You will learn to</h2>
+      <ul>{d.learn.map((l) => <li>{l}</li>)}</ul>
+
+      <h2 id="watch">Watch one command travel through the server</h2>
+      <p>Press <strong>Play</strong>, or use <strong>Next</strong> to go one step at a time. The slider jumps to any step. The scene follows one <code>SET product:42 "&#123;…&#125;" EX 300</code> from the client to RAM, to the AOF file, to a replica and finally into a snapshot. Every step is also written out below the diagram, so nothing depends on the animation.</p>
+      <DeepDive scene={d.scene} />
+
+      <h2 id="parts">What each part does</h2>
+      <div class="table-wrap">
+        <table class="page-table">
+          <thead><tr><th>Part</th><th>Job</th></tr></thead>
+          <tbody>{parts.map(([p, j]) => <tr><th scope="row">{p}</th><td>{j}</td></tr>)}</tbody>
+        </table>
+      </div>
+
+      <h2 id="ideas">Three ideas to keep</h2>
+      <ol class="dd-ideas">
+        <li><strong>One thread runs your commands.</strong> I/O threads speed up reading and writing sockets, but commands still run one at a time on the main thread. That is why <code>INCR</code> never loses an update, and why one slow command (a large <code>KEYS</code> or <code>SMEMBERS</code>) delays every client. See <a href="/topics/latency/">latency</a>.</li>
+        <li><strong>OK comes before the disk.</strong> With the default <code>appendfsync everysec</code>, the client gets OK once the write is in RAM and in the operating system’s page cache; the fsync happens about a second later on a background thread. Use <code>appendfsync always</code> or <a href="/commands/waitaof/">WAITAOF</a> when you cannot lose that second. See <a href="/topics/persistence/">persistence</a>.</li>
+        <li><strong>Replication is asynchronous.</strong> A replica receives writes after the primary has already replied. If the primary fails right after a write, a promoted replica may not have it. <a href="/commands/wait/">WAIT</a> blocks until a number of replicas acknowledge. See <a href="/topics/replication/">replication</a>.</li>
+      </ol>
+
+      <h2 id="try">Try it</h2>
+      <p>Run these in <code>valkey-cli</code> against a local server to see the same settings on yours. On a default server, I/O threads and the AOF are off and the default save points are on:</p>
+      <Code lang="text" code={transcript.trimEnd()} />
+      <Tested path="examples/deep-dives/how-valkey-works.cli" text="This transcript runs in CI against Valkey {version}." />
+      <p>To try the setup from the diagram, turn on threads and the AOF at runtime with <code>CONFIG SET io-threads 4</code> and <code>CONFIG SET appendonly yes</code>, then watch every command the server runs with <a href="/commands/monitor/">MONITOR</a> in a second terminal while you repeat the <code>SET</code>. In <code>INFO persistence</code>, <code>rdb_changes_since_last_save</code> counts writes not yet in a snapshot, <code>rdb_last_save_time</code> is when the last one finished, <code>aof_pending_bio_fsync</code> shows whether an fsync is queued on the background thread, and <code>rdb_last_cow_size</code> is how much memory copy-on-write used during the last snapshot.</p>
+
+      <p class="dd-next-links"><a href="/learn/deep-dives/">← All deep dives</a> · <a href="/topics/persistence/">Persistence</a> · <a href="/topics/replication/">Replication</a> · <a href="/use-cases/caching/">Caching</a></p>
+      <Feedback />
+    </div>
+  </section>
+</Page>

@@ -17,6 +17,7 @@ export const nav: NavItem[] = [
     { key: 'footer.useCases', href: '/use-cases/' },
     { key: 'footer.cliReference', href: '/cli/' },
     { key: 'footer.glossary', href: '/glossary/' },
+    { key: 'nav.deepDives', href: '/learn/deep-dives/' },
   ] },
   { key: 'nav.docs', href: '/topics/', children: [
     { key: 'nav.commands', href: '/commands/' },
@@ -28,6 +29,7 @@ export const nav: NavItem[] = [
   { key: 'nav.community', href: '/community/', children: [
     { key: 'footer.getInvolved', href: '/community/' },
     { key: 'footer.events', href: '/events/' },
+    { key: 'nav.meetups', href: '/community/meetup-groups/' },
     { key: 'footer.participants', href: '/participants/' },
     { key: 'footer.leadership', href: '/leadership/' },
     { label: 'Planet', href: '/planet/' },

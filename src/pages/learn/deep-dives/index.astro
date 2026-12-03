@@ -1,0 +1,23 @@
+---
+// Deep dives: how Valkey works inside, one animated walkthrough per page.
+import Page from '../../../layouts/Page.astro';
+import SimpleHero from '../../../components/site/SimpleHero.astro';
+import { deepDives } from '../../../data/deep-dives';
+---
+<Page title="Deep dives | Learn | Valkey" current="/learn/deep-dives/" description="How Valkey works inside, one step-by-step animated walkthrough at a time.">
+  <SimpleHero eyebrow="Learn" title="Deep dives" lead="How Valkey works inside. Each deep dive follows one example through the server with a step-by-step diagram, every step also written out in words." />
+  <section class="block">
+    <div class="wrap">
+      <div class="grid g3">
+        {deepDives.map((d) => (
+          <a class="card dd-card" href={`/learn/deep-dives/${d.slug}/`}>
+            <p class="dd-card-meta">{d.level} · {d.minutes} min</p>
+            <h2>{d.title}</h2>
+            <p>{d.summary}</p>
+            <span class="more">Read →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Page>

@@ -1,0 +1,83 @@
+---
+// Home page terminal. Shows the first scene as static text (no JavaScript,
+// reduced motion), then types each scene from examples/home/*.cli while it is
+// on screen. The transcripts are replayed against Valkey in CI, so every
+// command and reply shown here is real.
+import { parseTranscript, sceneLines } from '../lib/terminal-core';
+
+interface Props { label: string; comment: string }
+const { label, comment } = Astro.props;
+const files = import.meta.glob('../../examples/home/*.cli', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const scenes = Object.keys(files).sort().map((f) => parseTranscript(files[f]));
+if (!scenes.length) throw new Error('HeroTerminal: no transcripts in examples/home/');
+// Reserve room for the longest scene so the hero never changes height: its
+// lines plus the comment, "$ valkey-cli" and the closing empty prompt.
+const lines = Math.max(...scenes.map(sceneLines)) + 3;
+const transcript = scenes.flatMap((s) => s.flatMap((st) => [`${st.prompt} ${st.cmd}`, ...st.out])).join('\n');
+// First scene as text segments (class "p" prompt, "o" output, "c" comment).
+const segs: { cls?: string; text: string }[] = [{ cls: 'c', text: comment }, { text: '\n' }, { cls: 'p', text: '$' }, { text: ' valkey-cli\n' }];
+for (const st of scenes[0]) {
+  segs.push({ cls: 'p', text: st.prompt }, { text: ` ${st.cmd}\n` });
+  for (const o of st.out) segs.push({ cls: 'o', text: o }, { text: '\n' });
+}
+---
+<div class="terminal hero-terminal" aria-label={label} data-hero-terminal data-comment={comment} data-scenes={JSON.stringify(scenes)} style={`--term-lines: ${lines}`}>
+  <div class="terminal-bar"><i></i><i></i><i></i></div>
+  <pre data-term-screen>{segs.map((g) => (g.cls ? <span class={g.cls}>{g.text}</span> : g.text))}</pre>
+  <p class="sr-only" data-term-transcript hidden>{transcript}</p>
+</div>
+
+<script>
+  import { typingDelay, type Step } from '../lib/terminal-core';
+
+  const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+  const span = (cls: string, text: string) => Object.assign(document.createElement('span'), { className: cls, textContent: text });
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-hero-terminal]')) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+    const scenes = JSON.parse(el.dataset.scenes ?? '[]') as Step[][];
+    const screen = el.querySelector<HTMLElement>('[data-term-screen]')!;
+    const header = () => [span('c', el.dataset.comment ?? ''), '\n', span('p', '$'), ' valkey-cli\n'];
+    // Screen readers get the whole transcript once instead of text changing under them.
+    screen.setAttribute('aria-hidden', 'true');
+    el.querySelector('[data-term-transcript]')?.removeAttribute('hidden');
+
+    let gen = 0;
+    let n = 0; // scene to play next: scrolling away and back resumes here
+    const run = async () => {
+      const mine = ++gen;
+      const alive = () => mine === gen;
+      for (; alive(); n = (n + 1) % scenes.length) {
+        screen.replaceChildren(...header());
+        const cursor = span('cursor', ' ');
+        for (const st of scenes[n]) {
+          if (!alive()) return;
+          screen.append(span('p', st.prompt), ' ');
+          const typed = document.createTextNode('');
+          screen.append(typed, cursor);
+          for (let i = 0; i < st.cmd.length && alive(); i++) { typed.data += st.cmd[i]; await wait(typingDelay(i)); }
+          await wait(280);
+          cursor.remove();
+          screen.append('\n');
+          for (const o of st.out) screen.append(span('o', o), '\n');
+          await wait(650);
+        }
+        screen.append(span('p', scenes[n][0].prompt), ' ', cursor);
+        await wait(2600);
+      }
+    };
+    const stop = () => { gen++; };
+    new IntersectionObserver(([e]) => (e.isIntersecting ? run() : stop()), { threshold: 0.4 }).observe(el);
+  }
+</script>
+
+<style is:global>
+  .hero-terminal pre { min-height: calc(var(--term-lines) * 1.75em + 44px); } /* 44px: the pre's padding (border-box) */
+  /* Phones: wrap long commands instead of scrolling sideways; reserve the extra wrapped rows. */
+  @media (max-width: 560px) {
+    .hero-terminal pre { white-space: pre-wrap; overflow-wrap: anywhere; min-height: calc((var(--term-lines) + 4) * 1.75em + 44px); }
+  }
+  .hero-terminal .cursor { display: inline-block; width: .6em; background: #6983ff; animation: term-blink 1s steps(1) infinite; }
+  @keyframes term-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .hero-terminal .cursor { animation: none; } }
+</style>

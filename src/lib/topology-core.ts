@@ -68,6 +68,38 @@ export function ranking(scores: Record<string, number>): { name: string; score: 
   return Object.entries(scores).map(([name, score]) => ({ name, score })).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 }
 
+// ---- MONITOR output (home page terminal beside the caching diagram) -------------------
+
+/**
+ * Quote one argument the way MONITOR prints it (sdscatrepr in sds.c): byte by
+ * byte, escaping \\ " \n \r \t \a \b, and any byte outside printable ASCII as \xNN.
+ */
+export function reprArg(arg: string): string {
+  const named: Record<number, string> = { 0x5c: '\\\\', 0x22: '\\"', 0x0a: '\\n', 0x0d: '\\r', 0x09: '\\t', 0x07: '\\a', 0x08: '\\b' };
+  let out = '"';
+  for (const b of new TextEncoder().encode(arg)) {
+    if (named[b]) out += named[b];
+    else if (b >= 0x20 && b <= 0x7e) out += String.fromCharCode(b);
+    else out += '\\x' + b.toString(16).padStart(2, '0');
+  }
+  return out + '"';
+}
+
+/** One MONITOR line: `<unix seconds.micros> [<db> <client>] "CMD" "arg" ...`. */
+export function monitorLine(args: string[], unixMs: number, client = '127.0.0.1:51798', db = 0): string {
+  const secs = Math.floor(unixMs / 1000);
+  const micros = String(Math.round((unixMs % 1000) * 1000)).padStart(6, '0');
+  return `${secs}.${micros} [${db} ${client}] ${args.map(reprArg).join(' ')}`;
+}
+
+/** Valkey commands the caching diagram sends, in order (the database read is not a Valkey command). */
+export const CACHING_COMMANDS: string[][] = [
+  ['GET', 'product:42'],
+  ['SET', 'product:42', '{"name":"Lamp","price":30}', 'EX', '300'],
+  ['GET', 'product:42'],
+  ['GET', 'product:42'],
+];
+
 /** Keys the cluster diagram routes, in order (slots 1649, 8184, 15749, 3134: shards 1, 2, 3, 1). */
 export const CLUSTER_KEYS = ['user:1000', 'product:17', 'cart:42', 'session:ab12'];
 

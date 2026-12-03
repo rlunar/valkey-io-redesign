@@ -28,6 +28,7 @@ export const GET: APIRoute = async () => {
         { title: 'Tutorials', href: '/tutorials/', note: 'Tested walkthroughs in Python and Node.js (Valkey GLIDE).' },
         { title: 'valkey-cli reference', href: '/cli/', note: 'Common valkey-cli commands by task.' },
         { title: 'Glossary', href: '/glossary/' },
+        { title: 'Deep dive: how Valkey works', href: '/learn/deep-dives/how-valkey-works/', note: 'One SET through the threads, keyspace, AOF, replica and snapshot, step by step.' },
         { title: 'Use cases', href: '/use-cases/' },
       ] },
       { title: 'Blog', links: [
