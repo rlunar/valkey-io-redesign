@@ -24,3 +24,9 @@
 .big{font:700 3rem 'VK Play';color:var(--vk-blue);line-height:1}
 .footer{position:absolute;bottom:14px;left:48px;font-size:.7rem;color:#8a95a0}
 table{font-size:.85rem}th{background:var(--vk-indigo);color:#fff}
+/* inline code: readable on light and dark slides */
+.slidev-layout :not(pre)>code{background:#e6e9ff;color:#30176E;padding:1px 6px;border-radius:5px;font-size:.9em}
+.dark-slide :not(pre)>code{background:rgba(188,181,231,.2);color:#F7FBFE}
+.slidev-layout pre code{background:none;color:inherit}
+.dark-slide .card h3{color:var(--vk-indigo)}
+.dark-slide .card p{color:#4a5560}
