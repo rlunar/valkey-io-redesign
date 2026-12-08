@@ -218,6 +218,15 @@ importers:
       '@slidev/theme-default':
         specifier: latest
         version: 0.25.0
+      d3-ease:
+        specifier: 3.0.2
+        version: 3.0.2
+      d3-selection:
+        specifier: 3.0.1
+        version: 3.0.1
+      d3-transition:
+        specifier: 3.0.2
+        version: 3.0.2(d3-selection@3.0.1)
       vue:
         specifier: ^3.5.0
         version: 3.5.47(typescript@6.0.3)
