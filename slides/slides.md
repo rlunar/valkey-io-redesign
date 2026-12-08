@@ -50,6 +50,16 @@ class: dark-slide
 </div>
 
 ---
+clicks: 3
+---
+
+# Six sites become one
+
+<MergeSites :step="$clicks" />
+
+<!-- Click through: today, one shell, content moves in, redirects. -->
+
+---
 
 # The idea: one site, one shell
 
@@ -78,6 +88,14 @@ valkey.io/
 </div>
 
 ---
+
+# How the content gets in
+
+<ImportFlow />
+
+<p style="font-size:.85rem;margin-top:4px">Solid outlines are imported in the mockup today. Dashed outlines are the next imports.</p>
+
+---
 class: dark-slide
 ---
 
@@ -101,63 +119,85 @@ class: dark-slide
 # Home and navigation
 
 <div class="grid2">
-<div>
-
-- Six top-level items with dropdowns
-- Search over commands, topics, posts and pages (`/` or Ctrl+K)
-- Light and dark theme that follows the OS
-- Hero terminal replayed against a real Valkey in CI
-
-</div>
+<Clip src="/clips/home-caching.mp4" caption="Home: caching diagram with a live MONITOR window" />
 <img src="/shots/home.jpg" class="shot" />
 </div>
+
+- Six top-level items with dropdowns, hero terminal replayed against a real Valkey in CI
+
+---
+
+# Search, theme, languages
+
+<div class="grid3">
+<Clip src="/clips/search.mp4" caption="Search commands, topics, posts and pages: / or Ctrl+K" />
+<Clip src="/clips/theme.mp4" caption="Light and dark theme, follows the OS" />
+<Clip src="/clips/languages.mp4" caption="Five languages (draft translations)" />
+</div>
+
+- One search and one theme across every section, including the project sites
 
 ---
 
 # Docs: commands and topics
 
-<div class="grid2">
-<img src="/shots/commands.jpg" class="shot" />
+<div class="grid3">
+<Clip src="/clips/commands.mp4" caption="All 498 commands, filter by name or summary" />
 <img src="/shots/command-set.jpg" class="shot" />
+<img src="/shots/topics.jpg" class="shot" />
 </div>
 
-- One page per command with syntax, since-version, complexity, ACL categories
+- Syntax, since-version, complexity and ACL categories on every command page
 - "Feature state" badges for features added in a given version
-- Glossary terms link on first mention
 
 ---
 
 # Use cases and tutorials
 
 <div class="grid2">
-<img src="/shots/usecases.jpg" class="shot" />
-<img src="/shots/tutorials.jpg" class="shot" />
+<Clip src="/clips/use-cases.mp4" caption="Seven use cases, each links its tutorials, commands and posts" />
+<Clip src="/clips/tutorials.mp4" caption="Tutorials filter by goal and level" />
 </div>
 
-- Caching, sessions, queues, rate limiting, leaderboards, messaging, vector search
 - Every transcript and program is replayed in CI (`pnpm test:tutorials`)
-- Animated topology diagrams and deep dives explain internals
 
 ---
 
-# One section per project
+# Deep dives and diagrams
 
 <div class="grid2">
-<img src="/shots/projects.jpg" class="shot" />
-<div>
+<Clip src="/clips/deep-dive.mp4" caption="Deep dive: how Valkey works inside, step by step" />
+<Clip src="/clips/topology.mp4" caption="Replication, Sentinel and cluster topologies" />
+</div>
 
-| Today | Mockup path |
-|---|---|
-| glide.valkey.io | `/glide/` |
-| spring.valkey.io | `/spring/` |
-| valkey-admin.valkey.io | `/valkey-admin/` |
-| planet.valkey.io | `/planet/` |
-| Client list | `/clients/` |
+- Animated with d3, still with `prefers-reduced-motion`, every step also written out
 
-<p style="font-size:.85rem">GLIDE, Admin and Spring pages are still landing-page mockups. Their full docs are not yet imported.</p>
+---
 
+# Clients and integrations
+
+<div class="grid2">
+<Clip src="/clips/clients.mp4" caption="Client catalog: filter by language, or show only project-maintained" />
+<img src="/shots/clients.jpg" class="shot" />
+</div>
+
+- 17 clients and 24 integrations, imported from valkey-io.github.io
+
+---
+
+# Project sites as sections
+
+<div class="grid2">
+<Clip src="/clips/projects.mp4" caption="Projects hub: GLIDE, Admin, Spring, Planet" />
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<img src="/shots/glide.jpg" class="shot" />
+<img src="/shots/admin.jpg" class="shot" />
+<img src="/shots/spring.jpg" class="shot" />
+<img src="/shots/planet.jpg" class="shot" />
 </div>
 </div>
+
+- Mockups for now: the full GLIDE, Admin and Spring docs are not imported yet
 
 ---
 
@@ -174,6 +214,16 @@ class: dark-slide
 </div>
 <img src="/shots/brand.jpg" class="shot" />
 </div>
+
+---
+clicks: 6
+---
+
+# Old URLs keep working
+
+<RedirectMap :step="$clicks" />
+
+<p style="font-size:.85rem">The last two redirects already run in the mockup's CloudFront function. Subdomain redirects are a proposal.</p>
 
 ---
 class: dark-slide
