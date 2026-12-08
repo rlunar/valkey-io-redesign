@@ -1,0 +1,17 @@
+{
+  "name": "valkey-io-mockup-walkthrough",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scripted, reproducible tour of the valkey.io mockup: Playwright drives it, rrweb records it, ffmpeg makes the video.",
+  "scripts": {
+    "record": "node record.mjs",
+    "replay": "node serve-replay.mjs",
+    "test": "node --test tour.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.2",
+    "rrweb": "2.3.1",
+    "rrweb-player": "2.3.1"
+  }
+}

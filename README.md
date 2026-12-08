@@ -57,6 +57,7 @@ pnpm dev            # or: pnpm build && pnpm preview
 - `scripts/test_mockup.sh [--shots]`: build, serve on 127.0.0.1, check routes and basics, optional screenshots in `shots/`.
 - `node scripts/import-content.mjs [--repos ../..] [--only commands,topics,blog,planet] [--offline]`: re-import content from the sibling checkouts and the Planet feed. Output (`src/content/`, `src/data/generated/`, `public/`) is committed so deploys don't need the checkouts. `src/data/generated/manifest.json` records the source commits.
 - `node scripts/export-diagrams.mjs <base-url> <out-dir>`: export the diagrams as standalone light and dark SVGs plus the Valkey node glyph, for `valkey-shareable-content/valkey-brand/valkey-diagrams/` (needs `pnpm preview` running and Chrome).
+- `walkthrough/run.sh`: a scripted, reproducible tour of the whole mockup (Playwright drives it, rrweb records it, ffmpeg makes the video): an rrweb replay page, desktop and phone MP4s, a chapter list and a coverage report. It fails when a feature breaks. See `walkthrough/README.md`.
 - `infrastructure/scripts/publish_website.sh`: deploy or update the S3 + CloudFront stack from your machine.
 - `infrastructure/scripts/enable_github_deploy.sh`: one-time setup so GitHub Actions can deploy.
 
