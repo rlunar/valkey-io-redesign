@@ -1,3 +1,7 @@
+packages:
+  - '.'
+  - slides
+
 minimumReleaseAgeExclude:
   - '@astrojs/starlight@0.43.2'
 

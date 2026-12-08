@@ -5,6 +5,7 @@ info: Plan to consolidate the Valkey websites into one unified valkey.io. Mockup
 class: dark-slide
 transition: slide-left
 mdc: true
+routerMode: hash
 ---
 
 <img src="/brand/valkey-horizontal-white.svg" class="logo" />
