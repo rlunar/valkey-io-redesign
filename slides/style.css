@@ -1,0 +1,26 @@
+@font-face{font-family:'VK Play';src:url('/brand/fonts/play/Play-Bold.woff2');font-weight:700}
+@font-face{font-family:'VK Inter';src:url('/brand/fonts/inter/Inter-Variable.woff2');font-weight:100 900}
+@font-face{font-family:'VK Cascadia';src:url('/brand/fonts/cascadia-code/CascadiaCode-Variable.woff2');font-weight:200 700}
+:root{--vk-blue:#6983FF;--vk-black:#1A2026;--vk-indigo:#30176E;--vk-lav:#BCB5E7;--vk-candy:#E0A2AF;--vk-ice:#D3DDE7;--vk-cream:#F7FBFE;
+ --slidev-theme-primary:#6983FF}
+.slidev-layout{font-family:'VK Inter',sans-serif;color:var(--vk-black);font-size:1.05rem;background:var(--vk-cream)}
+.slidev-layout h1,.slidev-layout h2,.slidev-layout h3{font-family:'VK Play',sans-serif;font-weight:700;color:var(--vk-indigo);letter-spacing:-.01em}
+.slidev-layout h1{font-size:2.3rem}
+.slidev-layout code,.slidev-layout pre{font-family:'VK Cascadia',monospace}
+.slidev-layout.dark-slide{background:linear-gradient(135deg,#1A2026 0%,#30176E 58%,#6983FF 100%);color:#F7FBFE}
+.dark-slide h1,.dark-slide h2,.dark-slide h3{color:#fff}
+.dark-slide .lav{color:var(--vk-lav)}
+.eyebrow{font:700 .8rem 'VK Inter';letter-spacing:.14em;text-transform:uppercase;color:var(--vk-blue)}
+.dark-slide .eyebrow{color:var(--vk-lav)}
+.logo{position:absolute;left:48px;top:36px;height:30px}
+.card{background:#fff;border:1px solid var(--vk-ice);border-radius:12px;padding:14px 18px}
+.card h3{margin:0 0 4px;font-size:1.05rem}.card p{margin:0;font-size:.85rem;color:#4a5560}
+.card.bad{background:#fbf3f5;border-color:var(--vk-candy)}
+.card.good{background:#eef1ff;border-color:var(--vk-blue)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tag{font:600 .72rem 'VK Cascadia';background:var(--vk-lav);color:var(--vk-indigo);padding:2px 8px;border-radius:99px}
+.shot{border-radius:10px;border:1px solid var(--vk-ice);box-shadow:0 10px 30px rgba(48,23,110,.18)}
+.big{font:700 3rem 'VK Play';color:var(--vk-blue);line-height:1}
+.footer{position:absolute;bottom:14px;left:48px;font-size:.7rem;color:#8a95a0}
+table{font-size:.85rem}th{background:var(--vk-indigo);color:#fff}
