@@ -3,15 +3,13 @@ import { Code } from '@astrojs/starlight/components';
 import StepLayout from '../../components/learn/StepLayout.astro';
 import CodeTabs from '../../components/CodeTabs.astro';
 import Callout from '../../components/learn/Callout.astro';
-import { latestPerMajor } from '../../lib/releases';
-const [latest] = latestPerMajor();
 ---
 <StepLayout slug="run-valkey" lead="Pick the way that suits you. Every option gives you a server on port 6379 and the valkey-cli tool.">
   <h2 id="choose">Choose how to run it</h2>
   <CodeTabs labels={['Docker', 'macOS', 'Linux', 'From source', 'Kubernetes', 'In the browser']} title="Start a server">
     <div class="tab-text">
-      <Code lang="bash" code={`# Start Valkey ${latest.tag}; 127.0.0.1 keeps it reachable from this machine only
-docker run -d --name valkey -p 127.0.0.1:6379:6379 valkey/valkey:${latest.tag}
+      <Code lang="bash" code={`# Start the latest Valkey 9 release (small Alpine image); 127.0.0.1 keeps it reachable from this machine only
+docker run -d --name valkey -p 127.0.0.1:6379:6379 valkey/valkey:9-alpine
 
 # Open valkey-cli inside the container
 docker exec -it valkey valkey-cli`} />
