@@ -1,23 +1,23 @@
 ---
-title: "Connect to Valkey from Python, Java, Node.js, Go and PHP with GLIDE"
-description: "A first program in five languages with Valkey GLIDE: connect, set and get a key, then batch reads with MSET and MGET."
+title: "Connect to Valkey from Python, Java, TypeScript, PHP, C# and Ruby with GLIDE"
+description: "A first program in seven languages with Valkey GLIDE: connect, set and get a key, then batch reads with MSET and MGET."
 date: 2026-11-28
 authors: [rlunar]
 category: How-to
 image: /assets/media/featured/random-02.webp
 featured: true
-languages: [Python, Java, Node.js, Go, PHP]
+languages: [Python, Java, TypeScript, PHP, C#, Ruby, Go]
 ---
 import CodeTabs from '../../components/CodeTabs.astro';
 
-Valkey GLIDE is the official Valkey client. Its core is written in Rust, and each language wraps the same core, so the API looks almost the same everywhere. This post builds the same small program in five languages. Pick your language once and every sample on the page follows it.
+Valkey GLIDE is the official Valkey client. Its core is written in Rust, and each language wraps the same core, so the API looks almost the same everywhere. This post builds the same small program in seven languages. Pick your language once and every sample on the page follows it.
 
 *Mockup post. Samples come from the [GLIDE quick start](https://glide.valkey.io/getting-started/quickstart/).*
 
 ## Start a local server
 
 ```bash
-docker run -d --name valkey -p 127.0.0.1:6379:6379 valkey/valkey:latest
+docker run -d --name valkey -p 127.0.0.1:6379:6379 valkey/valkey:9-alpine
 docker exec valkey valkey-cli ping   # PONG
 ```
 
@@ -25,7 +25,7 @@ The `127.0.0.1:` prefix keeps the server reachable only from your machine.
 
 ## Install the client
 
-<CodeTabs labels={['Python', 'Java', 'Node.js', 'Go', 'PHP']} title="Install">
+<CodeTabs labels={['Python', 'Java', 'TypeScript', 'PHP', 'C#', 'Ruby', 'Go']} title="Install">
 
 ```bash
 pip3 install valkey-glide
@@ -42,23 +42,32 @@ npm install @valkey/valkey-glide
 ```
 
 ```bash
-go get github.com/valkey-io/valkey-glide/go/v2
-```
-
-```bash
 # The PHP client is a native extension. Install the build dependencies from the
 # valkey-glide-php README first, then install it with PIE:
 pie install valkey-io/valkey-glide-php
 # and enable it in php.ini:  extension=valkey_glide
 ```
 
+```bash
+dotnet add package Valkey.Glide
+```
+
+```bash
+gem install valkey-glide-rb
+# or add  gem "valkey-glide-rb"  to your Gemfile
+```
+
+```bash
+go get github.com/valkey-io/valkey-glide/go/v2
+```
+
 </CodeTabs>
 
 ## Connect, set and get
 
-Each client takes a list of addresses. Use `GlideClient` for a standalone server and `GlideClusterClient` for a cluster. In PHP the classes are `ValkeyGlide` and `ValkeyGlideCluster`.
+Each client takes a list of addresses. Use `GlideClient` for a standalone server and `GlideClusterClient` for a cluster. In PHP the classes are `ValkeyGlide` and `ValkeyGlideCluster`. In C# the classes are `GlideClient` and `GlideClusterClient`. The Ruby gem is a separate client (`Valkey.new`).
 
-<CodeTabs labels={['Python', 'Java', 'Node.js', 'Go', 'PHP']} title="Set and get a key">
+<CodeTabs labels={['Python', 'Java', 'TypeScript', 'PHP', 'C#', 'Ruby', 'Go']} title="Set and get a key">
 
 ```python
 import asyncio
@@ -96,7 +105,7 @@ public class Main {
 }
 ```
 
-```javascript
+```typescript
 import { GlideClient } from '@valkey/valkey-glide';
 
 const client = await GlideClient.createClient({
@@ -108,6 +117,44 @@ try {
 } finally {
   client.close();
 }
+```
+
+```php
+<?php
+$client = new ValkeyGlide();
+$client->connect(addresses: [['host' => 'localhost', 'port' => 6379]]);
+try {
+    $client->set('user:1000', 'john_doe');
+    echo $client->get('user:1000'), "\n"; // john_doe
+} finally {
+    $client->close();
+}
+```
+
+```csharp
+using Valkey.Glide;
+
+using static Valkey.Glide.ConnectionConfiguration;
+
+var config = new StandaloneClientConfigurationBuilder()
+    .WithAddress("localhost", 6379)
+    .Build();
+await using var client = await GlideClient.CreateClient(config);
+
+await client.SetAsync("user:1000", "john_doe");
+Console.WriteLine(await client.GetAsync("user:1000")); // john_doe
+```
+
+```ruby
+require "valkey"
+
+client = Valkey.new(host: "localhost", port: 6379)
+begin
+  client.set("user:1000", "john_doe")
+  puts client.get("user:1000") # john_doe
+ensure
+  client.close
+end
 ```
 
 ```go
@@ -143,25 +190,13 @@ func main() {
 }
 ```
 
-```php
-<?php
-$client = new ValkeyGlide();
-$client->connect(addresses: [['host' => 'localhost', 'port' => 6379]]);
-try {
-    $client->set('user:1000', 'john_doe');
-    echo $client->get('user:1000'), "\n"; // john_doe
-} finally {
-    $client->close();
-}
-```
-
 </CodeTabs>
 
 ## Read and write several keys at once
 
 `MSET` and `MGET` move many keys in one round trip. In cluster mode GLIDE splits the request by slot for you.
 
-<CodeTabs labels={['Python', 'Java', 'Node.js', 'Go', 'PHP']} title="MSET and MGET">
+<CodeTabs labels={['Python', 'Java', 'TypeScript', 'PHP', 'C#', 'Ruby', 'Go']} title="MSET and MGET">
 
 ```python
 await client.mset({"user:1001": "alice", "user:1002": "bob"})
@@ -175,20 +210,31 @@ String[] values = client.mget(new String[] {"user:1001", "user:1002"}).get();
 System.out.println(Arrays.toString(values)); // [alice, bob]
 ```
 
-```javascript
+```typescript
 await client.mset({ 'user:1001': 'alice', 'user:1002': 'bob' });
 console.log(await client.mget(['user:1001', 'user:1002'])); // [ 'alice', 'bob' ]
+```
+
+```php
+$client->mset(['user:1001' => 'alice', 'user:1002' => 'bob']);
+echo json_encode($client->mget(['user:1001', 'user:1002'])), "\n"; // ["alice","bob"]
+```
+
+```csharp
+await client.SetAsync(new KeyValuePair<ValkeyKey, ValkeyValue>[] { new("user:1001", "alice"), new("user:1002", "bob") });
+ValkeyValue[] values = await client.GetAsync(new ValkeyKey[] { "user:1001", "user:1002" });
+Console.WriteLine(string.Join(", ", values)); // alice, bob
+```
+
+```ruby
+client.mset("user:1001", "alice", "user:1002", "bob")
+p client.mget("user:1001", "user:1002") # ["alice", "bob"]
 ```
 
 ```go
 _, err = client.MSet(ctx, map[string]string{"user:1001": "alice", "user:1002": "bob"})
 values, err := client.MGet(ctx, []string{"user:1001", "user:1002"})
 fmt.Println(values)
-```
-
-```php
-$client->mset(['user:1001' => 'alice', 'user:1002' => 'bob']);
-echo json_encode($client->mget(['user:1001', 'user:1002'])), "\n"; // ["alice","bob"]
 ```
 
 </CodeTabs>

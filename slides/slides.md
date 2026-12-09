@@ -109,7 +109,7 @@ class: dark-slide
 <div><div class="big">80</div>blog posts imported</div>
 <div><div class="big">61</div>release pages</div>
 <div><div class="big">5</div>languages (draft)</div>
-<div><div class="big">153</div>unit tests passing</div>
+<div><div class="big">154</div>unit tests passing</div>
 </div>
 
 <p class="lav" style="margin-top:26px">Counts from the last content import (2026-11-27) and the test run on the current checkout.</p>
@@ -136,6 +136,64 @@ class: dark-slide
 </div>
 
 - One search and one theme across every section, including the project sites
+
+---
+
+# Get started in four steps
+
+<div class="grid2">
+<Clip src="/clips/get-started-steps.mp4" caption="Run Valkey, connect from code, next steps" />
+<Clip src="/clips/get-started.mp4" caption="Four guided steps, each with a check and a fix" />
+</div>
+
+- Docker tab: `valkey/valkey:9-alpine`, always the latest Valkey 9 release
+- macOS, Linux, source, Kubernetes and in-browser tabs on the same page
+- Page feedback without tracking: "No" opens a prefilled GitHub issue
+
+---
+
+# Code samples in seven languages
+
+<div class="grid2">
+<Clip src="/clips/blog-languages.mp4" caption="Pick a language once; every block on the page follows" />
+<div>
+
+<p style="margin-top:0">
+<span class="tag">Python</span> <span class="tag">Java</span> <span class="tag">TypeScript</span> <span class="tag">PHP</span> <span class="tag">C#</span> <span class="tag">Ruby</span> <span class="tag">Go</span>
+</p>
+
+- Blog posts and guides share one tab component and one remembered choice
+- The Get started "Connect" page uses the same labels, plus Swift
+- No JavaScript: every block is shown, labelled
+- Tutorials stay Python and Node.js for now, because CI runs them against Valkey
+
+</div>
+</div>
+
+---
+
+# New look for the blog
+
+<div class="grid2">
+<img src="/shots/blog-post.jpg" class="shot" />
+<img src="/shots/blog-index.jpg" class="shot" />
+</div>
+
+- Featured image, author, date and reading time in the post header
+- Categories, author pages and Atom feed kept from the live site
+- 80 posts imported; each also has a Markdown copy for agents
+
+---
+
+# Meetup groups on a world map
+
+<div class="grid2">
+<Clip src="/clips/meetup-map.mp4" caption="One dot per group; select a dot to jump to its card" />
+<img src="/shots/meetup-map.jpg" class="shot" />
+</div>
+
+- Drawn at build time with d3-geo and Natural Earth land, no map service
+- Dot size follows the member count; coordinates live in one file, and the build fails if a new group has none
 
 ---
 
@@ -224,6 +282,30 @@ clicks: 6
 <RedirectMap :step="$clicks" />
 
 <p style="font-size:.85rem">The last two redirects already run in the mockup's CloudFront function. Subdomain redirects are a proposal.</p>
+
+---
+
+# What changes for whom
+
+<div class="grid3">
+<div class="card good"><h3>Users</h3><p>One search, one theme, one language choice. A Java question and a command lookup happen on the same site.</p></div>
+<div class="card good"><h3>Project teams</h3><p>Docs stay in your repo. The site imports them and checks links, so a section never goes stale in a second place.</p></div>
+<div class="card good"><h3>Website maintainers</h3><p>One build, one deploy, one brand file. Content imports are scripts with tests, not copy and paste.</p></div>
+</div>
+
+---
+
+# Quality gates already in place
+
+<div class="grid2">
+
+- 154 unit tests: search ranking, importers, diagrams, meetup coordinates
+- Tutorial and use-case transcripts replayed against a real Valkey in CI
+- Phone layout checked at 360, 390 and 768 px
+- No SVG over 500 KB, checked in CI
+
+<div class="card good"><h3>Walkthrough</h3><p>A scripted tour records the whole site with rrweb and fails when a feature breaks. This deck's clips come from it.</p></div>
+</div>
 
 ---
 class: dark-slide

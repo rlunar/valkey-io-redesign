@@ -64,3 +64,16 @@ test('the imported data is complete and consistent', () => {
   }
   assert.match(data.fetchedAt, /^\d{4}-\d{2}-\d{2}$/);
 });
+
+test('every meetup group has map coordinates, and they are on the right continent', async () => {
+  const { MEETUP_COORDS, coordsFor } = await import('../src/lib/meetup-coords.ts');
+  for (const g of data.groups) {
+    const [lon, lat] = coordsFor(g.slug);
+    assert.ok(lon >= -180 && lon <= 180 && lat >= -90 && lat <= 90, g.slug);
+    if (g.region === 'Asia') assert.ok(lon > 60 && lon < 150, `${g.slug} is not in Asia`);
+    if (g.region === 'North America') assert.ok(lon < -50, `${g.slug} is not in North America`);
+    if (g.region === 'Europe') assert.ok(lon > -30 && lon < 45 && lat > 35, `${g.slug} is not in Europe`);
+  }
+  assert.equal(Object.keys(MEETUP_COORDS).length, data.groups.length, 'coordinates for a group that no longer exists');
+  assert.throws(() => coordsFor('valkey-xx-new'), /No coordinates/);
+});

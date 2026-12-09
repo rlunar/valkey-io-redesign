@@ -5,15 +5,15 @@ import CodeTabs from '../../components/CodeTabs.astro';
 import Callout from '../../components/learn/Callout.astro';
 
 // Same labels as the blog post samples, so the reader's language choice carries over.
-const langs = ['Python', 'Java', 'Node.js', 'Go', 'PHP', 'C#', 'Ruby', 'Swift'];
+const langs = ['Python', 'Java', 'TypeScript', 'PHP', 'C#', 'Ruby', 'Go', 'Swift'];
 const install: [string, string][] = [
   ['bash', 'pip install valkey-glide'],
   ['groovy', "// build.gradle\ndependencies {\n    implementation group: 'io.valkey', name: 'valkey-glide', version: '2.+'\n}"],
   ['bash', 'npm install @valkey/valkey-glide'],
-  ['bash', 'go get github.com/valkey-io/valkey-glide/go/v2'],
   ['bash', 'composer require valkey-io/valkey-glide-php'],
   ['bash', 'dotnet add package Valkey.Glide'],
   ['bash', 'gem install valkey-glide-rb'],
+  ['bash', 'go get github.com/valkey-io/valkey-glide/go/v2'],
   ['bash', 'swift package add-dependency https://github.com/valkey-io/valkey-swift'],
 ];
 const program: [string, string][] = [
@@ -45,46 +45,16 @@ public class Hello {
         }
     }
 }`],
-  ['javascript', `import { GlideClient } from '@valkey/valkey-glide';
+  ['typescript', `import { GlideClient } from '@valkey/valkey-glide';
 
 const client = await GlideClient.createClient({
   addresses: [{ host: 'localhost', port: 6379 }],
 });
 try {
-  await client.set('greeting', 'Hello from Node.js');
+  await client.set('greeting', 'Hello from TypeScript');
   console.log(await client.get('greeting'));
 } finally {
   client.close();
-}`],
-  ['go', `package main
-
-import (
-    "context"
-    "fmt"
-    "log"
-
-    glide "github.com/valkey-io/valkey-glide/go/v2"
-    "github.com/valkey-io/valkey-glide/go/v2/config"
-)
-
-func main() {
-    cfg := config.NewClientConfiguration().
-        WithAddress(&config.NodeAddress{Host: "localhost", Port: 6379})
-    client, err := glide.NewClient(cfg)
-    if err != nil {
-        log.Fatal(err)
-    }
-    defer client.Close()
-
-    ctx := context.Background()
-    if _, err := client.Set(ctx, "greeting", "Hello from Go"); err != nil {
-        log.Fatal(err)
-    }
-    value, err := client.Get(ctx, "greeting")
-    if err != nil {
-        log.Fatal(err)
-    }
-    fmt.Println(value.Value())
 }`],
   ['php', `<?php
 $client = new ValkeyGlide();
@@ -115,6 +85,36 @@ begin
 ensure
   client.close
 end`],
+  ['go', `package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    glide "github.com/valkey-io/valkey-glide/go/v2"
+    "github.com/valkey-io/valkey-glide/go/v2/config"
+)
+
+func main() {
+    cfg := config.NewClientConfiguration().
+        WithAddress(&config.NodeAddress{Host: "localhost", Port: 6379})
+    client, err := glide.NewClient(cfg)
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer client.Close()
+
+    ctx := context.Background()
+    if _, err := client.Set(ctx, "greeting", "Hello from Go"); err != nil {
+        log.Fatal(err)
+    }
+    value, err := client.Get(ctx, "greeting")
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Println(value.Value())
+}`],
   ['swift', `import Valkey
 
 let client = ValkeyClient(.hostname("127.0.0.1"))
@@ -125,7 +125,7 @@ if let value = try await client.get("greeting") {
     print(String(value))
 }`],
 ];
-const run = ['python hello.py', 'gradle run   # or: java Hello.java', 'node hello.mjs', 'go run .', 'php hello.php', 'dotnet run', 'ruby hello.rb', 'swift run'];
+const run = ['python hello.py', 'gradle run   # or: java Hello.java', 'npx tsx hello.ts', 'php hello.php', 'dotnet run', 'ruby hello.rb', 'go run .', 'swift run'];
 ---
 <StepLayout slug="connect" lead="Valkey GLIDE is the official client for most languages; Swift uses valkey-swift. Pick your language once and every sample on the site follows it.">
   <h2 id="install">Install a client</h2>

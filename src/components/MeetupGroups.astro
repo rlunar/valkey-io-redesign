@@ -2,6 +2,7 @@
 // Existing Valkey meetup groups, imported from https://ocgroups.dev/valkey by
 // scripts/import-meetup-groups.mjs (src/data/generated/meetup-groups.json).
 import data from '../data/generated/meetup-groups.json';
+import MeetupMap from './MeetupMap.astro';
 import { groupByRegion, type MeetupGroup } from '../lib/meetup-groups';
 
 const groups = data.groups as MeetupGroup[];
@@ -15,12 +16,13 @@ const startUrl = 'https://github.com/valkey-io/valkey-io.github.io/issues/new?te
     <h2 id="mg-title">{groups.length} Valkey meetup groups</h2>
     <p>{data.totals.members} members across {regions.length} regions, as listed on <a href={data.source}>Open Community Groups</a> on {when}. Open a group's page there to join it and see its meetups.</p>
   </div>
+  <MeetupMap />
   {regions.map((r) => (
     <div class="mg-region">
       <h3>{r.region} <span class="mg-count">{r.groups.length}</span></h3>
       <ul class="mg-grid">
         {r.groups.map((g) => (
-          <li class="card mg-card">
+          <li class="card mg-card" id={g.slug}>
             <h4><a href={g.url}>{g.city}</a></h4>
             <p class="mg-area">{g.area}</p>
             <p class="mg-meta">{g.members} member{g.members === 1 ? '' : 's'} · Founded {g.founded}</p>

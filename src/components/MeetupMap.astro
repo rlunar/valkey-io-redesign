@@ -1,0 +1,51 @@
+---
+// A world map with one dot per meetup group, drawn at build time (no client JavaScript
+// for the map itself). Land comes from world-atlas (Natural Earth, public domain),
+// projected with d3-geo. Each dot links to the group's card below.
+import { geoNaturalEarth1, geoPath, geoGraticule10 } from 'd3-geo';
+import { feature } from 'topojson-client';
+import land110 from 'world-atlas/land-110m.json' with { type: 'json' };
+import data from '../data/generated/meetup-groups.json';
+import { coordsFor } from '../lib/meetup-coords';
+import type { MeetupGroup } from '../lib/meetup-groups';
+
+const W = 960, H = 480;
+const groups = data.groups as MeetupGroup[];
+const projection = geoNaturalEarth1().fitExtent([[8, 8], [W - 8, H - 8]], { type: 'Sphere' });
+const path = geoPath(projection);
+const landD = path(feature(land110 as any, (land110 as any).objects.land) as any) ?? '';
+const gridD = path(geoGraticule10()) ?? '';
+const dots = groups.map((g, i) => {
+  const [x, y] = projection(coordsFor(g.slug))!;
+  return { g, x: +x.toFixed(1), y: +y.toFixed(1), r: 5 + Math.min(5, Math.sqrt(g.members)), delay: (i % 5) * 0.4 };
+});
+---
+<figure class="mg-map">
+  <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`World map with a dot for each of the ${groups.length} Valkey meetup groups`}>
+    <path class="mg-grid-lines" d={gridD} />
+    <path class="mg-land" d={landD} />
+    {dots.map(({ g, x, y, r, delay }) => (
+      <a href={`#${g.slug}`} aria-label={`${g.city}, ${g.country}: ${g.members} members`}>
+        <circle class="mg-pulse" cx={x} cy={y} r={r} style={`animation-delay:${delay}s`} />
+        <circle class="mg-dot" cx={x} cy={y} r={r * 0.62}><title>{`${g.city}, ${g.country} · ${g.members} member${g.members === 1 ? '' : 's'}`}</title></circle>
+      </a>
+    ))}
+  </svg>
+  <figcaption>Dot size follows the member count. Select a dot to jump to its group.</figcaption>
+</figure>
+
+<style is:global>
+  .mg-map { margin: 0 0 32px; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .mg-map svg { display: block; width: 100%; height: auto; }
+  .mg-map .mg-land { fill: var(--line); stroke: none; }
+  .mg-map .mg-grid-lines { fill: none; stroke: var(--line); stroke-width: .5; opacity: .5; }
+  .mg-map .mg-dot { fill: var(--purple); stroke: #fff; stroke-width: 1.5; }
+  .mg-map a:hover .mg-dot, .mg-map a:focus-visible .mg-dot { fill: var(--purple-deep); }
+  .mg-map a:focus-visible { outline: none; }
+  .mg-map a:focus-visible .mg-pulse { stroke-width: 3; }
+  .mg-map .mg-pulse { fill: var(--purple); opacity: .25; transform-box: fill-box; transform-origin: center; animation: mg-pulse 2.6s ease-out infinite; }
+  .mg-map figcaption { margin-top: 8px; font-size: .85rem; color: var(--muted); }
+  .mg-card:target { outline: 3px solid var(--purple); outline-offset: 2px; }
+  @keyframes mg-pulse { 0% { transform: scale(.6); opacity: .45; } 100% { transform: scale(2.2); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .mg-map .mg-pulse { animation: none; opacity: .25; } }
+</style>

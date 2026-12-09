@@ -53,6 +53,13 @@ export const tour = [
     { say: 'Each step has a check that it worked and a fix for the usual problems.', do: [['click', '.path-step >> nth=0'], ['expectUrl', '/get-started/run-valkey/']] },
     { say: 'A page feedback box with no tracking: Yes thanks you; No opens a prefilled GitHub issue.', do: [['scroll', '[data-feedback]'], ['click', '[data-feedback] button[data-answer="yes"]'], ['expectText', '.feedback-thanks', 'Thanks']] },
   ] },
+  { id: 'get-started-steps', track: 'desktop', title: 'Get started: run, connect, next steps', covers: ['get-started-steps'], steps: [
+    { say: 'Step 1, run Valkey: Docker uses valkey/valkey:9-alpine, the latest Valkey 9 release.', do: [['goto', '/get-started/run-valkey/'], ['expectText', '.code-tabs-panels', 'valkey/valkey:9-alpine']], hold: 2500 },
+    { say: 'The same page covers macOS, Linux, source, Kubernetes and the browser.', do: [['click', '.code-tabs-list [role="tab"]:text-is("macOS") >> nth=0'], ['expectText', '.code-tabs-panels', 'brew install valkey'], ['click', '.code-tabs-list [role="tab"]:text-is("Kubernetes") >> nth=0'], ['expectText', '.code-tabs-panels', 'helm install']] },
+    { say: 'Step 3, connect from code: one language choice for the whole site.', do: [['goto', '/get-started/connect/'], ['click', '.code-tabs-list [role="tab"]:text-is("TypeScript") >> nth=0'], ['expectText', '.code-tabs-panels', 'npm install'], ['click', '.code-tabs-list [role="tab"]:text-is("C#") >> nth=0'], ['expectText', '.code-tabs-panels', 'dotnet add package']], hold: 1500 },
+    { say: 'Ruby, then back to Python.', do: [['click', '.code-tabs-list [role="tab"]:text-is("Ruby") >> nth=0'], ['expectText', '.code-tabs-panels', 'gem install'], ['click', '.code-tabs-list [role="tab"]:text-is("Python") >> nth=0']] },
+    { say: 'Step 4, next steps.', do: [['goto', '/get-started/next-steps/'], ['expectJs', 'document.querySelector("h1").textContent.length > 0']] },
+  ] },
   { id: 'tutorials', track: 'desktop', title: 'Tutorials', covers: ['tutorials'], steps: [
     { say: 'Tutorials filter by goal and level.', do: [['goto', '/tutorials/'], ['click', '.chip[data-v="Caching"]'], ['expectJs', visibleCount('.tut-card') + ' >= 1']] },
     { say: 'All goals again, then open one.', do: [['click', '.chip[data-v=""] >> nth=0'], ['click', '.tut-card[href="/tutorials/rate-limiting/"]'], ['expectUrl', '/tutorials/rate-limiting/']] },
@@ -100,11 +107,21 @@ export const tour = [
   // ---- Blog and community ----------------------------------------------------------------
   { id: 'blog', track: 'desktop', title: 'Blog', covers: ['blog'], steps: [
     { say: 'The blog: 81 posts imported from valkey.io, with categories.', do: [['goto', '/blog/'], ['click', 'a.chip[href^="/blog/category/"] >> nth=1'], ['expectUrl', '/blog/category/']] },
-    { say: 'A post with samples in five languages: pick one and every code block follows.', do: [['goto', '/blog/connect-to-valkey-with-glide/'], ['scroll', '.code-tabs >> nth=0'], ['click', '.code-tabs-list [role="tab"]:text-is("Go") >> nth=0'], ['expectText', '.code-tabs-panels', 'go get']], hold: 2500 },
+    { say: 'A post with samples in seven languages: Python, Java, TypeScript, PHP, C#, Ruby and Go: pick one and every code block follows.', do: [['goto', '/blog/connect-to-valkey-with-glide/'], ['scroll', '.code-tabs >> nth=0'], ['click', '.code-tabs-list [role="tab"]:text-is("Go") >> nth=0'], ['expectText', '.code-tabs-panels', 'go get']], hold: 2500 },
     { say: 'Author photos and bios, as on the live site.', do: [['scroll', '.post-authors']] },
+  ] },
+  { id: 'blog-languages', track: 'desktop', title: 'Blog: code samples in seven languages', covers: ['blog-languages'], steps: [
+    { say: 'The new blog look: a featured image, author, reading time and category.', do: [['goto', '/blog/connect-to-valkey-with-glide/'], ['expectText', 'h1', 'Connect to Valkey']], hold: 2500 },
+    { say: 'Pick a language once: Python, Java, TypeScript, PHP, C#, Ruby or Go.', do: [['scroll', '.code-tabs >> nth=0'], ['click', '.code-tabs-list [role="tab"]:text-is("TypeScript") >> nth=0'], ['expectText', '.code-tabs-panels', 'npm install']], hold: 1500 },
+    { say: 'Every code block on the page follows your choice. PHP, C# and Ruby too.', do: [['click', '.code-tabs-list [role="tab"]:text-is("PHP") >> nth=0'], ['expectText', '.code-tabs-panels', 'pie install'], ['click', '.code-tabs-list [role="tab"]:text-is("C#") >> nth=0'], ['expectText', '.code-tabs-panels', 'dotnet add package'], ['click', '.code-tabs-list [role="tab"]:text-is("Ruby") >> nth=0'], ['expectText', '.code-tabs-panels', 'gem install']] },
+    { say: 'The choice is remembered, so the next post and the Get started guide open on your language.', do: [['scroll', '.code-tabs >> nth=1'], ['expectText', '.code-tabs >> nth=1', 'require "valkey"']], hold: 2500 },
   ] },
   { id: 'community', track: 'desktop', title: 'Community', covers: ['community'], steps: [
     { say: 'The community page, ported from valkey.io: participants, photos and ways to contribute.', do: [['goto', '/community/'], ['scrollBy', 600], ['scrollBy', 700], ['scrollBy', 700]] },
+  ] },
+  { id: 'meetup-map', track: 'desktop', title: 'Meetup groups on a world map', covers: ['meetup-map'], steps: [
+    { say: 'A world map with one dot per meetup group; the dot size follows the member count.', do: [['goto', '/community/meetup-groups/'], ['scroll', '.mg-map'], ['expectCount', '.mg-map .mg-dot', 10]], hold: 3000 },
+    { say: 'Select a dot to jump to its group card: San Francisco Bay Area.', do: [['click', '.mg-map a[href="#valkey-usa-sfo"]'], ['expectUrl', '#valkey-usa-sfo']], hold: 2500 },
   ] },
   { id: 'meetups', track: 'desktop', title: 'Meetup groups', covers: ['meetup-groups'], steps: [
     { say: 'Ten Valkey meetup groups by region, imported from Open Community Groups. Two of them are missing from that site’s own community page.', do: [['goto', '/community/meetup-groups/'], ['expectText', '#mg-title', '10 Valkey meetup groups']] },
