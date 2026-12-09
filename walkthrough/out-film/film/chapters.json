@@ -1,0 +1,65 @@
+[
+ {
+  "id": "film-search",
+  "title": "Film: search for the C# sample",
+  "index": 0,
+  "ms": 38,
+  "videoMs": 132
+ },
+ {
+  "id": "film-csharp",
+  "title": "Film: the C# tab",
+  "index": 1,
+  "ms": 13397,
+  "videoMs": 13491
+ },
+ {
+  "id": "film-start",
+  "title": "Film: Get started",
+  "index": 2,
+  "ms": 27612,
+  "videoMs": 27706
+ },
+ {
+  "id": "film-commands",
+  "title": "Film: commands",
+  "index": 3,
+  "ms": 34812,
+  "videoMs": 34906
+ },
+ {
+  "id": "film-learn",
+  "title": "Film: use cases and deep dive",
+  "index": 4,
+  "ms": 44871,
+  "videoMs": 44965
+ },
+ {
+  "id": "film-projects",
+  "title": "Film: projects",
+  "index": 5,
+  "ms": 74478,
+  "videoMs": 74572
+ },
+ {
+  "id": "film-clients",
+  "title": "Film: clients",
+  "index": 6,
+  "ms": 82547,
+  "videoMs": 82641
+ },
+ {
+  "id": "film-map",
+  "title": "Film: meetup map",
+  "index": 7,
+  "ms": 89790,
+  "videoMs": 89884
+ },
+ {
+  "id": "film-home",
+  "title": "Film: home",
+  "index": 8,
+  "ms": 97690,
+  "videoMs": 97784
+ }
+]

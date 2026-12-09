@@ -60,7 +60,7 @@ test('the first chapter of a track loads a page, and phone chapters are at the e
     const first = tour.find((c) => c.track === track);
     assert.equal(first.steps[0].do[0][0], 'goto', `${track}: starts with goto`);
   }
-  const tracks = tour.map((c) => c.track);
+  const tracks = tour.map((c) => c.track).filter((t) => t !== 'film'); // the film track is recorded on its own
   assert.equal(tracks.join(',').replace(/desktop,?/g, 'D,').replace(/mobile,?/g, 'M,').replace(/(D,)+/, 'D,').replace(/(M,)+/, 'M,'), 'D,M,');
 });
 

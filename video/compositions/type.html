@@ -1,0 +1,44 @@
+<template>
+<style>
+@font-face{font-family:'Play';src:url('assets/fonts/Play-Bold.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Play',sans-serif}
+.fld{position:absolute;inset:0}
+.wd{position:absolute;left:110px;top:760px;font:700 230px/240px 'Play',sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.fv2{position:absolute;left:740px;top:92px;width:1120px;height:630px;object-fit:cover;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.stack{position:absolute;left:110px;top:150px}
+.stack div{font:700 150px/164px 'Play',sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.one{position:absolute;left:110px;top:330px;font:700 330px/340px 'Play',sans-serif;letter-spacing:-.03em;color:#FFFDFA;white-space:nowrap}
+.one b{color:#BCB5E7;font-weight:700}
+</style>
+<div id="root" data-composition-id="type" data-width="1920" data-height="1080">
+  <div id="f0" class="clip fld" data-start="0" data-duration="2" data-track-index="1" style="background:#30176E"><div class="wd" id="w0" style="color:#FFFDFA">Docs.</div></div>
+  <div id="f1" class="clip fld" data-start="2" data-duration="2" data-track-index="1" style="background:#6983FF"><div class="wd" id="w1" style="color:#FFFDFA">Commands.</div></div>
+  <div id="f2" class="clip fld" data-start="4" data-duration="2" data-track-index="1" style="background:#E0A2AF"><div class="wd" id="w2" style="color:#1A2026">Clients.</div></div>
+  <div id="f3" class="clip fld" data-start="6" data-duration="2" data-track-index="1" style="background:#BCB5E7"><div class="wd" id="w3" style="color:#1A2026">Blog.</div></div>
+  <div id="f4" class="clip fld" data-start="8" data-duration="2" data-track-index="1" style="background:#1A2026"><div class="wd" id="w4" style="color:#FFFDFA">Meetups.</div></div>
+  <video id="m0" class="clip fv2" muted playsinline src="assets/footage/film.mp4" data-start="1" data-duration="1" data-media-start="41.6" data-track-index="2"></video>
+  <video id="m1" class="clip fv2" muted playsinline src="assets/footage/film.mp4" data-start="3" data-duration="1" data-media-start="38.9" data-track-index="2"></video>
+  <video id="m2" class="clip fv2" muted playsinline src="assets/footage/film.mp4" data-start="5" data-duration="1" data-media-start="84.8" data-track-index="2"></video>
+  <video id="m3" class="clip fv2" muted playsinline src="assets/footage/film.mp4" data-start="7" data-duration="1" data-media-start="23.8" data-track-index="2"></video>
+  <video id="m4" class="clip fv2" muted playsinline src="assets/footage/film.mp4" data-start="9" data-duration="1" data-media-start="91.2" data-track-index="2"></video>
+  <div id="f5" class="clip fld" data-start="10" data-duration="3" data-track-index="1" style="background:#30176E">
+    <div class="stack" id="stack">
+      <div id="s0" style="color:#FFFDFA">Docs.</div><div id="s1" style="color:#6983FF">Commands.</div><div id="s2" style="color:#E0A2AF">Clients.</div><div id="s3" style="color:#BCB5E7">Blog.</div><div id="s4" style="color:#FFFDFA">Meetups.</div>
+    </div>
+    <div class="one" id="one"><span class="ow">One</span> <b class="ow">site.</b></div>
+  </div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const beat = (n) => Math.round(n * 15) / 30; // 120 BPM at 30 fps: 15 frames per beat
+for (let k = 0; k < 5; k++) {
+  const t = beat(4 * k);
+  tl.fromTo('#w' + k, { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power3.out' }, t);
+  tl.fromTo('#m' + k, { scale: 0.96 }, { scale: 1, duration: 0.27, ease: 'power3.out' }, beat(4 * k + 2));
+}
+for (let k = 0; k < 5; k++) tl.fromTo('#s' + k, { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power3.out' }, beat(20) + k * 0.1);
+tl.to('#stack div', { opacity: 0, filter: 'blur(8px)', duration: 0.17, stagger: 0.03, ease: 'power3.in' }, beat(23) - 0.2);
+tl.fromTo('.ow', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.07, ease: 'power3.out' }, beat(23));
+window.__timelines['type'] = tl;
+</script>
+</template>

@@ -7,6 +7,8 @@
 export const TRACKS = {
   desktop: { viewport: { width: 1280, height: 720 } },
   mobile: { viewport: { width: 390, height: 844 }, mobile: true },
+  // 1080p footage for the guided film (video/); chapters have no captions, the film adds its own.
+  film: { viewport: { width: 1920, height: 1080 } },
 };
 
 const visibleCount = (sel) => `[...document.querySelectorAll(${JSON.stringify(sel)})].filter((e) => e.offsetParent !== null).length`;
@@ -14,6 +16,43 @@ const visibleCount = (sel) => `[...document.querySelectorAll(${JSON.stringify(se
 const someHidden = (sel) => `(() => { const all = document.querySelectorAll(${JSON.stringify(sel)}); const vis = ${visibleCount(sel)}; return vis > 0 && vis < all.length; })()`;
 
 export const tour = [
+  // ---- Footage for the guided film (video/), recorded at 1920x1080 without captions ----------
+  { id: 'film-search', track: 'film', title: 'Film: search for the C# sample', covers: ['film-footage'], steps: [
+    { do: [['goto', '/'], ['wait', 1200], ['key', 'Control+k'], ['expectJs', '!!document.querySelector("dialog.ss-dialog[open]")'], ['type', '.ss-dialog[open] input', 'connect with glide'], ['expectText', '.ss-dialog[open] .ss-list', 'Connect to Valkey']], hold: 1800 },
+    { do: [['key', 'Enter'], ['expectUrl', '/blog/connect-to-valkey-with-glide/']], hold: 1200 },
+  ] },
+  { id: 'film-csharp', track: 'film', title: 'Film: the C# tab', covers: ['film-footage'], steps: [
+    { do: [['goto', '/blog/connect-to-valkey-with-glide/'], ['wait', 1200], ['scroll', '.code-tabs >> nth=0'], ['wait', 900]], hold: 400 },
+    { do: [['click', '.code-tabs-list [role="tab"]:text-is("C#") >> nth=0'], ['expectText', '.code-tabs-panels', 'dotnet add package']], hold: 1800 },
+    { do: [['scroll', '.code-tabs >> nth=1'], ['expectText', '.code-tabs >> nth=1', 'GlideClient.CreateClient']], hold: 3200 },
+  ] },
+  { id: 'film-start', track: 'film', title: 'Film: Get started', covers: ['film-footage'], steps: [
+    { do: [['goto', '/get-started/'], ['expectCount', '.path-step', 4]], hold: 2200 },
+    { do: [['goto', '/get-started/run-valkey/'], ['expectText', '.code-tabs-panels', 'valkey/valkey:9-alpine']], hold: 3000 },
+  ] },
+  { id: 'film-commands', track: 'film', title: 'Film: commands', covers: ['film-footage'], steps: [
+    { do: [['goto', '/commands/'], ['wait', 800], ['type', '#q', 'expire'], ['expectJs', 'parseInt(document.querySelector("#count").textContent) < 498']], hold: 1800 },
+    { do: [['goto', '/commands/set/'], ['wait', 600]], hold: 2200 },
+  ] },
+  { id: 'film-learn', track: 'film', title: 'Film: use cases and deep dive', covers: ['film-footage'], steps: [
+    { do: [['goto', '/use-cases/queues/'], ['scroll', '[data-topology="queues"]'], ['expectText', '[data-topology="queues"] .topo-status', 'XADD', 20000]], hold: 3500 },
+    { do: [['goto', '/learn/deep-dives/how-valkey-works/'], ['scroll', '[data-deepdive]'], ['click', '.dd-play'], ['expectText', '.dd-count', 'Step 6 of 10', 40000]], hold: 1500 },
+  ] },
+  { id: 'film-projects', track: 'film', title: 'Film: projects', covers: ['film-footage'], steps: [
+    { do: [['goto', '/projects/'], ['wait', 1000], ['scrollBy', 500]], hold: 1600 },
+    { do: [['goto', '/glide/'], ['expectText', 'h1', 'GLIDE']], hold: 2200 },
+  ] },
+  { id: 'film-clients', track: 'film', title: 'Film: clients', covers: ['film-footage'], steps: [
+    { do: [['goto', '/clients/'], ['wait', 900], ['click', '.filter-pill[data-value="C#"]'], ['expectJs', '!!document.querySelector(".filter-pill[data-value=\\"C#\\"][aria-pressed=\\"true\\"]")']], hold: 2600 },
+  ] },
+  { id: 'film-map', track: 'film', title: 'Film: meetup map', covers: ['film-footage'], steps: [
+    { do: [['goto', '/community/meetup-groups/'], ['scroll', '.mg-map'], ['expectCount', '.mg-map .mg-dot', 10]], hold: 4500 },
+  ] },
+  { id: 'film-home', track: 'film', title: 'Film: home', covers: ['film-footage'], steps: [
+    { do: [['goto', '/'], ['expectText', 'h1', 'datastore']], hold: 3500 },
+    { do: [['scrollBy', 700], ['wait', 1200], ['scrollBy', 700]], hold: 1500 },
+  ] },
+
   // ---- Home ---------------------------------------------------------------------------
   { id: 'home', track: 'desktop', title: 'Home', covers: ['home-terminal'], steps: [
     { say: 'A tour of the valkey.io design mockup: every page is built from the real Valkey repositories.', do: [['goto', '/'], ['expectText', 'h1', 'datastore']] },

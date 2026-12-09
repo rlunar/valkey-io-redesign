@@ -1,0 +1,116 @@
+<template>
+<style>
+@font-face{font-family:'Play';src:url('assets/fonts/Play-Bold.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Inter',sans-serif}
+.fill{position:absolute;inset:0}
+#w-g-old{background:#D3DDE7}
+#w-g-new{background:linear-gradient(135deg,#1A2026 0%,#30176E 58%,#6983FF 100%);opacity:0}
+#w-g-flat{background:#30176E;opacity:0}
+#w-win{position:absolute;left:240px;top:50px;width:1440px;height:858px;background:#fff;border:1px solid #B6C3D1;border-radius:14px;box-shadow:0 28px 60px rgba(26,32,38,.20);transform-origin:50% 0}
+#w-bar{position:absolute;left:0;top:0;width:1440px;height:48px;background:#EEF1F4;border-radius:14px 14px 0 0;overflow:hidden}
+.dot{position:absolute;top:17px;width:14px;height:14px;border-radius:7px;background:#B6C3D1}
+.tab{position:absolute;top:8px;width:196px;height:40px;border-radius:10px 10px 0 0;background:#E1E7ED;font:600 28px/40px 'Inter';color:#1A2026;white-space:nowrap}
+.tab i{position:absolute;left:12px;top:14px;width:12px;height:12px;border-radius:6px}
+.tab .tn{position:absolute;left:32px;top:0}
+#tab0{background:#fff}
+#w-addr{position:absolute;left:1360px;top:0}
+#w-view{position:absolute;left:0;top:48px;width:1440px;height:810px;overflow:hidden;border-radius:0 0 14px 14px;background:#fff}
+.pg{position:absolute;inset:0;opacity:0}
+#pg0{opacity:1}
+.pg-head{height:84px;color:#fff;font:700 34px/84px 'Play',sans-serif;padding:0 40px;display:flex;justify-content:space-between}
+.pg-head span{font:600 28px/84px 'Inter';opacity:.9}
+.pg-search{position:absolute;left:380px;top:200px;width:680px;height:72px;border:2px solid #9aa9b8;border-radius:12px;background:#fff}
+.pg-search u{position:absolute;left:22px;top:22px;width:22px;height:22px;border:3px solid #9aa9b8;border-radius:12px}
+.pg-search em{position:absolute;left:66px;top:0;font:600 32px/72px 'Inter';color:#1A2026;font-style:normal}
+.pg-none{position:absolute;left:380px;top:296px;font:600 32px 'Inter';color:#642637;opacity:0}
+.pg-lines{position:absolute;left:380px;top:380px;width:680px}
+.pg-lines s{display:block;height:18px;border-radius:9px;background:#E1E7ED;margin-bottom:22px}
+.pg-lines s:nth-child(2){width:80%}.pg-lines s:nth-child(3){width:58%}
+#w-zoom{position:absolute;inset:0;transform-origin:50% 50%}
+.fv{position:absolute;left:0;top:0;width:1440px;height:810px;object-fit:cover}
+#cur{position:absolute;left:0;top:0;z-index:20;transform-origin:4px 3px}
+.ttl{position:absolute;left:0;width:1920px;text-align:center;z-index:30}
+.ttl.top{top:108px}
+.ttl.bot{top:918px}
+.ttl .ti{font:700 76px/84px 'Play',sans-serif;letter-spacing:-.01em;color:#1A2026}
+.ttl.bot .ti{font-size:52px;line-height:56px;color:#fff;letter-spacing:0}
+.ttl.dk .ti{color:#1A2026}
+.ttl.dk b{color:#6983FF}
+.ttl .tw{display:inline-block}
+.ttl b{font-weight:700;color:#BCB5E7}
+.ttl.top b{color:#6983FF}
+</style>
+<div id="root" data-composition-id="window" data-width="1920" data-height="1080">
+<div id="w-g-old" class="fill"></div><div id="w-g-new" class="fill"></div><div id="w-g-flat" class="fill"></div>
+<div id="w-win">
+ <div id="w-bar"><i class="dot" style="left:18px"></i><i class="dot" style="left:42px"></i><i class="dot" style="left:66px"></i><div class="tab" id="tab0" style="left:110px"><i style="background:#6983FF"></i><span class="tn">valkey.io</span><span class="tn tn2" style="opacity:0">Valkey</span></div><div class="tab" id="tab1" style="left:315px"><i style="background:#E0A2AF"></i><span class="tn">valkey-doc</span></div><div class="tab" id="tab2" style="left:520px"><i style="background:#BCB5E7"></i><span class="tn">glide</span></div><div class="tab" id="tab3" style="left:725px"><i style="background:#30176E"></i><span class="tn">admin</span></div><div class="tab" id="tab4" style="left:930px"><i style="background:#642637"></i><span class="tn">spring</span></div><div class="tab" id="tab5" style="left:1135px"><i style="background:#6983FF"></i><span class="tn">planet</span></div></div>
+ <div id="w-view"><div id="w-old"><div class="pg" id="pg0"><div class="pg-head" style="background:#6983FF"><b>valkey.io</b><span>Blog, downloads, community</span></div>
+<div class="pg-search"><u></u><em id="q0"></em></div><div class="pg-none" id="no0">No results.</div>
+<div class="pg-lines"><s></s><s></s><s></s></div></div><div class="pg" id="pg1"><div class="pg-head" style="background:#E0A2AF"><b>valkey.io/docs</b><span>Commands and topics</span></div>
+<div class="pg-search"><u></u><em id="q1"></em></div><div class="pg-none" id="no1">No results.</div>
+<div class="pg-lines"><s></s><s></s><s></s></div></div><div class="pg" id="pg2"><div class="pg-head" style="background:#BCB5E7"><b>glide.valkey.io</b><span>GLIDE client docs</span></div>
+<div class="pg-search"><u></u><em id="q2"></em></div><div class="pg-none" id="no2">No results.</div>
+<div class="pg-lines"><s></s><s></s><s></s></div></div><div class="pg" id="pg3"><div class="pg-head" style="background:#30176E"><b>valkey-admin.valkey.io</b><span>Valkey Admin docs</span></div>
+<div class="pg-search"><u></u><em id="q3"></em></div><div class="pg-none" id="no3">No results.</div>
+<div class="pg-lines"><s></s><s></s><s></s></div></div><div class="pg" id="pg4"><div class="pg-head" style="background:#642637"><b>spring.valkey.io</b><span>Spring Data Valkey docs</span></div>
+<div class="pg-search"><u></u><em id="q4"></em></div><div class="pg-none" id="no4">No results.</div>
+<div class="pg-lines"><s></s><s></s><s></s></div></div><div class="pg" id="pg5"><div class="pg-head" style="background:#6983FF"><b>planet.valkey.io</b><span>Planet Valkey feed</span></div>
+<div class="pg-search"><u></u><em id="q5"></em></div><div class="pg-none" id="no5">No results.</div>
+<div class="pg-lines"><s></s><s></s><s></s></div></div></div><div id="w-zoom"><video id="v1" class="clip fv" muted playsinline src="assets/footage/film.mp4" data-start="12.9" data-duration="5.6" data-media-start="98.2" data-track-index="2"></video><video id="v2" class="clip fv" muted playsinline src="assets/footage/film.mp4" data-start="18.5" data-duration="8.5" data-media-start="1.4" data-playback-rate="1.25" data-track-index="2"></video><video id="v3" class="clip fv" muted playsinline src="assets/footage/film.mp4" data-start="27.0" data-duration="12.1" data-media-start="15.2" data-track-index="2"></video><video id="v4" class="clip fv" muted playsinline src="assets/footage/film.mp4" data-start="39.1" data-duration="6.7" data-media-start="28.2" data-track-index="2"></video><video id="v5" class="clip fv" muted playsinline src="assets/footage/film.mp4" data-start="45.8" data-duration="6.0" data-media-start="37.3" data-track-index="2"></video><video id="v6" class="clip fv" muted playsinline src="assets/footage/film.mp4" data-start="51.8" data-duration="6.0" data-media-start="56.0" data-playback-rate="2" data-track-index="2"></video><video id="v7" class="clip fv" muted playsinline src="assets/footage/film.mp4" data-start="57.8" data-duration="6.0" data-media-start="75.2" data-track-index="2"></video><video id="v8" class="clip fv" muted playsinline src="assets/footage/film.mp4" data-start="63.8" data-duration="5.0" data-media-start="98.5" data-track-index="2"></video></div></div>
+ <svg id="cur" width="40" height="56" viewBox="0 0 40 56"><path d="M4 3 L4 44 L14 35 L21 51 L29 47 L22 32 L36 32 Z" fill="#1A2026" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+</div>
+<div id="t1" class="clip ttl bot dk" data-start="0.2" data-duration="6.2" data-track-index="3"><div class="ti"><span class="tw">How</span> <span class="tw">do</span> <span class="tw">I</span> <span class="tw">connect</span> <span class="tw">to</span> <span class="tw">Valkey</span> <span class="tw">from</span> <span class="tw">C#?</span> </div></div><div id="t2" class="clip ttl bot dk" data-start="10.4" data-duration="2.0" data-track-index="3"><div class="ti"><span class="tw">Six</span> <span class="tw">sites.</span> <span class="tw">Six</span> <span class="tw">searches.</span> </div></div><div id="t3" class="clip ttl bot" data-start="14.0" data-duration="4.3" data-track-index="3"><div class="ti"><span class="tw">One</span> <span class="tw"><b>Valkey.</b></span> </div></div><div id="c4" class="clip ttl bot" data-start="18.7" data-duration="8.1" data-track-index="3"><div class="ti"><span class="tw">Search</span> <span class="tw">the</span> <span class="tw">whole</span> <span class="tw"><b>site.</b></span> </div></div><div id="c5" class="clip ttl bot" data-start="27.3" data-duration="11.5" data-track-index="3"><div class="ti"><span class="tw">Pick</span> <span class="tw"><b>C#.</b></span> <span class="tw">The</span> <span class="tw">same</span> <span class="tw">sample,</span> <span class="tw">in</span> <span class="tw">your</span> <span class="tw">language.</span> </div></div><div id="c6" class="clip ttl bot" data-start="39.4" data-duration="6.2" data-track-index="3"><div class="ti"><span class="tw">Run</span> <span class="tw">it:</span> <span class="tw">one</span> <span class="tw"><b>Docker</b></span> <span class="tw">line.</span> </div></div><div id="c7a" class="clip ttl bot" data-start="46.0" data-duration="5.6" data-track-index="3"><div class="ti"><span class="tw">Look</span> <span class="tw">it</span> <span class="tw"><b>up.</b></span> </div></div><div id="c7b" class="clip ttl bot" data-start="52.0" data-duration="5.6" data-track-index="3"><div class="ti"><span class="tw">See</span> <span class="tw">how</span> <span class="tw">it</span> <span class="tw"><b>works.</b></span> </div></div><div id="c7c" class="clip ttl bot" data-start="58.0" data-duration="5.6" data-track-index="3"><div class="ti"><span class="tw">Meet</span> <span class="tw">the</span> <span class="tw"><b>projects.</b></span> </div></div><div id="c8" class="clip ttl bot" data-start="64.2" data-duration="3.2" data-track-index="3"><div class="ti"><span class="tw">Everything</span> <span class="tw">in</span> <span class="tw">one</span> <span class="tw"><b>place.</b></span> </div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const SITES = ["valkey.io", "valkey-doc", "glide", "admin", "spring", "planet"];
+// world 1: window shrunk, bottom-anchored under the hook title
+gsap.set('#cur', { x: 1500, y: 140 });
+const cx = (i) => 212 + 205 * i, cy = 24;
+const move = (t, x, y, d = 0.5) => tl.to('#cur', { x, y, duration: d, ease: 'power2.inOut' }, t);
+const press = (t) => { tl.to('#cur', { scale: 0.86, duration: 0.07, ease: 'power2.out' }, t).to('#cur', { scale: 1, duration: 0.1, ease: 'power2.out' }, t + 0.07); };
+const setTab = (t, i) => {
+  for (let k = 0; k < 6; k++) tl.set('#tab' + k, { background: k === i ? '#ffffff' : '#E1E7ED' }, t);
+  for (let k = 0; k < 6; k++) tl.set('#pg' + k, { opacity: k === i ? 1 : 0 }, t);
+};
+// S1: hover across the tabs, then to glide
+[0, 1, 2, 3, 4, 5].forEach((i, n) => move(0.7 + n * 0.55, cx(i), cy + 6, 0.5));
+move(4.5, cx(2), cy + 6, 0.5);
+// S2: three tabs, three searches, no results
+const type = (id, text, t0, dur) => { const o = { n: 0 }; tl.to(o, { n: text.length, duration: dur, ease: 'none', onUpdate: () => { document.getElementById(id).textContent = text.slice(0, Math.round(o.n)); } }, t0); };
+const search = (i, c) => {
+  move(c + 0.1, 720, 242, 0.4); press(c + 0.5);
+  type('q' + i, 'C# connect', c + 0.55, 0.4);
+  tl.set('#no' + i, { opacity: 1 }, c + 1.0);
+};
+move(5.4, cx(2), cy + 6, 0.4); press(5.9); setTab(5.95, 2); search(2, 5.95);
+move(7.5, cx(3), cy + 6, 0.4); press(8.0); setTab(8.05, 3); search(3, 8.05);
+move(9.6, cx(4), cy + 6, 0.4); press(10.1); setTab(10.15, 4); search(4, 10.15);
+// titles
+const words = (id, start, dur) => {
+  tl.fromTo('#' + id + ' .tw', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.067, ease: 'power3.out' }, start);
+  tl.to('#' + id + ' .tw', { opacity: 0, filter: 'blur(6px)', duration: 0.17, stagger: 0.03, ease: 'power3.in' }, start + dur - 0.35);
+};
+[['t1', 0.2, 6.2], ['t2', 10.4, 2.0], ['t3', 14.0, 4.3], ['c4', 18.7, 8.1], ['c5', 27.3, 11.5], ['c6', 39.4, 6.2], ['c7a', 46.0, 5.6], ['c7b', 52.0, 5.6], ['c7c', 58.0, 5.6], ['c8', 64.2, 3.2]].forEach(([id, s, d]) => words(id, s, d));
+// S3: tabs collapse, ground floods, the window grows, footage replaces the six pages
+tl.to('#cur', { opacity: 0, duration: 0.2 }, 12.4);
+for (let k = 1; k < 6; k++) tl.to('#tab' + k, { x: -205 * k, opacity: 0, duration: 0.55, ease: 'power3.in' }, 12.5 + k * 0.03);
+tl.set('#tab0', { background: '#ffffff' }, 12.5);
+tl.to('#tab0 .tn:not(.tn2)', { opacity: 0, duration: 0.2 }, 12.7);
+tl.to('#tab0 .tn2', { opacity: 1, duration: 0.2 }, 12.8);
+tl.to('#w-g-new', { opacity: 1, duration: 0.4, ease: 'power2.inOut' }, 12.6);
+tl.to('#w-old', { opacity: 0, filter: 'blur(8px)', duration: 0.2 }, 12.7);
+// S4 punch on the search dialog; S5 on the code; S6 on the Docker line
+let cur = { o: '50% 50%', s: 1 };
+const punch = (t, ox, oy, s, d = 0.5) => { const o = ox + ' ' + oy; tl.fromTo('.fv', { scale: 1, transformOrigin: o }, { scale: s, transformOrigin: o, duration: d, ease: 'power2.inOut', immediateRender: false }, t); cur = { o, s }; };
+const unpunch = (t, d = 0.4) => tl.fromTo('.fv', { scale: cur.s, transformOrigin: cur.o }, { scale: 1, transformOrigin: cur.o, duration: d, ease: 'power2.inOut', immediateRender: false }, t);
+punch(18.9, '50%', '8%', 1.5); unpunch(25.8);
+punch(31.0, '27%', '55%', 1.75, 0.6); unpunch(38.6);
+punch(41.3, '27%', '70%', 2.0, 0.6); unpunch(45.2);
+// S8 pull back and leave into the first word's field
+tl.to('#w-win', { scale: 0.84, x: -120, duration: 1.2, ease: 'power2.inOut' }, 64.0);
+tl.to('#w-g-flat', { opacity: 1, duration: 0.5, ease: 'power2.inOut' }, 67.6);
+tl.to('#w-win', { x: -1900, duration: 0.55, ease: 'power3.in' }, 68.2);
+window.__timelines['window'] = tl;
+</script>
+</template>

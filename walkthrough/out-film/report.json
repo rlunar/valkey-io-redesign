@@ -1,0 +1,425 @@
+{
+ "base": "http://127.0.0.1:4398",
+ "startedAt": "2026-12-09T06:07:00.824Z",
+ "chrome": "159.0.8154.58",
+ "tracks": {
+  "film": {
+   "chapters": [
+    "film-search",
+    "film-csharp",
+    "film-start",
+    "film-commands",
+    "film-learn",
+    "film-projects",
+    "film-clients",
+    "film-map",
+    "film-home"
+   ],
+   "seconds": 114,
+   "events": 1303,
+   "pagesVisited": [
+    "/",
+    "/blog/connect-to-valkey-with-glide/",
+    "/clients/",
+    "/commands/",
+    "/commands/set/",
+    "/community/meetup-groups/",
+    "/get-started/",
+    "/get-started/run-valkey/",
+    "/glide/",
+    "/learn/deep-dives/how-valkey-works/",
+    "/projects/",
+    "/use-cases/queues/"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "home-terminal",
+   "title": "Home: valkey-cli session typed out",
+   "chapters": [
+    "home"
+   ]
+  },
+  {
+   "id": "home-caching",
+   "title": "Home: caching diagram with a live MONITOR window",
+   "chapters": [
+    "home-caching"
+   ]
+  },
+  {
+   "id": "nav-dropdowns",
+   "title": "Header: Learn, Documentation and Community dropdowns",
+   "chapters": [
+    "navigation"
+   ]
+  },
+  {
+   "id": "search",
+   "title": "Search with / or Ctrl+K",
+   "chapters": [
+    "search"
+   ]
+  },
+  {
+   "id": "theme",
+   "title": "Light and dark theme",
+   "chapters": [
+    "theme"
+   ]
+  },
+  {
+   "id": "languages",
+   "title": "Language picker and translated pages",
+   "chapters": [
+    "languages"
+   ]
+  },
+  {
+   "id": "get-started",
+   "title": "Get started: four guided steps",
+   "chapters": [
+    "get-started"
+   ]
+  },
+  {
+   "id": "get-started-steps",
+   "title": "Get started: run, connect (language tabs), next steps",
+   "chapters": [
+    "get-started-steps"
+   ]
+  },
+  {
+   "id": "tutorials",
+   "title": "Tutorials: filters and tested code",
+   "chapters": [
+    "tutorials"
+   ]
+  },
+  {
+   "id": "use-cases",
+   "title": "Use cases with an animated diagram each",
+   "chapters": [
+    "use-cases"
+   ]
+  },
+  {
+   "id": "commands",
+   "title": "Commands: filter and group",
+   "chapters": [
+    "commands"
+   ]
+  },
+  {
+   "id": "command-page",
+   "title": "A command page: syntax, history, group sidebar",
+   "chapters": [
+    "command-page"
+   ]
+  },
+  {
+   "id": "topics",
+   "title": "Topics: tasks, groups and \"since\" badges",
+   "chapters": [
+    "topics"
+   ]
+  },
+  {
+   "id": "topology",
+   "title": "Topology diagrams on replication, Sentinel and cluster",
+   "chapters": [
+    "topology"
+   ]
+  },
+  {
+   "id": "glossary",
+   "title": "Glossary: filter and hover definitions",
+   "chapters": [
+    "glossary"
+   ]
+  },
+  {
+   "id": "cli-reference",
+   "title": "valkey-cli quick reference",
+   "chapters": [
+    "cli"
+   ]
+  },
+  {
+   "id": "deep-dives",
+   "title": "Deep dive: step-by-step animated walkthrough",
+   "chapters": [
+    "deep-dive"
+   ]
+  },
+  {
+   "id": "blog",
+   "title": "Blog: categories, posts, code tabs, authors",
+   "chapters": [
+    "blog"
+   ]
+  },
+  {
+   "id": "blog-languages",
+   "title": "Blog and guide code samples in seven languages",
+   "chapters": [
+    "blog-languages"
+   ]
+  },
+  {
+   "id": "community",
+   "title": "Community page",
+   "chapters": [
+    "community"
+   ]
+  },
+  {
+   "id": "meetup-groups",
+   "title": "Meetup groups by region and the charter",
+   "chapters": [
+    "meetups"
+   ]
+  },
+  {
+   "id": "meetup-map",
+   "title": "Meetup groups world map with a dot per group",
+   "chapters": [
+    "meetup-map"
+   ]
+  },
+  {
+   "id": "events",
+   "title": "Events calendar",
+   "chapters": [
+    "events"
+   ]
+  },
+  {
+   "id": "clients",
+   "title": "Clients and integrations catalog",
+   "chapters": [
+    "clients"
+   ]
+  },
+  {
+   "id": "releases",
+   "title": "Download and release support status",
+   "chapters": [
+    "releases"
+   ]
+  },
+  {
+   "id": "people",
+   "title": "Participants and leadership",
+   "chapters": [
+    "people"
+   ]
+  },
+  {
+   "id": "projects",
+   "title": "Projects hub, Planet, performance and the sub-project mockups",
+   "chapters": [
+    "projects"
+   ]
+  },
+  {
+   "id": "brand",
+   "title": "Brand page",
+   "chapters": [
+    "brand"
+   ]
+  },
+  {
+   "id": "about-site",
+   "title": "TL;DR, how it works and all pages",
+   "chapters": [
+    "about-site"
+   ]
+  },
+  {
+   "id": "agents",
+   "title": "For agents: llms.txt, Markdown copies, JSON API",
+   "chapters": [
+    "agents"
+   ]
+  },
+  {
+   "id": "mobile-menu",
+   "title": "Phone layout and menu",
+   "chapters": [
+    "phone-menu",
+    "phone-diagrams",
+    "phone-groups"
+   ]
+  },
+  {
+   "id": "film-footage",
+   "title": "Caption-free 1080p footage for the guided film",
+   "chapters": [
+    "film-search",
+    "film-csharp",
+    "film-start",
+    "film-commands",
+    "film-learn",
+    "film-projects",
+    "film-clients",
+    "film-map",
+    "film-home"
+   ]
+  },
+  {
+   "id": "not-found",
+   "title": "404 page",
+   "chapters": [
+    "not-found"
+   ]
+  }
+ ],
+ "sitemap": {
+  "pages": 902,
+  "visited": 12,
+  "sections": {
+   "home": {
+    "pages": 1,
+    "visited": 1
+   },
+   "authors": {
+    "pages": 71,
+    "visited": 0
+   },
+   "blog": {
+    "pages": 87,
+    "visited": 1
+   },
+   "brand": {
+    "pages": 1,
+    "visited": 0
+   },
+   "cli": {
+    "pages": 1,
+    "visited": 0
+   },
+   "clients": {
+    "pages": 1,
+    "visited": 1
+   },
+   "code_of_conduct": {
+    "pages": 1,
+    "visited": 0
+   },
+   "commands": {
+    "pages": 499,
+    "visited": 2
+   },
+   "community": {
+    "pages": 11,
+    "visited": 1
+   },
+   "connect": {
+    "pages": 1,
+    "visited": 0
+   },
+   "de": {
+    "pages": 2,
+    "visited": 0
+   },
+   "download": {
+    "pages": 63,
+    "visited": 0
+   },
+   "es": {
+    "pages": 2,
+    "visited": 0
+   },
+   "events": {
+    "pages": 37,
+    "visited": 0
+   },
+   "get-started": {
+    "pages": 5,
+    "visited": 2
+   },
+   "glide": {
+    "pages": 1,
+    "visited": 1
+   },
+   "glossary": {
+    "pages": 1,
+    "visited": 0
+   },
+   "how-it-works": {
+    "pages": 1,
+    "visited": 0
+   },
+   "integrations": {
+    "pages": 1,
+    "visited": 0
+   },
+   "landing": {
+    "pages": 1,
+    "visited": 0
+   },
+   "leadership": {
+    "pages": 1,
+    "visited": 0
+   },
+   "learn": {
+    "pages": 2,
+    "visited": 1
+   },
+   "participants": {
+    "pages": 1,
+    "visited": 0
+   },
+   "performance": {
+    "pages": 1,
+    "visited": 0
+   },
+   "planet": {
+    "pages": 1,
+    "visited": 0
+   },
+   "projects": {
+    "pages": 1,
+    "visited": 1
+   },
+   "pt-br": {
+    "pages": 2,
+    "visited": 0
+   },
+   "spring": {
+    "pages": 1,
+    "visited": 0
+   },
+   "tldr": {
+    "pages": 1,
+    "visited": 0
+   },
+   "topics": {
+    "pages": 86,
+    "visited": 0
+   },
+   "try-valkey": {
+    "pages": 2,
+    "visited": 0
+   },
+   "tutorials": {
+    "pages": 4,
+    "visited": 0
+   },
+   "use-cases": {
+    "pages": 8,
+    "visited": 1
+   },
+   "valkey-admin": {
+    "pages": 1,
+    "visited": 0
+   },
+   "zh-cn": {
+    "pages": 2,
+    "visited": 0
+   }
+  }
+ }
+}

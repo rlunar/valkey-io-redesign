@@ -1,0 +1,28 @@
+<template>
+<style>
+@font-face{font-family:'Play';src:url('assets/fonts/Play-Bold.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Inter',sans-serif}
+#e-prev{position:absolute;inset:0;background:#30176E}
+#e-bg{position:absolute;inset:0;background:#FFFDFA;clip-path:circle(0px at 50% 44%)}
+#e-logo{position:absolute;left:700px;top:330px;width:520px}
+#e-name{position:absolute;left:0;width:1920px;top:600px;text-align:center;font:700 68px/76px 'Play',sans-serif;color:#1A2026;letter-spacing:-.01em}
+#e-name .ew{display:inline-block}
+#e-name b{color:#6983FF;font-weight:700}
+#e-note{position:absolute;left:0;width:1920px;top:722px;text-align:center;font:600 34px/40px 'Inter',sans-serif;color:#642637}
+</style>
+<div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+  <div id="e-prev"></div>
+  <div id="e-bg"></div>
+  <img id="e-logo" src="assets/logo/valkey-horizontal-color.svg" alt="Valkey" />
+  <div id="e-name"><span class="ew">One</span> <span class="ew"><b>Valkey</b></span> <span class="ew">website</span></div>
+  <div id="e-note">Design mockup, not live</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#e-bg', { clipPath: 'circle(0px at 50% 44%)' }, { clipPath: 'circle(1400px at 50% 44%)', duration: 0.7, ease: 'power3.in' }, 0);
+tl.fromTo('#e-logo', { clipPath: 'inset(0 100% 0 0)', x: -24 }, { clipPath: 'inset(0 0% 0 0)', x: 0, duration: 0.9, ease: 'expo.out' }, 0.8);
+tl.fromTo('.ew', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.1, ease: 'power3.out' }, 1.9);
+tl.fromTo('#e-note', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power3.out' }, 3.0);
+window.__timelines['end'] = tl;
+</script>
+</template>

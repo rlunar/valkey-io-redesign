@@ -33,6 +33,7 @@ export const features = [
   { id: 'about-site', title: 'TL;DR, how it works and all pages' },
   { id: 'agents', title: 'For agents: llms.txt, Markdown copies, JSON API' },
   { id: 'mobile-menu', title: 'Phone layout and menu' },
+  { id: 'film-footage', title: 'Caption-free 1080p footage for the guided film' },
   { id: 'not-found', title: '404 page' },
 ];
 

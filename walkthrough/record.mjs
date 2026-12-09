@@ -40,7 +40,7 @@ if (!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(base)) { console.error(`-
 const missing = uncovered(tour);
 if (!only && missing.length) { console.error(`Features no chapter covers: ${missing.join(', ')}`); process.exit(2); }
 
-const tracks = trackArg === 'all' ? Object.keys(TRACKS) : [trackArg];
+const tracks = trackArg === 'all' ? Object.keys(TRACKS).filter((t) => t !== 'film') : [trackArg]; // the film track is opt-in
 for (const t of tracks) if (!TRACKS[t]) { console.error(`Unknown track "${t}" (${Object.keys(TRACKS).join(', ')})`); process.exit(2); }
 
 fs.mkdirSync(out, { recursive: true });

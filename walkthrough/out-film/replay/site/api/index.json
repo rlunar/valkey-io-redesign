@@ -1,0 +1,72 @@
+{
+ "name": "Valkey",
+ "description": "Valkey: open source (BSD-3-Clause), high-performance key/value datastore. A Linux Foundation project.",
+ "site": "https://valkey.io/",
+ "mockup": "Design mockup of valkey.io. Content is imported from the valkey-io repositories; some pages use placeholder text.",
+ "license": {
+  "docs": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "docsName": "CC BY-SA 4.0",
+  "code": "https://github.com/valkey-io/valkey/blob/unstable/COPYING"
+ },
+ "importedAt": "2026-11-27T18:54:18.860Z",
+ "sources": {
+  "valkey": "1b03cf5e3c77ff1891ec759fef75947daa1db9fd",
+  "valkey-bloom": "74d7eb17c9ef25d36223120f46fd406ec5d52862",
+  "valkey-json": "b0b6b63ececb8b8a32726241d0a563382838b435",
+  "valkey-search": "f30b4c8b21bcfa26091546ac30693b75d6e85cfa",
+  "valkey-large-object": "5f10fa111dd6f891ebdbe945acb5569f57515176",
+  "valkey-doc": "566206a9c4dfc9975f4054f4e80d7ceda5ff397b"
+ },
+ "endpoints": [
+  {
+   "path": "/llms.txt",
+   "type": "text/markdown",
+   "description": "Overview for language models, with links to Markdown copies of the docs."
+  },
+  {
+   "path": "/api/commands.json",
+   "type": "application/json",
+   "description": "Every command: name, group, since, summary, complexity, page and Markdown URLs."
+  },
+  {
+   "path": "/api/topics.json",
+   "type": "application/json",
+   "description": "Documentation topics by group and section, with page and Markdown URLs."
+  },
+  {
+   "path": "/api/blog.json",
+   "type": "application/json",
+   "description": "Blog posts, newest first: title, date, authors, category, page and Markdown URLs."
+  },
+  {
+   "path": "/search-index.json",
+   "type": "application/json",
+   "description": "Search index used by the site search: commands, topics, posts and pages."
+  },
+  {
+   "path": "/commands.md",
+   "type": "text/markdown",
+   "description": "Command index. Each command also has /commands/<slug>.md."
+  },
+  {
+   "path": "/topics.md",
+   "type": "text/markdown",
+   "description": "Topic index. Each topic also has /topics/<slug>.md."
+  },
+  {
+   "path": "/blog.md",
+   "type": "text/markdown",
+   "description": "Blog index. Each post also has /blog/<slug>.md."
+  },
+  {
+   "path": "/atom.xml",
+   "type": "application/atom+xml",
+   "description": "Blog feed."
+  },
+  {
+   "path": "/sitemap-index.xml",
+   "type": "application/xml",
+   "description": "Sitemap of every HTML page."
+  }
+ ]
+}
