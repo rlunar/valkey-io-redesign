@@ -1,3 +1,5 @@
-node_modules/
-dist/
 *.pdf
+dist/
+node_modules/
+public/clips/
+public/shots/
