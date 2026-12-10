@@ -1,0 +1,67 @@
+---
+// Conference layout for /events/<slug>/: image hero, register buttons, when/where facts, intro and a bilingual agenda.
+import type { CollectionEntry } from 'astro:content';
+const { event } = Astro.props as { event: CollectionEntry<'events'> };
+const d = event.data;
+const agenda = d.agenda ?? [];
+---
+<section class="hero compact conf-hero" style={d.image ? `--conf-img:url(${d.image})` : undefined}>
+  <div class="wrap"><div>
+    <p class="eyebrow">Event</p>
+    <h1>{d.title}</h1>
+    {d.subtitle && <p class="lead" lang="zh">{d.subtitle}</p>}
+    <div class="actions">
+      {d.registerUrl && <a class="btn btn-primary" href={d.registerUrl}><span lang="zh">立即注册</span> / Register now</a>}
+      {d.eventUrl && <a class="btn btn-ghost" href={d.eventUrl}><span lang="zh">活动官网</span> / Event website</a>}
+    </div>
+    <nav class="crumbs" aria-label="Breadcrumb" style="margin-top:16px"><a href="/events/">Events</a></nav>
+  </div></div>
+</section>
+<section class="block"><div class="wrap">
+  <div class="conf-facts">
+    {d.dateLabels && <div class="card"><h2><span lang="zh">日期</span> / When</h2><p lang="zh">{d.dateLabels.zh}</p><p>{d.dateLabels.en}</p></div>}
+    {d.venue && <div class="card"><h2><span lang="zh">地点</span> / Where</h2><p lang="zh">{d.venue.zh}</p><p>{d.venue.en}</p></div>}
+    {d.registerUrl && <div class="card"><h2><span lang="zh">注册</span> / Registration</h2><p lang="zh">请访问<a href={d.eventUrl ?? d.registerUrl}>活动官网</a>了解详情，并在<a href={d.registerUrl}>此处</a>注册。</p><p>Visit the <a href={d.eventUrl ?? d.registerUrl}>event website</a> for details and <a href={d.registerUrl}>register here</a>.</p></div>}
+  </div>
+  <div class="prose conf-intro"><slot /></div>
+  {agenda.length > 0 && (
+    <>
+      <h2 id="agenda"><span lang="zh">日程</span> / Agenda</h2>
+      {d.timezone && <p class="conf-tz">All times are {d.timezone}. <span lang="zh">所有时间均为北京时间。</span></p>}
+      <div class="conf-table-wrap">
+        <table class="conf-agenda">
+          <thead><tr><th scope="col">Time (CST)</th><th scope="col">Session</th><th scope="col">Speakers</th></tr></thead>
+          <tbody>
+            {agenda.map((a) => (
+              <tr class={`kind-${a.kind}`}>
+                <td class="t"><time>{a.time}</time></td>
+                <td>{a.title}{a.titleZh && <span class="zh" lang="zh">{a.titleZh}</span>}</td>
+                <td>{a.speakers}{a.speakersZh && <span class="zh" lang="zh">{a.speakersZh}</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+  {d.imageCredit && <p class="conf-credit">Header image: {d.imageCredit}.</p>}
+</div></section>
+
+<style is:global>
+  .conf-hero { background-image: linear-gradient(120deg, rgba(48, 23, 110, .92), rgba(48, 23, 110, .6)), var(--conf-img); background-size: cover; background-position: center; }
+  .conf-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .conf-facts .card h2 { margin: 0 0 8px; font-size: 1rem; }
+  .conf-facts .card p { margin: 0 0 6px; }
+  .conf-intro p[lang], .conf-intro p { max-width: 70ch; }
+  .conf-tz { color: var(--muted); }
+  .conf-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  .conf-agenda { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .conf-agenda th, .conf-agenda td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .conf-agenda thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .conf-agenda tbody tr:last-child td { border-bottom: 0; }
+  .conf-agenda .t { white-space: nowrap; font-family: 'VK Cascadia', var(--mono); color: var(--purple); }
+  .conf-agenda .zh { display: block; margin-top: 2px; color: var(--ink-2); }
+  .conf-agenda tr.kind-break td, .conf-agenda tr.kind-social td { color: var(--muted); background: color-mix(in srgb, var(--line) 35%, transparent); }
+  .conf-credit { margin-top: 18px; font-size: .85rem; color: var(--muted); }
+  @media (max-width: 800px) { .conf-facts { grid-template-columns: 1fr; } }
+</style>

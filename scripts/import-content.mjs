@@ -348,6 +348,10 @@ function importSite() {
 
   // Events
   const evOut = path.join(ROOT, 'src/content/events');
+  // Hand-written conference pages (`curated: true` in the front matter) survive a re-import.
+  const keptEvents = fs.existsSync(evOut)
+    ? fs.readdirSync(evOut).filter((f) => f.endsWith('.md')).map((f) => [f, fs.readFileSync(path.join(evOut, f), 'utf8')]).filter(([, t]) => /^curated: true$/m.test(t.split('\n---')[0]))
+    : [];
   rmrf(evOut);
   const evDir = path.join(content, 'events');
   const evEntries = fs.readdirSync(evDir).flatMap((f) => {
@@ -376,6 +380,8 @@ function importSite() {
     if (fm.extra?.event_logo) copy(path.join(site, 'static', fm.extra.event_logo), path.join(ROOT, 'public', fm.extra.event_logo));
     counts.events = (counts.events ?? 0) + 1;
   }
+
+  for (const [f, text] of keptEvents) if (!fs.existsSync(path.join(evOut, f))) write(path.join(evOut, f), text);
 
   // Community subpages (conference welcome pages with cards)
   const comOut = path.join(ROOT, 'src/content/community');

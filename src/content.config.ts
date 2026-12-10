@@ -57,6 +57,24 @@ export const collections = {
       locationUrl: z.string().url().optional(),
       externalUrl: z.string().url().optional(),
       logo: z.string().optional(),
+      // Conference page fields. `agenda` switches /events/<slug>/ to the conference layout.
+      curated: z.boolean().optional(), // hand-written: the content importer keeps it
+      subtitle: z.string().optional(),
+      image: z.string().optional(),
+      imageCredit: z.string().optional(),
+      eventUrl: z.string().url().optional(),
+      registerUrl: z.string().url().optional(),
+      dateLabels: z.object({ zh: z.string(), en: z.string() }).optional(),
+      venue: z.object({ zh: z.string(), en: z.string() }).optional(),
+      timezone: z.string().optional(),
+      agenda: z.array(z.object({
+        time: z.string(),
+        title: z.string(),
+        titleZh: z.string().optional(),
+        speakers: z.string().optional(),
+        speakersZh: z.string().optional(),
+        kind: z.enum(['session', 'break', 'social']).default('session'),
+      })).optional(),
     }),
   }),
   community: defineCollection({
