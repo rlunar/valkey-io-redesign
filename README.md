@@ -22,6 +22,7 @@ Design mockup for the new valkey.io. The visual language comes from `../valkey.t
 - `/blog/`, `/blog/category/<slug>/`, `/blog/<slug>/`: 68 posts imported from valkey-io.github.io, plus a mock MDX post with multi-language `<CodeTabs>`.
 - Site pages from valkey-io.github.io: `/download/` (+ `/download/releases/<slug>/`, 47 releases), `/events/` (calendar + 36 event pages), `/clients/` and `/integrations/` (catalog from `_data/libraries/`, filtered by upstream `libraries.js`), `/participants/`, `/leadership/` (TSC), `/performance/`, `/try-valkey/` (V86 emulator), `/connect/`, `/code_of_conduct/`, `/community/meetup-groups/`, `/community/<conference>/`, `/authors/`, `/atom.xml`, `/slack/` (redirect).
 - `/presentation/`: Slidev deck on consolidating the Valkey sites (`slides/`, a pnpm workspace package). `pnpm build` writes it to `dist/presentation/`. Run it alone with `pnpm --filter valkey-io-one-site-deck dev`.
+- `/video/`: the 90 s guided demo film (`video/`, HyperFrames) with a chapter list that seeks. The MP4 is not in git: `video/make.sh` renders it, and `pnpm build` copies it into `public/media/` (`scripts/copy-film.mjs`). Without a render the page shows a note.
 - `/projects/` hub and sub-project mockups: `/glide/`, `/valkey-admin/`, `/spring/`, `/planet/` (latest 100 entries from the Planet Valkey Atom feed).
 
 ## Crawlers and agents

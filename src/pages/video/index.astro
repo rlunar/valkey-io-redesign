@@ -1,0 +1,70 @@
+---
+// /video/: the 90 s guided demo of this mockup (video/, rendered with HyperFrames).
+// The film is silent, so the chapter list doubles as its text version.
+import fs from 'node:fs';
+import Page from '../../layouts/Page.astro';
+import SimpleHero from '../../components/site/SimpleHero.astro';
+
+const chapters: { t: number; label: string; text: string }[] = [
+  { t: 0, label: 'The question', text: 'A developer needs a C# example and has six Valkey sites open, each with its own header and search.' },
+  { t: 6, label: 'Six searches', text: 'The same query in three of them returns nothing.' },
+  { t: 12.5, label: 'One Valkey', text: 'The tabs collapse into one site.' },
+  { t: 18.5, label: 'Search', text: 'Search finds the GLIDE post for C#.' },
+  { t: 27, label: 'Pick C#', text: 'The code tabs switch to C# and the install line appears.' },
+  { t: 39, label: 'Run it', text: 'Get started: one Docker line, valkey/valkey:9-alpine.' },
+  { t: 46, label: 'Look it up', text: 'Commands: filter by name, open a command page.' },
+  { t: 52, label: 'See how it works', text: 'A deep dive follows one SET through the server.' },
+  { t: 58, label: 'Meet the projects', text: 'The projects hub and the GLIDE section.' },
+  { t: 69, label: 'Docs. Commands. Clients. Blog. Meetups.', text: 'Five parts of the site, one cut each, then "One site."' },
+  { t: 82, label: 'End card', text: 'One Valkey website. A design mockup, not live.' },
+];
+// The film is rendered by video/make.sh and is not in git; without it the page says so.
+const hasFilm = fs.existsSync(new URL('../../../public/media/one-valkey.mp4', import.meta.url));
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+---
+<Page title="Demo video | Learn | Valkey" current="/video/" description="A 90-second guided demo of the new valkey.io mockup: one site instead of six.">
+  <SimpleHero eyebrow="Learn" title="One Valkey, in 90 seconds" lead="A guided demo of this mockup: how a C# question gets answered on one site instead of six. The film has no sound." />
+  <section class="block">
+    <div class="wrap vid">
+      {!hasFilm && <p class="vid-note">The film is not part of this build. Render it with <code>video/make.sh</code>, then rebuild.</p>}
+      {hasFilm && <>
+      <video id="demo" controls preload="metadata" playsinline poster="/media/one-valkey-poster.jpg" src="/media/one-valkey.mp4" width="1920" height="1080"></video>
+      <p class="vid-note">Mockup content, 1920 x 1080, 11 MB. <a href="/media/one-valkey.mp4" download>Download the MP4</a>. Recorded from this site with <a href="/how-it-works/">the walkthrough tour</a>.</p>
+      </>}
+      <h2 id="chapters">Chapters</h2>
+      <ol class="vid-chapters">
+        {chapters.map((c) => (
+          <li>
+            <button type="button" data-seek={c.t}><span class="vid-time">{clock(c.t)}</span> {c.label}</button>
+            <span class="vid-text">{c.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Page>
+
+<script>
+  const v = document.getElementById('demo') as HTMLVideoElement | null;
+  document.querySelectorAll<HTMLButtonElement>('[data-seek]').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (!v) return;
+      v.currentTime = Number(b.dataset.seek);
+      v.play().catch(() => {});
+      v.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    }),
+  );
+</script>
+
+<style is:global>
+  .vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); border-radius: 14px; box-shadow: 0 18px 50px rgba(48, 23, 110, .25); }
+  .vid-note { margin: 12px 0 0; color: var(--muted); font-size: .92rem; }
+  .vid h2 { margin: 36px 0 12px; font-size: 1.3rem; }
+  .vid-chapters { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .vid-chapters li { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 6px 18px; align-items: baseline; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .vid-chapters button { text-align: left; font: 700 .95rem var(--font); color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
+  .vid-chapters button:hover, .vid-chapters button:focus-visible { color: var(--purple); }
+  .vid-time { display: inline-block; min-width: 3ch; margin-right: 8px; font-family: 'VK Cascadia', var(--mono); color: var(--purple); }
+  .vid-text { color: var(--ink-2); font-size: .95rem; }
+  @media (max-width: 700px) { .vid-chapters li { grid-template-columns: 1fr; } }
+</style>

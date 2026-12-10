@@ -3,3 +3,6 @@ dist/
 .astro/
 .env
 shots/
+
+# Built from video/ by scripts/copy-film.mjs; regenerate with video/make.sh
+public/media/

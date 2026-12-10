@@ -12,6 +12,7 @@ export const es: Dictionary = {
   'nav.download': 'Descargar',
   'nav.docs': 'Documentación',
   'nav.deepDives': 'Análisis a fondo',
+  'nav.demoVideo': 'Vídeo de demostración',
   'nav.meetups': 'Grupos de meetup',
   'nav.projects': 'Proyectos',
   'header.home': 'Inicio de Valkey',

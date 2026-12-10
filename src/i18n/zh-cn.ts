@@ -12,6 +12,7 @@ export const zhCn: Dictionary = {
   'nav.download': '下载',
   'nav.docs': '文档',
   'nav.deepDives': '深入解析',
+  'nav.demoVideo': '演示视频',
   'nav.meetups': 'Meetup 小组',
   'nav.projects': '项目',
   'header.home': 'Valkey 首页',

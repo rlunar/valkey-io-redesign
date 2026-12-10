@@ -18,6 +18,7 @@ export const nav: NavItem[] = [
     { key: 'footer.cliReference', href: '/cli/' },
     { key: 'footer.glossary', href: '/glossary/' },
     { key: 'nav.deepDives', href: '/learn/deep-dives/' },
+    { key: 'nav.demoVideo', href: '/video/' },
   ] },
   { key: 'nav.docs', href: '/topics/', children: [
     { key: 'nav.commands', href: '/commands/' },

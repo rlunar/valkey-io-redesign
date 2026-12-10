@@ -12,6 +12,7 @@ export const en = {
   'nav.download': 'Download',
   'nav.docs': 'Documentation',
   'nav.deepDives': 'Deep dives',
+  'nav.demoVideo': 'Demo video',
   'nav.meetups': 'Meetup groups',
   'nav.projects': 'Projects',
   'header.home': 'Valkey home',

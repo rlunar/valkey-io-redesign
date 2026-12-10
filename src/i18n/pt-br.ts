@@ -12,6 +12,7 @@ export const ptBr: Dictionary = {
   'nav.download': 'Download',
   'nav.docs': 'Documentação',
   'nav.deepDives': 'Análises aprofundadas',
+  'nav.demoVideo': 'Vídeo de demonstração',
   'nav.meetups': 'Grupos de meetup',
   'nav.projects': 'Projetos',
   'header.home': 'Página inicial do Valkey',
