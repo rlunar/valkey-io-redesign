@@ -1,6 +1,6 @@
 # One Valkey: guided demo film
 
-90 s, 1920x1080, 30 fps, silent. A HyperFrames project; `SPEC.md` is the brief, `STORYLINES.md` the alternatives, `REVIEW.md` the review notes.
+96 s, 1920x1080, 30 fps, silent. A HyperFrames project; `SPEC.md` is the brief, `STORYLINES.md` the alternatives, `REVIEW.md` the review notes.
 
 The rendered MP4 and the recorded footage are not in git (`*.mp4` is ignored). Reproduce both with:
 

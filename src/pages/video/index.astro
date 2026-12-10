@@ -1,5 +1,5 @@
 ---
-// /video/: the 90 s guided demo of this mockup (video/, rendered with HyperFrames).
+// /video/: the 96 s guided demo of this mockup (video/, rendered with HyperFrames).
 // The film is silent, so the chapter list doubles as its text version.
 import fs from 'node:fs';
 import Page from '../../layouts/Page.astro';
@@ -15,15 +15,16 @@ const chapters: { t: number; label: string; text: string }[] = [
   { t: 46, label: 'Look it up', text: 'Commands: filter by name, open a command page.' },
   { t: 52, label: 'See how it works', text: 'A deep dive follows one SET through the server.' },
   { t: 58, label: 'Meet the projects', text: 'The projects hub and the GLIDE section.' },
-  { t: 69, label: 'Docs. Commands. Clients. Blog. Meetups.', text: 'Five parts of the site, one cut each, then "One site."' },
-  { t: 82, label: 'End card', text: 'One Valkey website. A design mockup, not live.' },
+  { t: 64, label: 'Know the details', text: 'The valkey-cli quick reference, a hover definition with an Available since badge, and release support status.' },
+  { t: 75, label: 'Docs. Commands. Clients. Blog. Meetups.', text: 'Five parts of the site, one cut each, then "One site."' },
+  { t: 88, label: 'End card', text: 'One Valkey website. A design mockup, not live.' },
 ];
 // The film is rendered by video/make.sh and is not in git; without it the page says so.
 const hasFilm = fs.existsSync(new URL('../../../public/media/one-valkey.mp4', import.meta.url));
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 ---
-<Page title="Demo video | Learn | Valkey" current="/video/" description="A 90-second guided demo of the new valkey.io mockup: one site instead of six.">
-  <SimpleHero eyebrow="Learn" title="One Valkey, in 90 seconds" lead="A guided demo of this mockup: how a C# question gets answered on one site instead of six. The film has no sound." />
+<Page title="Demo video | Learn | Valkey" current="/video/" description="A 96-second guided demo of the new valkey.io mockup: one site instead of six.">
+  <SimpleHero eyebrow="Learn" title="One Valkey, in 96 seconds" lead="A guided demo of this mockup: how a C# question gets answered on one site instead of six. The film has no sound." />
   <section class="block">
     <div class="wrap vid">
       {!hasFilm && <p class="vid-note">The film is not part of this build. Render it with <code>video/make.sh</code>, then rebuild.</p>}

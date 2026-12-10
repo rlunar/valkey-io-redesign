@@ -24,3 +24,9 @@ Shot 7b ("See how it works"): the deep-dive footage at 2x speed is a wall of sma
 - Shot times moved to the footage lengths (S5 12.1 s, S6 6.7 s, ending starts at 68.8 s, total 90 s).
 - The window stays 1440 px wide in both worlds (the spec's shrink-to-86% idea was dropped to keep it above 75% width).
 - The punch-ins use `fromTo(..., immediateRender: false)` on the footage; `to()` on the wrapper did not seek correctly in the snapshot tool.
+
+## Update: "Know the details." beat
+
+- Added a 6 s beat (63.8 to 69.8 s) after "Meet the projects.": the valkey-cli quick reference, a hover definition on the replication topic, and release support status, 2 s each. Footage: film chapter `film-docs`.
+- The ending moved 6 s later (home pull-back 70.0 s, type 74.8 s, end card 87.8 s). Total 96 s, 12 MB.
+- All `data-media-start` values were re-mapped to the new recording from the chapter start times.

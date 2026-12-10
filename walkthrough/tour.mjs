@@ -48,6 +48,11 @@ export const tour = [
   { id: 'film-map', track: 'film', title: 'Film: meetup map', covers: ['film-footage'], steps: [
     { do: [['goto', '/community/meetup-groups/'], ['scroll', '.mg-map'], ['expectCount', '.mg-map .mg-dot', 10]], hold: 4500 },
   ] },
+  { id: 'film-docs', track: 'film', title: 'Film: docs details', covers: ['film-footage'], steps: [
+    { do: [['goto', '/cli/'], ['expectText', 'main', 'valkey-cli quick reference'], ['wait', 600], ['scrollBy', 520]], hold: 1500 },
+    { do: [['goto', '/topics/replication/'], ['scroll', '.since-badge'], ['hover', '.gloss >> nth=0'], ['expectJs', '!document.getElementById("gloss-tip").hidden']], hold: 2200 },
+    { do: [['goto', '/download/releases/'], ['scroll', '#support']], hold: 2600 },
+  ] },
   { id: 'film-home', track: 'film', title: 'Film: home', covers: ['film-footage'], steps: [
     { do: [['goto', '/'], ['expectText', 'h1', 'datastore']], hold: 3500 },
     { do: [['scrollBy', 700], ['wait', 1200], ['scrollBy', 700]], hold: 1500 },

@@ -1,6 +1,6 @@
 {
  "base": "http://127.0.0.1:4398",
- "startedAt": "2026-12-09T06:07:00.824Z",
+ "startedAt": "2026-12-10T04:44:55.770Z",
  "chrome": "159.0.8154.58",
  "tracks": {
   "film": {
@@ -13,22 +13,26 @@
     "film-projects",
     "film-clients",
     "film-map",
+    "film-docs",
     "film-home"
    ],
-   "seconds": 114,
-   "events": 1303,
+   "seconds": 134,
+   "events": 1683,
    "pagesVisited": [
     "/",
     "/blog/connect-to-valkey-with-glide/",
+    "/cli/",
     "/clients/",
     "/commands/",
     "/commands/set/",
     "/community/meetup-groups/",
+    "/download/releases/",
     "/get-started/",
     "/get-started/run-valkey/",
     "/glide/",
     "/learn/deep-dives/how-valkey-works/",
     "/projects/",
+    "/topics/replication/",
     "/use-cases/queues/"
    ]
   }
@@ -265,6 +269,7 @@
     "film-projects",
     "film-clients",
     "film-map",
+    "film-docs",
     "film-home"
    ]
   },
@@ -277,8 +282,8 @@
   }
  ],
  "sitemap": {
-  "pages": 902,
-  "visited": 12,
+  "pages": 903,
+  "visited": 15,
   "sections": {
    "home": {
     "pages": 1,
@@ -298,7 +303,7 @@
    },
    "cli": {
     "pages": 1,
-    "visited": 0
+    "visited": 1
    },
    "clients": {
     "pages": 1,
@@ -326,7 +331,7 @@
    },
    "download": {
     "pages": 63,
-    "visited": 0
+    "visited": 1
    },
    "es": {
     "pages": 2,
@@ -398,7 +403,7 @@
    },
    "topics": {
     "pages": 86,
-    "visited": 0
+    "visited": 1
    },
    "try-valkey": {
     "pages": 2,
@@ -413,6 +418,10 @@
     "visited": 1
    },
    "valkey-admin": {
+    "pages": 1,
+    "visited": 0
+   },
+   "video": {
     "pages": 1,
     "visited": 0
    },

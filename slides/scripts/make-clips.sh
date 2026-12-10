@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 SRC=../walkthrough/out/desktop
 MAX=${1:-12}
 # id or id:max-seconds
-CLIPS=(home-caching search theme languages get-started get-started-steps:20 tutorials use-cases deep-dive commands topology clients projects blog blog-languages:24 meetup-map)
+CLIPS=(home-caching search theme languages get-started get-started-steps:20 tutorials use-cases deep-dive commands topology clients projects blog blog-languages:24 meetup-map topics:12 cli releases)
 [[ -f $SRC/video.mp4 ]] || { gum log -l error "no $SRC/video.mp4: run walkthrough/run.sh"; exit 1; }
 mkdir -p public/clips
 for spec in "${CLIPS[@]}"; do

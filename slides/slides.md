@@ -210,6 +210,32 @@ class: dark-slide
 
 ---
 
+# Docs that help you decide
+
+<div class="grid3">
+<Clip src="/clips/topics.mp4" caption="Topics: task shortcuts, Available since badges, hover definitions" />
+<Clip src="/clips/cli.mp4" caption="valkey-cli quick reference by task" />
+<img src="/shots/glossary.jpg" class="shot" />
+</div>
+
+- **Available since** badges on topic sections, taken from the text of valkey-doc
+- **Glossary**: the first mention of a term shows its definition on hover or focus
+- **valkey-cli reference**: every line runs in CI, and options are checked against `valkey-cli --help`
+
+---
+
+# Know which version to run
+
+<div class="grid2">
+<Clip src="/clips/releases.mp4" caption="Download, then release support status" />
+<img src="/shots/support.jpg" class="shot" />
+</div>
+
+- Supported, ending soon or end of life, computed from the published support policy and the build date
+- Every release page warns when it is a pre-release, has a newer patch, or ends within six months
+
+---
+
 # Use cases and tutorials
 
 <div class="grid2">
@@ -256,6 +282,30 @@ class: dark-slide
 </div>
 
 - Mockups for now: the full GLIDE, Admin and Spring docs are not imported yet
+
+---
+
+# Try it and see it
+
+<div class="grid2" style="grid-template-columns:repeat(4,1fr);gap:12px">
+<div><img src="/shots/try-valkey.jpg" class="shot" /><p style="font-size:.8rem;margin:4px 0 0">Try Valkey, workshop</p></div>
+<div><img src="/shots/performance.jpg" class="shot" /><p style="font-size:.8rem;margin:4px 0 0">Performance dashboards</p></div>
+<div><img src="/shots/events.jpg" class="shot" /><p style="font-size:.8rem;margin:4px 0 0">Events calendar</p></div>
+<div><img src="/shots/how-it-works.jpg" class="shot" /><p style="font-size:.8rem;margin:4px 0 0">How it works</p></div>
+</div>
+
+- **Try Valkey** runs a Valkey and CLI in the browser. **Performance** charts throughput across versions. **Events** has a calendar and a page per event. **How it works** names the repo and commit behind each page
+
+---
+
+# Still to design
+
+<div class="eyebrow">Not in the mockup yet</div>
+
+- **Understand the names**: Valkey, Redis OSS and managed services, in one box. Needs maintainer sign-off on the wording
+- **Run on Kubernetes**: Helm, then an operator, then day-2 tasks
+- **Docs version picker**: needs release tags from valkey-doc
+- **Full translations**: five languages exist as drafts
 
 ---
 

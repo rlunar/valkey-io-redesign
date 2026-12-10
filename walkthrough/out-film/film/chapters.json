@@ -3,63 +3,70 @@
   "id": "film-search",
   "title": "Film: search for the C# sample",
   "index": 0,
-  "ms": 38,
-  "videoMs": 132
+  "ms": 37,
+  "videoMs": 128
  },
  {
   "id": "film-csharp",
   "title": "Film: the C# tab",
   "index": 1,
-  "ms": 13397,
-  "videoMs": 13491
+  "ms": 13363,
+  "videoMs": 13454
  },
  {
   "id": "film-start",
   "title": "Film: Get started",
   "index": 2,
-  "ms": 27612,
-  "videoMs": 27706
+  "ms": 27562,
+  "videoMs": 27653
  },
  {
   "id": "film-commands",
   "title": "Film: commands",
   "index": 3,
-  "ms": 34812,
-  "videoMs": 34906
+  "ms": 34743,
+  "videoMs": 34834
  },
  {
   "id": "film-learn",
   "title": "Film: use cases and deep dive",
   "index": 4,
-  "ms": 44871,
-  "videoMs": 44965
+  "ms": 44804,
+  "videoMs": 44895
  },
  {
   "id": "film-projects",
   "title": "Film: projects",
   "index": 5,
-  "ms": 74478,
-  "videoMs": 74572
+  "ms": 74378,
+  "videoMs": 74469
  },
  {
   "id": "film-clients",
   "title": "Film: clients",
   "index": 6,
-  "ms": 82547,
-  "videoMs": 82641
+  "ms": 82440,
+  "videoMs": 82531
  },
  {
   "id": "film-map",
   "title": "Film: meetup map",
   "index": 7,
-  "ms": 89790,
-  "videoMs": 89884
+  "ms": 89672,
+  "videoMs": 89763
+ },
+ {
+  "id": "film-docs",
+  "title": "Film: docs details",
+  "index": 8,
+  "ms": 97559,
+  "videoMs": 97650
  },
  {
   "id": "film-home",
   "title": "Film: home",
-  "index": 8,
-  "ms": 97690,
-  "videoMs": 97784
+  "index": 9,
+  "ms": 115991,
+  "videoMs": 116082
  }
 ]
