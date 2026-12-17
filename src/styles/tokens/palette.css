@@ -1,0 +1,34 @@
+/* Canonical Valkey palette (Brand Guidelines v2.0, section 2). Hex values are authoritative.
+   Source: valkey-shareable-content/valkey-brand/ValkeyDesignSystem/tokens/colors.css (canonical part only). */
+:root {
+  /* Core */
+  --valkey-blue-aura: #6983FF;
+  --valkey-black-denim: #1A2026;
+  --valkey-best-white: #FFFDFA;
+  /* Supporting */
+  --valkey-purple-indigo: #30176E;
+  --valkey-palace-burgundy: #642637;
+  --valkey-candy: #E0A2AF;
+  --valkey-summer-lavender: #BCB5E7;
+  /* Neutrals and logo tints */
+  --valkey-cold-cream-3: #F7FBFE;
+  --valkey-misty-ice: #D3DDE7;
+  --valkey-logo-light: #E7E4F4;
+  --valkey-pure-white: #FFFFFF;
+  /* Website link blue from the live valkey.io (ValkeyDesignSystem --valkey-link-blue). 6.96:1 on BestWhite. */
+  --valkey-link-blue: #2054B2;
+
+  /* Fixed "on BlackDenim" values for surfaces that stay dark in both themes (footer, code, terminal). */
+  --on-dark-text: var(--valkey-cold-cream-3);
+  --on-dark-text-2: var(--valkey-misty-ice);
+  --on-dark-muted: #9BA4AD;                    /* BlackDenim + 70% MistyIce: 6.5:1 on BlackDenim */
+  --on-dark-hairline: rgb(211 221 231 / 0.12);
+
+  /* Functional status colors. Signals only, never decoration, always with an icon or label. */
+  --status-ok: #15803D;
+  --status-warn: #B45309;
+  --status-bad: #B91C1C;
+  --status-ok-on-dark: #4ADE80;
+  --status-warn-on-dark: #FBBF24;
+  --status-bad-on-dark: #F87171;
+}

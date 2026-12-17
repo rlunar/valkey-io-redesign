@@ -1,0 +1,13 @@
+---
+// Replaces Starlight's ThemeProvider: same storage key ("starlight-theme"), but the default is light
+// instead of the OS preference, matching src/layouts/Page.astro.
+import { design } from '../lib/design.mjs';
+---
+{/* Inlined to avoid a flash of the wrong theme. */}
+<script is:inline define:vars={{ design }}>
+  (() => {
+    document.documentElement.dataset.design = design;
+    const saved = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+    document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+  })();
+</script>

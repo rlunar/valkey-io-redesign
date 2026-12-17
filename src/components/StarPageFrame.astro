@@ -3,9 +3,11 @@
 // header/sidebar frame with the same chrome as every other page on the site: LF banner, site
 // header, purple hero band, centred column, footer. The docs index sits in a left column.
 import '../styles/site.css';
+import '@design/design.css';
 import LfBanner from './LfBanner.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import ScrollFocus from './ScrollFocus.astro';
 import commandData from '../data/generated/commands.json';
 
 const route = Astro.locals.starlightRoute;
@@ -31,11 +33,14 @@ const group = isCommand ? commandData.commands.find((c) => c.slug === id.slice('
         <summary>Browse {section.label.toLowerCase()}</summary>
         <div class="doc-index-body"><slot name="sidebar" /></div>
       </details>
+      {/* Close the index on phones before first paint, so it does not collapse later and shift the page. */}
+      <script is:inline>(() => { const d = document.currentScript.previousElementSibling; if (!matchMedia('(min-width: 901px)').matches) d.open = false; })();</script>
     </nav>
   )}
   <div class="doc-main"><slot /></div>
 </div>
 <SiteFooter />
+<ScrollFocus />
 <script>
   // Index is always open on wide screens; on phones it is a collapsed "Browse" disclosure.
   const details = document.querySelector<HTMLDetailsElement>('.doc-index details');

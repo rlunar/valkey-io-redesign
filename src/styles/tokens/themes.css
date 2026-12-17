@@ -1,0 +1,71 @@
+/* Semantic theme tokens. Light is the default (also without JavaScript); dark is opt-in via <html data-theme="dark">.
+   Every value is a brand color, or a tint/shade of one (mixed with another brand color or black). No new hues.
+   Contrast ratios (WCAG, computed) are noted where text sits on the token. See docs/token-audit.md. */
+:root {
+  --color-canvas: var(--valkey-best-white);
+  --color-surface-1: var(--valkey-pure-white);
+  --color-surface-2: var(--valkey-cold-cream-3);
+  --color-surface-3: #EDF0F2;                     /* BestWhite + 40% MistyIce */
+  --color-surface-4: #E4E9EE;                     /* BestWhite + 60% MistyIce */
+  --color-band: var(--valkey-cold-cream-3);
+  --color-sunken: #EDF0F2;
+
+  --color-hairline: var(--valkey-misty-ice);
+  --color-hairline-strong: #B9C4CF;               /* MistyIce + 15% BlackDenim */
+  --color-hairline-subtle: #E4E9EE;
+
+  --color-text: var(--valkey-black-denim);        /* 16.4 on BestWhite */
+  --color-text-2: #3C4146;                        /* BlackDenim + 15% BestWhite: 10.2 */
+  --color-text-muted: #56616D;                    /* 6.2 on BestWhite, 5.5 on surface-3 */
+  --color-heading: var(--valkey-purple-indigo);   /* 14.0 */
+  --color-accent: var(--valkey-blue-aura);        /* 3.1 on BestWhite: large text, icons, controls only */
+  --color-accent-ink: var(--valkey-purple-indigo);
+  --color-link: var(--valkey-link-blue);          /* 7.0 */
+  --color-on-accent: var(--valkey-black-denim);
+  --color-focus: var(--valkey-blue-aura);
+  --color-tag-bg: #E8E5F7;                        /* white + 35% SummerLavender; PurpleIndigo text 11.5 */
+  --color-editorial: var(--valkey-palace-burgundy);
+  --color-ok: var(--status-ok);
+  --color-warn: var(--status-warn);
+  --color-bad: var(--status-bad);
+  --shadow-card: 0 1px 2px rgb(26 32 38 / 0.04), 0 4px 16px rgb(48 23 110 / 0.06);
+  --shadow-menu: 0 2px 5px rgb(26 32 38 / 0.2);
+  --code-bg: var(--code-light-bg);
+  --code-text: var(--code-light-text);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  /* Surface ladder (linear.app / raycast pattern): BlackDenim, then lifted steps mixed toward MistyIce. */
+  --color-canvas: var(--valkey-black-denim);     /* #1A2026 */
+  --color-surface-1: #21282E;                     /* BlackDenim + 4% MistyIce: cards */
+  --color-surface-2: #282E34;                     /* + 7.5%: hover, raised panels */
+  --color-surface-3: #2E353B;                     /* + 11%: menus, dropdowns */
+  --color-surface-4: #363C43;                     /* + 15%: selected */
+  --color-band: #201E38;                          /* BlackDenim + 25% PurpleIndigo: alternating section band */
+  --color-sunken: #151A1E;                        /* BlackDenim + 20% black: code blocks, terminal */
+
+  --color-hairline: rgb(211 221 231 / 0.12);      /* MistyIce */
+  --color-hairline-strong: rgb(211 221 231 / 0.2);
+  --color-hairline-subtle: rgb(211 221 231 / 0.07);
+
+  --color-text: var(--valkey-cold-cream-3);       /* 15.8 on canvas, 10.7 on surface-4 */
+  --color-text-2: var(--valkey-misty-ice);        /* 11.9 on canvas */
+  --color-text-muted: #9BA4AD;                    /* BlackDenim + 70% MistyIce: 6.5 on canvas, 4.9 on surface-3 */
+  --color-heading: var(--valkey-cold-cream-3);
+  --color-accent: var(--valkey-blue-aura);        /* 4.9 on canvas: large text, icons, controls, focus */
+  --color-accent-ink: var(--valkey-summer-lavender); /* 8.5 on canvas: accent-colored text */
+  --color-link: #9BADFF;                          /* BlueAura + 35% ColdCream3: 7.7 on canvas, 6.4 on surface-2 */
+  --color-on-accent: var(--valkey-black-denim);   /* 4.9 on BlueAura; never white on BlueAura (3.3) */
+  --color-focus: var(--valkey-blue-aura);
+  --color-tag-bg: #271B51;                        /* BlackDenim + 60% PurpleIndigo; Lavender text 8.0 */
+  --color-editorial: var(--valkey-candy);         /* highlight on dark only */
+  --color-ok: var(--status-ok-on-dark);
+  --color-warn: var(--status-warn-on-dark);
+  --color-bad: var(--status-bad-on-dark);
+  --shadow-card: none;
+  --shadow-menu: 0 8px 24px rgb(0 0 0 / 0.35);
+  --code-bg: var(--color-sunken);
+  --code-text: var(--code-dark-text);
+  color-scheme: dark;
+}

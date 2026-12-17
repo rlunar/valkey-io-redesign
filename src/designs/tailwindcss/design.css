@@ -1,0 +1,111 @@
+/* Tailwind CSS design: a drafting sheet. Almost invisible rules, text sits on the rules, hairline column
+   edges, tight display type, mono eyebrows, flat cards and a framed code window.
+   Structure from design-md/tailwindcss only. Colors, fonts: Valkey brand tokens. */
+:root[data-design='tailwindcss'] {
+  --tw-rule: color-mix(in srgb, var(--valkey-misty-ice) 26%, transparent);
+  --tw-rule-strong: color-mix(in srgb, var(--valkey-misty-ice) 85%, var(--valkey-black-denim) 0%);
+  --tw-step: 28px;
+  --radius-card: 10px;
+  --radius-card-sm: 10px;
+  --radius-inner: 8px;
+  --radius-control: 6px;
+  --radius: 10px;
+  --shadow-card: none;
+  --color-hairline: color-mix(in srgb, var(--valkey-misty-ice) 75%, var(--valkey-best-white));
+  --color-hairline-subtle: color-mix(in srgb, var(--valkey-misty-ice) 40%, transparent);
+  --line: var(--color-hairline);
+  --tw-ruled: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--tw-step) - 1px), var(--tw-rule) calc(var(--tw-step) - 1px), var(--tw-rule) var(--tw-step));
+}
+:root[data-design='tailwindcss'][data-theme='dark'] {
+  --tw-rule: color-mix(in srgb, var(--valkey-best-white) 6%, transparent);
+  --color-hairline: rgb(211 221 231 / 0.12);
+  --color-hairline-subtle: rgb(211 221 231 / 0.07);
+  --line: var(--color-hairline);
+}
+
+/* Page sheet: ruled lines across the whole canvas. */
+:root[data-design='tailwindcss'] body { background-color: var(--paper); background-image: var(--tw-ruled); background-attachment: scroll; letter-spacing: -0.003em; }
+:root[data-design='tailwindcss'] :is(section.block, section.block.alt) { background-color: transparent; background-image: var(--tw-ruled); border-block: 1px solid var(--color-hairline); padding-block: 80px; }
+:root[data-design='tailwindcss'] section.block.alt { background-color: color-mix(in srgb, var(--paper-2) 55%, transparent); }
+/* Column rules at the edges of the content column. */
+:root[data-design='tailwindcss'] section.block > .wrap { padding-inline: 40px; border-inline: 1px solid var(--color-hairline); }
+@media (max-width: 900px) { :root[data-design='tailwindcss'] section.block > .wrap { padding-inline: 12px; } }
+
+/* Header: flat white sheet with a single rule; nav is quiet, active item gets a rule not a line. */
+:root[data-design='tailwindcss'] .site-header { background: color-mix(in srgb, var(--color-canvas) 94%, transparent); border-bottom: 1px solid var(--color-hairline); }
+:root[data-design='tailwindcss'] .site-nav { gap: 16px; }
+:root[data-design='tailwindcss'] .site-nav a { font-weight: 500; font-size: .9rem; }
+:root[data-design='tailwindcss'] .site-nav > a[aria-current='page'], :root[data-design='tailwindcss'] .site-nav .nav-parent[data-in-group] { text-decoration: none; box-shadow: 0 2px 0 var(--color-accent); padding-block: 6px; }
+
+/* Hero: light drafting sheet in light theme (terminal stays a dark code window), flat dark sheet in dark. */
+:root[data-design='tailwindcss'] .hero { background: var(--paper); background-image: var(--tw-ruled); border-bottom: 1px solid var(--color-hairline); }
+:root[data-design='tailwindcss'][data-theme='dark'] .hero { background-color: var(--color-canvas); }
+:root[data-design='tailwindcss']:not([data-theme='dark']) .hero { --on-dark-text: var(--color-text); --on-dark-text-2: var(--color-text-2); --on-dark-muted: var(--color-text-muted); --on-dark-hairline: var(--color-hairline); color: var(--color-text); }
+:root[data-design='tailwindcss']:not([data-theme='dark']) .hero .eyebrow { color: var(--color-accent-ink); }
+:root[data-design='tailwindcss']:not([data-theme='dark']) .hero h1 { color: var(--color-heading); }
+:root[data-design='tailwindcss']:not([data-theme='dark']) .hero h1 em { color: var(--color-accent-ink); }
+:root[data-design='tailwindcss']:not([data-theme='dark']) .hero .btn-ghost { color: var(--color-text); border-color: var(--color-hairline-strong); }
+:root[data-design='tailwindcss']:not([data-theme='dark']) .hero .btn-ghost:hover { background: var(--color-surface-2); border-color: var(--color-text); }
+:root[data-design='tailwindcss']:not([data-theme='dark']) .hero .proj-badges span { color: var(--color-text); background: var(--color-surface-2); border-color: var(--color-hairline); }
+:root[data-design='tailwindcss']:not([data-theme='dark']) .hero .proj-domain { color: var(--color-text-muted); }
+/* Hatched gutters (315deg) down both sides of the hero, decorative. */
+:root[data-design='tailwindcss'] .hero::before { background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--valkey-lavender) 28%, transparent) 0 1px, transparent 1px 7px); background-size: auto; mask-image: linear-gradient(90deg, rgb(0 0 0) 0, rgb(0 0 0) var(--tw-gutter, 28px), transparent var(--tw-gutter, 28px), transparent calc(100% - var(--tw-gutter, 28px)), rgb(0 0 0) calc(100% - var(--tw-gutter, 28px))); -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0) 0, rgb(0 0 0) var(--tw-gutter, 28px), transparent var(--tw-gutter, 28px), transparent calc(100% - var(--tw-gutter, 28px)), rgb(0 0 0) calc(100% - var(--tw-gutter, 28px))); opacity: .55; }
+:root[data-design='tailwindcss'] .hero .wrap { padding-block: 96px 88px; gap: 56px; }
+:root[data-design='tailwindcss'] .hero.compact .wrap { padding-block: 64px; }
+:root[data-design='tailwindcss'] .hero h1 { font-weight: 600; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.035em; }
+:root[data-design='tailwindcss'] .hero.compact h1 { font-size: clamp(2.25rem, 4.4vw, 3.5rem); letter-spacing: -0.03em; }
+:root[data-design='tailwindcss'] .lead { font-size: 1.125rem; line-height: 1.75; }
+:root[data-design='tailwindcss'] .eyebrow { font-size: .75rem; letter-spacing: .1em; }
+:root[data-design='tailwindcss'] .eyebrow::before { width: 16px; height: 1px; }
+
+/* Buttons: small, flat, solid. */
+:root[data-design='tailwindcss'] .btn { min-height: 40px; padding: 8px 18px; font-weight: 600; font-size: .9rem; border-radius: var(--radius-control); }
+
+/* Terminal: code window with a tab-strip look and an outer 8px frame. */
+:root[data-design='tailwindcss'] .terminal, :root[data-design='tailwindcss'] .mock-screen { box-shadow: 0 0 0 8px color-mix(in srgb, var(--valkey-misty-ice) 32%, transparent); border-radius: 10px; border-color: color-mix(in srgb, var(--valkey-best-white) 8%, transparent); }
+:root[data-design='tailwindcss'][data-theme='dark'] .terminal, :root[data-design='tailwindcss'][data-theme='dark'] .mock-screen { box-shadow: 0 0 0 8px color-mix(in srgb, var(--valkey-misty-ice) 8%, transparent); }
+:root[data-design='tailwindcss'] .terminal-bar { padding: 10px 14px; }
+
+/* Section heads: mono eyebrow between rules, display heading with tight tracking, text on the rule. */
+:root[data-design='tailwindcss'] .section-head { max-width: 46rem; margin-bottom: 48px; padding-top: 14px; border-top: 1px solid var(--color-hairline-strong); }
+:root[data-design='tailwindcss'] .section-head .kicker { font-size: .75rem; letter-spacing: .12em; margin-bottom: 20px; }
+:root[data-design='tailwindcss'] .section-head h2 { font-weight: 600; font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.08; letter-spacing: -0.03em; }
+:root[data-design='tailwindcss'] .section-head p { line-height: 1.75; }
+
+/* Cards: flat sheets, no shadow, 8px gaps like a feature sheet; hover = ring. */
+:root[data-design='tailwindcss'] .grid { gap: 8px; }
+:root[data-design='tailwindcss'] .card { padding: 24px; background: var(--card); border: 1px solid var(--color-hairline); border-radius: var(--radius-card); box-shadow: none; }
+:root[data-design='tailwindcss'] a.card:hover { background: var(--card); border-color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-accent); }
+:root[data-design='tailwindcss'] .card h3 { font-weight: 600; letter-spacing: -0.02em; }
+:root[data-design='tailwindcss'] .card p { line-height: 1.75; }
+:root[data-design='tailwindcss'] .card .tag { border-radius: var(--radius-control-sm); font-weight: 600; }
+:root[data-design='tailwindcss'] .icon { border-radius: 8px; background: transparent; border-color: var(--color-hairline-strong); }
+
+/* Tables, code, prose on custom pages. */
+:root[data-design='tailwindcss'] :is(.prose, .sl-markdown-content) { line-height: 1.8; }
+:root[data-design='tailwindcss'] .prose h2, :root[data-design='tailwindcss'] .sl-markdown-content h2 { font-weight: 600; letter-spacing: -0.03em; }
+:root[data-design='tailwindcss'] .prose :not(pre) > code { border: 1px solid var(--color-hairline); border-radius: 4px; }
+:root[data-design='tailwindcss'] .expressive-code { padding: 6px; border-radius: 10px; background: color-mix(in srgb, var(--valkey-misty-ice) 30%, transparent); }
+:root[data-design='tailwindcss'][data-theme='dark'] .expressive-code { background: color-mix(in srgb, var(--valkey-misty-ice) 8%, transparent); }
+:root[data-design='tailwindcss'] .sl-markdown-content table, :root[data-design='tailwindcss'] .page-table { border-radius: 8px; }
+:root[data-design='tailwindcss'] .sl-markdown-content thead th { background: transparent; border-bottom: 1px solid var(--color-hairline-strong); }
+
+/* Docs: article is a ruled sheet, sidebar is a bare column with a rule. */
+:root[data-design='tailwindcss'] .doc-layout { gap: 0; }
+:root[data-design='tailwindcss'] .doc-index { background: transparent; border: 0; border-right: 1px solid var(--color-hairline); border-radius: 0; padding-right: 20px; }
+:root[data-design='tailwindcss'] .doc-layout .doc-article > main { background-color: var(--card); background-image: var(--tw-ruled); border: 0; border-radius: 0; padding: 40px 48px; }
+:root[data-design='tailwindcss'] .doc-layout .doc-article { padding-left: 0; }
+:root[data-design='tailwindcss'] .doc-index a[aria-current='page'] { background: transparent; border-radius: 0; }
+:root[data-design='tailwindcss'] .sl-markdown-content :is(h2) { border-bottom: 1px solid var(--color-hairline-strong); }
+@media (max-width: 900px) {
+  :root[data-design='tailwindcss'] .doc-index { border-right: 0; border: 1px solid var(--color-hairline); border-radius: 8px; padding-right: 8px; }
+  :root[data-design='tailwindcss'] .doc-layout .doc-article > main { padding: 22px 16px; }
+}
+
+/* Footer: dark sheet, mono column heads, rule between columns. */
+:root[data-design='tailwindcss'] .site-footer { border-top: 1px solid var(--color-hairline-strong); }
+:root[data-design='tailwindcss'] .site-footer .cols > div + div { padding-left: 20px; border-left: 1px solid var(--on-dark-hairline); }
+@media (max-width: 900px) { :root[data-design='tailwindcss'] .site-footer .cols > div + div { padding-left: 0; border-left: 0; } }
+
+/* Stat strip: cells share hairlines, inset to the column. */
+:root[data-design='tailwindcss'] .stat-strip, :root[data-design='tailwindcss'] .stats { background-color: var(--card); }

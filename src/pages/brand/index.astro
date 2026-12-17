@@ -41,9 +41,8 @@ const toc = [
           <tr><th scope="row">Primary logo</th><td>Full-color horizontal Valkey logo</td></tr>
           <tr><th scope="row">Compact logo</th><td>Full-color stacked Valkey logo</td></tr>
           <tr><th scope="row">Symbol</th><td>Valkey keyhole icon</td></tr>
-          <tr><th scope="row">Logo typeface</th><td>Inter; use the supplied logo artwork rather than retyping the wordmark</td></tr>
-          <tr><th scope="row">Titles and display</th><td>Play</td></tr>
-          <tr><th scope="row">Body and interface</th><td>Open Sans</td></tr>
+          <tr><th scope="row">Logo and banners</th><td>Inter; use the supplied logo artwork rather than retyping the wordmark</td></tr>
+          <tr><th scope="row">All website content</th><td>Open Sans, headings included</td></tr>
           <tr><th scope="row">Code and terminal</th><td>Cascadia Code</td></tr>
           <tr><th scope="row">Primary colors</th><td>ValkeyBlueAura <code>#6983FF</code>, ValkeyBlackDenim <code>#1A2026</code></td></tr>
           <tr><th scope="row">Supporting colors</th><td>ValkeyPurpleIndigo <code>#30176E</code>, ValkeyPalaceBurgundy <code>#642637</code>, ValkeyCandy <code>#E0A2AF</code>, ValkeySummerLavender <code>#BCB5E7</code></td></tr>
@@ -218,7 +217,7 @@ const toc = [
   <!-- 3. TYPOGRAPHY -->
   <section class="block" id="typography">
     <div class="wrap">
-      <div class="section-head"><p class="kicker">3 · Typography</p><h2>Typography</h2><p>Play for titles, Open Sans for reading, Cascadia Code for code. Inter is only for logo-adjacent work. Source Code Pro stays in older materials; Cascadia Code is the standard for new code samples.</p></div>
+      <div class="section-head"><p class="kicker">3 · Typography</p><h2>Typography</h2><p>Open Sans for all website content, headings included. Inter for the logo and banners. Cascadia Code (monospace) for code. Play is for some demos only, not the website. Source Code Pro stays in older materials; Cascadia Code is the standard for new code samples.</p></div>
       <div class="grid g2">
         {b.fonts.map((f) => (
           <div class="card static font-card">
@@ -238,7 +237,7 @@ const toc = [
         <tbody>{b.typeScale.map((r) => <tr><td>{r.style}</td><td>{r.mobile}</td><td>{r.desktop}</td><td>{r.face}</td><td>{r.lh}</td></tr>)}</tbody>
       </table></div>
       <ul class="plain">
-        <li>Play: keep tracking near default; a small positive letter spacing is fine for uppercase display text. Uppercase suits short hero statements and event signage.</li>
+        <li>Open Sans headings: Bold (700), slightly tighter tracking at display sizes; a small positive letter spacing is fine for short uppercase labels.</li>
         <li>Cascadia Code: minimum 14px in dense interfaces, prefer 16px in documentation and presentations. Keep code left-aligned and preserve whitespace.</li>
         <li>Use WOFF2 on the web. Keep the license files when redistributing the fonts.</li>
       </ul>

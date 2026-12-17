@@ -7,7 +7,8 @@ export type NavLink = { href: string; key?: MessageKey; label?: string };
 export type NavItem = NavLink & { children?: NavLink[] };
 
 // Primary navigation, ordered like the live valkey.io header (Download,
-// Documentation, Blog, Community, Try Valkey) plus a Learn dropdown. The
+// Documentation, Blog, Community) plus a Learn dropdown. Try Valkey is not a nav item;
+// it stays in the footer and on the home page. The
 // parent link of a group stays clickable.
 export const nav: NavItem[] = [
   { key: 'nav.download', href: '/download/' },
@@ -35,7 +36,6 @@ export const nav: NavItem[] = [
     { key: 'footer.leadership', href: '/leadership/' },
     { label: 'Planet', href: '/planet/' },
   ] },
-  { key: 'footer.tryValkey', href: '/try-valkey/' },
 ];
 
 export const clients = ['Valkey GLIDE', 'valkey-py', 'valkey-go', 'valkey-java', 'iovalkey (Node.js)', 'valkey-swift', 'libvalkey (C)', 'Spring Data Valkey'];

@@ -164,7 +164,7 @@ const { variant = 'button', placeholder = 'Search commands, topics, posts', labe
   .ss-trigger svg, .ss-field svg { width: 17px; height: 17px; flex: none; }
   .ss-kbd { padding: 2px 6px; font: 600 .7rem var(--font); color: var(--muted); background: var(--code-bg); border-radius: 5px; }
 
-  .ss-dialog { width: min(640px, calc(100vw - 32px)); max-height: min(560px, calc(100vh - 96px)); margin: 72px auto auto; padding: 0; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 30px 80px rgba(10, 5, 40, .35); }
+  .ss-dialog { width: min(640px, calc(100vw - 32px)); max-height: min(560px, calc(100vh - 96px)); margin: 80px auto auto; padding: 0; color: var(--ink); background: var(--color-surface-3); border: var(--border-strong); border-radius: var(--radius-inner); box-shadow: var(--shadow-menu); }
   .ss-dialog::backdrop { background: rgba(16, 19, 27, .55); backdrop-filter: blur(2px); }
   .ss-dialog .ss-field { border-bottom: 1px solid var(--line); }
   .ss-dialog .ss-list { max-height: 400px; }
@@ -177,7 +177,8 @@ const { variant = 'button', placeholder = 'Search commands, topics, posts', labe
   .ss-inline { max-width: 640px; }
   .ss-anchor { position: relative; }
   .ss-inline .ss-field { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px var(--shadow); }
-  .ss-inline .ss-field:focus-within { border-color: var(--purple); }
+  /* The input itself has no outline; the field box shows the focus ring instead. */
+  .ss-inline .ss-field:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-focus); }
   .ss-inline .ss-list { position: absolute; z-index: 15; left: 0; right: 0; top: calc(100% + 8px); max-height: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 40px var(--shadow); }
   .ss-inline .ss-hint { min-height: 1.4em; }
 
@@ -195,7 +196,11 @@ const { variant = 'button', placeholder = 'Search commands, topics, posts', labe
 
   .ss-hint { margin: 0; padding: 8px 16px 12px; font-size: .76rem; color: var(--muted); }
   .ss-hint :global(.ss-chip) { margin: 2px; padding: 3px 9px; font: 600 .76rem var(--font); color: var(--ink); background: var(--code-bg); border: 0; border-radius: 999px; cursor: pointer; }
-  .ss-hint :global(.ss-chip:hover) { color: #fff; background: var(--purple); }
+  .ss-hint :global(.ss-chip:hover) { color: var(--color-on-accent); background: var(--color-accent); }
 
-  @media (max-width: 900px) { .ss-trigger-label, .ss-kbd { display: none; } }
+  /* On phones the label is hidden visually but kept for screen readers (the button's name). */
+  @media (max-width: 900px) {
+    .ss-trigger-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .ss-kbd { display: none; }
+  }
 </style>

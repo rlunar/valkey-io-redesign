@@ -2,7 +2,7 @@
 // stays a faithful copy of the valkey.io source.
 :root[data-theme='dark'] .legacy-community {
   // The participant logos are made for light backgrounds, so the strip stays light.
-  .community-logo-band { background: #f7f8fb; border-bottom-color: var(--line); }
+  .community-logo-band { background: var(--valkey-cold-cream-3); border-bottom-color: var(--line); }
 
   .community-home-canvas { background: var(--paper); }
   .community-home-connect { background: var(--card); box-shadow: 0 10px 28px var(--shadow); }
@@ -16,11 +16,13 @@
   .community-home-btn,
   .community-card .btn { background: transparent; color: var(--accent-ink); border-color: var(--line); }
   .community-home-btn:hover,
-  .community-card .btn:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .community-card .btn:hover { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); }
 
   .community-home-carousel-button { background: var(--card); border-color: var(--line); color: var(--accent-ink); }
   .community-home-carousel-status { color: var(--muted); }
-  .community-home-kicker { color: var(--purple); }
+  .community-home-kicker { color: var(--accent-ink); }
+  // The logo strip stays light, so its label uses the light-surface ink (PurpleIndigo, 14:1).
+  .community-logo-band .community-home-kicker { color: var(--valkey-purple-indigo); }
 
   .community-section-home { background: var(--paper-2); }
   .community-card { background: var(--card); box-shadow: 0 4px 24px 0 var(--shadow); }

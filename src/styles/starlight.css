@@ -1,42 +1,24 @@
-/* Map the Valkey tokens onto Starlight. */
-:root {
-  --sl-font: var(--font);
-  --sl-font-mono: var(--mono);
-  --sl-color-accent-low: #e3e8ff;
-  --sl-color-accent: #4258c7;
-  --sl-color-accent-high: #30186e;
-  --sl-content-width: 46rem;
-}
-:root[data-theme='dark'] {
-  --sl-color-accent-low: #1d1550;
-  --sl-color-accent: #6983ff;
-  --sl-color-accent-high: #c9d2ff;
-  /* Match the marketing pages' dark surfaces. */
-  --sl-color-black: #0e1117;
-  --sl-color-gray-6: #161b24;
-  --sl-color-gray-7: #12161e;
-  --sl-color-bg-nav: #161b24;
-  --sl-color-bg-sidebar: #12161e;
-  --sl-color-hairline: #273041;
-}
-.sl-markdown-content :is(h1, h2, h3) { letter-spacing: -0.02em; }
+/* Starlight colors and fonts come from src/styles/tokens/starlight-map.css. */
+:root { --sl-content-width: 46rem; }
+.sl-markdown-content :is(h1, h2, h3, h4) { letter-spacing: -0.01em; }
+.sl-markdown-content :is(code, pre, kbd, samp) { font-variant-ligatures: none; }
 .meta-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.5rem; padding: 0; list-style: none; }
-.meta-strip li { padding: 4px 10px; font-size: 0.78rem; font-weight: 600; border: 1px solid var(--sl-color-hairline); border-radius: 999px; color: var(--sl-color-gray-2); }
-.syntax { padding: 14px 18px; font-family: var(--mono); font-size: 1rem; color: #fff; background: #1a2026; border-radius: 10px; }
-.syntax b { color: #9fb0ff; }
+.meta-strip li { padding: 3px 8px; font-family: var(--font-code); font-size: 0.75rem; font-weight: 500; font-variant-ligatures: none; border: 1px solid var(--color-hairline); border-radius: var(--radius-control-sm); color: var(--color-text-2); background: var(--color-surface-2); }
+.syntax { padding: 14px 18px; font-family: var(--mono); font-variant-ligatures: none; font-size: 1rem; color: var(--code-dark-text); background: var(--valkey-black-denim); border: 1px solid var(--color-hairline); border-radius: var(--radius-inner); }
+.syntax b { color: var(--code-dark-definition); }
 .doc-source { font-size: .8rem; color: var(--sl-color-gray-3); }
 .syntax { white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
 .sl-markdown-content img { max-width: 100%; height: auto; }
 
 /* "Available since" badges on topic pages (src/lib/since-badges.mjs) */
-.since-badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: .25rem 0 .75rem !important; padding: 4px 6px 4px 10px; font-size: .78rem; line-height: 1.4; border: 1px solid var(--sl-color-gray-5); border-radius: 999px; background: var(--sl-color-gray-7); }
-.since-badge .since-label { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; color: var(--sl-color-gray-3); }
-.since-badge .since-version { font-weight: 700; color: var(--sl-color-white); }
-.since-badge .since-new { padding: 1px 8px; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--sl-color-accent); border-radius: 999px; }
+.since-badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: .25rem 0 .75rem !important; padding: 3px 4px 3px 8px; font-family: var(--font-code); font-size: .75rem; line-height: 1.4; border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-control-sm); background: var(--color-surface-2); }
+.since-badge .since-label { font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .7rem; color: var(--color-text-muted); }
+.since-badge .since-version { font-weight: 600; color: var(--color-text); }
+.since-badge .since-new { padding: 0 6px; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-on-accent); background: var(--color-accent); border-radius: var(--radius-control-sm); }
 
 /* ---- Docs pages use the same chrome as every other page (see StarPageFrame.astro) ----
-   The site header is sticky and 72px (60px on phones), so Starlight's offsets follow that. */
-:root { --sl-nav-height: 4.5rem; --sl-mobile-toc-height: 0rem; --sl-content-width: 100%; --sl-content-pad-x: 0rem; }
+   The site header is sticky and 80px (60px on phones), so Starlight's offsets follow that. */
+:root { --sl-nav-height: 5rem; --sl-mobile-toc-height: 0rem; --sl-content-width: 100%; --sl-content-pad-x: 0rem; }
 @media (max-width: 900px) { :root { --sl-nav-height: 3.75rem; } }
 /* Starlight's phone TOC bar is fixed under its own header; "On this page" shows on wide screens only. */
 mobile-starlight-toc { display: none; }
@@ -48,27 +30,27 @@ mobile-starlight-toc { display: none; }
 .doc-main { min-width: 0; }
 
 /* index (left column) */
-.doc-index { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; padding: 10px 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); scrollbar-width: thin; }
+.doc-index { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; padding: 10px 8px; background: var(--color-canvas); border: var(--border-hairline); border-radius: var(--radius-inner); scrollbar-width: thin; }
 .doc-index > details > summary { display: none; padding: 8px 10px; font-weight: 700; color: var(--ink); cursor: pointer; list-style: none; }
 .doc-index > details > summary::-webkit-details-marker { display: none; }
 .doc-index-body { padding: 4px 6px; }
 
 /* article card + "On this page" */
 .doc-cols { display: block; }
-.doc-layout .doc-article > main { padding: 32px 36px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.doc-layout .doc-article > main { padding: 40px 40px; background: var(--card); border: var(--border-hairline); border-radius: var(--radius-card-sm); }
 .doc-article .content-panel:first-child { padding: 0; border: 0; }
 .doc-article .content-panel:first-child .sl-container > * + * { margin-top: 0; }
 .doc-article .content-panel + .content-panel { border-top: 0; padding-top: 0; }
 .doc-article .content-panel { padding-inline: 0; }
 .doc-article .sl-container { max-width: none; }
-.vk-cli-tip { margin: 0 0 1.25rem; padding: .75rem 1rem; font-size: .9rem; border: 1px solid var(--line); border-left: 4px solid var(--purple); border-radius: .5rem; }
+.vk-cli-tip { margin: 0 0 1.25rem; padding: .75rem 1rem; font-size: .9rem; border: var(--border-hairline); border-left: 2px solid var(--color-accent); border-radius: var(--radius-control-sm); background: var(--color-surface-2); }
 .vk-cli-tip a { color: var(--link); font-weight: 600; }
 .sl-markdown-content a:not([class]) { color: var(--link); }
 .doc-toc { display: none; }
 @media (min-width: 1100px) {
   .doc-cols.has-toc { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 28px; align-items: start; }
   .doc-toc { display: block; }
-  .doc-toc-inner { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; padding-left: 4px; scrollbar-width: none; }
+  .doc-toc-inner { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; padding-left: 4px; scrollbar-width: none; }
 }
 @media (max-width: 900px) {
   .doc-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 24px 56px; }
@@ -81,3 +63,50 @@ mobile-starlight-toc { display: none; }
 
 /* Starlight sets body line-height 1.75 for reading text; the shared chrome keeps the site's own metrics. */
 .lf-banner, .site-header, .hero, .site-footer { line-height: normal; }
+
+
+/* ---- Phase 4: docs surfaces ---- */
+/* Reading: 18px / 1.6 body (brand), prose capped near the svelte reading measure. */
+.sl-markdown-content { font-size: 1.0625rem; line-height: 1.7; color: var(--color-text-2); }
+.sl-markdown-content :is(h2) { margin-top: 2.2em; padding-bottom: .4em; font-size: 1.75rem; border-bottom: var(--border-hairline); color: var(--color-heading); }
+.sl-markdown-content :is(h3) { margin-top: 1.8em; font-size: 1.3rem; color: var(--color-heading); }
+.sl-markdown-content :is(h2, h3, h4) { scroll-margin-top: 100px; }
+.sl-markdown-content > :is(p, ul, ol) { max-width: 76ch; }
+.sl-markdown-content a:not([class]) { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.sl-markdown-content a:not([class]):hover { text-decoration-thickness: 2px; }
+
+/* Inline code: raised surface, hairline, 4px radius. Code never uses ligatures. */
+.sl-markdown-content :not(pre) > code { padding: .1em .35em; font-size: .875em; color: var(--color-text); background: var(--color-surface-3); border: 1px solid var(--color-hairline); border-radius: var(--radius-control-sm); }
+.expressive-code :is(pre, code) { font-variant-ligatures: none; }
+.expressive-code { margin-block: 1.25rem; }
+
+/* Tables (vercel, github, docker): mono uppercase header, 1px row rules, tabular numbers, scroll on narrow screens. */
+.sl-markdown-content table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .9375rem; font-variant-numeric: tabular-nums; border: var(--border-hairline); border-radius: var(--radius-inner); }
+.sl-markdown-content :is(th, td) { padding: 10px 14px; text-align: left; vertical-align: top; border: 0; border-bottom: var(--border-hairline); }
+.sl-markdown-content thead th { font-family: var(--font-code); font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); background: var(--color-surface-2); }
+.sl-markdown-content tbody tr:last-child td { border-bottom: 0; }
+.sl-markdown-content tbody tr:hover td { background: var(--color-surface-2); }
+
+/* Callouts (planetscale): left bar plus a tinted surface, icon and label always shown.
+   note = BlueAura, tip = SummerLavender, caution = PalaceBurgundy/Candy, danger = status red. */
+.starlight-aside { padding: 14px 18px; border: var(--border-hairline); border-inline-start: 3px solid var(--sl-color-asides-border); border-radius: var(--radius-control-sm); background: var(--sl-color-asides-bg); color: var(--color-text-2); }
+.starlight-aside__title { font-family: var(--font-code); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--sl-color-asides-title); }
+.starlight-aside__icon { color: var(--sl-color-asides-title); }
+.starlight-aside--note    { --sl-color-asides-border: var(--valkey-blue-aura);      --sl-color-asides-bg: color-mix(in srgb, var(--valkey-blue-aura) 10%, var(--color-surface-1));      --sl-color-asides-title: var(--color-link); }
+.starlight-aside--tip     { --sl-color-asides-border: var(--valkey-summer-lavender); --sl-color-asides-bg: color-mix(in srgb, var(--valkey-summer-lavender) 10%, var(--color-surface-1)); --sl-color-asides-title: var(--color-accent-ink); }
+.starlight-aside--caution { --sl-color-asides-border: var(--valkey-palace-burgundy); --sl-color-asides-bg: color-mix(in srgb, var(--valkey-candy) 18%, var(--color-surface-1)); --sl-color-asides-title: var(--valkey-palace-burgundy); }
+.starlight-aside--danger  { --sl-color-asides-border: var(--color-bad);             --sl-color-asides-bg: color-mix(in srgb, var(--color-bad) 12%, var(--color-surface-1));             --sl-color-asides-title: var(--color-bad); }
+:root[data-theme='dark'] .starlight-aside--caution { --sl-color-asides-border: var(--valkey-candy);          --sl-color-asides-bg: color-mix(in srgb, var(--valkey-palace-burgundy) 35%, var(--color-surface-1)); --sl-color-asides-title: var(--valkey-candy); }
+
+/* Docs sidebar (vercel, svelte): active row = raised surface, 2px BlueAura left bar, accent-ink text. */
+.doc-index a { border-radius: var(--radius-control-sm); }
+.doc-index a:hover { background: var(--color-surface-2); color: var(--color-text); }
+.doc-index a[aria-current='page'], .doc-index a[aria-current='page']:hover { color: var(--color-accent-ink); background: var(--color-surface-3); box-shadow: inset 2px 0 0 var(--color-accent); font-weight: 600; }
+.doc-index .sl-badge { padding: 0 5px; font-family: var(--font-code); font-size: .7rem; font-weight: 500; color: var(--color-text-muted); background: transparent; border: 1px solid var(--color-hairline); border-radius: var(--radius-control-sm); }
+
+/* "On this page" (raycast, linear.app): mono label, hairline rail, active item marked in BlueAura. */
+.doc-toc h2 { font-family: var(--font-code); font-size: .75rem !important; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); }
+.doc-toc ul ul { border-inline-start: var(--border-hairline); }
+.doc-toc a { color: var(--color-text-muted); }
+.doc-toc a:hover { color: var(--color-text); }
+.doc-toc a[aria-current='true'] { color: var(--color-accent-ink); box-shadow: inset 2px 0 0 var(--color-accent); }

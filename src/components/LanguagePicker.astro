@@ -13,7 +13,8 @@ const current = localeInfo(locale);
 const translated = isTranslated(path);
 ---
 <details class="lang-picker" data-lang-picker>
-  <summary aria-label={t('lang.current', { lang: current.label })}>
+  {/* Accessible name starts with the visible code (WCAG 2.5.3 label in name). */}
+  <summary aria-label={`${current.code === 'en' ? 'EN' : current.code.toUpperCase()}: ${t('lang.current', { lang: current.label })}`}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" /></svg>
     <span class="lang-code">{current.code === 'en' ? 'EN' : current.code.toUpperCase()}</span>
   </summary>

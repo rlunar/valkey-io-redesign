@@ -1,0 +1,129 @@
+/* Stripe-structure design: a gradient band above the page with UI floating over it, tabular numerals,
+   layered soft shadows, pill buttons, light type weights. Brand tokens only. */
+:root[data-design='stripe'] {
+  --stripe-sh-a: color-mix(in srgb, var(--valkey-purple-indigo) 14%, transparent);
+  --stripe-sh-b: color-mix(in srgb, var(--valkey-black-denim) 12%, transparent);
+  --stripe-sh-c: color-mix(in srgb, var(--valkey-black-denim) 6%, transparent);
+  --stripe-float: 0 1px 1px var(--stripe-sh-c), 0 3px 6px var(--stripe-sh-c), 0 14px 28px -8px var(--stripe-sh-b), 0 40px 80px -24px var(--stripe-sh-a);
+  --stripe-lift: 0 1px 1px var(--stripe-sh-c), 0 4px 10px -2px var(--stripe-sh-c), 0 18px 36px -12px var(--stripe-sh-b);
+  --stripe-rest: 0 1px 1px var(--stripe-sh-c), 0 6px 14px -6px var(--stripe-sh-b);
+  --radius-card: 12px;
+  --radius-card-sm: 12px;
+  --radius-inner: 10px;
+  --radius-control: 999px;
+  --radius: 12px;
+  --shadow-card: var(--stripe-rest);
+  --stripe-band: 420px;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-design='stripe'][data-theme='dark'] {
+  --stripe-sh-a: color-mix(in srgb, var(--valkey-blue-aura) 18%, transparent);
+  --stripe-sh-b: color-mix(in srgb, var(--valkey-black-denim) 70%, transparent);
+  --stripe-sh-c: color-mix(in srgb, var(--valkey-black-denim) 55%, transparent);
+  --shadow-card: var(--stripe-rest);
+}
+
+/* Type: light display weights, tight tracking, tabular figures everywhere numbers matter. */
+:root[data-design='stripe'] body { font-variant-numeric: tabular-nums; }
+:root[data-design='stripe'] .hero h1 { font-weight: 300; letter-spacing: -.03em; line-height: 1.04; }
+:root[data-design='stripe'] .hero h1 em { font-weight: 600; }
+:root[data-design='stripe'] .section-head h2,
+:root[data-design='stripe'] .cta-band h2 { font-weight: 300; letter-spacing: -.025em; }
+:root[data-design='stripe'] .card h3 { font-weight: 600; letter-spacing: -.01em; }
+:root[data-design='stripe'] .prose h2,
+:root[data-design='stripe'] .sl-markdown-content h2 { font-weight: 400; letter-spacing: -.02em; }
+:root[data-design='stripe'] .lead { font-weight: 400; }
+:root[data-design='stripe'] :is(table, td, th, .meta-strip li, .since-badge, .release-list, .dd-meta) { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+:root[data-design='stripe'] :is(code, pre, kbd, samp) { font-variant-numeric: normal; font-feature-settings: normal; }
+
+/* Header: sits on the gradient band, floating white bar with soft layered shadow. */
+:root[data-design='stripe'] .site-header { background: transparent; backdrop-filter: none; border-bottom: 0; position: relative; margin-bottom: calc(var(--header-height) * -1); }
+:root[data-design='stripe'] .site-header > .wrap { height: auto; min-height: 64px; margin-top: 12px; padding: 8px 16px 8px 20px; background: color-mix(in srgb, var(--color-surface-1) 96%, transparent); border: var(--border-hairline); border-radius: 16px; box-shadow: var(--stripe-lift); backdrop-filter: blur(12px); }
+:root[data-design='stripe'] .site-nav { gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+:root[data-design='stripe'] .site-nav a { font-weight: 400; }
+:root[data-design='stripe'] .site-nav > a[aria-current='page'],
+:root[data-design='stripe'] .site-nav .nav-parent[data-in-group] { text-decoration: none; font-weight: 600; }
+:root[data-design='stripe'] .nav-submenu { border-radius: 12px; box-shadow: var(--stripe-float); background: var(--color-surface-1); top: calc(100% + 16px); }
+:root[data-design='stripe'] .mobile-menu { margin-top: 8px; border: var(--border-hairline); border-radius: 12px; box-shadow: var(--stripe-float); }
+
+/* Buttons: pills. */
+:root[data-design='stripe'] .btn { border-radius: 999px; font-weight: 600; padding-inline: 20px; }
+:root[data-design='stripe'] .btn-primary,
+:root[data-design='stripe'] .btn-solid { box-shadow: var(--stripe-rest); }
+:root[data-design='stripe'] .btn-primary:hover,
+:root[data-design='stripe'] .btn-solid:hover { box-shadow: var(--stripe-lift); }
+:root[data-design='stripe'] .chip,
+:root[data-design='stripe'] .tabs label { border-radius: 999px; }
+:root[data-design='stripe'] .menu-toggle { border-radius: 999px; }
+
+/* Hero: the gradient band. Content floats over it, the page continues over its lower edge. */
+:root[data-design='stripe'] .hero { background: var(--valkey-dark-midnight-aura); overflow: visible; isolation: isolate; }
+:root[data-design='stripe'] .hero::before { inset: 0; mask-image: linear-gradient(180deg, transparent 0%, var(--valkey-black-denim) 30%, transparent 85%); opacity: .55; }
+:root[data-design='stripe'] .hero .wrap { padding: 150px 0 190px; gap: 56px; }
+:root[data-design='stripe'] .hero.compact .wrap { padding: 130px 0 90px; }
+:root[data-design='stripe'] .hero:not(.compact) { clip-path: none; }
+:root[data-design='stripe'] .hero:not(.compact)::after { content: ''; position: absolute; inset: auto 0 0 0; height: 90px; background: var(--color-canvas); clip-path: polygon(0 100%, 100% 0, 100% 100%); z-index: 0; pointer-events: none; }
+:root[data-design='stripe'] .hero .wrap { z-index: 1; }
+:root[data-design='stripe'] .terminal { border-radius: 12px; box-shadow: var(--stripe-float); transform: translateY(24px); }
+:root[data-design='stripe'] .hero.compact .terminal { transform: none; }
+:root[data-design='stripe'] .hero.compact { padding-bottom: 0; }
+
+/* Stat strip: one floating white card overlapping the band, big tabular numbers. */
+:root[data-design='stripe'] .stat-strip { position: relative; z-index: 3; margin-top: -90px; background: transparent; border-bottom: 0; padding-bottom: 20px; }
+:root[data-design='stripe'] .stat-strip ul { background: var(--color-surface-1); border: var(--border-hairline); border-radius: 16px; box-shadow: var(--stripe-float); overflow: hidden; }
+:root[data-design='stripe'] .stat-strip a { padding: 32px 28px; }
+:root[data-design='stripe'] .stat-strip strong { font-weight: 300; font-size: 2.75rem; letter-spacing: -.03em; font-feature-settings: 'tnum'; }
+:root[data-design='stripe'] .stat-strip span { font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .02em; text-transform: none; color: var(--color-text-muted); }
+
+/* Sections: lighter rhythm, soft tonal bands, no hard hairline dividers. */
+:root[data-design='stripe'] section.block { padding: 88px 0; }
+:root[data-design='stripe'] section.block.alt { background: linear-gradient(180deg, var(--color-band) 0%, color-mix(in srgb, var(--color-band) 55%, var(--color-canvas)) 100%); border-block: 0; }
+:root[data-design='stripe'] .section-head .kicker { font-family: var(--font-body); font-size: .8125rem; letter-spacing: .04em; text-transform: none; font-weight: 700; }
+
+/* Cards: near-white surfaces with layered shadows; hover lifts. */
+:root[data-design='stripe'] .card { border-radius: 12px; border: 1px solid color-mix(in srgb, var(--color-hairline) 70%, transparent); padding: 28px; box-shadow: var(--stripe-rest); transition: box-shadow var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard); }
+:root[data-design='stripe'] a.card:hover { background: var(--color-surface-1); box-shadow: var(--stripe-lift); transform: translateY(-2px); }
+:root[data-design='stripe'] .card .tag,
+:root[data-design='stripe'] .tag { border-radius: 999px; font-family: var(--font-body); letter-spacing: .02em; text-transform: none; font-weight: 600; padding-inline: 10px; }
+:root[data-design='stripe'] .icon { border-radius: 10px; box-shadow: var(--stripe-rest); background: var(--color-surface-1); }
+:root[data-design='stripe'] .searchbox input { border-radius: 10px; box-shadow: var(--stripe-lift); }
+:root[data-design='stripe'] .suggest { border-radius: 12px; box-shadow: var(--stripe-float); }
+:root[data-design='stripe'] .codeblock { border-radius: 12px; box-shadow: var(--stripe-lift); }
+:root[data-design='stripe'] .tabs input:checked + label { box-shadow: var(--stripe-rest); background: var(--color-surface-1); }
+
+/* CTA band: gradient again, with a floating look. */
+:root[data-design='stripe'] .cta-band { background: var(--valkey-dark-midnight-aura); }
+:root[data-design='stripe'] .cta-band h2 { font-weight: 300; }
+
+/* Footer: quiet, light columns. */
+:root[data-design='stripe'] .site-footer { padding-top: 72px; }
+:root[data-design='stripe'] .site-footer h2 { font-family: var(--font-body); font-size: .8125rem; letter-spacing: .02em; text-transform: none; }
+
+/* Docs pages (Starlight frame). */
+:root[data-design='stripe'] .doc-layout { gap: 36px; }
+:root[data-design='stripe'] .doc-index { border-radius: 12px; border-color: transparent; box-shadow: var(--stripe-rest); background: var(--color-surface-1); }
+:root[data-design='stripe'] .doc-layout .doc-article > main { border-color: transparent; border-radius: 12px; box-shadow: var(--stripe-float); padding: 44px; }
+:root[data-design='stripe'] .doc-layout .doc-article > main table { font-variant-numeric: tabular-nums; }
+:root[data-design='stripe'] .syntax { border-radius: 10px; box-shadow: var(--stripe-rest); }
+:root[data-design='stripe'] .meta-strip li { border-radius: 999px; }
+:root[data-design='stripe'] .sl-markdown-content :is(pre, .expressive-code) { border-radius: 10px; }
+:root[data-design='stripe'] .sl-markdown-content table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--color-hairline); border-radius: 10px; overflow: hidden; }
+
+:root[data-design='stripe'][data-theme='dark'] :is(.stat-strip ul, .card, .doc-layout .doc-article > main, .doc-index) { box-shadow: var(--stripe-float), inset 0 1px 0 color-mix(in srgb, var(--valkey-misty-ice) 10%, transparent); }
+@media (max-width: 900px) {
+  :root[data-design='stripe'] .site-header > .wrap { margin-top: 8px; min-height: 56px; border-radius: 14px; padding: 6px 10px 6px 12px; gap: 8px; }
+  :root[data-design='stripe'] .site-tools { gap: 6px; }
+  :root[data-design='stripe'] .hero .wrap { padding: 110px 0 130px; gap: 36px; }
+  :root[data-design='stripe'] .hero.compact .wrap { padding: 100px 0 56px; }
+  :root[data-design='stripe'] .hero:not(.compact)::after { height: 40px; }
+  :root[data-design='stripe'] .terminal { transform: none; }
+  :root[data-design='stripe'] .stat-strip { margin-top: -56px; }
+  :root[data-design='stripe'] .stat-strip strong { font-size: 2rem; }
+  :root[data-design='stripe'] section.block { padding: 64px 0; }
+  :root[data-design='stripe'] .doc-layout .doc-article > main { padding: 24px 18px; }
+}
+/* Pages without a hero start with content; keep it clear of the floating header. */
+:root[data-design='stripe'] .legacy-community { padding-top: calc(var(--header-height) + 8px); }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-design='stripe'] a.card:hover { transform: none; }
+}

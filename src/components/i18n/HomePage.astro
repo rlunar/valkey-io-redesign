@@ -26,6 +26,19 @@ import { websiteLd } from '../../lib/agent-core';
 import HeroTerminal from '../HeroTerminal.astro';
 import Topology from '../Topology.astro';
 import MonitorTerminal from '../MonitorTerminal.astro';
+import BrandIcon from '../BrandIcon.astro';
+import commandData from '../../data/generated/commands.json';
+import topicData from '../../data/generated/topics.json';
+import releaseData from '../../data/generated/releases.json';
+import meetupData from '../../data/generated/meetup-groups.json';
+// Stat strip: counted from the generated data at build time, never typed by hand.
+const stats = [
+  { n: new Set(commandData.commands.map((c) => c.slug)).size, key: 'home.stats.commands', href: '/commands/' },
+  { n: Object.keys(topicData.topics).length, key: 'home.stats.topics', href: '/topics/' },
+  { n: releaseData.releases.length, key: 'home.stats.releases', href: '/download/releases/' },
+  { n: libraries.clients.length, key: 'home.stats.clients', href: '/clients/' },
+  { n: meetupData.totals.groups, key: 'home.stats.meetups', href: '/community/meetup-groups/' },
+] as const;
 const { locale = 'en' } = Astro.props as { locale?: Locale };
 const t = useT(locale);
 const L = (p: string) => localizePath(p, locale);
@@ -39,11 +52,19 @@ const L = (p: string) => localizePath(p, locale);
         <h1>{t('home.h1a')}<br /><em>{t('home.h1b')}</em></h1>
         <p class="lead">{t('home.lead')}</p>
         <div class="actions">
-          <a class="btn btn-primary" href={L('/get-started/')}>{t('home.ctaStart')}</a>
+          <a class="btn btn-solid" href={L('/get-started/')}>{t('home.ctaStart')}</a>
           <a class="btn btn-ghost" href="/topics/">{t('home.ctaDocs')}</a>
         </div>
       </div>
       <HeroTerminal label={t('home.terminalLabel')} comment={t('home.terminalComment')} />
+    </div>
+  </section>
+
+  <section class="stat-strip" aria-label={t('home.stats.label')}>
+    <div class="wrap">
+      <ul>
+        {stats.map((x) => <li><a href={L(x.href)}><strong>{x.n.toLocaleString(locale)}</strong><span>{t(x.key)}</span></a></li>)}
+      </ul>
     </div>
   </section>
 
@@ -113,9 +134,9 @@ src/valkey-server</pre></div>
         <h2>{t('home.why.h2')}</h2>
       </div>
       <div class="grid g3">
-        <div class="card"><div class="icon">⚡</div><h3>{t('home.why.perf.h')}</h3><p>{t('home.why.perf.p')}</p></div>
-        <div class="card"><div class="icon">⇄</div><h3>{t('home.why.compat.h')}</h3><p>{t('home.why.compat.p')}</p></div>
-        <div class="card"><div class="icon">✦</div><h3>{t('home.why.ext.h')}</h3><p>{t('home.why.ext.p')}</p></div>
+        <div class="card"><div class="icon"><BrandIcon name="throughput" style="duotone" size={28} /></div><h3>{t('home.why.perf.h')}</h3><p>{t('home.why.perf.p')}</p></div>
+        <div class="card"><div class="icon"><BrandIcon name="client-library" style="duotone" size={28} /></div><h3>{t('home.why.compat.h')}</h3><p>{t('home.why.compat.p')}</p></div>
+        <div class="card"><div class="icon"><BrandIcon name="json" style="duotone" size={28} /></div><h3>{t('home.why.ext.h')}</h3><p>{t('home.why.ext.p')}</p></div>
       </div>
     </div>
   </section>
@@ -187,7 +208,7 @@ GET /api/index.json
     <div class="wrap">
       <h2>{t('home.cta.h2')}</h2>
       <p>{t('home.cta.p')}</p>
-      <div class="actions"><a class="btn btn-primary" href="/community/">{t('home.cta.button')}</a></div>
+      <div class="actions"><a class="btn btn-solid" href="/community/">{t('home.cta.button')}</a></div>
     </div>
   </section>
 </Page>

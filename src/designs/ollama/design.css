@@ -1,0 +1,142 @@
+/* ollama: README-like, flat, text-first. Structure from the Ollama reference (centered 36px-class heading,
+   install snippet in the hero, pill controls, thin-border cards on one flat canvas, no gradients).
+   Colors, fonts and imagery stay Valkey. */
+:root[data-design='ollama'] {
+  --radius: 12px;
+  --radius-card: 12px;
+  --radius-card-sm: 12px;
+  --radius-inner: 10px;
+  --radius-control: 999px;
+  --radius-control-sm: 8px;
+  --shadow-card: none;
+  --header-height: 64px;
+  --ol-read: 880px;
+  --ol-ink: var(--color-text);
+  --ol-on-ink: var(--color-canvas);
+  --color-band: var(--color-canvas);
+}
+:root[data-design='ollama'][data-theme='dark'] { --color-band: var(--color-canvas); }
+:root[data-design='ollama'] body { font-size: 16px; line-height: 1.6; }
+
+/* ---- header: plain bar, hairline, no blur ---- */
+:root[data-design='ollama'] .site-header { background: var(--color-canvas); backdrop-filter: none; }
+:root[data-design='ollama'] .site-header .wrap { gap: 16px; }
+:root[data-design='ollama'] .site-nav { gap: 22px; }
+:root[data-design='ollama'] .site-nav a { font-weight: 500; color: var(--color-text-muted); }
+:root[data-design='ollama'] .site-nav a:hover { color: var(--color-text); }
+:root[data-design='ollama'] .site-nav > a[aria-current='page'],
+:root[data-design='ollama'] .site-nav .nav-parent[data-in-group] { color: var(--color-text); text-decoration: none; font-weight: 700; }
+:root[data-design='ollama'] .nav-submenu { border-radius: 12px; }
+:root[data-design='ollama'] .site-nav .nav-submenu a { border-radius: 8px; }
+
+/* ---- pill buttons: ink fill, canvas text; secondary is outline ---- */
+:root[data-design='ollama'] .btn { min-height: 38px; padding: 8px 20px; font-size: .9375rem; font-weight: 600; border-radius: 999px; }
+:root[data-design='ollama'] .btn-primary,
+:root[data-design='ollama'] .btn-solid { color: var(--ol-on-ink); background: var(--ol-ink); border-color: var(--ol-ink); }
+:root[data-design='ollama'] .btn-primary:hover,
+:root[data-design='ollama'] .btn-solid:hover { background: color-mix(in srgb, var(--ol-ink) 82%, var(--color-canvas)); }
+:root[data-design='ollama'] .btn-ghost,
+:root[data-design='ollama'] .btn-line { color: var(--color-text); background: var(--color-canvas); border-color: var(--color-hairline-strong); }
+:root[data-design='ollama'] .btn-ghost:hover,
+:root[data-design='ollama'] .btn-line:hover { background: var(--color-surface-2); border-color: var(--color-text-muted); }
+:root[data-design='ollama'] .site-header .github-btn { min-height: 34px; padding: 6px 16px; }
+:root[data-design='ollama'] .menu-toggle { border-radius: 999px; }
+
+/* ---- hero: centered README opening, light canvas, snippet front and centre ---- */
+:root[data-design='ollama'] .hero { color: var(--color-text); background: var(--color-canvas); border-bottom: 0; overflow: visible; }
+:root[data-design='ollama'] .hero::before { content: none; }
+:root[data-design='ollama'] .hero .wrap,
+:root[data-design='ollama'] .hero.compact .wrap { width: min(var(--page), var(--ol-read)); grid-template-columns: 1fr; gap: 36px; padding: 72px 0 56px; text-align: center; justify-items: center; }
+:root[data-design='ollama'] .hero .wrap > div:first-child { display: flex; flex-direction: column; align-items: center; width: 100%; }
+:root[data-design='ollama'] .eyebrow { justify-content: center; margin-bottom: 18px; color: var(--color-text-muted); letter-spacing: .1em; }
+:root[data-design='ollama'] .eyebrow::before { content: none; }
+:root[data-design='ollama'] .hero h1 { font-size: clamp(2.125rem, 5vw, 3.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--color-heading); }
+:root[data-design='ollama'] .hero.compact h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+:root[data-design='ollama'] .hero h1 em { color: var(--color-text-muted); font-weight: 600; }
+:root[data-design='ollama'] .hero .lead { margin-inline: auto; color: var(--color-text-2); max-width: 34rem; }
+:root[data-design='ollama'] .hero .actions { justify-content: center; }
+
+/* terminal: a thin-bordered, left-aligned snippet block with the dots as the only chrome */
+:root[data-design='ollama'] .hero .terminal { width: 100%; text-align: start; box-shadow: none; border: var(--border-strong); border-radius: 12px; }
+:root[data-design='ollama'] .hero .terminal pre { font-size: .9375rem; }
+:root[data-design='ollama'] .terminal { border-radius: 12px; box-shadow: none; }
+:root[data-design='ollama'][data-theme='dark'] .terminal,
+:root[data-design='ollama'][data-theme='dark'] .codeblock { background: var(--color-sunken); border-color: var(--color-hairline-strong); }
+
+/* ---- stat strip: a quiet ruled line of facts ---- */
+:root[data-design='ollama'] .stat-strip { border-block: var(--border-hairline); background: var(--color-canvas); }
+:root[data-design='ollama'] .stat-strip ul { width: min(var(--page), var(--ol-read)); margin-inline: auto; border-inline: 0; }
+:root[data-design='ollama'] .stat-strip a { padding: 20px 12px; align-items: center; text-align: center; }
+:root[data-design='ollama'] .stat-strip strong { font-size: 1.5rem; font-weight: 600; }
+:root[data-design='ollama'] .stat-strip span { font-family: var(--font-body); font-size: .8125rem; letter-spacing: 0; text-transform: none; font-weight: 500; }
+
+/* ---- sections: one reading column, flat, divided by hairlines (no bands) ---- */
+:root[data-design='ollama'] section.block { padding: 64px 0; }
+:root[data-design='ollama'] section.block.alt { background: var(--color-canvas); border-block: 0; }
+:root[data-design='ollama'] section.block + section.block { border-top: var(--border-hairline); }
+:root[data-design='ollama'] section.block > .wrap { width: min(var(--page), 1000px); }
+:root[data-design='ollama'] .section-head { max-width: none; margin-bottom: 28px; text-align: center; }
+:root[data-design='ollama'] .section-head .kicker { font-family: var(--font-body); font-size: .8125rem; letter-spacing: .02em; text-transform: none; font-weight: 600; color: var(--color-text-muted); }
+:root[data-design='ollama'] .section-head h2 { font-size: clamp(1.5rem, 3vw, 1.875rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+:root[data-design='ollama'] .section-head p { margin-inline: auto; max-width: 38rem; font-size: 1rem; }
+:root[data-design='ollama'] .mockflag { display: block; text-align: center; }
+:root[data-design='ollama'] .searchbox { margin-inline: auto; }
+:root[data-design='ollama'] .searchbox input { border-radius: 999px; box-shadow: none; }
+
+/* cards: thin border, flat, 12px */
+:root[data-design='ollama'] .grid { gap: 14px; }
+:root[data-design='ollama'] .card { padding: 20px; background: var(--color-canvas); border: var(--border-hairline); border-radius: 12px; box-shadow: none; }
+:root[data-design='ollama'] a.card:hover { background: var(--color-surface-2); border-color: var(--color-hairline-strong); }
+:root[data-design='ollama'][data-theme='dark'] .card { background: var(--color-surface-1); }
+:root[data-design='ollama'] .card h3 { font-size: 1.0625rem; font-weight: 600; }
+:root[data-design='ollama'] .card p { font-size: .9375rem; }
+:root[data-design='ollama'] .card .tag { border-radius: 999px; padding: 2px 10px; font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-weight: 600; font-size: .75rem; }
+:root[data-design='ollama'] .card .more { font-weight: 600; }
+:root[data-design='ollama'] .icon { width: 40px; height: 40px; margin-bottom: 14px; border-radius: 999px; background: var(--color-surface-2); }
+
+/* tabs: pills */
+:root[data-design='ollama'] .tabs label { border-radius: 999px; padding: 6px 16px; }
+:root[data-design='ollama'] .tabs input:checked + label { color: var(--ol-on-ink); background: var(--ol-ink); border-color: var(--ol-ink); box-shadow: none; }
+:root[data-design='ollama'] .tabs input:checked + label:hover { color: var(--ol-on-ink); }
+:root[data-design='ollama'] .codeblock { border-radius: 12px; }
+:root[data-design='ollama'] .chip { border-radius: 999px; }
+:root[data-design='ollama'] .chip[aria-pressed='true'] { color: var(--ol-on-ink); background: var(--ol-ink); border-color: var(--ol-ink); }
+:root[data-design='ollama'] .chip[aria-pressed='true'] span { color: var(--ol-on-ink); }
+:root[data-design='ollama'] .cmd { border-radius: 10px; }
+:root[data-design='ollama'] .page-table, :root[data-design='ollama'] .prose table { border-radius: 8px; }
+
+/* closing band: flat, no gradient */
+:root[data-design='ollama'] .cta-band { color: var(--color-text); background: var(--color-canvas); border-top: var(--border-hairline); padding: 72px 0; }
+:root[data-design='ollama'] .cta-band p { color: var(--color-text-2); }
+
+/* ---- prose and docs ---- */
+:root[data-design='ollama'] .prose { line-height: 1.7; }
+:root[data-design='ollama'] .prose h2 { padding-bottom: .3em; border-bottom: var(--border-hairline); }
+:root[data-design='ollama'] .doc-layout { gap: 40px; }
+:root[data-design='ollama'] .doc-layout .doc-article > main { padding: 8px 0 0; background: transparent; border: 0; border-radius: 0; }
+:root[data-design='ollama'] .doc-index { background: transparent; border: 0; border-inline-end: var(--border-hairline); border-radius: 0; }
+:root[data-design='ollama'] .doc-index a[aria-current='page'] { font-weight: 700; }
+:root[data-design='ollama'] .doc-hero .wrap { text-align: start; }
+:root[data-design='ollama'] .hero.compact.doc-hero .wrap { justify-items: start; text-align: start; padding: 40px 0 8px; width: min(var(--page), var(--layout-max)); }
+:root[data-design='ollama'] .hero.compact.doc-hero .wrap > div:first-child { align-items: flex-start; }
+:root[data-design='ollama'] .hero.compact.doc-hero .eyebrow { justify-content: flex-start; }
+:root[data-design='ollama'] .hero.compact.doc-hero h1 { font-size: clamp(1.75rem, 3.4vw, 2.25rem); }
+:root[data-design='ollama'] .hero.compact.doc-hero .lead { margin-inline: 0; max-width: 46rem; }
+:root[data-design='ollama'] .hero.compact.doc-hero .wrap { gap: 12px; }
+:root[data-design='ollama'] .syntax { border-radius: 10px; }
+:root[data-design='ollama'] .vk-cli-tip { border-radius: 8px; }
+
+/* ---- footer: light, hairline, quiet ---- */
+:root[data-design='ollama'] .site-footer { color: var(--color-text-muted); background: var(--color-canvas); border-top: var(--border-hairline); padding: 48px 0 32px; }
+:root[data-design='ollama'] .site-footer h2 { font-family: var(--font-body); font-size: .8125rem; letter-spacing: 0; text-transform: none; font-weight: 700; color: var(--color-text); }
+:root[data-design='ollama'] .site-footer a:hover { color: var(--color-text); }
+:root[data-design='ollama'] .site-footer .legal,
+:root[data-design='ollama'] .site-footer .trademark { color: var(--color-text-muted); border-top-color: var(--color-hairline); }
+:root[data-design='ollama'] .site-footer .legal { border-top: var(--border-hairline); }
+
+@media (max-width: 900px) {
+  :root[data-design='ollama'] .site-header .wrap { height: 56px; }
+  :root[data-design='ollama'] .hero .wrap,
+  :root[data-design='ollama'] .hero.compact .wrap { padding: 44px 0 36px; gap: 28px; }
+  :root[data-design='ollama'] section.block { padding: 44px 0; }
+}

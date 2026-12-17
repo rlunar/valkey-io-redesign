@@ -13,6 +13,8 @@ const { kind } = Astro.props as { kind: Kind };
 const clients = data.clients as Entry[];
 const entries = (kind === 'clients' ? clients : data.integrations) as Entry[];
 const langColors = data.langColors as Record<string, { color: string; fg: string; mono: string }>;
+// GitHub language colors vary a lot: text is BlackDenim or white, whichever contrasts more, and the
+// background is nudged until the text reaches 4.5:1 (WCAG 1.4.3). See src/lib/contrast.ts.
 
 // A feature every client supports, or none does, doesn't tell clients apart,
 // so upstream leaves it off the cards and out of the legend.
@@ -28,6 +30,7 @@ const facetValues = kind === 'clients'
 const facetCount = (v: string) => entries.filter((e) => (kind === 'clients' ? e.language === v : tagsOf(e).includes(v))).length;
 const isHttp = (u?: string) => !!u && /^https?:\/\//.test(u);
 const one = kind === 'clients' ? 'client' : 'integration';
+import { badgeColors } from '../lib/contrast';
 ---
 <div class="catalog" data-catalog-root data-page="libraries">
   <script is:inline>document.documentElement.classList.add('js');</script>
@@ -85,7 +88,7 @@ const one = kind === 'clients' ? 'client' : 'integration';
             <h2 class="entry-name">{e.documentation ? <a href={e.documentation}>{e.name}</a> : e.name}</h2>
             <div class="entry-tags">
               {kind === 'clients'
-                ? <span class="lib-chip chip-language">{lc && <span class="lang-badge" aria-hidden="true" style={`background:${lc.color};color:${lc.fg}`}>{lc.mono}</span>}{lang}</span>
+                ? <span class="lib-chip chip-language">{lc && <span class="lang-badge" aria-hidden="true" style={((c) => `background:${c.bg};color:${c.fg}`)(badgeColors(lc.color))}>{lc.mono}</span>}{lang}</span>
                 : tags.map((t) => <span class="lib-chip chip-tag">{t}</span>)}
               {e.firstParty && <span class="lib-chip chip-project"><img class="chip-icon" src="/img/Valkey-logo.svg" alt="" aria-hidden="true" />Valkey</span>}
             </div>

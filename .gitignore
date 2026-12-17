@@ -3,6 +3,13 @@ dist/
 .astro/
 .env
 shots/
+# Redesign screenshots (about 100 MB per set); regenerate with scripts/baseline-shots.mjs
+docs/baseline/
+docs/after/
 
 # Built from video/ by scripts/copy-film.mjs; regenerate with video/make.sh
 public/media/
+
+# Per-design builds (scripts/build-design.mjs)
+dist-designs/
+dist-designs-site/

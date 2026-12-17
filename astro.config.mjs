@@ -5,6 +5,13 @@ import fs from 'node:fs';
 import { satteri } from '@astrojs/markdown-satteri';
 import { satteriGlossary } from './src/lib/rehype-glossary.mjs';
 import { satteriSinceBadges } from './src/lib/since-badges.mjs';
+import { valkeyDark, valkeyLight } from './src/lib/code-themes.mjs';
+import { design } from './src/lib/design.mjs';
+import { fileURLToPath } from 'node:url';
+
+if (!/^[a-z0-9-]+$/.test(design) || !fs.existsSync(new URL(`./src/designs/${design}/design.css`, import.meta.url))) {
+  throw new Error(`Unknown DESIGN "${design}". Expected src/designs/<name>/design.css.`);
+}
 
 // Sidebar built from the imported content (scripts/import-content.mjs).
 const readJson = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), 'utf8'));
@@ -52,6 +59,10 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // scripts/build-design.mjs sets these so several designs can build side by side.
+  outDir: process.env.OUT_DIR || './dist',
+  cacheDir: process.env.CACHE_DIR || './node_modules/.astro',
+  vite: { resolve: { alias: { '@design': fileURLToPath(new URL(`./src/designs/${design}`, import.meta.url)) } } },
   // Aliases and redirects from the Zola site (valkey-io.github.io content front matter).
   redirects: {
     '/slack': 'https://join.slack.com/t/valkey-oss-developer/shared_invite/zt-2nxs51chx-EB9hu9Qdch3GMfRcztTSkQ',
@@ -77,12 +88,34 @@ export default defineConfig({
       // Site-wide search-ahead (src/components/SiteSearch.astro) replaces Pagefind.
       pagefind: false,
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/valkey-io/valkey' }],
-      customCss: ['./src/styles/tokens.css', './src/styles/starlight.css'],
+      customCss: ['./src/styles/tokens.css', './src/styles/starlight.css', `./src/designs/${design}/design.css`],
+      // Same font preloads as src/layouts/Page.astro (docs pages always show code).
+      head: [
+        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/OpenSans-Latin.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+        { tag: 'link', attrs: { rel: 'preload', href: '/brand/fonts/cascadia-code/CascadiaCode-Variable.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+      ],
+      // Every code block uses the Valkey brand code themes (src/lib/code-themes.mjs), light by default.
+      expressiveCode: {
+        themes: [valkeyLight, valkeyDark],
+        useStarlightDarkModeSwitch: true,
+        useStarlightUiThemeColors: true,
+        styleOverrides: {
+          borderRadius: '10px',
+          borderColor: 'var(--color-hairline)',
+          codeFontFamily: 'var(--font-code)',
+          codeFontSize: '0.875rem',
+          codeLineHeight: '1.7',
+          uiFontFamily: 'var(--font-body)',
+          frames: { shadowColor: 'transparent', frameBoxShadowCssValue: 'none' },
+        },
+      },
       // Docs pages share the site chrome (banner, header, hero, footer): see StarPageFrame.astro.
       components: {
         PageFrame: './src/components/StarPageFrame.astro',
         TwoColumnContent: './src/components/StarTwoColumn.astro',
         PageTitle: './src/components/StarPageTitle.astro',
+        ThemeProvider: './src/components/StarThemeProvider.astro',
+        ThemeSelect: './src/components/StarThemeSelect.astro',
       },
       sidebar: [topicSidebar, commandSidebar],
       routeMiddleware: './src/routeData.ts',

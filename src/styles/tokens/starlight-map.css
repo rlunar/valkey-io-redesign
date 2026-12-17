@@ -1,0 +1,44 @@
+/* Starlight's color and font variables mapped onto the Valkey theme tokens, so docs pages
+   (commands, topics) follow the same palette as the custom pages. Light default, dark opt-in. */
+:root {
+  --sl-font: var(--font-body);
+  --sl-font-mono: var(--font-code);
+
+  --sl-color-accent-low: var(--color-tag-bg);
+  --sl-color-accent: var(--valkey-link-blue);
+  --sl-color-accent-high: var(--valkey-purple-indigo);
+
+  --sl-color-white: var(--valkey-black-denim);
+  --sl-color-gray-1: #2A3036;          /* BlackDenim + 8% BestWhite */
+  --sl-color-gray-2: var(--color-text-2);
+  --sl-color-gray-3: var(--color-text-muted);
+  --sl-color-gray-4: #8A939C;          /* BlackDenim + 50% MistyIce */
+  --sl-color-gray-5: var(--valkey-misty-ice);
+  --sl-color-gray-6: var(--color-surface-3);
+  --sl-color-gray-7: var(--valkey-cold-cream-3);
+  --sl-color-black: var(--color-canvas);
+
+  --sl-color-bg-nav: var(--color-surface-1);
+  --sl-color-bg-sidebar: var(--color-canvas);
+}
+:root[data-theme='dark'] {
+  --sl-color-accent-low: var(--color-tag-bg);
+  --sl-color-accent: var(--valkey-blue-aura);
+  --sl-color-accent-high: var(--valkey-summer-lavender);
+
+  --sl-color-white: var(--valkey-cold-cream-3);
+  --sl-color-gray-1: #E6ECF2;          /* ColdCream3 + 50% MistyIce */
+  --sl-color-gray-2: var(--valkey-misty-ice);
+  --sl-color-gray-3: var(--color-text-muted);
+  --sl-color-gray-4: #6B737B;          /* BlackDenim + 45% MistyIce */
+  --sl-color-gray-5: var(--color-surface-4);
+  --sl-color-gray-6: var(--color-surface-1);
+  --sl-color-gray-7: var(--color-sunken);
+  --sl-color-black: var(--color-canvas);
+
+  --sl-color-bg-nav: var(--color-surface-1);
+  --sl-color-bg-sidebar: var(--color-canvas);
+  --sl-color-hairline: var(--color-hairline);
+  --sl-color-hairline-light: var(--color-hairline-subtle);
+  --sl-color-hairline-shade: var(--color-hairline-strong);
+}

@@ -43,11 +43,11 @@ const staticLines = CACHING_COMMANDS.map((args, i) => monitorLine(args, t0 + [0,
 <style is:global>
   .monitor-terminal { display: flex; flex-direction: column; min-width: 0; }
   .monitor-terminal .terminal-bar { align-items: center; }
-  .monitor-title { margin-left: 8px; font: 600 .78rem/1 var(--mono); color: #7d8aa8; }
+  .monitor-title { margin-left: 8px; font: 600 .78rem/1 var(--mono); color: var(--on-dark-muted); }
   /* Newest line at the bottom; older lines scroll off the top, so the box never grows. */
   .monitor-terminal pre { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; max-height: 360px; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; line-height: 1.6; }
   .monitor-head { display: block; }
-  .monitor-line { display: block; color: #d7defc; transition: color .9s; }
-  .monitor-line.is-new { color: #7ee2a8; }
+  .monitor-line { display: block; color: var(--code-dark-text); transition: color .9s; }
+  .monitor-line.is-new { color: var(--code-dark-keyword); }
   @media (prefers-reduced-motion: reduce) { .monitor-line { transition: none; } }
 </style>

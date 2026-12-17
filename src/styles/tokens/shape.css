@@ -1,0 +1,27 @@
+/* Radii, borders, elevation and motion (Brand Guidelines 4.2-4.4).
+   Radii and motion copied from ValkeyDesignSystem/tokens/shape.css. Borders and shadows point at
+   theme tokens (themes.css): on dark, depth comes from the surface ladder, not shadows (linear.app, raycast). */
+:root {
+  --radius-card: 20px;
+  --radius-card-sm: 18px;
+  --radius-inner: 10px;
+  --radius-control: 8px;
+  --radius-control-sm: 4px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  --border-hairline: 1px solid var(--color-hairline);
+  --border-strong: 1px solid var(--color-hairline-strong);
+  --border-accent: 1px solid var(--color-accent);
+
+  --focus-ring: 0 0 0 2px var(--color-focus);
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --transition-control: all var(--duration-base) var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
+}

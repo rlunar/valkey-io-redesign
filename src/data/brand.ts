@@ -110,22 +110,22 @@ export const logoDontExtras = [
 
 export interface FontFamily { name: string; role: string; use: string; files: { label: string; href: string }[]; license: string; css: string }
 export const fonts: FontFamily[] = [
-  { name: 'Play', role: 'Titles and display', use: 'Titles, headings, hero statements, short display copy. Regular (400) and Bold (700). Avoid long paragraphs, dense tables and small labels.',
-    files: [{ label: 'Play-Regular.woff2', href: '/brand/fonts/play/Play-Regular.woff2' }, { label: 'Play-Bold.woff2', href: '/brand/fonts/play/Play-Bold.woff2' }], license: '/brand/fonts/play/OFL.txt', css: '"Play", "Arial Narrow", sans-serif' },
-  { name: 'Open Sans', role: 'Body and interface', use: 'Body copy, navigation, labels, forms, tables, long-form documentation. Regular 400, Semibold 600, Bold 700. Line height 1.5 to 1.7. Never scale it horizontally to fake condensed text.',
+  { name: 'Open Sans', role: 'All website content', use: 'Headings, hero statements, body copy, navigation, labels, forms, tables, long-form documentation. Regular 400, Semibold 600, Bold 700. Line height 1.5 to 1.7. Never scale it horizontally to fake condensed text.',
     files: [{ label: 'OpenSans-Variable.woff2', href: '/brand/fonts/open-sans/OpenSans-Variable.woff2' }], license: '/brand/fonts/open-sans/OFL.txt', css: '"Open Sans", "Segoe UI", sans-serif' },
   { name: 'Cascadia Code', role: 'Code and terminal', use: 'Source code, commands, configuration, terminal output, inline code. Regular 400, Semibold 600 only for deliberate emphasis. Disable ligatures where exact characters matter.',
     files: [{ label: 'CascadiaCode-Variable.woff2', href: '/brand/fonts/cascadia-code/CascadiaCode-Variable.woff2' }], license: '/brand/fonts/cascadia-code/OFL.txt', css: '"Cascadia Code", "SFMono-Regular", Consolas, monospace' },
-  { name: 'Inter', role: 'Logo construction only', use: 'Identifies the family associated with logo work. It is not permission to recreate the wordmark; use the supplied logo artwork.',
+  { name: 'Inter', role: 'Logo and banners', use: 'The logo family, and the face for banners (event and announcement graphics). It is not permission to recreate the wordmark; use the supplied logo artwork.',
     files: [{ label: 'Inter-Variable.woff2', href: '/brand/fonts/inter/Inter-Variable.woff2' }], license: '/brand/fonts/inter/OFL.txt', css: '"Inter", sans-serif' },
+  { name: 'Play', role: 'Demos only', use: 'Allowed in some demos and presentations. Not used on the website. Regular (400) and Bold (700).',
+    files: [{ label: 'Play-Regular.woff2', href: '/brand/fonts/play/Play-Regular.woff2' }, { label: 'Play-Bold.woff2', href: '/brand/fonts/play/Play-Bold.woff2' }], license: '/brand/fonts/play/OFL.txt', css: '"Play", "Arial Narrow", sans-serif' },
 ];
 
 export const typeScale = [
-  { style: 'Hero title', mobile: '40 px', desktop: '70 px', face: 'Play Bold', lh: '1.0–1.1' },
-  { style: 'Section display', mobile: '38 px', desktop: '60 px', face: 'Play Bold', lh: '1.1–1.2' },
-  { style: 'Page title / H1', mobile: '32 px', desktop: '40 px', face: 'Play Bold', lh: '1.1–1.2' },
-  { style: 'H2', mobile: '24 px', desktop: '32 px', face: 'Play Bold', lh: '1.2' },
-  { style: 'H3', mobile: '20 px', desktop: '24 px', face: 'Play Bold or Regular', lh: '1.2–1.3' },
+  { style: 'Hero title', mobile: '40 px', desktop: '70 px', face: 'Open Sans Bold', lh: '1.0–1.1' },
+  { style: 'Section display', mobile: '38 px', desktop: '60 px', face: 'Open Sans Bold', lh: '1.1–1.2' },
+  { style: 'Page title / H1', mobile: '32 px', desktop: '40 px', face: 'Open Sans Bold', lh: '1.1–1.2' },
+  { style: 'H2', mobile: '24 px', desktop: '32 px', face: 'Open Sans Bold', lh: '1.2' },
+  { style: 'H3', mobile: '20 px', desktop: '24 px', face: 'Open Sans Bold or Semibold', lh: '1.2–1.3' },
   { style: 'Body', mobile: '18 px', desktop: '18 px', face: 'Open Sans Regular', lh: '1.5–1.7' },
   { style: 'Navigation / button', mobile: '16 px', desktop: '16 px', face: 'Open Sans Semibold', lh: '1.2–1.4' },
   { style: 'Caption / metadata', mobile: '14 px', desktop: '14–15 px', face: 'Open Sans Regular', lh: '1.4–1.5' },
@@ -133,19 +133,14 @@ export const typeScale = [
 ];
 
 export const fontFaceCss = `@font-face {
-  font-family: "Play";
-  src: url("/brand/fonts/play/Play-Regular.woff2") format("woff2");
-  font-weight: 400; font-display: swap;
-}
-@font-face {
-  font-family: "Play";
-  src: url("/brand/fonts/play/Play-Bold.woff2") format("woff2");
-  font-weight: 700; font-display: swap;
-}
-@font-face {
   font-family: "Open Sans";
   src: url("/brand/fonts/open-sans/OpenSans-Variable.woff2") format("woff2");
   font-weight: 300 800; font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/brand/fonts/inter/Inter-Variable.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap;
 }
 @font-face {
   font-family: "Cascadia Code";
@@ -154,8 +149,8 @@ export const fontFaceCss = `@font-face {
 }
 
 :root {
-  --font-display: "Play", "Arial Narrow", sans-serif;
-  --font-body: "Open Sans", "Segoe UI", sans-serif;
+  --font-body: "Open Sans", "Segoe UI", sans-serif;   /* all content, headings included */
+  --font-banner: "Inter", sans-serif;                 /* logo and banners */
   --font-code: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
 }
 

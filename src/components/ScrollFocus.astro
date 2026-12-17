@@ -1,0 +1,20 @@
+---
+// Makes every horizontally scrollable region keyboard-reachable (WCAG 2.1.1, axe
+// "scrollable-region-focusable"): code blocks, wide tables and chip rows that overflow get
+// tabindex="0" so arrow keys can scroll them. Re-checked on resize, since overflow depends on width.
+---
+<script>
+  const SEL = 'pre, .sl-markdown-content table, .table-wrap, .table-scroll, .cmd-scroll, .community-logo-row';
+  const check = (el: HTMLElement) => {
+    const scrolls = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+    if (scrolls && !el.hasAttribute('tabindex')) { el.tabIndex = 0; el.dataset.scrollFocus = ''; }
+    else if (!scrolls && 'scrollFocus' in el.dataset) { el.removeAttribute('tabindex'); delete el.dataset.scrollFocus; }
+  };
+  // A ResizeObserver also catches regions that start hidden (inactive code tabs, filtered cards)
+  // and only overflow once shown, and any width change.
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => check(e.target as HTMLElement)));
+  for (const el of document.querySelectorAll<HTMLElement>(SEL)) { check(el); ro.observe(el); }
+</script>
+<style is:global>
+  [data-scroll-focus]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+</style>

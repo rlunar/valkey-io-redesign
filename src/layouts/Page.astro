@@ -2,7 +2,10 @@
 import SiteHeader from '../components/SiteHeader.astro';
 import LfBanner from '../components/LfBanner.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import ScrollFocus from '../components/ScrollFocus.astro';
 import '../styles/site.css';
+import '@design/design.css';
+import { design } from '../lib/design.mjs';
 import { alternates, localeInfo, splitPath, useT, type Locale } from '../i18n';
 import { crawlersAllowed, jsonLdScript, NOINDEX } from '../lib/agent-core';
 
@@ -26,20 +29,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image ?? '/img/valkey-logo-og.png', Astro.site);
 ---
 <!doctype html>
-<html lang={localeInfo(locale).htmlLang}>
+<html lang={localeInfo(locale).htmlLang} data-design={design}>
   <head>
     <meta charset="UTF-8" />
     <script is:inline>
-      // Same rule as Starlight: saved choice, else the OS preference.
+      // Same rule as StarThemeProvider.astro: saved choice, else light (the site default).
       (() => {
         const saved = localStorage.getItem('starlight-theme');
-        const theme = saved === 'light' || saved === 'dark' ? saved : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        const theme = saved === 'dark' ? 'dark' : 'light';
         document.documentElement.dataset.theme = theme;
       })();
     </script>
     <meta name="viewport" content="width=device-width" />
+    <link rel="preload" href="/fonts/OpenSans-Latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/brand/fonts/cascadia-code/CascadiaCode-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#30186e" />
+    <meta name="theme-color" content="#FFFDFA" />
     <link rel="canonical" href={canonical} />
     {!allowCrawlers && <meta name="robots" content={NOINDEX} />}
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
@@ -64,5 +69,6 @@ const ogImage = new URL(image ?? '/img/valkey-logo-og.png', Astro.site);
     <SiteHeader current={current} locale={locale} />
     <main id="main"><slot /></main>
     <SiteFooter locale={locale} />
+    <ScrollFocus />
   </body>
 </html>

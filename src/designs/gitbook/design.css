@@ -1,0 +1,208 @@
+/* GitBook: calm paper canvas, warm neutrals, generous vertical air, docs-first reading layout.
+   Structure borrowed from the GitBook reference: floating hairline nav bar, text-first light hero,
+   shadowless hairline cards, section separation by whitespace, quiet closing band, flat docs article.
+   Brand colors, Open Sans, Cascadia Code only. */
+
+/* ---------- tokens: paper + warm neutrals (BestWhite warmed by a trace of Candy) ---------- */
+:root[data-design='gitbook'] {
+  --gb-warm: color-mix(in srgb, var(--valkey-best-white) 95%, var(--valkey-candy));
+  --gb-warm-2: color-mix(in srgb, var(--valkey-best-white) 90%, var(--valkey-candy));
+  --color-canvas: var(--valkey-best-white);
+  --color-surface-1: var(--valkey-best-white);
+  --color-surface-2: var(--gb-warm);
+  --color-surface-3: var(--gb-warm-2);
+  --color-surface-4: color-mix(in srgb, var(--valkey-best-white) 85%, var(--valkey-candy));
+  --color-band: var(--gb-warm);
+  --color-sunken: var(--gb-warm-2);
+  --color-hairline: color-mix(in srgb, var(--valkey-black-denim) 10%, var(--valkey-best-white));
+  --color-hairline-subtle: color-mix(in srgb, var(--valkey-black-denim) 6%, var(--valkey-best-white));
+  --color-hairline-strong: color-mix(in srgb, var(--valkey-black-denim) 24%, var(--valkey-best-white));
+  --color-heading: var(--valkey-black-denim);
+  --radius-card: 16px;
+  --radius-card-sm: 16px;
+  --radius-inner: 12px;
+  --shadow-card: none;
+  --page: min(1160px, calc(100vw - 80px));
+  --header-height: 56px;
+  --sl-content-width: 100%;
+}
+:root[data-design='gitbook'][data-theme='dark'] {
+  --color-surface-1: color-mix(in srgb, var(--valkey-black-denim) 94%, var(--valkey-best-white));
+  --color-surface-2: color-mix(in srgb, var(--valkey-black-denim) 90%, var(--valkey-best-white));
+  --color-surface-3: color-mix(in srgb, var(--valkey-black-denim) 85%, var(--valkey-best-white));
+  --color-surface-4: color-mix(in srgb, var(--valkey-black-denim) 80%, var(--valkey-best-white));
+  --color-band: color-mix(in srgb, var(--valkey-black-denim) 95%, var(--valkey-best-white));
+  --color-sunken: color-mix(in srgb, var(--valkey-black-denim) 80%, black);
+  --color-hairline: rgb(255 253 250 / 0.1);
+  --color-hairline-subtle: rgb(255 253 250 / 0.06);
+  --color-hairline-strong: rgb(255 253 250 / 0.2);
+  --color-heading: var(--valkey-best-white);
+}
+@media (max-width: 900px) { :root[data-design='gitbook'] { --page: calc(100vw - 32px); --header-height: 52px; } }
+
+:root[data-design='gitbook'] body { line-height: 1.6; }
+:root[data-design='gitbook'] :is(h1, h2, h3, h4) { font-weight: 600; }
+
+/* ---------- floating nav bar ---------- */
+:root[data-design='gitbook'] .site-header { top: 12px; background: transparent; border-bottom: 0; backdrop-filter: none; padding-inline: 16px; pointer-events: none; }
+:root[data-design='gitbook'] .site-header > * { pointer-events: auto; }
+:root[data-design='gitbook'] .site-header .wrap { width: min(1176px, 100%); height: var(--header-height); padding: 0 12px 0 16px; background: color-mix(in srgb, var(--color-canvas) 92%, transparent); border: var(--border-hairline); border-radius: var(--radius-control); backdrop-filter: saturate(140%) blur(12px); gap: 16px; }
+:root[data-design='gitbook'] .site-nav { gap: 4px; }
+:root[data-design='gitbook'] .site-nav a { padding: 4px 10px; font-size: .875rem; font-weight: 600; border-radius: var(--radius-control-sm); white-space: nowrap; }
+:root[data-design='gitbook'] .site-nav > a:hover, :root[data-design='gitbook'] .nav-parent:hover { background: var(--color-surface-2); }
+:root[data-design='gitbook'] .site-nav > a[aria-current='page'], :root[data-design='gitbook'] .site-nav .nav-parent[data-in-group] { text-decoration: none; background: var(--color-surface-3); }
+:root[data-design='gitbook'] .nav-submenu { top: calc(100% + 16px); border-radius: var(--radius-inner); }
+:root[data-design='gitbook'] .mobile-menu { width: min(1176px, 100%); margin: 8px auto 0; border: var(--border-hairline); border-radius: var(--radius-inner); background: var(--color-canvas); }
+:root[data-design='gitbook'] .menu-toggle { border-radius: var(--radius-control-sm); }
+
+/* ---------- buttons: warm near-black primary, quiet outline secondary ---------- */
+:root[data-design='gitbook'] .btn { min-height: 40px; padding: 8px 16px; font-weight: 600; font-size: .9375rem; border-radius: var(--radius-control); letter-spacing: -.005em; }
+:root[data-design='gitbook'] .site-header .btn { min-height: 34px; padding: 4px 14px; font-size: .875rem; }
+:root[data-design='gitbook'] :is(.btn-primary, .btn-solid) { color: var(--valkey-best-white); background: var(--valkey-black-denim); border-color: var(--valkey-black-denim); }
+:root[data-design='gitbook'] :is(.btn-primary, .btn-solid):hover { background: color-mix(in srgb, var(--valkey-black-denim) 82%, var(--valkey-best-white)); }
+:root[data-design='gitbook'][data-theme='dark'] :is(.btn-primary, .btn-solid) { color: var(--valkey-black-denim); background: var(--valkey-best-white); border-color: var(--valkey-best-white); }
+:root[data-design='gitbook'][data-theme='dark'] :is(.btn-primary, .btn-solid):hover { background: color-mix(in srgb, var(--valkey-best-white) 82%, var(--valkey-black-denim)); }
+:root[data-design='gitbook'] :is(.btn-ghost, .btn-line) { color: var(--color-text); background: transparent; border-color: var(--color-hairline-strong); }
+:root[data-design='gitbook'] :is(.btn-ghost, .btn-line):hover { color: var(--color-text); background: var(--color-surface-2); border-color: var(--color-text-muted); }
+
+/* ---------- hero: paper, text-first, generous air ---------- */
+:root[data-design='gitbook'] :is(.hero, .cta-band, .post-hero) {
+  --on-dark-text: var(--color-text);
+  --on-dark-text-2: var(--color-text-2);
+  --on-dark-muted: var(--color-text-muted);
+  --on-dark-hairline: var(--color-hairline);
+}
+:root[data-design='gitbook'] .hero { color: var(--color-text); background: var(--color-canvas); }
+:root[data-design='gitbook'] .hero::before { background-image: radial-gradient(color-mix(in srgb, var(--color-text) 16%, transparent) 1px, transparent 1.5px); background-size: 28px 28px; mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 75%); }
+:root[data-design='gitbook'] .hero .wrap { padding: 140px 0 120px; grid-template-columns: minmax(0, 1fr); gap: 72px; justify-items: start; }
+:root[data-design='gitbook'] .hero.compact .wrap { padding: 96px 0 80px; }
+:root[data-design='gitbook'] .hero .wrap > :first-child { max-width: 46rem; }
+:root[data-design='gitbook'] .hero h1 { font-size: clamp(2.5rem, 5.4vw, 4rem); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; color: var(--color-heading); text-wrap: balance; }
+:root[data-design='gitbook'] .hero.compact h1 { font-size: clamp(2.25rem, 4.4vw, 3.25rem); }
+:root[data-design='gitbook'] .hero h1 em { color: var(--color-accent-ink); }
+:root[data-design='gitbook'] .lead { max-width: 38rem; margin-top: 28px; font-size: 1.1875rem; line-height: 1.65; color: var(--color-text-2); }
+:root[data-design='gitbook'] .actions { margin-top: 40px; gap: 12px; }
+:root[data-design='gitbook'] .eyebrow { margin-bottom: 28px; font-size: .75rem; letter-spacing: .1em; color: var(--color-accent-ink); }
+:root[data-design='gitbook'] .eyebrow::before { width: 16px; height: 1px; background: currentColor; }
+:root[data-design='gitbook'] .hero .terminal { width: 100%; max-width: 960px; }
+
+/* framed product window: hairline, soft shadow, stays dark inside */
+:root[data-design='gitbook'] :is(.terminal, .mock-screen) { border-radius: 16px; border: var(--border-hairline); box-shadow: 0 4px 12px rgb(26 32 38 / 0.14); }
+:root[data-design='gitbook'] .terminal pre { padding: 24px 26px 28px; }
+
+/* ---------- stat strip ---------- */
+:root[data-design='gitbook'] .stat-strip { background: var(--color-canvas); border-block: var(--border-hairline); }
+:root[data-design='gitbook'] .stat-strip ul { width: var(--page); margin-inline: auto; border-inline: 0; }
+:root[data-design='gitbook'] .stat-strip a { padding: 44px 24px; }
+:root[data-design='gitbook'] .stat-strip li:first-child a { padding-left: 0; }
+:root[data-design='gitbook'] .stat-strip strong { font-size: 2.25rem; font-weight: 600; letter-spacing: -.03em; }
+:root[data-design='gitbook'] .stat-strip a:hover { background: transparent; }
+
+/* ---------- sections: whitespace, not bands ---------- */
+:root[data-design='gitbook'] section.block { padding: 120px 0; }
+:root[data-design='gitbook'] section.block.alt { background: var(--color-band); border-block: 0; }
+:root[data-design='gitbook'] .section-head { max-width: 40rem; margin-bottom: 56px; }
+:root[data-design='gitbook'] .section-head h2 { font-size: clamp(1.875rem, 3.2vw, 2.5rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.15; }
+:root[data-design='gitbook'] .section-head p { margin-top: 20px; font-size: 1.125rem; line-height: 1.65; }
+:root[data-design='gitbook'] .section-head .kicker { margin-bottom: 16px; font-size: .75rem; letter-spacing: .1em; }
+:root[data-design='gitbook'] .grid { gap: 24px; }
+
+/* ---------- cards: hairline, shadowless ---------- */
+:root[data-design='gitbook'] .card { padding: 28px; background: var(--color-surface-1); border-radius: var(--radius-card); box-shadow: none; }
+:root[data-design='gitbook'] section.block.alt .card { background: var(--color-canvas); }
+:root[data-design='gitbook'] a.card:hover { background: var(--color-surface-2); border-color: var(--color-hairline-strong); }
+:root[data-design='gitbook'] .card h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.015em; }
+:root[data-design='gitbook'] .card p { font-size: 1rem; line-height: 1.65; }
+:root[data-design='gitbook'] .card .tag, :root[data-design='gitbook'] .post-card .tag { color: var(--color-text-2); background: var(--color-surface-3); border-radius: var(--radius-control-sm); letter-spacing: .06em; }
+:root[data-design='gitbook'] .icon { width: 44px; height: 44px; color: var(--color-text); background: var(--color-surface-2); border-radius: var(--radius-control); }
+:root[data-design='gitbook'] .stats { border-radius: var(--radius-card); }
+:root[data-design='gitbook'] .rows { border-radius: var(--radius-card); }
+:root[data-design='gitbook'] .rows li { padding: 22px 26px; }
+:root[data-design='gitbook'] .post-card { border-radius: var(--radius-card); }
+:root[data-design='gitbook'] .post-card:hover { border-color: var(--color-hairline-strong); box-shadow: none; }
+:root[data-design='gitbook'] .post-card-body { padding: 24px 26px 26px; }
+:root[data-design='gitbook'] .post-card h3 a:hover, :root[data-design='gitbook'] .post-aside a:hover, :root[data-design='gitbook'] .page-table a:hover { color: var(--color-accent-ink); }
+:root[data-design='gitbook'] .post-pager a { border-radius: var(--radius-card); }
+:root[data-design='gitbook'] .post-pager a:hover { border-color: var(--color-hairline-strong); }
+:root[data-design='gitbook'] .cmd { border-radius: var(--radius-inner); }
+:root[data-design='gitbook'] :is(.chip, .tabs label) { border-radius: var(--radius-control); }
+:root[data-design='gitbook'] :is(.chip[aria-pressed='true'], .chip[aria-current='page']) { color: var(--color-canvas); background: var(--color-text); border-color: var(--color-text); }
+:root[data-design='gitbook'] :is(.chip[aria-pressed='true'], .chip[aria-current='page']) span { color: var(--color-canvas); }
+:root[data-design='gitbook'] .searchbox input, :root[data-design='gitbook'] .suggest { border-radius: var(--radius-inner); box-shadow: none; }
+:root[data-design='gitbook'] .codeblock { border-radius: var(--radius-inner); }
+
+/* post hero on paper */
+:root[data-design='gitbook'] .post-hero { color: var(--color-text); background: var(--color-canvas); border-bottom: var(--border-hairline); }
+:root[data-design='gitbook'] .post-hero h1 { font-weight: 600; letter-spacing: -.03em; color: var(--color-heading); }
+:root[data-design='gitbook'] .post-hero .wrap { padding: 80px 0 72px; }
+:root[data-design='gitbook'] .crumbs { color: var(--color-accent-ink); }
+:root[data-design='gitbook'] .crumbs a { color: var(--color-text); }
+:root[data-design='gitbook'] .avatars-inline img, :root[data-design='gitbook'] .avatar.sm { border-color: var(--color-canvas); }
+:root[data-design='gitbook'] .proj-badges span { color: var(--color-text-2); background: var(--color-surface-2); border-color: var(--color-hairline-strong); }
+:root[data-design='gitbook'] .proj-domain, :root[data-design='gitbook'] .proj-domain code { color: var(--color-text-2); }
+:root[data-design='gitbook'] .post-layout { padding: 72px 0 112px; gap: 72px; }
+
+/* ---------- closing band: quiet second surface ---------- */
+:root[data-design='gitbook'] .cta-band { padding: 160px 0; color: var(--color-text); background: var(--color-band); border-top: var(--border-hairline); }
+:root[data-design='gitbook'] .cta-band h2 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: var(--color-heading); }
+:root[data-design='gitbook'] .cta-band p { margin-top: 20px; font-size: 1.125rem; color: var(--color-text-2); }
+:root[data-design='gitbook'] .cta-band .actions { margin-top: 36px; }
+
+/* ---------- footer: paper-soft, hairline columns ---------- */
+:root[data-design='gitbook'] .site-footer {
+  --on-dark-text: var(--color-text);
+  --on-dark-text-2: var(--color-text-2);
+  --on-dark-muted: var(--color-text-muted);
+  --on-dark-hairline: var(--color-hairline);
+  padding: 80px 0 40px; color: var(--color-text-2); background: var(--color-canvas); border-top: var(--border-hairline);
+}
+:root[data-design='gitbook'] .site-footer .cols { width: var(--page); margin-inline: auto; gap: 40px; }
+:root[data-design='gitbook'] .site-footer h2 { color: var(--color-text-muted); letter-spacing: .1em; }
+:root[data-design='gitbook'] .site-footer a:hover { color: var(--color-text); }
+:root[data-design='gitbook'] .site-footer .legal { margin-top: 56px; }
+
+/* ---------- docs: flat reading column on paper ---------- */
+:root[data-design='gitbook'] .doc-hero { border-bottom: var(--border-hairline); }
+:root[data-design='gitbook'] .doc-layout { grid-template-columns: 248px minmax(0, 1fr); gap: 56px; padding-block: 56px 120px; }
+:root[data-design='gitbook'] .doc-index { top: 88px; max-height: calc(100vh - 104px); padding: 0 12px 0 0; background: transparent; border: 0; border-radius: 0; border-inline-end: var(--border-hairline); font-size: .9375rem; }
+:root[data-design='gitbook'] .doc-index a { border-radius: var(--radius-control-sm); }
+:root[data-design='gitbook'] .doc-index a[aria-current='page'], :root[data-design='gitbook'] .doc-index a[aria-current='page']:hover { color: var(--color-text); background: var(--color-surface-3); box-shadow: none; font-weight: 600; }
+:root[data-design='gitbook'] .doc-layout .doc-article > main { padding: 0; background: transparent; border: 0; border-radius: 0; }
+:root[data-design='gitbook'] .doc-cols.has-toc { gap: 56px; }
+:root[data-design='gitbook'] .sl-markdown-content { font-size: 1.0625rem; line-height: 1.75; }
+:root[data-design='gitbook'] .sl-markdown-content > :is(p, ul, ol) { max-width: 68ch; }
+:root[data-design='gitbook'] .sl-markdown-content :is(h1, h2, h3, h4) { font-weight: 600; letter-spacing: -.02em; color: var(--color-heading); }
+:root[data-design='gitbook'] .sl-markdown-content h2 { margin-top: 2.8em; padding-bottom: 0; font-size: 1.75rem; border-bottom: 0; }
+:root[data-design='gitbook'] .sl-markdown-content h3 { margin-top: 2.2em; font-size: 1.3rem; }
+:root[data-design='gitbook'] .sl-markdown-content a:not([class]), :root[data-design='gitbook'] .prose a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+:root[data-design='gitbook'] .sl-markdown-content a:not([class]):hover, :root[data-design='gitbook'] .prose a:hover { text-decoration-thickness: 2px; }
+:root[data-design='gitbook'] .sl-markdown-content :not(pre) > code { background: var(--color-surface-3); border-color: transparent; border-radius: var(--radius-control-sm); }
+:root[data-design='gitbook'] .sl-markdown-content table { border-radius: var(--radius-inner); }
+:root[data-design='gitbook'] .sl-markdown-content thead th { background: var(--color-surface-2); }
+:root[data-design='gitbook'] .starlight-aside { border-radius: var(--radius-inner); padding: 18px 22px; }
+:root[data-design='gitbook'] .syntax { border-radius: var(--radius-inner); }
+:root[data-design='gitbook'] .vk-cli-tip { border-radius: var(--radius-inner); }
+:root[data-design='gitbook'] .doc-toc a[aria-current='true'] { color: var(--color-text); box-shadow: inset 2px 0 0 var(--color-text); }
+:root[data-design='gitbook'] .doc-toc ul ul { border-inline-start-color: var(--color-hairline); }
+:root[data-design='gitbook'] .prose { font-size: 1.0625rem; line-height: 1.8; }
+:root[data-design='gitbook'] .prose h2 { margin-top: 2.8em; letter-spacing: -.02em; }
+:root[data-design='gitbook'] .prose blockquote { border-left-color: var(--color-hairline-strong); }
+
+@media (max-width: 900px) {
+  :root[data-design='gitbook'] .site-header { top: 8px; padding-inline: 8px; }
+  :root[data-design='gitbook'] .site-header .wrap { padding: 0 8px 0 12px; }
+  :root[data-design='gitbook'] .hero .wrap { padding: 88px 0 72px; gap: 48px; }
+  :root[data-design='gitbook'] .hero.compact .wrap { padding: 64px 0 56px; }
+  :root[data-design='gitbook'] section.block { padding: 80px 0; }
+  :root[data-design='gitbook'] .section-head { margin-bottom: 36px; }
+  :root[data-design='gitbook'] .cta-band { padding: 96px 0; }
+  :root[data-design='gitbook'] .site-footer { padding: 56px 0 32px; }
+  :root[data-design='gitbook'] .doc-index { border-inline-end: 0; padding: 0; border: var(--border-hairline); border-radius: var(--radius-inner); }
+  :root[data-design='gitbook'] .doc-layout { padding-block: 32px 72px; }
+  :root[data-design='gitbook'] .doc-layout .doc-article > main { padding: 0; }
+  :root[data-design='gitbook'] .post-layout { padding: 40px 0 72px; }
+  :root[data-design='gitbook'] .stat-strip a { padding: 24px 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-design='gitbook'] .card, :root[data-design='gitbook'] .post-card { transition: border-color var(--duration-base) var(--ease-standard), background-color var(--duration-base) var(--ease-standard); }
+}

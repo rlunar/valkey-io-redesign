@@ -1,0 +1,128 @@
+---
+// /designs/: the design of this mockup in one place: themes, brand tokens, type roles and the
+// reference designs whose structure was borrowed. Values are brand tokens (src/styles/tokens/),
+// so the swatches below cannot drift from the CSS. Source notes: docs/design-references.md.
+import Page from '../layouts/Page.astro';
+import SimpleHero from '../components/site/SimpleHero.astro';
+
+const swatches = [
+  { name: 'ValkeyBlueAura', token: '--valkey-blue-aura', hex: '6983FF', use: 'Accent, controls, focus ring, primary buttons' },
+  { name: 'ValkeyBlackDenim', token: '--valkey-black-denim', hex: '1A2026', use: 'Dark canvas, text on light, terminal' },
+  { name: 'ValkeyPurpleIndigo', token: '--valkey-purple-indigo', hex: '30176E', use: 'Headings on light, hero gradient' },
+  { name: 'ValkeyBestWhite', token: '--valkey-best-white', hex: 'FFFDFA', use: 'Light canvas' },
+  { name: 'ColdCream3', token: '--valkey-cold-cream-3', hex: 'F7FBFE', use: 'Light surfaces, text on dark' },
+  { name: 'MistyIce', token: '--valkey-misty-ice', hex: 'D3DDE7', use: 'Hairlines and borders' },
+  { name: 'SummerLavender', token: '--valkey-summer-lavender', hex: 'BCB5E7', use: 'Accent text on dark' },
+  { name: 'Candy', token: '--valkey-candy', hex: 'E0A2AF', use: 'Highlights on dark, used sparingly' },
+] as const;
+
+const type = [
+  { face: 'Open Sans', role: 'All content: headings, body, navigation, labels, tables', weights: '400, 600, 700' },
+  { face: 'Inter', role: 'Logo and banners only', weights: 'Logo artwork, banner text' },
+  { face: 'Cascadia Code', role: 'Code, commands and terminal output', weights: '400, 600' },
+] as const;
+
+const refs = [
+  { site: 'github', idea: 'Hairline grid and section-closing rules', where: 'Docs and blog framing' },
+  { site: 'mixpanel', idea: 'Page as a ruled grid of cells', where: 'The stat strip on the home page' },
+  { site: 'planetscale', idea: 'Manual-page feel, monospace captions', where: 'Command reference and CLI pages' },
+  { site: 'gitbook', idea: 'Calm paper canvas, generous air', where: 'Docs and topics pages' },
+  { site: 'docker', idea: 'Terminal as print, alternating bands', where: 'Home and get-started rhythm' },
+  { site: 'vercel', idea: 'Tight sentence-case headlines, mono captions', where: 'Headings and captions' },
+  { site: 'linear.app', idea: 'Surface ladder with hairline borders', where: 'Dark theme' },
+  { site: 'stripe', idea: 'Gradient band with UI floating over it', where: 'Home hero with the terminal' },
+  { site: 'raycast', idea: 'Command palette as chrome', where: 'Site search (Ctrl K)' },
+  { site: 'ollama', idea: 'Install snippet in the hero', where: 'Download and first run' },
+] as const;
+
+// One build of the whole site per design, hosted at /d/<name>/ (scripts/package-designs.mjs).
+const variants = [
+  { name: 'github', label: 'GitHub', note: 'Ruled grid, section rules, fixed columns' },
+  { name: 'tailwindcss', label: 'Tailwind CSS', note: 'Faint baseline hairlines, flat cards' },
+  { name: 'mixpanel', label: 'Mixpanel', note: 'Page as a grid of cells, spec-sheet tables' },
+  { name: 'planetscale', label: 'PlanetScale', note: 'Manual-page feel, monospace labels' },
+  { name: 'gitbook', label: 'GitBook', note: 'Calm paper canvas, generous air' },
+  { name: 'docker', label: 'Docker', note: 'Terminal as print, alternating bands' },
+  { name: 'vercel', label: 'Vercel', note: 'Tight headlines, mono captions, soft shadows' },
+  { name: 'linear-app', label: 'Linear', note: 'Surface ladder, dense and quiet' },
+  { name: 'stripe', label: 'Stripe', note: 'Gradient band with UI floating over it' },
+  { name: 'raycast', label: 'Raycast', note: 'Command palette as chrome, keycaps' },
+  { name: 'svelte', label: 'Svelte', note: 'Technical-book reading measure' },
+  { name: 'ollama', label: 'Ollama', note: 'README-like, install snippet up front' },
+] as const;
+---
+<Page title="Designs | Valkey mockup" current="" description="The design of the valkey.io mockup: light and dark themes, brand colors, type roles and the reference designs it borrows structure from.">
+  <SimpleHero eyebrow="Behind the mockup" title="Designs" lead="A text-first design on the Valkey brand: light by default, dark on request, no photography." />
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Themes</p><h2>Light by default, dark on request</h2><p>Both themes use only brand colors and tints of them. The choice is saved in your browser. Use the sun and moon button in the header to switch.</p></div>
+      <div class="grid g2">
+        <div class="card static-card"><h3>Light (default)</h3><p>BestWhite canvas, BlackDenim text, PurpleIndigo headings. Code blocks use the Valkey light code theme.</p></div>
+        <div class="card static-card"><h3>Dark</h3><p>BlackDenim canvas with lifted surface steps, ColdCream3 text, BlueAura accents. Code blocks use the Valkey dark code theme.</p></div>
+      </div>
+      <p class="mockflag">The home hero keeps its dark Midnight Aura gradient in both themes.</p>
+    </div>
+  </section>
+
+  <section class="block" id="variants">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Try the designs</p><h2>Twelve takes on the same site</h2><p>Each one is the whole site in a different design, built from the same content with the same brand colors and fonts. Pick one to browse it. Only a sample of the pages is included in each copy (home, docs, topics, a few commands and blog posts). Links to pages outside the sample open the main site.</p></div>
+      <ul class="designs-variants">
+        {variants.map((v) => (
+          <li><a href={`/d/${v.name}/`}><strong>{v.label}</strong><span>{v.note}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt" id="colors">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Color</p><h2>Brand palette</h2><p>Swatches read the live CSS tokens. Full rules, gradients and contrast pairings are on the <a href="/brand/">brand page</a>.</p></div>
+      <ul class="designs-swatches">
+        {swatches.map((s) => (
+          <li>
+            <span class="chip-swatch" style={`background: var(${s.token})`} aria-hidden="true"></span>
+            <strong>{s.name}</strong> <code>{'#' + s.hex}</code>
+            <small>{s.use}</small>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="type">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Type</p><h2>Three typefaces, one job each</h2></div>
+      <div class="table-wrap">
+        <table class="page-table">
+          <thead><tr><th scope="col">Typeface</th><th scope="col">Used for</th><th scope="col">Weights</th></tr></thead>
+          <tbody>{type.map((t) => <tr><td><strong>{t.face}</strong></td><td>{t.role}</td><td>{t.weights}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="references">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">References</p><h2>Structure borrowed, brand kept</h2><p>Ideas come from the <a href="https://github.com/VoltAgent/awesome-design-md">awesome-design-md</a> collection. Only layout and behavior were borrowed. Colors, fonts and logos always come from the Valkey brand. Photo-led designs were left out because valkey.io is mostly text.</p></div>
+      <div class="table-wrap">
+        <table class="page-table">
+          <thead><tr><th scope="col">Design</th><th scope="col">Idea borrowed</th><th scope="col">Used for</th></tr></thead>
+          <tbody>{refs.map((r) => <tr><td><code>{r.site}</code></td><td>{r.idea}</td><td>{r.where}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .designs-swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .designs-swatches li { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    .designs-variants { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .designs-variants a { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); text-decoration: none; }
+    .designs-variants a:hover { border-color: var(--purple); }
+    .designs-variants span { color: var(--muted); font-size: .9rem; }
+    .designs-swatches small { color: var(--muted); }
+    .chip-swatch { display: block; height: 44px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; }
+  </style>
+</Page>

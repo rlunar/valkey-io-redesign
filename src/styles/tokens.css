@@ -1,46 +1,40 @@
-/* Design tokens shared by marketing pages and Starlight. Derived from valkey.tv.
-   Theme comes from <html data-theme>, set from localStorage "starlight-theme"
-   (shared with Starlight) or the OS preference. */
+/* Site variables shared by marketing pages and Starlight, now aliased to the Valkey brand tokens
+   (src/styles/tokens/). Light is the default; dark comes from <html data-theme="dark">, set from
+   localStorage "starlight-theme" (shared with Starlight). Pages keep using these short names;
+   new code should use the --color-* / --space-* / --radius-* tokens directly. */
+@import './tokens/index.css';
+
 :root {
-  --purple: #6983ff;
-  --purple-deep: #30186e;
-  --navy: #002a3a;
-  --footer: #1a2026;
-  --radius: 14px;
-  --page: min(1180px, calc(100vw - 48px));
-  --font: 'Open Sans', Helvetica, Arial, sans-serif;
-  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --purple: var(--color-accent);
+  --purple-deep: var(--valkey-purple-indigo);
+  --navy: var(--valkey-black-denim);
+  --footer: var(--valkey-black-denim);
+  --radius: var(--radius-card-sm);
+  --page: min(var(--layout-max), calc(100vw - 48px)); /* brand max width 1400px */
+  /* Brand body stack plus the metric-matched fallback (tokens/fonts.css) to avoid layout shift. */
+  --font-body: "Open Sans", "Open Sans Fallback", "Segoe UI", Tahoma, sans-serif;
+  --font: var(--font-body);
+  --font-banner: var(--font-logo);  /* Inter: logo and banners only; content is Open Sans, headings included */
+  --mono: var(--font-code);
 
-  --ink: #10131b;
-  --ink-2: #2d3748;
-  --muted: #647782;
-  --paper: #f7f8fb;
-  --paper-2: #edf2ff;
-  --card: #ffffff;
-  --line: #dfe3eb;
-  --tag-bg: #e9edff;
-  --accent-ink: #30186e;
-  --code-bg: #eef0f7;
-  --hover-bg: #f1f3ff;
-  --link: #4258c7;
-  --shadow: rgba(48, 24, 110, 0.08);
-  color-scheme: light;
+  --ink: var(--color-text);
+  --ink-2: var(--color-text-2);
+  --muted: var(--color-text-muted);
+  --paper: var(--color-canvas);
+  --paper-2: var(--color-band);
+  --card: var(--color-surface-1);
+  --line: var(--color-hairline);
+  --tag-bg: var(--color-tag-bg);
+  --accent-ink: var(--color-accent-ink);
+  --code-bg: var(--color-surface-3);
+  --hover-bg: var(--color-surface-2);
+  --link: var(--color-link);
+  --shadow: rgb(48 23 110 / 0.08);
 }
+/* Phones and tablets: 16px gutters. Kept here, next to --page, so pages that load tokens.css
+   again after site.css (Starlight customCss) cannot undo it. */
+@media (max-width: 900px) { :root { --page: calc(100vw - 32px); } }
 :root[data-theme='dark'] {
-  --ink: #e7eaf3;
-  --ink-2: #c9cfdc;
-  --muted: #9aa6b8;
-  --paper: #0e1117;
-  --paper-2: #121726;
-  --card: #161b24;
-  --line: #273041;
-  --tag-bg: #252052;
-  --accent-ink: #c9d2ff;
-  --code-bg: #1f2532;
-  --hover-bg: #1d2340;
-  --link: #9fb0ff;
-  --shadow: rgba(0, 0, 0, 0.35);
-  color-scheme: dark;
+  --code-bg: var(--color-surface-2);
+  --shadow: rgb(0 0 0 / 0.35);
 }
-
-/* Logo wordmark on dark backgrounds (marketing and docs pages). */

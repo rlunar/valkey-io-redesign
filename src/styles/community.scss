@@ -14,7 +14,7 @@
 .legacy-community {
 // Community Page Styles
 .community-hero {
-  background: linear-gradient(90deg, #4e3bbd 0%, #6983ff 100%);
+  background: linear-gradient(90deg, var(--valkey-purple-indigo) 0%, var(--valkey-blue-aura) 100%);
   padding: 1.875rem 0 1.25rem 0;
   text-align: center;
 }
@@ -22,24 +22,24 @@
 .community-header, .leadership-header {
   h1 {
     text-align: center;
-    background-image: linear-gradient(#382270, #4e51bf);
+    background-image: linear-gradient(var(--valkey-purple-indigo), var(--valkey-blue-aura));
     padding: 80px;
     margin: 0 0 3.125rem;
     font-size: 2.5rem;
     font-weight: 700;
     line-height: 1;
-    color: #fff;
+    color: var(--valkey-pure-white);
   }
 
   h2 {
-    color: #30176e;
+    color: var(--valkey-purple-indigo);
     font-size: 2.0312rem;
     font-weight: 700;
     margin-bottom: 0;
   }
 
   p {
-    color: #30176e;
+    color: var(--valkey-purple-indigo);
     margin: 0 0 0;
 
   }
@@ -51,7 +51,7 @@
 }
 
 .community-title {
-  color: #fff;
+  color: var(--valkey-pure-white);
   font-size: 2rem;
   font-weight: 700;
   margin: 0;
@@ -59,7 +59,7 @@
 }
 
 .community-section, .leadership-section {
-  background: #e9eef7;
+  background: var(--valkey-cold-cream-3);
   text-align: center;
   padding-bottom: 3.75rem;
 }
@@ -87,7 +87,7 @@
 }
 
 .community-card, .leadership-card {
-  background: #fff;
+  background: var(--valkey-pure-white);
   border-radius: 18px;
   box-shadow: 0 4px 24px 0 rgba(105, 131, 255, 0.10);
   padding: 1.875rem;
@@ -115,7 +115,7 @@
 .community-card h3, .leadership-card h3 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #2d2471;
+  color: var(--valkey-purple-indigo);
   margin: 0 0 0.4375rem 0;
   text-align: center;
   & + h4 {
@@ -124,7 +124,7 @@
 }
 
 .community-card p, .leadership-card p {
-  color: #3a3a4d;
+  color: var(--color-text-2);
   font-size: 1.0938rem;
   margin: 0 0 0.9375rem 0;
   text-align: left;
@@ -141,7 +141,7 @@
 
 .community-card .btn, .leadership-card .btn {
   background: none;
-  color: #072150;
+  color: var(--valkey-black-denim);
   display: flex;
   align-items: center;
   gap: 0.3125rem;
@@ -157,7 +157,7 @@
   height: 1.5em;
   vertical-align: -0.125em;
   path {
-    fill: #d1d9ff;
+    fill: var(--valkey-summer-lavender);
   }
 }
 
@@ -165,7 +165,7 @@
 .community-card .btn {
   text-decoration: none;
   font-weight: 600;
-  border: 1px solid #072150;
+  border: 1px solid var(--valkey-black-denim);
   border-radius: 24px;
   padding: 0.4688rem 0.9375rem;
   transition: background 0.15s, color 0.15s, border 0.15s;
@@ -176,13 +176,13 @@
 
 .leadership-card .btn:hover {
   .icon path {
-    fill: #2d2471
+    fill: var(--valkey-purple-indigo)
   }  
 }
 .community-card .btn:hover {
-  background: #072150;
-  color: #fff;
-  border: 1px solid #072150;
+  background: var(--valkey-black-denim);
+  color: var(--valkey-pure-white);
+  border: 1px solid var(--valkey-black-denim);
 }
 
 // Community landing page (templates/community-home.html)
@@ -190,17 +190,17 @@
 // from _valkey.scss. Everything here is specific to the landing page:
 // participant logo strip, photo hero, connect bar, and photo carousel.
 
-$community-purple-900: #2d2471;
-$community-purple-800: #35247e;
-$community-blue-500: #5b6fff;
-$community-ink: #072150;
+$community-purple-900: var(--valkey-purple-indigo);
+$community-purple-800: var(--valkey-purple-indigo);
+$community-blue-500: var(--color-accent-ink);
+$community-ink: var(--valkey-black-denim);
 
 // Shared pieces --------------------------------------------------------------
 
 .community-home-kicker {
   display: inline-block;
   margin: 0;
-  color: $community-blue-500;
+  color: var(--accent-ink);
   font-size: 0.6875rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -219,7 +219,7 @@ $community-ink: #072150;
   padding: 0.5rem 0.8125rem;
   border: 1px solid $community-ink;
   border-radius: 24px;
-  background: #fff;
+  background: var(--valkey-pure-white);
   color: $community-ink;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -230,17 +230,17 @@ $community-ink: #072150;
 
   &:hover {
     background: $community-ink;
-    color: #fff;
+    color: var(--valkey-pure-white);
   }
 
   &-light {
-    border-color: #fff;
-    background: #fff;
+    border-color: var(--valkey-pure-white);
+    background: var(--valkey-pure-white);
     color: $community-purple-900;
 
     &:hover {
       background: transparent;
-      color: #fff;
+      color: var(--valkey-pure-white);
     }
   }
 }
@@ -249,8 +249,8 @@ $community-ink: #072150;
 
 .community-logo-band {
   padding: 1.0625rem 1.25rem 1rem;
-  background: #fff;
-  border-bottom: 1px solid #e9ebf4;
+  background: var(--valkey-pure-white);
+  border-bottom: 1px solid var(--valkey-misty-ice);
 }
 
 .community-logo-band-inner {
@@ -271,10 +271,11 @@ $community-ink: #072150;
 .community-logo-pause {
   flex: 0 0 auto;
   padding: 0.25rem 0.6875rem;
-  border: 1px solid #bfc6dd;
+  border: 1px solid var(--valkey-misty-ice);
   border-radius: 20px;
-  background: #fff;
-  color: #47506b;
+  background: var(--valkey-pure-white);
+  // The logo strip stays light in both themes, so this label uses fixed light-surface ink.
+  color: var(--valkey-black-denim);
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -290,8 +291,8 @@ $community-ink: #072150;
   position: relative;
   overflow: hidden;
   white-space: nowrap;
-  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
 }
 
 .community-logo-track {
@@ -369,10 +370,10 @@ $community-ink: #072150;
   min-height: 320px;
   padding: 3.75rem 1.25rem;
   overflow: hidden;
-  background-color: #30186e;
+  background-color: var(--valkey-purple-indigo);
   background-position: center;
   background-size: cover;
-  color: #fff;
+  color: var(--valkey-pure-white);
   text-align: center;
 
   @include respond-min(768px) {
@@ -387,7 +388,7 @@ $community-ink: #072150;
 
   h1 {
     margin: 0 0 1.25rem;
-    color: #fff;
+    color: var(--valkey-pure-white);
     font-size: 2.25rem;
     font-weight: 700;
     line-height: 1.05;
@@ -424,7 +425,7 @@ $community-ink: #072150;
   // gutter is the single, page-wide rule so everything lines up with the
   // header/footer content column (--max-width).
   padding: 0.1px 1.25rem;
-  background: #f8faff;
+  background: var(--valkey-cold-cream-3);
 }
 
 // Connect with us -----------------------------------------------------------
@@ -436,7 +437,7 @@ $community-ink: #072150;
   max-width: var(--max-width);
   margin: 2.125rem auto;
   padding: 1.6875rem 2.125rem;
-  background: #fff;
+  background: var(--valkey-pure-white);
   border-radius: 18px;
   box-shadow: 0 10px 28px rgba(60, 60, 130, 0.08);
 
@@ -455,7 +456,7 @@ $community-ink: #072150;
 
   p {
     margin: 0;
-    color: #47506b;
+    color: var(--color-text-2);
     font-size: 1rem;
   }
 }
@@ -491,9 +492,9 @@ $community-ink: #072150;
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 1px solid #bfc6dd;
+  border: 1px solid var(--valkey-misty-ice);
   border-radius: 50%;
-  background: #fff;
+  background: var(--valkey-pure-white);
   color: $community-purple-800;
   font-size: 1.1875rem;
   line-height: 1;
@@ -511,7 +512,7 @@ $community-ink: #072150;
 
 .community-home-carousel-status {
   min-width: 34px;
-  color: #606985;
+  color: var(--color-text-muted);
   font-size: 0.6875rem;
   font-weight: 700;
   text-align: center;
@@ -565,7 +566,7 @@ $community-ink: #072150;
 // Section band colour and heading rhythm match the mockup; the shared
 // .community-section used by event subpages keeps its own colour.
 .community-section-home {
-  background: #edf2ff;
+  background: var(--valkey-cold-cream-3);
   padding-bottom: 3.75rem; // band continues below the last row of tiles, as in the mockup
 
   .community-header {
@@ -580,7 +581,7 @@ $community-ink: #072150;
     }
 
     p {
-      color: #576077;
+      color: var(--color-text-muted);
       font-size: 1rem;
     }
   }
@@ -614,7 +615,7 @@ $community-ink: #072150;
     }
 
     p {
-      color: #53586b;
+      color: var(--color-text-muted);
       font-size: 0.9375rem;
       line-height: 1.48;
       text-align: center;

@@ -75,7 +75,7 @@ figcaption p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.
 .stack-parts { display: inline-flex; align-items: center; gap: 10px; flex-direction: row-reverse; }
 .tight-box { display: inline-block; padding: 0; border: 2px solid #1a2026; border-radius: 6px; line-height: 0; }
 .dont-contrast { background: #8ea2ff !important; }
-.inside { position: relative; display: inline-block; line-height: 0; } .inside b { position: absolute; inset: 0; display: grid; place-items: center; font: 800 1.3rem 'VK Play', sans-serif; color: #fff; }
+.inside { position: relative; display: inline-block; line-height: 0; } .inside b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 1.3rem 'VK Open Sans', sans-serif; color: #fff; }
 .ghosted { position: relative; display: inline-block; width: 90px; height: 70px; }
 .ghosted img { position: absolute; top: 0; left: 0; } .ghosted img:nth-child(2) { left: 14px; opacity: .5; transform: rotate(8deg); } .ghosted img:nth-child(3) { left: 28px; opacity: .25; transform: rotate(16deg); }
 .pattern { display: grid; grid-template-columns: repeat(6, 26px); gap: 8px; opacity: .85; }
@@ -97,13 +97,13 @@ figcaption p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.
 .gradients { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .gradient { display: flex; flex-direction: column; gap: 3px; } .gradient strong { color: var(--ink); } .gradient small { color: var(--muted); line-height: 1.45; } .gradient code { font-size: .74rem; color: var(--ink-2); word-break: break-all; }
 .gradient-sample { height: 96px; border-radius: 14px; display: flex; align-items: flex-end; padding: 10px 14px; border: 1px solid rgba(0,0,0,.1); margin-bottom: 6px; }
-.gradient-sample span { font: 700 1.4rem 'VK Play', sans-serif; }
+.gradient-sample span { font: 700 1.4rem 'VK Inter', sans-serif; } /* gradient cards read as banners: Inter */
 .gradient-sample.light span { color: #1a2026; } .gradient-sample.dark span { color: #fffdfa; }
 
 /* typography */
 .font-card .specimen { margin: 10px 0 4px; font-size: 2.4rem; line-height: 1.1; color: var(--ink); }
 .font-card .alphabet { margin: 0 0 14px; font-size: .9rem; color: var(--muted); word-break: break-word; }
-.sp-play { font-family: 'VK Play', 'Arial Narrow', sans-serif; font-weight: 700; }
+.sp-play { font-family: 'VK Play', 'Arial Narrow', sans-serif; font-weight: 700; } /* specimen of the demo-only face; not used elsewhere on the site */
 .sp-open-sans { font-family: 'VK Open Sans', 'Segoe UI', sans-serif; }
 .sp-cascadia-code { font-family: 'VK Cascadia', monospace; font-variant-ligatures: none; }
 .sp-inter { font-family: 'VK Inter', sans-serif; font-weight: 700; }

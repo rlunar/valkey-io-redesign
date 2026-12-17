@@ -81,7 +81,7 @@ const events = (await getCollection('events')).map((e) => ({
     ...events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date)),
   ];
   for (const e of ordered) {
-    const card = el('article', { class: `event-card${e.date < today ? ' past' : ''}`, 'data-month': e.date.slice(0, 7) });
+    const card = el('article', { class: `event-card ${e.type}${e.date < today ? ' past' : ''}`, 'data-month': e.date.slice(0, 7) });
     card.append(el('span', { class: `event-badge ${e.type}` }, LABEL[e.type] ?? 'Third party'));
     const h = el('h3'); h.append(el('a', { href: safeUrl(e.url) }, e.title)); card.append(h);
     const d = new Date(`${e.date}T00:00:00`);

@@ -1,0 +1,145 @@
+/* Docker-structured design: a paper canvas, ink-on-paper hero, terminal-as-print (dark window with a hard offset
+   shadow), and bands that alternate paper / oat / dark with rounded tops that overlap the band above.
+   Structure only from design-md/docker; colors, fonts and imagery are Valkey brand. */
+
+:root[data-design='docker'] {
+  --color-band: color-mix(in srgb, var(--valkey-cold-cream-3) 55%, var(--valkey-misty-ice));   /* oat */
+  --color-surface-1: var(--valkey-pure-white);
+  --radius-card: 12px;
+  --radius-card-sm: 12px;
+  --radius-inner: 10px;
+  --radius-control: 999px;
+  --radius-control-sm: 6px;
+  --shadow-card: none;
+  --band-radius: 44px;
+  --print-shadow: 8px 8px 0 var(--color-hairline-strong);
+  --ink-edge: var(--color-text);
+}
+:root[data-design='docker'][data-theme='dark'] {
+  --color-band: var(--color-surface-1);
+  --ink-edge: var(--color-hairline-strong);
+  --print-shadow: 8px 8px 0 color-mix(in srgb, var(--valkey-blue-aura) 30%, var(--valkey-black-denim));
+}
+
+/* ---- header: paper, hard hairline, pill actions ---- */
+:root[data-design='docker'] .site-header { background: var(--color-canvas); backdrop-filter: none; border-bottom: 1px solid var(--ink-edge); }
+:root[data-design='docker'] .site-nav { gap: 22px; }
+:root[data-design='docker'] .site-nav a, :root[data-design='docker'] .mobile-menu a { font-weight: 600; }
+:root[data-design='docker'] .site-nav > a[aria-current='page'], :root[data-design='docker'] .site-nav .nav-parent[data-in-group] { text-decoration: none; box-shadow: inset 0 -2px 0 var(--color-accent); padding-block: 6px; }
+:root[data-design='docker'] .nav-submenu { border-radius: 16px; border-color: var(--ink-edge); }
+:root[data-design='docker'] .menu-toggle { border-radius: 999px; }
+
+/* ---- buttons: pills; primary stays BlueAura with BlackDenim text ---- */
+:root[data-design='docker'] .btn { border-radius: 999px; padding: 10px 24px; min-height: 44px; font-weight: 700; }
+:root[data-design='docker'] .btn-line, :root[data-design='docker'] .btn-ghost { color: var(--color-text); border: 1.5px solid var(--ink-edge); background: transparent; }
+:root[data-design='docker'] .btn-line:hover, :root[data-design='docker'] .btn-ghost:hover { color: var(--color-text); background: var(--color-surface-3); border-color: var(--ink-edge); }
+:root[data-design='docker'] .cta-band .btn-ghost, :root[data-design='docker'] .cta-band .btn-line { color: var(--on-dark-text); border-color: var(--on-dark-text); }
+
+/* ---- hero: ink on paper, left aligned, terminal printed beside it ---- */
+:root[data-design='docker'] .hero { color: var(--color-text); background: var(--color-canvas); overflow: visible; }
+:root[data-design='docker'] .hero::before { display: none; }
+:root[data-design='docker'] .hero .wrap { padding: 80px 0 96px; grid-template-columns: 1.1fr .9fr; gap: 72px; }
+:root[data-design='docker'] .hero.compact .wrap { padding: 48px 0 56px; }
+:root[data-design='docker'] .hero.compact { border-bottom: 1.5px solid var(--ink-edge); }
+:root[data-design='docker'] .eyebrow { color: var(--color-accent-ink); letter-spacing: .14em; }
+:root[data-design='docker'] .hero h1 { font-size: clamp(2.75rem, 6.2vw, 5.25rem); font-weight: 600; line-height: 1.02; letter-spacing: -.045em; color: var(--color-heading); }
+:root[data-design='docker'] .hero.compact h1 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); }
+:root[data-design='docker'] .hero h1 em { color: var(--color-text); font-weight: 300; font-style: normal; text-decoration: underline 4px var(--color-accent); text-underline-offset: .1em; }
+:root[data-design='docker'] .lead { color: var(--color-text-2); font-size: 1.25rem; max-width: 34rem; }
+:root[data-design='docker'] .terminal, :root[data-design='docker'] .mock-screen { border: 1.5px solid var(--ink-edge); border-radius: 12px; box-shadow: var(--print-shadow); }
+:root[data-design='docker'] .codeblock { border: 1.5px solid var(--ink-edge); border-radius: 12px; box-shadow: 6px 6px 0 var(--color-hairline-strong); }
+:root[data-design='docker'] .terminal-bar, :root[data-design='docker'] .mock-screen .bar { padding: 10px 14px; }
+
+/* ---- stat strip: big light numerals between ink rules ---- */
+:root[data-design='docker'] .stat-strip { background: var(--color-canvas); border-bottom: 0; position: relative; z-index: 1; }
+:root[data-design='docker'] .stat-strip ul { border-inline: 0; border-block: 1.5px solid var(--ink-edge); }
+:root[data-design='docker'] .stat-strip strong { font-size: clamp(2.25rem, 4vw, 3.5rem); font-weight: 400; letter-spacing: -.04em; }
+:root[data-design='docker'] .stat-strip a:hover { background: var(--color-band); }
+
+/* ---- bands: paper / oat / dark, each with a rounded top overlapping the one above ---- */
+:root[data-design='docker'] section.block { position: relative; padding: 120px 0 112px; margin-top: calc(var(--band-radius) * -1); background: var(--color-canvas); border-radius: var(--band-radius) var(--band-radius) 0 0; border: 0; border-top: 1.5px solid var(--ink-edge); }
+:root[data-design='docker'] .stat-strip + section.block { margin-top: 0; border-radius: 0; border-top: 0; }
+:root[data-design='docker'] section.block.alt { background: var(--color-band); border-block: 0; border-top: 1.5px solid var(--ink-edge); }
+:root[data-design='docker'] .stat-strip + section.block.alt { border-radius: 0; }
+:root[data-design='docker'] .hero + section.block { margin-top: calc(var(--band-radius) * -1); }
+:root[data-design='docker'] .cta-band { position: relative; margin-top: calc(var(--band-radius) * -1); padding: 140px 0 120px; border-radius: var(--band-radius) var(--band-radius) 0 0; }
+:root[data-design='docker'] .cta-band h2 { font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.05; }
+
+/* the dark band: use cases (light theme re-maps the semantic tokens locally; dark theme steps down to sunken) */
+:root[data-design='docker'] section#use-cases {
+  --color-canvas: var(--valkey-black-denim);
+  --color-text: var(--valkey-cold-cream-3);
+  --color-text-2: var(--valkey-misty-ice);
+  --color-text-muted: color-mix(in srgb, var(--valkey-black-denim) 30%, var(--valkey-misty-ice));
+  --color-heading: var(--valkey-cold-cream-3);
+  --color-accent-ink: var(--valkey-summer-lavender);
+  --color-link: color-mix(in srgb, var(--valkey-blue-aura) 65%, var(--valkey-cold-cream-3));
+  --color-surface-1: color-mix(in srgb, var(--valkey-black-denim) 94%, var(--valkey-misty-ice));
+  --color-surface-2: color-mix(in srgb, var(--valkey-black-denim) 90%, var(--valkey-misty-ice));
+  --color-hairline: color-mix(in srgb, var(--valkey-black-denim) 85%, var(--valkey-misty-ice));
+  --color-hairline-strong: color-mix(in srgb, var(--valkey-black-denim) 75%, var(--valkey-misty-ice));
+  --color-tag-bg: color-mix(in srgb, var(--valkey-black-denim) 40%, var(--valkey-purple-indigo));
+  --ink: var(--color-text); --ink-2: var(--color-text-2); --muted: var(--color-text-muted); --paper: var(--color-canvas);
+  --card: var(--color-surface-1); --line: var(--color-hairline); --tag-bg: var(--color-tag-bg);
+  --accent-ink: var(--color-accent-ink); --link: var(--color-link); --hover-bg: var(--color-surface-2);
+  --ink-edge: var(--color-hairline-strong);
+  color: var(--color-text);
+  background: var(--valkey-black-denim);
+}
+:root[data-design='docker'][data-theme='dark'] section#use-cases { background: var(--color-sunken); --color-canvas: var(--color-sunken); }
+
+/* ---- section heads: big, tight, mono kicker with a rule ---- */
+:root[data-design='docker'] .section-head { max-width: 52rem; margin-bottom: 56px; }
+:root[data-design='docker'] .section-head h2 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.04; }
+:root[data-design='docker'] .section-head .kicker { display: flex; align-items: center; gap: 10px; letter-spacing: .14em; }
+:root[data-design='docker'] .section-head .kicker::before { content: ''; width: 24px; height: 2px; background: var(--color-accent); }
+:root[data-design='docker'] .section-head p { font-size: 1.1875rem; }
+
+/* ---- cards: flat paper tiles with an ink edge on hover ---- */
+:root[data-design='docker'] .card, :root[data-design='docker'] .post-card, :root[data-design='docker'] .cmd { border-radius: 12px; box-shadow: none; background: var(--card); }
+:root[data-design='docker'] .card { padding: 28px; }
+:root[data-design='docker'] a.card:hover, :root[data-design='docker'] .post-card:hover, :root[data-design='docker'] .cmd:hover { border-color: var(--ink-edge); background: var(--card); box-shadow: 4px 4px 0 var(--color-hairline-strong); transform: translate(-2px, -2px); }
+:root[data-design='docker'] .card, :root[data-design='docker'] .post-card, :root[data-design='docker'] .cmd { transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard); }
+:root[data-design='docker'] .card h3 { font-size: 1.375rem; font-weight: 600; letter-spacing: -.02em; }
+:root[data-design='docker'] .card .tag, :root[data-design='docker'] .post-card .tag { border-radius: 999px; padding: 2px 10px; }
+:root[data-design='docker'] .icon { border-radius: 12px; background: transparent; border: 1.5px solid var(--ink-edge); }
+:root[data-design='docker'] .stats, :root[data-design='docker'] .rows { border-radius: 12px; }
+
+/* ---- tabs: pill segmented switcher in mono ---- */
+:root[data-design='docker'] .tabs label { border-radius: 999px; font-family: var(--mono); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 6px 16px; }
+:root[data-design='docker'] .tabs input:checked + label { background: var(--color-text); color: var(--color-canvas); border-color: var(--color-text); box-shadow: none; }
+:root[data-design='docker'] .chip { border-radius: 999px; }
+
+/* ---- footer: dark band, rounded top, five columns ---- */
+:root[data-design='docker'] .site-footer { position: relative; margin-top: calc(var(--band-radius) * -1); padding: 96px 0 40px; border-radius: var(--band-radius) var(--band-radius) 0 0; border-top: 0; }
+:root[data-design='docker'] .site-footer h2 { letter-spacing: .14em; }
+
+/* ---- docs and listing pages ---- */
+:root[data-design='docker'] .doc-layout { gap: 48px; padding-block: 56px 96px; }
+:root[data-design='docker'] .doc-index { background: transparent; border: 0; border-right: 1.5px solid var(--ink-edge); border-radius: 0; padding-right: 16px; }
+:root[data-design='docker'] .doc-layout .doc-article > main { background: transparent; border: 0; padding: 0 0 0 8px; border-radius: 0; }
+:root[data-design='docker'] .doc-layout .doc-article > main .content-panel { background: transparent; }
+:root[data-design='docker'] .sl-markdown-content :is(h2) { font-weight: 600; letter-spacing: -.03em; border-bottom: 1.5px solid var(--ink-edge); }
+:root[data-design='docker'] .sl-markdown-content :is(h3) { font-weight: 600; letter-spacing: -.02em; }
+:root[data-design='docker'] .sl-markdown-content table { border: 1.5px solid var(--ink-edge); border-radius: 12px; }
+:root[data-design='docker'] .sl-markdown-content thead th { background: var(--color-band); }
+:root[data-design='docker'] .expressive-code .frame, :root[data-design='docker'] .syntax { border-radius: 12px; }
+:root[data-design='docker'] .starlight-aside { border-radius: 12px; }
+:root[data-design='docker'] .doc-index a[aria-current='page'] { background: var(--color-band); box-shadow: inset 3px 0 0 var(--color-accent); }
+
+@media (max-width: 900px) {
+  :root[data-design='docker'] { --band-radius: 28px; }
+  :root[data-design='docker'] .hero .wrap { grid-template-columns: minmax(0, 1fr); padding: 48px 0 80px; gap: 40px; }
+  :root[data-design='docker'] .hero .terminal { margin-right: 5px; }
+  :root[data-design='docker'] .hero.compact .wrap { padding: 36px 0 64px; }
+  :root[data-design='docker'] section.block { padding: 72px 0 64px; }
+  :root[data-design='docker'] .cta-band { padding: 88px 0 72px; }
+  :root[data-design='docker'] .site-footer { padding: 64px 0 32px; }
+  :root[data-design='docker'] .site-header { background: var(--color-canvas); }
+  :root[data-design='docker'] .doc-index { border-right: 0; border-bottom: 1.5px solid var(--ink-edge); padding-right: 8px; }
+  :root[data-design='docker'] .doc-layout .doc-article > main { padding: 0; }
+  :root[data-design='docker'] .terminal, :root[data-design='docker'] .codeblock, :root[data-design='docker'] .mock-screen { box-shadow: 5px 5px 0 var(--color-hairline-strong); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-design='docker'] a.card:hover, :root[data-design='docker'] .post-card:hover, :root[data-design='docker'] .cmd:hover { transform: none; }
+}

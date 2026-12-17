@@ -120,7 +120,7 @@ class: dark-slide
 
 <div class="grid2">
 <Clip src="/clips/home-caching.mp4" caption="Home: caching diagram with a live MONITOR window" />
-<img src="/shots/home.jpg" class="shot" />
+<Shot src="/shots/home.jpg" class="shot" />
 </div>
 
 - Six top-level items with dropdowns, hero terminal replayed against a real Valkey in CI
@@ -175,8 +175,8 @@ class: dark-slide
 # New look for the blog
 
 <div class="grid2">
-<img src="/shots/blog-post.jpg" class="shot" />
-<img src="/shots/blog-index.jpg" class="shot" />
+<Shot src="/shots/blog-post.jpg" class="shot" />
+<Shot src="/shots/blog-index.jpg" class="shot" />
 </div>
 
 - Featured image, author, date and reading time in the post header
@@ -189,7 +189,7 @@ class: dark-slide
 
 <div class="grid2">
 <Clip src="/clips/meetup-map.mp4" caption="One dot per group; select a dot to jump to its card" />
-<img src="/shots/meetup-map.jpg" class="shot" />
+<Shot src="/shots/meetup-map.jpg" class="shot" />
 </div>
 
 - Drawn at build time with d3-geo and Natural Earth land, no map service
@@ -201,8 +201,8 @@ class: dark-slide
 
 <div class="grid3">
 <Clip src="/clips/commands.mp4" caption="All 498 commands, filter by name or summary" />
-<img src="/shots/command-set.jpg" class="shot" />
-<img src="/shots/topics.jpg" class="shot" />
+<Shot src="/shots/command-set.jpg" class="shot" />
+<Shot src="/shots/topics.jpg" class="shot" />
 </div>
 
 - Syntax, since-version, complexity and ACL categories on every command page
@@ -215,7 +215,7 @@ class: dark-slide
 <div class="grid3">
 <Clip src="/clips/topics.mp4" caption="Topics: task shortcuts, Available since badges, hover definitions" />
 <Clip src="/clips/cli.mp4" caption="valkey-cli quick reference by task" />
-<img src="/shots/glossary.jpg" class="shot" />
+<Shot src="/shots/glossary.jpg" class="shot" />
 </div>
 
 - **Available since** badges on topic sections, taken from the text of valkey-doc
@@ -228,7 +228,7 @@ class: dark-slide
 
 <div class="grid2">
 <Clip src="/clips/releases.mp4" caption="Download, then release support status" />
-<img src="/shots/support.jpg" class="shot" />
+<Shot src="/shots/support.jpg" class="shot" />
 </div>
 
 - Supported, ending soon or end of life, computed from the published support policy and the build date
@@ -262,7 +262,7 @@ class: dark-slide
 
 <div class="grid2">
 <Clip src="/clips/clients.mp4" caption="Client catalog: filter by language, or show only project-maintained" />
-<img src="/shots/clients.jpg" class="shot" />
+<Shot src="/shots/clients.jpg" class="shot" />
 </div>
 
 - 17 clients and 24 integrations, imported from valkey-io.github.io
@@ -274,10 +274,10 @@ class: dark-slide
 <div class="grid2">
 <Clip src="/clips/projects.mp4" caption="Projects hub: GLIDE, Admin, Spring, Planet" />
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<img src="/shots/glide.jpg" class="shot" />
-<img src="/shots/admin.jpg" class="shot" />
-<img src="/shots/spring.jpg" class="shot" />
-<img src="/shots/planet.jpg" class="shot" />
+<Shot src="/shots/glide.jpg" class="shot" />
+<Shot src="/shots/admin.jpg" class="shot" />
+<Shot src="/shots/spring.jpg" class="shot" />
+<Shot src="/shots/planet.jpg" class="shot" />
 </div>
 </div>
 
@@ -288,10 +288,10 @@ class: dark-slide
 # Try it and see it
 
 <div class="grid2" style="grid-template-columns:repeat(4,1fr);gap:12px">
-<div><img src="/shots/try-valkey.jpg" class="shot" /><p style="font-size:.8rem;margin:4px 0 0">Try Valkey, workshop</p></div>
-<div><img src="/shots/performance.jpg" class="shot" /><p style="font-size:.8rem;margin:4px 0 0">Performance dashboards</p></div>
-<div><img src="/shots/events.jpg" class="shot" /><p style="font-size:.8rem;margin:4px 0 0">Events calendar</p></div>
-<div><img src="/shots/how-it-works.jpg" class="shot" /><p style="font-size:.8rem;margin:4px 0 0">How it works</p></div>
+<div><Shot src="/shots/try-valkey.jpg" class="shot" /><p style="font-size:.8rem;margin:4px 0 0">Try Valkey, workshop</p></div>
+<div><Shot src="/shots/performance.jpg" class="shot" /><p style="font-size:.8rem;margin:4px 0 0">Performance dashboards</p></div>
+<div><Shot src="/shots/events.jpg" class="shot" /><p style="font-size:.8rem;margin:4px 0 0">Events calendar</p></div>
+<div><Shot src="/shots/how-it-works.jpg" class="shot" /><p style="font-size:.8rem;margin:4px 0 0">How it works</p></div>
 </div>
 
 - **Try Valkey** runs a Valkey and CLI in the browser. **Performance** charts throughput across versions. **Events** has a calendar and a page per event. **How it works** names the repo and commit behind each page
@@ -320,7 +320,7 @@ class: dark-slide
 - Closed to crawlers until launch
 
 </div>
-<img src="/shots/brand.jpg" class="shot" />
+<Shot src="/shots/brand.jpg" class="shot" />
 </div>
 
 ---

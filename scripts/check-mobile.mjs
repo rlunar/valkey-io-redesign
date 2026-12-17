@@ -14,7 +14,7 @@ const PAGES = argPaths.length ? argPaths : [
   '/', '/get-started/', '/get-started/run-valkey/', '/get-started/connect/', '/tutorials/', '/tutorials/job-queue/', '/cli/', '/glossary/', '/learn/deep-dives/', '/learn/deep-dives/how-valkey-works/', '/use-cases/', '/use-cases/queues/', '/es/', '/zh-cn/', '/de/get-started/', '/commands/', '/commands/set/',
   '/topics/', '/topics/persistence/', '/commands/get/', '/404.html', '/blog/', '/blog/connect-to-valkey-with-glide/', '/community/', '/community/meetup-groups/', '/clients/', '/integrations/',
   '/download/', '/download/releases/v9-0-1/', '/events/', '/events/valkeyconf-china-2026/', '/glide/', '/planet/', '/landing/', '/participants/',
-  '/leadership/', '/performance/', '/try-valkey/', '/code_of_conduct/', '/brand/', '/tldr/', '/how-it-works/', '/authors/kyledvs/',
+  '/leadership/', '/performance/', '/try-valkey/', '/code_of_conduct/', '/brand/', '/designs/', '/tldr/', '/how-it-works/', '/authors/kyledvs/',
 ];
 const WIDTHS = [360, 390, 768];
 

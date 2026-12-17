@@ -77,7 +77,7 @@ const lineY = (title: string, i: number) => (title ? 18 : 12) + i * 16;
   </div>
 
   <div class="dd-controls" hidden>
-    <button type="button" class="dd-btn dd-back" aria-label="Previous step">← Back</button>
+    <button type="button" class="dd-btn dd-back" aria-label="Back to the previous step">← Back</button>
     <button type="button" class="dd-btn dd-btn-primary dd-play" aria-pressed="false">Play</button>
     <button type="button" class="dd-btn dd-next" aria-label="Next step">Next →</button>
     <label class="dd-slider"><span class="sr-only">Step</span><input type="range" min="0" max={last} value="0" step="1" /></label>
@@ -228,7 +228,7 @@ const lineY = (title: string, i: number) => (title ? 18 : 12) + i * 16;
   .dd-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
   .dd-btn { min-width: 84px; padding: 8px 14px; font: 600 .9rem/1.2 var(--font); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; white-space: nowrap; }
   .dd-btn:hover:not(:disabled), .dd-btn:focus-visible { border-color: var(--purple); color: var(--purple); }
-  .dd-btn-primary { color: #fff; background: var(--purple); border-color: var(--purple); }
+  .dd-btn-primary { color: var(--color-on-accent); background: var(--color-accent); border-color: var(--color-accent); }
   .dd-btn-primary:hover:not(:disabled), .dd-btn-primary:focus-visible { color: #fff; background: var(--link); border-color: var(--link); }
   .dd-btn:disabled { opacity: .4; cursor: default; }
   /* Narrow screens: keep the scene readable and let it scroll sideways inside its box. */

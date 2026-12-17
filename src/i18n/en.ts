@@ -51,6 +51,9 @@ export const en = {
   'footer.coc': 'Code of Conduct',
   'footer.allPages': 'All pages',
   'footer.legal': 'Design mockup. Content and numbers are placeholders. Copyright Valkey contributors.',
+  'footer.trademark': 'Valkey and the Valkey logo are trademarks of LF Projects, LLC.',
+  'footer.trademarkPolicy': 'Trademark policy',
+  'footer.logoCredit': 'Logo design by {name}.',
 
   // Home page
   'home.title': 'Valkey: open source, high-performance key/value datastore',
@@ -61,6 +64,12 @@ export const en = {
   'home.lead': 'Valkey is a high-performance key/value datastore for caching, sessions, queues and real-time features. Start in minutes, scale to millions of operations per second.',
   'home.ctaStart': 'Get started',
   'home.ctaDocs': 'Read the docs',
+  'home.stats.label': 'Valkey in numbers',
+  'home.stats.commands': 'Commands',
+  'home.stats.topics': 'Docs topics',
+  'home.stats.releases': 'Releases',
+  'home.stats.clients': 'Client libraries',
+  'home.stats.meetups': 'Meetup groups',
   'home.terminalLabel': 'Example valkey-cli session',
   'home.terminalComment': '# connect and try a few commands',
   'home.search.kicker': 'Find anything',

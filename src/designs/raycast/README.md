@@ -1,0 +1,2 @@
+# raycast
+Chrome as command palette. Header = floating palette bar with inset ring; search trigger = palette field with keycap hints (`.ss-kbd`); search results, nav submenus and docs sidebar = palette rows (6px radius, active = one surface step lighter); cards/tables/code = 1px inset-ring tiles with a top gloss line instead of shadows; hero and CTA are ring-framed rounded panels; alt bands become a ringed panel so the page reads as one continuous canvas. 90/60/50 section rhythm.

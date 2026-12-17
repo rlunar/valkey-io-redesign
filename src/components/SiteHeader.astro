@@ -7,6 +7,10 @@ import { nav, type NavLink } from '../data/site';
 import { localizePath, useT, type Locale } from '../i18n';
 const { current = '', locale = 'en' } = Astro.props as { current?: string; locale?: Locale };
 const t = useT(locale);
+// German, Spanish and Portuguese nav labels need about 1320px at 15px (measured), so the header
+// switches to the menu button below 1340px for them and below 1200px otherwise (site.css).
+const longNav = ['de', 'es', 'pt-br'].includes(locale);
+const menuBp = longNav ? 1340 : 1200;
 const matches = (href: string) => Boolean(current) && current.startsWith(href);
 const link = (n: NavLink) => ({ href: localizePath(n.href, locale), label: n.key ? t(n.key) : n.label ?? n.href, active: matches(n.href) ? 'page' as const : undefined });
 const items = nav.map((n, i) => {
@@ -17,7 +21,7 @@ const items = nav.map((n, i) => {
   return { ...own, id: `nav-group-${i}`, children, inGroup, active: children ? undefined : own.active };
 });
 ---
-<header class="site-header">
+<header class:list={['site-header', { 'long-nav': longNav }]} data-menu-bp={menuBp}>
   <div class="wrap">
     <a class="logo-link" href={localizePath('/', locale)} aria-label={t('header.home')}><BrandMark size={39} /></a>
     <nav class="site-nav" aria-label="Primary">
@@ -67,7 +71,8 @@ const items = nav.map((n, i) => {
     };
     toggle.addEventListener('click', () => set(menu.hidden));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); toggle.focus(); } });
-    matchMedia('(min-width: 1200px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+    const bp = document.querySelector<HTMLElement>('.site-header')?.dataset.menuBp ?? '1200';
+    matchMedia(`(min-width: ${bp}px)`).addEventListener('change', (e) => { if (e.matches) set(false); });
   }
 
   // Desktop dropdowns: open on hover (CSS) or with the caret button (keyboard,

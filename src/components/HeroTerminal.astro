@@ -77,7 +77,7 @@ for (const st of scenes[0]) {
   @media (max-width: 560px) {
     .hero-terminal pre { white-space: pre-wrap; overflow-wrap: anywhere; min-height: calc((var(--term-lines) + 4) * 1.75em + 44px); }
   }
-  .hero-terminal .cursor { display: inline-block; width: .6em; background: #6983ff; animation: term-blink 1s steps(1) infinite; }
+  .hero-terminal .cursor { display: inline-block; width: .6em; background: var(--code-dark-definition); animation: term-blink 1s steps(1) infinite; }
   @keyframes term-blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .hero-terminal .cursor { animation: none; } }
 </style>
