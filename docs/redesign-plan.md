@@ -15,9 +15,9 @@ Redesign the valkey.io mockup (Astro + Starlight, this directory) so it:
 
 | Input | Path | Role |
 |---|---|---|
-| Mockup | `/home/ec2-user/workplace/code/GitHub/rlunar/valkey-sandbox/valkey.io/` | Code to change |
-| Design references | `/home/ec2-user/workplace/code/GitHub/oss/genai/awesome-design-md/design-md/<site>/DESIGN.md` | Patterns to borrow |
-| Brand | `/home/ec2-user/workplace/code/GitHub/rlunar/valkey-shareable-content/valkey-brand/` | Rules to obey |
+| Mockup | this repository | Code to change |
+| Design references | `design-md/<site>/DESIGN.md` in awesome-design-md | Patterns to borrow |
+| Brand | `valkey-brand/` in valkey-shareable-content | Rules to obey |
 
 Brand sources, in priority order:
 
@@ -158,7 +158,7 @@ Each phase ends in a green `pnpm test`, `pnpm build`, `scripts/test_mockup.sh`, 
 2. Hero imagery: decided, text-first. Gradient plus terminal, no full-bleed photo. Photos only where content needs them (events, people).
 3. Scope of first pass: Phases 0-3 only (tokens, chrome, home), or all pages? Plan assumes 0-3 first, then review.
 4. Starlight: keep as the docs engine (plan assumes yes).
-5. Is the `../valkey.tv` visual language still wanted anywhere, or does the brand system fully replace it?
+5. Is the valkey.tv visual language still wanted anywhere, or does the brand system fully replace it?
 
 ## 8. Risks
 

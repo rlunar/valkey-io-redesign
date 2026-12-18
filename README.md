@@ -1,6 +1,6 @@
 # valkey.io mockup (Astro + Starlight)
 
-Design mockup for the new valkey.io. The visual language comes from `../valkey.tv`. Content marked "mockup" or "placeholder" is not real.
+Design mockup for the new valkey.io. The visual language comes from the valkey.tv mockup. Content marked "mockup" or "placeholder" is not real.
 
 ## Pages
 

@@ -1,0 +1,287 @@
+# CI/CD for the valkey.io Astro mockup.
+#   pull_request -> build + smoke tests + CDK synth (no AWS access)
+#   push to main  -> the same, then deploy to S3 + CloudFront through the
+#                    "valkey-io-mockup" environment (GitHub OIDC, no stored keys)
+# One-time AWS/GitHub setup: infrastructure/scripts/enable_github_deploy.sh
+name: valkey.io mockup
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: valkey-io-mockup-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+    working-directory: .
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: package.json
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      # Unit tests, install, build, then serve dist/ on 127.0.0.1 and check routes.
+      - name: Test
+        run: ./scripts/test_mockup.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: valkey-io-dist
+          path: dist
+          retention-days: 7
+          if-no-files-found: error
+
+  commands-drift:
+    name: Command pages match their sources
+    # Re-generates the command pages from the exact source commits recorded in
+    # src/data/generated/manifest.json and fails if the committed pages differ,
+    # so importer changes and committed output cannot drift apart.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read source commits
+        id: src
+        run: |
+          for r in valkey valkey-doc valkey-bloom valkey-json valkey-search valkey-large-object; do
+            sha="$(jq -r --arg r "$r" '.commits[$r] // empty' src/data/generated/manifest.json)"
+            [[ "${sha}" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::manifest.json has no full commit for ${r}. Re-run scripts/import-content.mjs --only commands."; exit 1; }
+            echo "${r//-/_}=${sha}" >> "${GITHUB_OUTPUT}"
+          done
+
+      # Sparse checkouts: only the command JSON and valkey-doc commands/ + groups.json.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: valkey-io/valkey-doc, ref: "${{ steps.src.outputs.valkey_doc }}", path: repos/valkey-doc, persist-credentials: false, sparse-checkout: commands }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: valkey-io/valkey, ref: "${{ steps.src.outputs.valkey }}", path: repos/valkey, persist-credentials: false, sparse-checkout: src/commands }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: valkey-io/valkey-bloom, ref: "${{ steps.src.outputs.valkey_bloom }}", path: repos/valkey-bloom, persist-credentials: false, sparse-checkout: src/commands }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: valkey-io/valkey-json, ref: "${{ steps.src.outputs.valkey_json }}", path: repos/valkey-json, persist-credentials: false, sparse-checkout: src/commands }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: valkey-io/valkey-search, ref: "${{ steps.src.outputs.valkey_search }}", path: repos/valkey-search, persist-credentials: false, sparse-checkout: src/commands }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: valkey-io/valkey-large-object, ref: "${{ steps.src.outputs.valkey_large_object }}", path: repos/valkey-large-object, persist-credentials: false, sparse-checkout: src/commands }
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+
+      - name: Re-generate command pages
+        run: node scripts/import-content.mjs --repos repos --only commands --offline
+
+      - name: Compare with committed output
+        working-directory: .
+        run: |
+          paths=(src/content/docs/commands src/data/generated/commands.json)
+          changed="$(git status --porcelain -- "${paths[@]}")"
+          if [[ -n "${changed}" ]]; then
+            echo "::error::Committed command pages differ from what scripts/import-content.mjs generates. Re-run the import and commit the result."
+            echo "${changed}" | head -50
+            git diff --stat -- "${paths[@]}" | tail -20
+            exit 1
+          fi
+          echo "Command pages match their sources." >> "${GITHUB_STEP_SUMMARY}"
+
+  tutorials:
+    name: Tutorial code
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: examples/tutorials/requirements.txt
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: examples/tutorials/package-lock.json
+
+      - name: Install client libraries
+        run: |
+          pip install -r examples/tutorials/requirements.txt
+          npm ci --prefix examples/tutorials
+
+      # Starts valkey/valkey in Docker, replays each session.cli and runs the
+      # Python and Node.js programs shown on /tutorials/, diffing their output.
+      - name: Run tutorials against Valkey
+        env:
+          PYTHON: python
+        run: node scripts/test-tutorials.mjs
+
+  infra:
+    name: CDK synth
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: infrastructure
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: infrastructure/requirements.txt
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: infrastructure/package-lock.json
+
+      # The CDK app bundles dist/ as an asset, so it needs the built site.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: valkey-io-dist
+          path: dist
+
+      - name: Install CDK
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements.txt
+          npm ci
+
+      - name: Synth
+        env:
+          CDK_DEFAULT_ACCOUNT: "123456789012" # placeholder; synth makes no AWS calls
+        run: npx cdk synth --strict --quiet
+
+  deploy:
+    name: Deploy
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [build, infra, commands-drift, tutorials]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: valkey-io-mockup
+      url: ${{ steps.stack.outputs.url }}
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC token for AssumeRoleWithWebIdentity
+    concurrency:
+      group: valkey-io-mockup-deploy
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: .
+    env:
+      AWS_REGION: us-east-1
+      STACK_NAME: ValkeyIoMockupStack
+    steps:
+      - name: Check configuration
+        id: cfg
+        env:
+          ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        run: |
+          if [[ ! "${ROLE_ARN}" =~ ^arn:aws:iam::[0-9]{12}:role/.+$ ]]; then
+            echo "::warning::AWS_DEPLOY_ROLE_ARN is not set on the valkey-io-mockup environment; skipping deploy. Run infrastructure/scripts/enable_github_deploy.sh."
+            echo "skip=true" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.cfg.outputs.skip != 'true'
+        with:
+          name: valkey-io-dist
+          path: dist
+
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        if: steps.cfg.outputs.skip != 'true'
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: valkey-io-mockup-${{ github.run_id }}
+          role-duration-seconds: 3600
+          aws-region: us-east-1
+
+      - name: Read stack outputs
+        id: stack
+        if: steps.cfg.outputs.skip != 'true'
+        run: |
+          out() {
+            aws cloudformation describe-stacks --stack-name "${STACK_NAME}" \
+              --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text
+          }
+          bucket="$(out SiteBucketName)"; dist_id="$(out DistributionId)"; url="$(out WebsiteUrl)"
+          for v in "${bucket}" "${dist_id}" "${url}"; do
+            [[ -n "${v}" && "${v}" != "None" ]] || { echo "::error::Missing stack output in ${STACK_NAME}"; exit 1; }
+          done
+          { echo "bucket=${bucket}"; echo "distribution=${dist_id}"; echo "url=${url}"; } >> "${GITHUB_OUTPUT}"
+
+      - name: Upload to S3
+        if: steps.cfg.outputs.skip != 'true'
+        env:
+          BUCKET: ${{ steps.stack.outputs.bucket }}
+        run: |
+          # HTML and data: short cache. Hashed assets in _astro/: cache for a year.
+          aws s3 sync dist/ "s3://${BUCKET}/" --delete --only-show-errors \
+            --exclude "_astro/*" --cache-control "public, max-age=300"
+          aws s3 sync dist/_astro/ "s3://${BUCKET}/_astro/" --delete --only-show-errors \
+            --cache-control "public, max-age=31536000, immutable"
+          # Agent files: the CLI's MIME guess has no charset and may not know .md.
+          aws s3 cp dist/ "s3://${BUCKET}/" --recursive --only-show-errors --exclude "*" --include "*.md" \
+            --content-type "text/markdown; charset=utf-8" --cache-control "public, max-age=300"
+          aws s3 cp dist/ "s3://${BUCKET}/" --recursive --only-show-errors --exclude "*" --include "*.txt" \
+            --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=300"
+
+      - name: Invalidate CloudFront
+        if: steps.cfg.outputs.skip != 'true'
+        env:
+          DISTRIBUTION_ID: ${{ steps.stack.outputs.distribution }}
+        run: |
+          id="$(aws cloudfront create-invalidation --distribution-id "${DISTRIBUTION_ID}" --paths '/*' --query Invalidation.Id --output text)"
+          aws cloudfront wait invalidation-completed --distribution-id "${DISTRIBUTION_ID}" --id "${id}"
+
+      # Public site: anonymous requests must succeed.
+      - name: Smoke test
+        if: steps.cfg.outputs.skip != 'true'
+        env:
+          URL: ${{ steps.stack.outputs.url }}
+        run: |
+          for path in / /commands/ /commands/set/ /topics/ /blog/ /community/ /planet/ /landing/ /search-index.json; do
+            code="$(curl -sS -o /dev/null -w '%{http_code}' "${URL}${path}")"
+            echo "${code} ${path}"
+            [[ "${code}" == "200" ]] || { echo "::error::${path} returned ${code}"; exit 1; }
+          done
+          echo "### Deployed ${URL}" >> "${GITHUB_STEP_SUMMARY}"

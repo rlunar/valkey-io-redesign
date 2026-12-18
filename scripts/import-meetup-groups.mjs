@@ -16,7 +16,7 @@ import { parseGroupPage, parseGroupSlugs, parseTotals } from './lib/meetup-group
 
 const BASE = 'https://ocgroups.dev';
 const OUT = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'src', 'data', 'generated', 'meetup-groups.json');
-const headers = { 'User-Agent': 'valkey-io-mockup-importer (+https://github.com/rlunar/valkey-sandbox)' };
+const headers = { 'User-Agent': 'valkey-io-mockup-importer (+https://github.com/rlunar/valkey-io-redesign)' };
 
 async function get(url) {
   const res = await fetch(url, { headers });

@@ -7,5 +7,5 @@ const { slug, path = `examples/tutorials/${slug}`, text } = Astro.props as { slu
 <p class="tested">
   <span aria-hidden="true">✓</span>
   {text ? text.replace('{version}', latest.tag) : `Every command and program on this page runs in CI against Valkey ${latest.tag}.`}
-  <a href={`https://github.com/rlunar/valkey-sandbox/tree/main/valkey.io/${path}`}>Source</a>
+  <a href={`https://github.com/rlunar/valkey-io-redesign/tree/main/${path}`}>Source</a>
 </p>

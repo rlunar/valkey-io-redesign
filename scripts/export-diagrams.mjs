@@ -4,7 +4,7 @@
 // Valkey node glyph (brand "persistence" cylinder + Valkey icon).
 //
 // Usage: node scripts/export-diagrams.mjs <base-url> <out-dir>
-//   e.g. node scripts/export-diagrams.mjs http://127.0.0.1:4399 ../../valkey-shareable-content/valkey-brand/valkey-diagrams
+//   e.g. node scripts/export-diagrams.mjs http://127.0.0.1:4399 ../valkey-shareable-content/valkey-brand/valkey-diagrams
 // Needs a built site being served (pnpm build && pnpm preview) and Chrome/Chromium.
 // Diagrams are captured still (prefers-reduced-motion), with the site's resolved
 // colours and fonts written onto each element, so they look the same anywhere.

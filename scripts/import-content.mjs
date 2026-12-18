@@ -4,7 +4,7 @@
 // normalize, validate, and write plain Markdown + JSON the site builds from.
 //
 // Usage: node scripts/import-content.mjs [--repos DIR] [--only commands,topics,blog,site,planet] [--offline]
-//   --repos   directory holding the sibling checkouts (default: ../..)
+//   --repos   directory holding the sibling checkouts (default: ..)
 //   --offline skip the network fetch for Planet and keep the last snapshot
 //
 // Sources:
@@ -26,7 +26,7 @@ import { buildCommandPage, fixFences, frontmatter, normalizeSource, rewriteDocLi
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : dflt; };
-const REPOS = path.resolve(opt('repos', '../..'));
+const REPOS = path.resolve(opt('repos', '..'));
 const ONLY = new Set((opt('only', 'commands,topics,blog,site,planet')).split(','));
 const OFFLINE = args.includes('--offline');
 const ROOT = process.cwd();

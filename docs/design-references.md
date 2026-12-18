@@ -1,6 +1,6 @@
 # Design references
 
-Source: `/home/ec2-user/workplace/code/GitHub/oss/genai/awesome-design-md/design-md/<site>/DESIGN.md` (134 designs).
+Source: `design-md/<site>/DESIGN.md` in the awesome-design-md collection (134 designs).
 Rule: borrow structure and behavior. Colors, fonts, logos and imagery always come from the Valkey brand.
 Method: I read the Overview paragraph of every design. Pages for the Tier 1 and 2 designs still need a full read in Phase 0 (sections Layout, Components, Do's and Don'ts). Entries marked "empty" had no readable overview in the first pass and need a direct read.
 

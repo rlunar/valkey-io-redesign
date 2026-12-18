@@ -294,7 +294,7 @@ Linear Do/Don't worth keeping: accent only for mark, primary CTA, focus ring, li
 ## Group 4 design refs: Raycast, Svelte, Ollama
 
 Structure and behavior only. Colors, fonts, logos, imagery are never borrowed. All values quoted from the DESIGN.md files. Paths:
-/home/ec2-user/workplace/code/GitHub/oss/genai/awesome-design-md/design-md/{raycast,svelte,ollama}/DESIGN.md
+awesome-design-md: design-md/{raycast,svelte,ollama}/DESIGN.md
 
 ### Raycast (dark-first, product-as-hero)
 
